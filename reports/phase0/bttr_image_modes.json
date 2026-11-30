@@ -1,0 +1,30 @@
+{
+  "train": {
+    "bmp_decoded": 8835,
+    "modes": {
+      "L": 8835
+    },
+    "all_four_corners_black": 8835
+  },
+  "2014": {
+    "bmp_decoded": 986,
+    "modes": {
+      "L": 986
+    },
+    "all_four_corners_black": 986
+  },
+  "2016": {
+    "bmp_decoded": 1147,
+    "modes": {
+      "L": 1147
+    },
+    "all_four_corners_black": 1147
+  },
+  "2019": {
+    "bmp_decoded": 1199,
+    "modes": {
+      "L": 1199
+    },
+    "all_four_corners_black": 1199
+  }
+}

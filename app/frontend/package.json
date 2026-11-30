@@ -1,0 +1,9 @@
+{
+  "name": "cogniverse-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "22.22.1"},
+  "scripts": {"test": "node --test ../../tests/unit/katex.test.mjs"},
+  "dependencies": {"katex": "0.19.1"}
+}

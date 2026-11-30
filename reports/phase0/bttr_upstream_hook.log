@@ -1,0 +1,23 @@
+/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-bttr/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:829: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-bttr/.venv/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 774, in test
+    return call._call_and_handle_interrupt(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-bttr/.venv/lib/python3.12/site-packages/pytorch_lightning/trainer/call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-bttr/.venv/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 816, in _test_impl
+    results = self._run(model, ckpt_path=ckpt_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-bttr/.venv/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 961, in _run
+    _verify_loop_configurations(self)
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-bttr/.venv/lib/python3.12/site-packages/pytorch_lightning/trainer/configuration_validator.py", line 41, in _verify_loop_configurations
+    __verify_eval_loop_configuration(model, "test")
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-bttr/.venv/lib/python3.12/site-packages/pytorch_lightning/trainer/configuration_validator.py", line 111, in __verify_eval_loop_configuration
+    raise NotImplementedError(
+NotImplementedError: Support for `test_epoch_end` has been removed in v2.0.0. `LitBTTR` implements this method. You can use the `on_test_epoch_end` hook instead. To access outputs, save them in-memory as instance attributes. You can find migration examples in https://github.com/Lightning-AI/pytorch-lightning/pull/16520.

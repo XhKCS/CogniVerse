@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "train": 7951,
+    "val": 884,
+    "test2014": 986,
+    "test2016": 1147,
+    "test2019": 1199,
+    "photo_dev": 0,
+    "photo_test": 0,
+    "train25": 1988
+  },
+  "malformed": 0,
+  "exact_conflicts": {},
+  "near_pending": 0
+}

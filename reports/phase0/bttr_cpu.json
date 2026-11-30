@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "experiment": "phase0_non_formal",
+  "device": "cpu",
+  "cuda_visible_devices": null,
+  "torch": "2.8.0+cu128",
+  "lightning": "2.5.5",
+  "archive_sha256": "e6404e6ae6db7d7d93a10c75f1edc3e6d81bda100f42a0a67a3944a0965a05ce",
+  "archive_split": "train",
+  "seed": 42,
+  "local_train_ids": [
+    "2009210-947-53",
+    "200923-1254-30"
+  ],
+  "local_held_out_ids": [
+    "MfrDB1576"
+  ],
+  "train_tensor_shape": [
+    2,
+    1,
+    161,
+    425
+  ],
+  "train_mask_padding_pixels": 58885,
+  "parameters": 6375425,
+  "global_step": 1,
+  "training_loss": 4.672394275665283,
+  "decoder_projection_grad_norm": 3.7280919551849365,
+  "val_loss": 3.698957681655884,
+  "hypothesis_count": 2,
+  "raw_output": "{ } } } } } } } } } } } } } } }",
+  "reloaded_checkpoint": "epoch=0-step=1.ckpt",
+  "elapsed_s": 3.919,
+  "peak_cuda_allocated_mib": null
+}

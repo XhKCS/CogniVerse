@@ -1,0 +1,42 @@
+{
+  "archive": "third_party/BTTR/data.zip",
+  "bytes": 26306075,
+  "sha256": "e6404e6ae6db7d7d93a10c75f1edc3e6d81bda100f42a0a67a3944a0965a05ce",
+  "crc_pass": true,
+  "duplicate_zip_members": 0,
+  "non_split_metadata_members": 9,
+  "contains_pickle": false,
+  "dictionary_tokens_excluding_specials": 110,
+  "splits": {
+    "train": {
+      "captions": 8835,
+      "bmp_images": 8835,
+      "duplicate_caption_ids": 0,
+      "missing_images": 0,
+      "unlabeled_images": 0,
+      "tokens_outside_bttr_vocabulary": []
+    },
+    "2014": {
+      "captions": 986,
+      "bmp_images": 986,
+      "duplicate_caption_ids": 0,
+      "missing_images": 0,
+      "unlabeled_images": 0
+    },
+    "2016": {
+      "captions": 1147,
+      "bmp_images": 1147,
+      "duplicate_caption_ids": 0,
+      "missing_images": 0,
+      "unlabeled_images": 0
+    },
+    "2019": {
+      "captions": 1199,
+      "bmp_images": 1199,
+      "duplicate_caption_ids": 0,
+      "missing_images": 0,
+      "unlabeled_images": 0
+    }
+  },
+  "status": "PASS"
+}

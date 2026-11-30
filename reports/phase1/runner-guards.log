@@ -1,0 +1,66 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/src/cogniverse/evaluation/runner.py", line 381, in <module>
+    main()
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/src/cogniverse/evaluation/runner.py", line 377, in main
+    args.handler(args)
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/src/cogniverse/evaluation/runner.py", line 317, in score_run
+    raise ValueError(f"Missing predictions: {len(samples) - len(predictions)}")
+ValueError: Missing predictions: 1
+missing strict exit 1
+{
+  "samples": 2,
+  "predictions_present": 1,
+  "missing_predictions": 1,
+  "norm_em": 0,
+  "raw_em": 0,
+  "ser": 0.9,
+  "ned": 1.0,
+  "failure_rate": 1,
+  "render_rate": 0,
+  "strict_output_rate": 0,
+  "failure_codes": {
+    "TRUNCATED": 1,
+    "MISSING_PREDICTION": 1
+  },
+  "render_errors": {},
+  "latency_samples": 1,
+  "p50_ms": 1137.0192989706993,
+  "p95_ms": 1137.0192989706993,
+  "peak_allocated_mib": 35.34912109375,
+  "peak_reserved_mib": 50.0,
+  "normalizer": "latex-v1",
+  "run_id": "bttr",
+  "model_id": "bttr",
+  "model_revision": "43154c240aeb796352b391bc16e774344e502d78d8c514f57d39503561887c41",
+  "split": "val",
+  "purpose": "smoke",
+  "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+  "predictions_sha256": "e58bf50d6f6460198397cc3ee7bbfb4974d803e2819717b16263ac907ffa3330",
+  "renderer": {
+    "node": "v22.22.1",
+    "katex": "0.19.1",
+    "options": {
+      "displayMode": true,
+      "throwOnError": true,
+      "trust": false,
+      "strict": "error",
+      "maxExpand": 1000,
+      "maxSize": 20
+    }
+  }
+}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/src/cogniverse/evaluation/runner.py", line 381, in <module>
+    main()
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/src/cogniverse/evaluation/runner.py", line 377, in main
+    args.handler(args)
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/src/cogniverse/evaluation/runner.py", line 233, in run_predictions
+    output.mkdir(parents=True, exist_ok=False)
+  File "/home/cxh/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '.cache/phase1/gpu/bttr'
+existing run without resume exit 1

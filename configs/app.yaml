@@ -1,0 +1,14 @@
+# Phase 0 deployment template. The application is implemented in a later phase.
+host: 127.0.0.1
+port: 8000
+upload_max_bytes: 10485760
+image_max_pixels: 20000000
+queue_max_jobs: 4
+model_timeout_s: 120
+storage_dir: data/app
+db_path: data/app/cogniverse.sqlite3
+worker_urls:
+  bttr: http://127.0.0.1:8011
+  vlm: http://127.0.0.1:8012
+katex:
+  trust: false

@@ -1,0 +1,13 @@
+model_id: Qwen/Qwen3-VL-4B-Instruct
+model_revision: ebb281ec70b05090aa6165b016eac8ec08e71b17
+prompt: |-
+  Transcribe the handwritten mathematical expression in the image into LaTeX.
+  Preserve all symbols and mathematical structures exactly as written.
+  Do not solve, simplify, correct, or add content.
+  Return only the LaTeX expression, without Markdown or explanations.
+dtype: bfloat16
+attention: sdpa
+max_new_tokens: 256
+image_max_pixels: 262144
+image_min_pixels: 1024
+seed: 42

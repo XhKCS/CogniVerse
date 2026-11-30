@@ -1,0 +1,9 @@
+[INFO|2026-11-30 15:01:53] llamafactory.hparams.parser:693 >> Process rank: 0, world size: 1, device: cuda:0, distributed training: False, compute dtype: torch.bfloat16
+[INFO|2026-11-30 15:01:58] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.
+[INFO|2026-11-30 15:01:58] llamafactory.model.adapter:144 >> Upcasting trainable params to float32.
+[INFO|2026-11-30 15:01:58] llamafactory.model.loader:144 >> trainable params: 33,030,144 || all params: 4,470,845,952 || trainable%: 0.7388
+{'loss': 1.1369, 'grad_norm': 10.057998657226562, 'learning_rate': 0.0001, 'epoch': 0.5}
+{'loss': 1.6432, 'grad_norm': 11.16373062133789, 'learning_rate': 5e-05, 'epoch': 1.0}
+{'train_runtime': 2.3795, 'train_samples_per_second': 0.841, 'train_steps_per_second': 0.841, 'train_loss': 1.3900335431098938, 'epoch': 1.0}
+adapter_model.safetensors: 132195448 bytes, 504 F32 tensors
+sha256: 6b355a4972fc2e1fceb7936c922ff28658a0d7c6f3ada08e4b163e334848d4e8

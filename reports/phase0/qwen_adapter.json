@@ -1,0 +1,68 @@
+{
+  "archive_sha256": "e6404e6ae6db7d7d93a10c75f1edc3e6d81bda100f42a0a67a3944a0965a05ce",
+  "archive_split": "train",
+  "sample_seed": 42,
+  "samples": [
+    {
+      "source_id": "MfrDB1576",
+      "input_size": [
+        482,
+        193
+      ],
+      "image_grid_thw": [
+        1,
+        12,
+        30
+      ],
+      "image_tokens": 90,
+      "generated_tokens": 35,
+      "hit_token_limit": false,
+      "raw_output": "\\int_{0}^{1} \\frac{x^{3}}{e^{x}-1} dx = \\frac{\\pi^{4}}{15}",
+      "latency_ms": 3590.47
+    },
+    {
+      "source_id": "MfrDB0007",
+      "input_size": [
+        196,
+        132
+      ],
+      "image_grid_thw": [
+        1,
+        14,
+        20
+      ],
+      "image_tokens": 70,
+      "generated_tokens": 18,
+      "hit_token_limit": false,
+      "raw_output": "V_{2} = \\frac{V_{p}}{\\sqrt{2}}",
+      "latency_ms": 1204.06
+    }
+  ],
+  "status": "PASS",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "mode": "adapter_reload",
+  "experiment": "phase0_non_formal",
+  "transformers": "4.57.6",
+  "device": "NVIDIA A100 80GB PCIe",
+  "cuda_visible_devices": "0",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "max_new_tokens": 256,
+  "do_sample": false,
+  "generation_mode": "greedy_search",
+  "use_model_defaults": false,
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "prompt": "Transcribe the handwritten mathematical expression in the image into LaTeX.\nPreserve all symbols and mathematical structures exactly as written.\nDo not solve, simplify, correct, or add content.\nReturn only the LaTeX expression, without Markdown or explanations.",
+  "model_load_s": 3.642,
+  "peak_cuda_allocated_mib": 8716.48,
+  "peak_cuda_reserved_mib": 8762.0,
+  "processor_default_size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "image_token_id": 151655
+}

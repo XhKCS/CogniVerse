@@ -1,0 +1,11 @@
+Converting: /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase1/official/final-fixture.cGa5Nt/input/sample.txt
+[WARNING] Could not deduce format from file extension .mml
+  Defaulting to html
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'sample' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase1/official/final-fixture.cGa5Nt/converter/process_mml.py:145: SyntaxWarning: invalid escape sequence '\s'
+  t3=build_seg_unit(count+1,'\sqrt',count,subtree['xml:id'])
+*** converting 1 files *******
+done.
+tex2symlg exit 0, generated sample.lg in /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase1/official/final-fixture.cGa5Nt

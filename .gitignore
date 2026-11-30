@@ -1,1 +1,23 @@
-app/**/node_modules
+app/**/node_modules/
+app/frontend/dist/
+app/**/package-lock.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.cache/
+envs/
+.env
+.env.*
+/data/
+/checkpoints/
+/results/runs/
+/third_party/BTTR/
+/third_party/LlamaFactory/
+*.safetensors
+*.ckpt
+*.pt
+
+# LLaMA-Factory prints a raw supervised example in its full local log.
+/reports/phase0/qwen_lora.log

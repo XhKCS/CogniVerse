@@ -1,0 +1,23 @@
+
+[ LgEval evaluate ]
+
+Output File Directory:  pred
+Ground Truth Directory: gold
+* LgEval Results Directory: Results_pred
+
+Evaluating...
+  50.0% complete (1 of 2)  100.0% complete (2 of 2)  100.0% complete (2 of 2)
+done.
+
+Results_pred/ contents:
+   Summary.txt     --   Readable metrics summary
+   Correct.csv     --   Records which files are correct/incorrect
+   graphErrors/    --   Error graph visualizations (if requested)
+   labelsOut.txt   --   Node & edge labels in output files
+   labelsGT.txt    --   Node & edge labels in ground truth files
+   FileMetrics.csv --   Raw metrics file
+   ConfusionMatrices.html  -- Readable web page with confusion matrices (HTML)
+   ConfusionMatrices.csv   -- Confusion matrix (CSV format)
+   Metrics/                -- Individual file metrics (.csv) & differences (.diff)
+
+evaluate exit 0 and expected graph judgments: {'changed.lg': 'Incorrect', 'same.lg': 'Correct'}

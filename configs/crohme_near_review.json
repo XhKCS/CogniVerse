@@ -1,0 +1,22 @@
+[
+  {
+    "review_id": "crohme_officialtrain_2009210-947-146--crohme_officialtrain_200924-1312-115",
+    "decision": "distinct",
+    "evidence": "Same g target. Loop join, terminal stroke and baseline position differ."
+  },
+  {
+    "review_id": "crohme_officialtrain_2009213-137-166--crohme_officialtrain_200926-131-23",
+    "decision": "distinct",
+    "evidence": "The labels differ in case. The central point and final downstroke differ."
+  },
+  {
+    "review_id": "crohme_officialtrain_200922-947-177--crohme_officialtrain_200923-1553-130",
+    "decision": "distinct",
+    "evidence": "Same t target. The crossbar angles, stem shapes and hooks differ."
+  },
+  {
+    "review_id": "crohme_officialtrain_MfrDB2020--crohme_officialtrain_MfrDB3453",
+    "decision": "distinct",
+    "evidence": "Same formula target. Handwriting and layout differ, as do the bar, equals marks and denominator strokes."
+  }
+]

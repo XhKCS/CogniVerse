@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-11-30T06:08:10.697276+00:00",
+  "gpu": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=index,name,compute_cap,driver_version,memory.total,memory.used,memory.free,utilization.gpu",
+      "--format=csv"
+    ],
+    "exit_code": 9,
+    "stdout": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+    "stderr": ""
+  },
+  "driver_reported_cuda_max": null,
+  "toolkit": {
+    "command": [
+      "/usr/local/cuda/bin/nvcc",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jan_15_19:20:09_PST_2025\nCuda compilation tools, release 12.8, V12.8.61\nBuild cuda_12.8.r12.8/compiler.35404655_0",
+    "stderr": ""
+  },
+  "disk": {
+    "workspace": {
+      "total_bytes": 7874789801984,
+      "free_bytes": 1221122564096
+    },
+    "tmp": {
+      "total_bytes": 876801724416,
+      "free_bytes": 122522918912
+    },
+    "home": {
+      "total_bytes": 876801724416,
+      "free_bytes": 122522918912
+    }
+  },
+  "python": "3.10.12",
+  "uv": {
+    "command": [
+      "/home/cxh/.local/bin/uv",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "uv 0.12.15 (x86_64-unknown-linux-gnu)",
+    "stderr": ""
+  },
+  "conda_on_path": null,
+  "node": {
+    "command": [
+      "node",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "v12.22.9",
+    "stderr": ""
+  },
+  "npm": {
+    "command": [
+      "npm",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "8.5.1",
+    "stderr": ""
+  },
+  "caches": {
+    "hf_hub": {
+      "path": "/home/cxh/.cache/huggingface/hub",
+      "exists": true,
+      "matching_entries": []
+    },
+    "modelscope": {
+      "path": "/home/cxh/.cache/modelscope",
+      "exists": false,
+      "matching_entries": []
+    },
+    "shared_models": {
+      "path": "/data/cxh/models/models",
+      "exists": true,
+      "matching_entries": []
+    }
+  },
+  "packages": {},
+  "torch": {
+    "status": "BLOCKED",
+    "error": "No module named 'torch'"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "official_member": "CROHME2013_data/TrainINKML.zip",
+  "sha256": "1faaeed5ee84573eba3efe0031eb2b0e3132acc2d8e0f9c2ca67b1040c8700c1",
+  "crc_pass": true,
+  "inkml_files": 8836,
+  "unique_inkml_stems": 8836,
+  "duplicate_inkml_stems": 0,
+  "bttr_unique_train_ids": 8835,
+  "exact_stem_intersection": 8835,
+  "official_only": 1,
+  "bttr_only": 0,
+  "official_only_ids_if_few": [
+    "MfrDB3088"
+  ],
+  "bttr_only_ids_if_few": []
+}

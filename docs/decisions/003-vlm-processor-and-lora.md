@@ -1,0 +1,8 @@
+# ADR 003｜M2/M3 共用 Qwen3-VL 权重与多模态输入
+
+日期 2026-11-30 · 状态 Phase 0 smoke 已采用
+
+- M2 使用 `AutoProcessor` 和 `Qwen3VLForConditionalGeneration`。模型和 processor 从同一锁定本地 snapshot 离线加载，固定 `do_sample=false` 和 `use_model_defaults=False` 执行贪心生成，只解码输出 token。保存原始输出与同步推理耗时。配置锁定 BF16 / SDPA，支持硬件见环境诊断。[官方模型卡](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/tree/ebb281ec70b05090aa6165b016eac8ec08e71b17)
+- HF processor 从 `<|vision_start|><|image_pad|><|vision_end|>` 展开 image pad token。模型的 image token ID 为 151655，patch 16、spatial merge 2、temporal patch 2。实际视觉 token 数读取 `image_grid_thw`，每个合并后的视觉 token 对应 2×2 spatial patches。HF `size.shortest_edge=65536` 与 `size.longest_edge=16777216` 在锁定实现中参与像素面积限制。Factory 的 `image_min_pixels=1024` 和 `image_max_pixels=262144` 作用在调用 image processor 之前的图像预处理，因此需要同时记录最终网格。
+- M3 按官方 Qwen3-VL LoRA 模板使用 `qwen3_vl_nothink`，ShareGPT JSON 数组中每个用户回合的 `<image>` 对应一条 `images` 路径。与 M2 共用用户 prompt、锁定 Factory 的图像规格化及 HF processor。smoke 逐项比较完整 prompt token、像素张量和网格，核验 `train_on_prompt=false` 下 prompt label 为 −100、答案可逆解码且含 EOS。正式实验冻结前扩大到极端宽高比和长标签。[官方 LoRA 配置](https://github.com/hiyouga/LlamaFactory/blob/1dd33bae0f560f05549a9fd9a9492348ee2589a6/examples/train_lora/qwen3vl_lora_sft.yaml) · [官方数据格式](https://github.com/hiyouga/LlamaFactory/blob/1dd33bae0f560f05549a9fd9a9492348ee2589a6/data/README.md)
+- 显式设置 `freeze_vision_tower=true`、`freeze_multi_modal_projector=true`、`freeze_language_model=false`，确认运行时可训练参数仅位于语言模型的 LoRA 层。上游示例 rank=8，项目沿用总体方案 rank=16、alpha=32、dropout=0.05；smoke 限制 2 step、batch=1、累积=1、无验证集选模。实测训练时 compute dtype 为 BF16，LLaMA-Factory 将语言 LoRA 参数保留为 FP32。正式训练参数由内部 val 与实测吞吐确定。

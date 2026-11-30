@@ -1,0 +1,29 @@
+crohme_train 7951 ShareGPT parser PASS
+crohme_val 884 ShareGPT parser PASS
+crohme_train25 1988 ShareGPT parser PASS
+[
+  {
+    "input_tokens": 143,
+    "masked_prefix_tokens": 131,
+    "supervised_tokens": 12,
+    "image_tokens": 75,
+    "has_supervised_eos": true,
+    "processor_pixels_and_grid_equal": true
+  },
+  {
+    "input_tokens": 238,
+    "masked_prefix_tokens": 200,
+    "supervised_tokens": 38,
+    "image_tokens": 144,
+    "has_supervised_eos": true,
+    "processor_pixels_and_grid_equal": true
+  },
+  {
+    "input_tokens": 134,
+    "masked_prefix_tokens": 128,
+    "supervised_tokens": 6,
+    "image_tokens": 72,
+    "has_supervised_eos": true,
+    "processor_pixels_and_grid_equal": true
+  }
+]

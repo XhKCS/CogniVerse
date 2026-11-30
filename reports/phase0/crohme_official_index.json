@@ -1,0 +1,490 @@
+{
+  "status": "PASS",
+  "url": "https://www.cs.rit.edu/~dprl/data/TC11_package_CROHME2019.zip",
+  "remote_size": 381671483,
+  "central_directory_bytes": 154135,
+  "entries": 1200,
+  "top_level_entries": {
+    "CROHME2011_data": 15,
+    "CROHME2012_data": 522,
+    "CROHME2013_data": 7,
+    "CROHME2014_data": 9,
+    "CROHME2016_data": 10,
+    "CROHME2019_data": 49,
+    "CROHME_papers": 8,
+    "evaluationTools": 568,
+    "MathCorpus": 4,
+    "ParticipantsResults2012": 5,
+    "crohme.css": 1,
+    "index.html": 1,
+    "readme.txt": 1
+  },
+  "file_suffixes": {
+    ".jar": 3,
+    ".bat": 2,
+    ".pl": 9,
+    ".zip": 54,
+    ".xml": 9,
+    ".txt": 55,
+    ".inkml": 512,
+    ".py": 25,
+    "": 185,
+    ".swp": 4,
+    ".pdf": 12,
+    ".sample": 18,
+    ".idx": 2,
+    ".pack": 2,
+    ".png": 6,
+    ".js": 7,
+    ".bak": 3,
+    ".xsl": 8,
+    ".xhtml": 2,
+    ".txl": 8,
+    ".grammar": 7,
+    ".lg": 44,
+    ".ink": 18,
+    ".ml": 2,
+    ".html": 5,
+    ".md": 1,
+    ".dot": 13,
+    ".csv": 13,
+    ".diff": 4,
+    ".m": 1,
+    ".bz2": 1,
+    ".css": 1
+  },
+  "relevant_entries": [
+    {
+      "name": "CROHME2011_data/CROHME_test/CROHME_test.zip",
+      "size": 485871,
+      "compressed": 433779,
+      "local_header_offset": 82737
+    },
+    {
+      "name": "CROHME2011_data/CROHME_testGT/CROHME_testGT.zip",
+      "size": 654606,
+      "compressed": 606473,
+      "local_header_offset": 516729
+    },
+    {
+      "name": "CROHME2011_data/CROHME_training/CROHME_training.zip",
+      "size": 2791583,
+      "compressed": 2686647,
+      "local_header_offset": 1123421
+    },
+    {
+      "name": "CROHME2012_data/testData/testData.zip",
+      "size": 1103686,
+      "compressed": 1046179,
+      "local_header_offset": 3940922
+    },
+    {
+      "name": "CROHME2012_data/trainData/trainData.zip",
+      "size": 4158330,
+      "compressed": 4013812,
+      "local_header_offset": 6450396
+    },
+    {
+      "name": "CROHME2013_data/Readme.txt",
+      "size": 1247,
+      "compressed": 578,
+      "local_header_offset": 10464403
+    },
+    {
+      "name": "CROHME2013_data/TestINKML.zip",
+      "size": 987544,
+      "compressed": 899141,
+      "local_header_offset": 10465085
+    },
+    {
+      "name": "CROHME2013_data/TestINKMLGT.zip",
+      "size": 1318155,
+      "compressed": 1231007,
+      "local_header_offset": 11364333
+    },
+    {
+      "name": "CROHME2013_data/TestINKMLGT_Prime_in_row.zip",
+      "size": 1335887,
+      "compressed": 1231140,
+      "local_header_offset": 12595449
+    },
+    {
+      "name": "CROHME2013_data/Test_LG.zip",
+      "size": 2573129,
+      "compressed": 1826431,
+      "local_header_offset": 13826711
+    },
+    {
+      "name": "CROHME2013_data/TrainINKML.zip",
+      "size": 23724368,
+      "compressed": 22352680,
+      "local_header_offset": 15653247
+    },
+    {
+      "name": "CROHME2014_data/isolatedTest2014.zip",
+      "size": 10580898,
+      "compressed": 7812081,
+      "local_header_offset": 38006113
+    },
+    {
+      "name": "CROHME2014_data/MatricesTest.zip",
+      "size": 302142,
+      "compressed": 284386,
+      "local_header_offset": 45818308
+    },
+    {
+      "name": "CROHME2014_data/MatricesTestLG.zip",
+      "size": 81963,
+      "compressed": 63571,
+      "local_header_offset": 46102804
+    },
+    {
+      "name": "CROHME2014_data/MatricesTrain.zip",
+      "size": 751777,
+      "compressed": 717296,
+      "local_header_offset": 46166487
+    },
+    {
+      "name": "CROHME2014_data/MatricesTrainLG.zip",
+      "size": 162510,
+      "compressed": 130550,
+      "local_header_offset": 46883894
+    },
+    {
+      "name": "CROHME2014_data/TestEM2014.zip",
+      "size": 1419229,
+      "compressed": 1292138,
+      "local_header_offset": 47014557
+    },
+    {
+      "name": "CROHME2014_data/TestEM2014GT.zip",
+      "size": 1935380,
+      "compressed": 1812698,
+      "local_header_offset": 48306803
+    },
+    {
+      "name": "CROHME2014_data/TestEM2014LG.zip",
+      "size": 375501,
+      "compressed": 249561,
+      "local_header_offset": 50119611
+    },
+    {
+      "name": "CROHME2016_data/Task-1-Formula.zip",
+      "size": 5173213,
+      "compressed": 4683951,
+      "local_header_offset": 50369360
+    },
+    {
+      "name": "CROHME2016_data/Task-4-Matrix.zip",
+      "size": 1361511,
+      "compressed": 1253980,
+      "local_header_offset": 55053423
+    },
+    {
+      "name": "CROHME2016_data/Task-2-Symbols/task2-testSymbols2014.zip",
+      "size": 10265750,
+      "compressed": 7752539,
+      "local_header_offset": 56307607
+    },
+    {
+      "name": "CROHME2016_data/Task-2-Symbols/task2-trainSymb2014.zip",
+      "size": 107201722,
+      "compressed": 84356400,
+      "local_header_offset": 64060280
+    },
+    {
+      "name": "CROHME2016_data/Task-2-Symbols/task2-validation-isolatedTest2013b.zip",
+      "size": 7057517,
+      "compressed": 5605915,
+      "local_header_offset": 148416812
+    },
+    {
+      "name": "CROHME2016_data/Task-3-Structure/task3-test-TestEM2014woStruct.zip",
+      "size": 1615986,
+      "compressed": 1485132,
+      "local_header_offset": 154022969
+    },
+    {
+      "name": "CROHME2016_data/Task-3-Structure/task3-val-TestEM2013woStruct.zip",
+      "size": 1115848,
+      "compressed": 1022695,
+      "local_header_offset": 155508245
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/MainTask_formula/Test.zip",
+      "size": 6066656,
+      "compressed": 5137312,
+      "local_header_offset": 156531366
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/MainTask_formula/task1-train-OR-LG.zip",
+      "size": 4105006,
+      "compressed": 2322268,
+      "local_header_offset": 161668813
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/MainTask_formula/task1-valid-OR-LG.zip",
+      "size": 387616,
+      "compressed": 224602,
+      "local_header_offset": 163991229
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/MainTask_formula/Train.zip",
+      "size": 39864861,
+      "compressed": 33402095,
+      "local_header_offset": 164215979
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/MainTask_formula/valid.zip",
+      "size": 2481837,
+      "compressed": 2132715,
+      "local_header_offset": 197618210
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/subTask_structure/README.txt",
+      "size": 141,
+      "compressed": 106,
+      "local_header_offset": 199751173
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/subTask_structure/Test.zip",
+      "size": 431,
+      "compressed": 271,
+      "local_header_offset": 199751417
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/subTask_structure/Train.zip",
+      "size": 186,
+      "compressed": 113,
+      "local_header_offset": 199751824
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/subTask_structure/valid.zip",
+      "size": 2142965,
+      "compressed": 1795785,
+      "local_header_offset": 199752074
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/subTask_symbols/Test.zip",
+      "size": 431,
+      "compressed": 274,
+      "local_header_offset": 201548106
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/subTask_symbols/Train.zip",
+      "size": 133123349,
+      "compressed": 97602720,
+      "local_header_offset": 201548514
+    },
+    {
+      "name": "CROHME2019_data/Task1_onlineRec/subTask_symbols/valid.zip",
+      "size": 11866079,
+      "compressed": 7989284,
+      "local_header_offset": 299151369
+    },
+    {
+      "name": "CROHME2019_data/Task2_offlineRec/README.txt",
+      "size": 496,
+      "compressed": 283,
+      "local_header_offset": 307141192
+    },
+    {
+      "name": "CROHME2019_data/Task2_offlineRec/MainTask_formula/Test.zip",
+      "size": 431,
+      "compressed": 274,
+      "local_header_offset": 307141708
+    },
+    {
+      "name": "CROHME2019_data/Task2_offlineRec/MainTask_formula/Train.zip",
+      "size": 510,
+      "compressed": 212,
+      "local_header_offset": 307142118
+    },
+    {
+      "name": "CROHME2019_data/Task2_offlineRec/MainTask_formula/valid.zip",
+      "size": 390,
+      "compressed": 186,
+      "local_header_offset": 307142467
+    },
+    {
+      "name": "CROHME2019_data/Task2_offlineRec/MainTask_formula/task2-train-SymLG.zip",
+      "size": 4180400,
+      "compressed": 2262581,
+      "local_header_offset": 307142790
+    },
+    {
+      "name": "CROHME2019_data/Task2_offlineRec/MainTask_formula/task2-valid-SymLG.zip",
+      "size": 401630,
+      "compressed": 220100,
+      "local_header_offset": 309405520
+    },
+    {
+      "name": "CROHME2019_data/Task2_offlineRec/subTask_structure/Test/README.txt",
+      "size": 138,
+      "compressed": 113,
+      "local_header_offset": 309626000
+    },
+    {
+      "name": "CROHME2019_data/Task2_offlineRec/subTask_symbols/Test/README.txt",
+      "size": 138,
+      "compressed": 113,
+      "local_header_offset": 309626484
+    },
+    {
+      "name": "CROHME2019_data/Task3_Detection/GTDB-Dataset-annotations.zip",
+      "size": 25444615,
+      "compressed": 25452072,
+      "local_header_offset": 310530563
+    },
+    {
+      "name": "CROHME2019_data/Task3_Detection/README.txt",
+      "size": 1399,
+      "compressed": 599,
+      "local_header_offset": 335985348
+    },
+    {
+      "name": "CROHME2019_data/Task3_Detection/Task3_test_GT.zip",
+      "size": 116144,
+      "compressed": 114992,
+      "local_header_offset": 335986067
+    },
+    {
+      "name": "evaluationTools/Evaluation.zip",
+      "size": 3028944,
+      "compressed": 2956982,
+      "local_header_offset": 337971541
+    },
+    {
+      "name": "evaluationTools/crohmelib/bin/crohme2lg.zip",
+      "size": 8741,
+      "compressed": 8733,
+      "local_header_offset": 341438914
+    },
+    {
+      "name": "evaluationTools/crohmelib/bin/evalSymbIsole.zip",
+      "size": 3880,
+      "compressed": 3876,
+      "local_header_offset": 341494686
+    },
+    {
+      "name": "evaluationTools/crohmelib/bin/inkml.zip",
+      "size": 1446,
+      "compressed": 1447,
+      "local_header_offset": 341500253
+    },
+    {
+      "name": "evaluationTools/crohmelib/bin/isolatedSymbScripts.zip",
+      "size": 6614,
+      "compressed": 6471,
+      "local_header_offset": 341501817
+    },
+    {
+      "name": "evaluationTools/crohmelib/cc_license/",
+      "size": 0,
+      "compressed": 0,
+      "local_header_offset": 341599357
+    },
+    {
+      "name": "evaluationTools/crohmelib/.LICENSE.swp",
+      "size": 12288,
+      "compressed": 943,
+      "local_header_offset": 342008904
+    },
+    {
+      "name": "evaluationTools/crohmelib/LICENSE",
+      "size": 1279,
+      "compressed": 722,
+      "local_header_offset": 342009963
+    },
+    {
+      "name": "evaluationTools/crohmelib/README",
+      "size": 4847,
+      "compressed": 2004,
+      "local_header_offset": 342010796
+    },
+    {
+      "name": "evaluationTools/lgeval/LICENSE",
+      "size": 1254,
+      "compressed": 722,
+      "local_header_offset": 342018210
+    },
+    {
+      "name": "evaluationTools/lgeval/README.html",
+      "size": 33940,
+      "compressed": 11633,
+      "local_header_offset": 342019040
+    },
+    {
+      "name": "evaluationTools/lgeval/README.md",
+      "size": 22677,
+      "compressed": 8501,
+      "local_header_offset": 342030785
+    },
+    {
+      "name": "evaluationTools/lgeval/README_MetricsData.txt",
+      "size": 7156,
+      "compressed": 2215,
+      "local_header_offset": 342039396
+    },
+    {
+      "name": "evaluationTools/lgeval/cc_license/",
+      "size": 0,
+      "compressed": 0,
+      "local_header_offset": 343242010
+    },
+    {
+      "name": "evaluationTools/lgeval/doc/readme/",
+      "size": 0,
+      "compressed": 0,
+      "local_header_offset": 343405934
+    },
+    {
+      "name": "evaluationTools/IOUeval.zip",
+      "size": 14441,
+      "compressed": 11599,
+      "local_header_offset": 344021696
+    },
+    {
+      "name": "evaluationTools/convert2symLG.zip",
+      "size": 16198,
+      "compressed": 15167,
+      "local_header_offset": 344033400
+    },
+    {
+      "name": "evaluationTools/README.txt",
+      "size": 1061,
+      "compressed": 473,
+      "local_header_offset": 344048678
+    },
+    {
+      "name": "MathCorpus/CROHME_Gram4_Wiki_formulas_v0.2.zip",
+      "size": 610981,
+      "compressed": 611115,
+      "local_header_offset": 344049328
+    },
+    {
+      "name": "MathCorpus/CROHME_Tex_formulas_v0.3.zip",
+      "size": 1017774,
+      "compressed": 1017998,
+      "local_header_offset": 344660567
+    },
+    {
+      "name": "ParticipantsResults2012/ResultsTest/ResultsTest.zip",
+      "size": 8273484,
+      "compressed": 7307980,
+      "local_header_offset": 362849526
+    },
+    {
+      "name": "ParticipantsResults2012/ResultsTrain/ResultsTrain.zip",
+      "size": 12445527,
+      "compressed": 11350456,
+      "local_header_offset": 370157734
+    },
+    {
+      "name": "readme.txt",
+      "size": 4727,
+      "compressed": 1450,
+      "local_header_offset": 381515788
+    }
+  ]
+}

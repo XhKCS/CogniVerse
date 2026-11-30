@@ -1,0 +1,19 @@
+Fixture directory /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase1/official/structural.wsCdyr
+pandoc 2.9.2.1
+XML::LibXML 2.0134
+Converting: /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase1/official/structural.wsCdyr/input/sample.txt
+[WARNING] Could not deduce format from file extension .mml
+  Defaulting to html
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'sample' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase1/official/structural.wsCdyr/converter/process_mml.py:145: SyntaxWarning: invalid escape sequence '\s'
+  t3=build_seg_unit(count+1,'\sqrt',count,subtree['xml:id'])
+*** converting 1 files *******
+done.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase1/official/lgeval/src/evallg.py", line 25, in <module>
+    from lgeval.msg_debug import Debug as db
+ModuleNotFoundError: No module named 'lgeval.msg_debug'

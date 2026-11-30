@@ -1,0 +1,41 @@
+{
+  "samples": 2,
+  "predictions_present": 2,
+  "missing_predictions": 0,
+  "norm_em": 0,
+  "raw_em": 0,
+  "ser": 0.8,
+  "ned": 1.0,
+  "failure_rate": 1,
+  "render_rate": 0,
+  "strict_output_rate": 0,
+  "failure_codes": {
+    "TRUNCATED": 2
+  },
+  "render_errors": {},
+  "latency_samples": 2,
+  "p50_ms": 662.49646153301,
+  "p95_ms": 1089.5670152269304,
+  "peak_allocated_mib": 46.29052734375,
+  "peak_reserved_mib": 70.0,
+  "normalizer": "latex-v1",
+  "run_id": "bttr",
+  "model_id": "bttr",
+  "model_revision": "43154c240aeb796352b391bc16e774344e502d78d8c514f57d39503561887c41",
+  "split": "val",
+  "purpose": "smoke",
+  "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+  "predictions_sha256": "cec8dbe67d45dc44a2e49bf391b0c4bb62b0e316c0a94550d063dbc8ffa46d0e",
+  "renderer": {
+    "node": "v22.22.1",
+    "katex": "0.19.1",
+    "options": {
+      "displayMode": true,
+      "throwOnError": true,
+      "trust": false,
+      "strict": "error",
+      "maxExpand": 1000,
+      "maxSize": 20
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+  "checked_images": 12167,
+  "counts": {
+    "photo_dev": 0,
+    "photo_test": 0,
+    "test2014": 986,
+    "test2016": 1147,
+    "test2019": 1199,
+    "train": 7951,
+    "train25": 1988,
+    "val": 884
+  },
+  "near_review_status": {
+    "distinct": 4
+  }
+}

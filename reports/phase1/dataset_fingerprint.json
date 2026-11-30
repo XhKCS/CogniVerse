@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "e6404e6ae6db7d7d93a10c75f1edc3e6d81bda100f42a0a67a3944a0965a05ce",
+  "contract": "crohme-bttr-v1",
+  "manifests": {
+    "photo_dev": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "photo_test": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test2014": "2ea747dc13218d35f2523a268376d64ca8a6410543f68a6968b86b5d478c368a",
+    "test2016": "3e421b5e0954cbbf115a730568b6f0d90b2908ab0b891a4dfe5a1f5bc6b2c24b",
+    "test2019": "dbfb5f1fcd6df6c8b7e2db03b73f71e953d320c9b6968cb5aa23600425a0bb35",
+    "train": "521fc3668e2acba97f8897c6fb1e722650608bab8185c7f49035a68e60b6be75",
+    "train25": "eece345d17ad0d2f649b9895d37ab2f2f5822f1e3b57f6d3010d4685e326a67e",
+    "val": "65812ed394771af36e07cea07faf4d76da92beeddcdd17ccad8c25f7a1bda79c"
+  },
+  "near_review_sha256": "3c220a56333c88f6bfab03ec3c8a26ebc43f17da0669b2ba70f3b15d9dce3237",
+  "normalizer": "latex-v1",
+  "seed": 42,
+  "sft": {
+    "crohme_train.json": "139aae0d4cdcd30af7627cddc27743a35e100312074d2b378e8abba6483800c1",
+    "crohme_train25.json": "abb91b0783f43651d1658048cd0291debfae0e44b02dc79ee6409d862bc11513",
+    "crohme_val.json": "ed8d4b9c1031a22a602a5df90aaddd0878cd6e00a2d0c5a39e7d47aa7e53d583",
+    "dataset_info.json": "799247bfc3b8e5cabecf58064c899aa48d8844867a1b7ac8937ce897c3dd0abf"
+  },
+  "sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+  "vocabulary_sha256": "5ff645a1c3e5b6cd627d88e18e12e01818f188930bea7a78a4a1db15d7d24a9b",
+  "writer_source_sha256": "1faaeed5ee84573eba3efe0031eb2b0e3132acc2d8e0f9c2ca67b1040c8700c1"
+}

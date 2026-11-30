@@ -1,0 +1,39 @@
+{
+  "samples": 2,
+  "predictions_present": 2,
+  "missing_predictions": 0,
+  "norm_em": 0,
+  "raw_em": 0,
+  "ser": 0.18,
+  "ned": 0.21451355661881977,
+  "failure_rate": 0,
+  "render_rate": 1,
+  "strict_output_rate": 1,
+  "failure_codes": {},
+  "render_errors": {},
+  "latency_samples": 2,
+  "p50_ms": 2003.7384517490864,
+  "p95_ms": 2904.642434976995,
+  "peak_allocated_mib": 8639.40087890625,
+  "peak_reserved_mib": 8762.0,
+  "normalizer": "latex-v1",
+  "run_id": "qwen3vl_lora",
+  "model_id": "qwen3vl_lora",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+6b355a4972fc2e1fceb7936c922ff28658a0d7c6f3ada08e4b163e334848d4e8",
+  "split": "val",
+  "purpose": "smoke",
+  "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+  "predictions_sha256": "ff373d52f50f528d5ff706300c528290a592d081b8bd0768a8f2d751b389b40a",
+  "renderer": {
+    "node": "v22.22.1",
+    "katex": "0.19.1",
+    "options": {
+      "displayMode": true,
+      "throwOnError": true,
+      "trust": false,
+      "strict": "error",
+      "maxExpand": 1000,
+      "maxSize": 20
+    }
+  }
+}

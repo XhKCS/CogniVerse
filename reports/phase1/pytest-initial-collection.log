@@ -1,0 +1,85 @@
+
+==================================== ERRORS ====================================
+______________ ERROR collecting third_party/BTTR/ensemble_test.py ______________
+ImportError while importing test module '/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/third_party/BTTR/ensemble_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/cxh/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+third_party/BTTR/ensemble_test.py:1: in <module>
+    from pytorch_lightning import Trainer
+E   ModuleNotFoundError: No module named 'pytorch_lightning'
+_ ERROR collecting third_party/LlamaFactory/scripts/api_example/test_image.py __
+ImportError while importing test module '/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/third_party/LlamaFactory/scripts/api_example/test_image.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/cxh/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+third_party/LlamaFactory/scripts/api_example/test_image.py:17: in <module>
+    from openai import OpenAI
+E   ModuleNotFoundError: No module named 'openai'
+_ ERROR collecting third_party/LlamaFactory/scripts/api_example/test_toolcall.py _
+ImportError while importing test module '/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/third_party/LlamaFactory/scripts/api_example/test_toolcall.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/cxh/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+third_party/LlamaFactory/scripts/api_example/test_toolcall.py:18: in <module>
+    from openai import OpenAI
+E   ModuleNotFoundError: No module named 'openai'
+_ ERROR collecting third_party/LlamaFactory/src/llamafactory/train/test_utils.py _
+ImportError while importing test module '/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/third_party/LlamaFactory/src/llamafactory/train/test_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/cxh/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+third_party/LlamaFactory/src/llamafactory/train/test_utils.py:17: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+_______________ ERROR collecting third_party/LlamaFactory/tests ________________
+/home/cxh/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+envs/cv-eval/.venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:197: in exec_module
+    exec(co, module.__dict__)
+third_party/LlamaFactory/tests/conftest.py:23: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting third_party/LlamaFactory/tests_v1 ______________
+/home/cxh/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+envs/cv-eval/.venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:197: in exec_module
+    exec(co, module.__dict__)
+third_party/LlamaFactory/tests_v1/conftest.py:24: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+=========================== short test summary info ============================
+ERROR third_party/BTTR/ensemble_test.py
+ERROR third_party/LlamaFactory/scripts/api_example/test_image.py
+ERROR third_party/LlamaFactory/scripts/api_example/test_toolcall.py
+ERROR third_party/LlamaFactory/src/llamafactory/train/test_utils.py
+ERROR third_party/LlamaFactory/tests - ModuleNotFoundError: No module named '...
+ERROR third_party/LlamaFactory/tests_v1 - ModuleNotFoundError: No module name...
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+6 errors in 1.36s

@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "experiment": "phase0_non_formal",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "archive_sha256": "e6404e6ae6db7d7d93a10c75f1edc3e6d81bda100f42a0a67a3944a0965a05ce",
+  "archive_split": "train",
+  "train_source_ids": [
+    "200923-1254-30",
+    "2009210-947-53"
+  ],
+  "seed": 42,
+  "device": "NVIDIA A100 80GB PCIe",
+  "cuda_visible_devices": "0",
+  "training_dtype": "bfloat16",
+  "steps": 2,
+  "losses": [
+    {
+      "step": 1,
+      "loss": 1.1369
+    },
+    {
+      "step": 2,
+      "loss": 1.6432
+    }
+  ],
+  "supervision": [
+    {
+      "input_tokens": 150,
+      "masked_prefix_tokens": 121,
+      "supervised_tokens": 29,
+      "image_tokens": 65,
+      "has_supervised_eos": true,
+      "processor_pixels_and_grid_equal": true
+    },
+    {
+      "input_tokens": 140,
+      "masked_prefix_tokens": 128,
+      "supervised_tokens": 12,
+      "image_tokens": 72,
+      "has_supervised_eos": true,
+      "processor_pixels_and_grid_equal": true
+    }
+  ],
+  "trainable_parameters": 33030144,
+  "trainable_tensor_count": 504,
+  "trainable_name_examples": [
+    "base_model.model.model.language_model.layers.0.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.0.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.language_model.layers.0.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.0.self_attn.k_proj.lora_B.default.weight"
+  ],
+  "updated_lora_b_tensors": 252,
+  "frozen_vision_tower_verified": true,
+  "frozen_mm_projector_verified": true,
+  "elapsed_s": 9.056,
+  "peak_cuda_allocated_mib": 9159.82,
+  "peak_cuda_reserved_mib": 9358.0
+}
