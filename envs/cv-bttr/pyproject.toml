@@ -1,0 +1,26 @@
+[project]
+name = "cv-bttr"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "pytorch-lightning==2.5.5",
+    "torchmetrics==1.8.2",
+    "einops==0.8.1",
+    "editdistance==0.8.1",
+    "pillow==12.2.0",
+    "pyyaml==6.0.3",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

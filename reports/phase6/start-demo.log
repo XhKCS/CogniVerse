@@ -1,0 +1,14 @@
+GPU 0 memory used before start: 1 MiB
+starting BTTR worker on 127.0.0.1:8011
+starting Qwen3-VL zero-shot worker on 127.0.0.1:8012 (loads ~8.5 GiB)
+waiting for both workers (VLM load can take ~30-60 s)...
+  bttr ready
+  qwen3vl_zero ready
+starting FastAPI on 127.0.0.1:8100
+
+CogniVerse demo is running:
+  UI/API : http://127.0.0.1:8100
+  logs   : /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/reports/phase6
+  stop   : scripts/stop_demo.sh
+  forward: on your Windows machine run
+           ssh -N -L 8100:127.0.0.1:8100 <user>@<server>

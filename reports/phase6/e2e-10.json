@@ -1,0 +1,322 @@
+{
+  "base_url": "http://127.0.0.1:8100",
+  "image": "data/processed/images/val/crohme_officialtrain_101_edwin.png",
+  "models": [
+    "bttr",
+    "qwen3vl_zero"
+  ],
+  "health": {
+    "service": "cogniverse",
+    "version": "0.1.0",
+    "status": "ok",
+    "queue_active": 0,
+    "models": {
+      "bttr": {
+        "model_id": "bttr",
+        "status": "ready",
+        "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+        "device": "cuda:0",
+        "reason": null,
+        "busy": false
+      },
+      "qwen3vl_zero": {
+        "model_id": "qwen3vl_zero",
+        "status": "ready",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "device": "cuda:0",
+        "reason": null,
+        "busy": false
+      }
+    }
+  },
+  "model_status": {
+    "bttr": {
+      "status": "ready",
+      "revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d"
+    },
+    "qwen3vl_zero": {
+      "status": "ready",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+    }
+  },
+  "records": [
+    {
+      "iteration": 1,
+      "image_id": "40eda139-be30-43cb-acdd-75d6fb426864",
+      "job_id": "d5dfae21-7902-4027-a726-e1441b24f978",
+      "status": "completed",
+      "wall_ms": 3815.528029575944,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 393.89655739068985,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1502.9934030026197,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "image_id": "8570d30a-2787-44c7-a600-289a81f61ad5",
+      "job_id": "9e0631bc-31d8-4605-8289-3dd70b8e33ac",
+      "status": "completed",
+      "wall_ms": 3848.5399689525366,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 372.814055532217,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1518.4180084615946,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "image_id": "8747ea63-e570-46ab-8961-b53776967b82",
+      "job_id": "ddc25fc2-5fe5-4400-ab7b-d914e16508a9",
+      "status": "completed",
+      "wall_ms": 3910.743560642004,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 353.9676070213318,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1556.6120203584433,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "image_id": "e104c02c-5f0b-4ca0-8087-94cb845aa411",
+      "job_id": "c379fca0-f572-484e-8315-a70a83675d27",
+      "status": "completed",
+      "wall_ms": 3889.971626922488,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 381.54888339340687,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1503.1115803867579,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "image_id": "83d49bb9-ec30-4ce1-a339-91dd4483b4d9",
+      "job_id": "6d9b277b-eaeb-47ec-8d81-783735c9bc80",
+      "status": "completed",
+      "wall_ms": 3934.5900006592274,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 352.6629526168108,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1519.0495122224092,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "image_id": "3e6686fd-b91a-44c5-915d-3e629640c10a",
+      "job_id": "2062f504-1cc0-4721-b954-d6a12c58c853",
+      "status": "completed",
+      "wall_ms": 3797.3818369209766,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 380.4518673568964,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1490.322107449174,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "image_id": "d608319f-9f06-4697-8a47-ea2c57ba42c7",
+      "job_id": "675d6680-e277-4c05-a457-e97fcf4cb3bb",
+      "status": "completed",
+      "wall_ms": 3838.9855474233627,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 383.79859924316406,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1498.710747808218,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    },
+    {
+      "iteration": 8,
+      "image_id": "2fcc7e51-1799-4a48-8f38-78dfe1a64d68",
+      "job_id": "a9341e5c-29e5-42a0-81ce-a6437f6410b2",
+      "status": "completed",
+      "wall_ms": 4003.297448158264,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 361.56208999454975,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1537.5121515244246,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    },
+    {
+      "iteration": 9,
+      "image_id": "fcd9ac20-4a8d-48d7-ba70-2b201427446f",
+      "job_id": "3683e37c-1d9c-442c-acd0-a230da5aa775",
+      "status": "completed",
+      "wall_ms": 4409.6575900912285,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 358.68905670940876,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1514.78317566216,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    },
+    {
+      "iteration": 10,
+      "image_id": "91f99ca8-a738-4a1b-976e-2d28d3176135",
+      "job_id": "d9532d06-bc1a-4ca2-8156-30ab83d07bde",
+      "status": "completed",
+      "wall_ms": 4063.4210780262947,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 359.0984996408224,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1503.5529807209969,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        }
+      ]
+    }
+  ],
+  "note": {
+    "note_id": "f7fe694d-0cae-4a7c-b528-48f1ad7598c7",
+    "items": [
+      "bttr",
+      "qwen3vl_zero"
+    ],
+    "item_count": 2
+  }
+}

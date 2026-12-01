@@ -1,0 +1,27 @@
+[project]
+name = "cv-vlm"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "torchaudio==2.8.0",
+    "transformers==4.57.6",
+    "accelerate==1.11.0",
+    "peft==0.18.1",
+    "llamafactory",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+llamafactory = { git = "https://github.com/hiyouga/LlamaFactory.git", rev = "1dd33bae0f560f05549a9fd9a9492348ee2589a6" }
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+torchaudio = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

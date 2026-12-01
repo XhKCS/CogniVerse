@@ -2,7 +2,70 @@
 
 《深度学习》课程第 8 题。把单张手写数学公式图像转写为可编辑 LaTeX，对比 **BTTR 重新训练**、**Qwen3-VL-4B-Instruct 零样本**和**同一 Qwen3-VL 的 LoRA SFT**。正式实验按 CROHME 2014/2016/2019 与独立纸面实拍分集报告，最终提交技术报告、可操作的网页和 10 分钟汇报材料。
 
-当前完成 **Phase 1 数据与统一评测框架**。总体设计见 [实验方案](docs/specs/01_实验方案.md) 与 [系统需求](docs/specs/02_系统需求规格说明书.md)。Phase 0 的实际验证仍见 [Phase 0 记录](docs/progress/phase0.md)。
+当前完成 **Phase 1 数据与统一评测框架**、**Phase 2 BTTR 专用基线**、**Phase 3 Qwen3-VL 零样本** 和 **Phase 6 本地 Web 工作台**。BTTR 正式 30 epoch run：best epoch 25，内部 val Norm-EM 69.00%（3/120 选模）/ 70.02%（10/200 最终）；Qwen 零样本内部 val 884 条 Norm-EM 53.28%，render 99.89%；Web 工作台已在 A100 上真实联调 BTTR 与零样本。总体设计见 [实验方案](docs/specs/01_实验方案.md) 与 [系统需求](docs/specs/02_系统需求规格说明书.md)。阶段记录：[Phase 0](docs/progress/phase0.md) · [Phase 2](docs/progress/phase2.md) · [Phase 3](docs/progress/phase3.md) · [Phase 6](docs/progress/phase6.md)。
+
+## Phase 2 BTTR 基线
+
+BTTR 上游锁定 `third_party/BTTR` 的 commit `43cabd43a3447ed62900182826325bd8810b9238`。Phase 2 直接复用原版 DenseNet 编码器、Transformer 解码器、双向 loss、Adadelta 和双向 beam search；只新增 manifest 数据层、Lightning 2 子类和训练入口。方法与源码映射见 [BTTR 方法文档](docs/report/bttr_method.md)，决策见 [ADR 004](docs/decisions/004-bttr-phase2-training.md)。
+
+数据只使用冻结的内部 train / val（7,951 / 884），指纹 `d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae`。训练标签为 `latex_raw.split()` 对应上游 110 词表，OOV 为 0；选模与调度只监控内部 val 的 `val_norm_em`（`latex-v1`）。三个官方测试集和 `photo_test` 不参与本阶段。
+
+```bash
+cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
+
+# 正式训练（默认 GPU 0、30 epoch、4 小时自限；配置见 configs/bttr.yaml）
+scripts/train_bttr.sh
+
+# 在 tmux 中启动并保留日志
+tmux new-session -d -s cv-bttr-main -c "$PWD" \
+  "set -o pipefail; scripts/train_bttr.sh 2>&1 | tee reports/phase2/train-main.log; echo EXIT=\${PIPESTATUS[0]} | tee -a reports/phase2/train-main.log"
+tail -f reports/phase2/train-main.log
+
+# epoch 级恢复（last.ckpt）；精确续跑可用 --resume-from .../final.ckpt
+scripts/train_bttr.sh --resume
+
+# 用统一 runner 推理并评分（示例：内部 val 单样本）
+CKPT=checkpoints/bttr/phase2-main-seed42/checkpoints/final.ckpt
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src:third_party/BTTR \
+  envs/cv-bttr/.venv/bin/python -m cogniverse.evaluation.runner run \
+  --model bttr --artifact "$CKPT" --config configs/bttr.yaml --device cuda:0 \
+  --split val --sample-id crohme_officialtrain_101_edwin \
+  --output results/runs/bttr-smoke/bttr --purpose smoke
+CV_NODE="$PWD/.cache/nvm/versions/node/v22.22.1/bin/node" PYTHONPATH=src \
+  envs/cv-eval/.venv/bin/python -m cogniverse.evaluation.runner score \
+  --run results/runs/bttr-smoke/bttr --output results/runs/bttr-smoke/bttr/scored
+
+# 训练曲线（示例；--loss-scale 用于校正历史 run 的梯度累积日志缩放）
+MPLCONFIGDIR="$PWD/.cache/matplotlib" PYTHONPATH=src envs/cv-eval/.venv/bin/python \
+  scripts/plot_bttr_training.py --run checkpoints/bttr/phase2-main-seed42 \
+  --output reports/phase2/bttr_formal_curve.png --loss-scale 4
+```
+
+单卡映射：micro-batch ≤8、梯度累积 4，有效 batch 约 30.5，接近上游 4×8；FP32。内部 val 每 2 epoch 评估，选模解码 `beam=3, max_len=120`，选定 checkpoint 后再用冻结推理 `beam=10, max_len=200` 复评。`best-*.ckpt` 由 val Norm-EM 选出，`last.ckpt` 用于 epoch 级恢复，`final.ckpt` 保存进程结束时的精确状态。
+
+正式基线的真实内部 val 指标、时延和样例见 [BTTR 正式结果示例](docs/report/bttr_formal_results_example.md)；过拟合检查点的链路验证见 [BTTR 过拟合结果示例](docs/report/bttr_results_example.md)（明确标注为过拟合状态，不是正式基线）。三个官方测试集与 `photo_test` 尚未运行，后续阶段再做冻结评测。
+
+## Phase 3 Qwen3-VL 零样本
+
+固定 base revision `ebb281ec70b05090aa6165b016eac8ec08e71b17`、英文转写 prompt、`do_sample=false`、`max_new_tokens=256`、图像预算和 BF16/SDPA。内部 val 884/884 真实推理，Norm-EM 53.28%（471/884），render 99.89%，p50 491 ms，无截断、无 prompt 复述；16 条错误分析见 [零样本结果](docs/report/vlm_zero_results.md)。配置：[vlm_zero.yaml](configs/vlm_zero.yaml) · 共享契约：[vlm_shared.yaml](configs/vlm_shared.yaml)。官方 test 与 `photo_test` 仍为 `NOT_RUN`。
+
+## Phase 6 本地 Web 工作台
+
+FastAPI + SQLite + React/TS/Vite/KaTeX。当前接入 **BTTR 基线** 与 **Qwen3-VL 零样本**；LoRA 待 Phase 4。应用是一个真正的 Markdown 笔记工作台：正文支持标题、列表、表格、图片、代码（Java/Python/C/C++/JavaScript/TypeScript/JSON/bash 语法高亮）和公式；“插入”可插入公式块、上传图片识别、图片、可选行列的表格和代码块（语言含“默认”自动高亮）。上传图片后可拖拽框选多个公式区域，每个区域单独裁剪、依次识别，结果可编辑并插入当前笔记。md/tex 导出、复制、自动保存、重启/刷新持久化均已在真实服务上验证。
+
+```bash
+cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
+scripts/build_web.sh
+scripts/start_demo.sh          # 默认 127.0.0.1:8100；GPU 0
+
+# Windows PowerShell：把服务器 8100 转发到本地 8100
+ssh -N -L 8100:127.0.0.1:8100 cxh@<服务器地址>
+# 浏览器打开 http://127.0.0.1:8100
+
+scripts/stop_demo.sh
+```
+
+服务器 `8000` 已被其他用户服务占用，因此本项目默认使用 `8100`，没有终止他人进程。完整启动、排障和端口转发说明见 [Runbook](docs/runbook.md)；架构见 [ADR 005](docs/decisions/005-web-app-architecture.md) 与 [ADR 006](docs/decisions/006-markdown-notes-and-cropping.md)；真实截图与联调结果见 [Web 报告](docs/report/web_app.md)。多区域截图：[web-multicrop.png](reports/phase6/web-multicrop.png)；Markdown 截图：[web-markdown.png](reports/phase6/web-markdown.png)；图片/表格/代码高亮截图：[web-content.png](reports/phase6/web-content.png)。
 
 ## Phase 1 数据与评测
 
@@ -35,7 +98,7 @@ nvm install
 nvm use
 npm --prefix app/frontend ci --ignore-scripts --no-audit --no-fund --cache "$PWD/.cache/npm"
 npm --prefix app/frontend test
-PYTHONPATH=src "$EVAL_PY" -m pytest -q
+CV_NODE="$PWD/.cache/nvm/versions/node/v22.22.1/bin/node" PYTHONPATH=src "$EVAL_PY" -m pytest -q
 ```
 
 下列命令使用已有的 Phase 0 smoke checkpoint 和 adapter 验证 Phase 1 的内部 val。选择已授权的 GPU 和新的输出目录。Phase 0 产物可从下方命令重建。
@@ -83,7 +146,7 @@ done
 
 - `cv-bttr` 主运行依赖为 PyTorch 2.8.0+cu128、torchvision 0.23.0+cu128、Lightning 2.5.5。
 - `cv-vlm` 使用相同 CUDA wheel，另固定 Transformers 4.57.6、PEFT 0.18.1、Accelerate 1.11.0 和 LLaMA-Factory 指定提交。
-- `cv-web` 保留独立的 FastAPI 运行环境。Web 目录和应用配置供后续阶段使用。
+- `cv-web` 是独立的 FastAPI + Pillow + PyYAML 运行环境；模型 worker 仍在 `cv-bttr` / `cv-vlm`。
 
 ## 源码及数据
 
@@ -151,6 +214,8 @@ export HF_HUB_OFFLINE=1 PYTHONPATH=src CUDA_VISIBLE_DEVICES="$GPU_ID"
 ## 仓库结构
 
 - `src/cogniverse/phase0/` 与 `scripts/` 提供审计和验证入口。
+- `src/cogniverse/training/` 是 BTTR manifest 数据层、Lightning 2 模块子类、单卡训练/续跑入口；`scripts/train_bttr.sh` 与 `scripts/plot_bttr_training.py` 是训练与曲线工具。
+- `src/cogniverse/workers/` 是隔离模型 worker；`app/backend/` 是 FastAPI/SQLite/队列；`app/frontend/` 是 React/TS/Vite/KaTeX 工作台。
 - `configs/`、`envs/` 和 `third_party/` 记录模型与应用配置、环境锁及上游来源。
 - `reports/` 保存环境检查和阶段运行证据。`results/` 用于未来正式实验。
 - `docs/decisions/`、`docs/progress/`、`docs/report/` 分别记录项目决策、阶段结果与报告素材。

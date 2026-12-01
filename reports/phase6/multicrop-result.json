@@ -1,0 +1,62 @@
+{
+  "output": "reports/phase6/web-multicrop.png",
+  "persisted": {
+    "title": true,
+    "text": true,
+    "blocks": 3
+  },
+  "regions": 3,
+  "results": [
+    {
+      "header": "区域 1 完成",
+      "cards": [
+        {
+          "label": "BTTR（专用基线）",
+          "badge": "成功",
+          "latex": "y^{4}+y+1=0"
+        },
+        {
+          "label": "Qwen3-VL-4B-Instruct 零样本",
+          "badge": "成功",
+          "latex": "y^{4}+y+1=0"
+        }
+      ]
+    },
+    {
+      "header": "区域 2 完成",
+      "cards": [
+        {
+          "label": "BTTR（专用基线）",
+          "badge": "成功",
+          "latex": "T<E"
+        },
+        {
+          "label": "Qwen3-VL-4B-Instruct 零样本",
+          "badge": "成功",
+          "latex": "T\\in E"
+        }
+      ]
+    },
+    {
+      "header": "区域 3 完成",
+      "cards": [
+        {
+          "label": "BTTR（专用基线）",
+          "badge": "成功",
+          "latex": "\\sqrt{9}"
+        },
+        {
+          "label": "Qwen3-VL-4B-Instruct 零样本",
+          "badge": "成功",
+          "latex": "\\sqrt{9}"
+        }
+      ]
+    }
+  ],
+  "clipboard": "y^{4}+y+1=0",
+  "inserted_blocks": 3,
+  "note_chars": 112,
+  "downloaded_md": true,
+  "downloaded_tex": true,
+  "consoleErrors": []
+}

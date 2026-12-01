@@ -1,0 +1,25 @@
+我（cxh）是软件工程专业研究生，正在做《深度学习》课程的大作业，需要从老师给定的一些选题（每个选题包含对应的数据集与参考项目）中选择一个，分别使用3种方法（传统深度学习基线方法、VLM/LLM/Agent的零样本方法与微调后的方法）完成对应任务，并评测效果差异等；最终要提交的成果物包括3部分：技术报告（大作业完成报告）、实现了对应任务的App/网页、用于课堂汇报的PPT及演讲稿。
+
+作业原始题目文件为/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/docs/specs/深度学习大作业选题.pdf，我已经选择了其中第8个选题 CogniVerse：基于专用深度学习模型与视觉语言大模型的手写数学公式识别研究及应用；并且我已让 Agent 完成了本项目的Phase 0 和 Phase 1，项目根目录是 /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse。
+
+现在从 Phase 2开始，本项目由你负责完成。请先实际推进并尽可能完成 Phase 2，Phase 2的范围仅包含 BTTR 基线的训练与实现、验证。请直接检查、修改、运行和验证工作区。
+
+先完整阅读 AGENTS.md、docs/specs/01_实验方案.md、docs/specs/02_系统需求规格说明书.md、docs/specs/prompts/Phase2_BTTR基线复现.md、docs/progress/phase2_handoff.md、docs/progress/phase0.md、docs/progress/phase1.md、docs/data_contract.md 和 docs/decisions/002-bttr-compatibility.md。以 Phase 2 原始任务为验收依据。检查当前 Git 状态、服务器 GPU 和磁盘、上游 commit、本地数据和项目环境。保留现有改动和实验产物。
+
+BTTR 官方 clone 位于 third_party/BTTR，锁定 commit 43cabd43a3447ed62900182826325bd8810b9238。旧 Lightning CLI 的兼容路径已用项目 Trainer.fit 入口在 GPU 0 验证过一步训练，Phase 1 的统一 runner 也已在 A100 上验证 BTTR 推理与预测续跑。复用原版 BTTR 模型、训练逻辑和双向搜索。Phase 0 的一步 checkpoint 只用于回归检查，主基线从随机初始化重训。优先使用 /home/cxh/.local/bin/uv 和已锁定的 envs/cv-bttr 独立环境，评测复用 envs/cv-eval 及项目 nvm Node。
+
+数据使用冻结的 data/manifests/train.jsonl（7,951 条）和 data/manifests/val.jsonl（884 条）。预期数据指纹是 d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae。复用 manifest 解析和图像校验，BTTR 训练标签以 latex_raw.split() 对应原词表，统一评测使用 latex_target 和 Phase 1 的 latex-v1。确认白底 PNG 转回 BTTR 灰度亮字、零填充及 bool mask 的语义，保留原始输出。当前 train 和 val 各有一张图超过上游 320,000 像素阈值，要显式处理并记录覆盖。核查 OOV 与词表来源。所有训练、参数选择、调度和 checkpoint 选择只使用内部 train/val。三个官方测试集和 photo_test 均留给后续阶段，本次不做这些集的推理。
+
+依次完成以下工作。
+
+1. 建立兼容 Lightning 2 的 manifest 数据层、可配置的单 GPU 训练／训练 resume／推理入口。继续复用 Phase 1 的 BTTR adapter 与统一 runner。保留原始 Adadelta 和双向 loss 的行为，说明单卡 batch、梯度累积、scheduler、早停和 checkpoint 选择。用内部 val Norm-EM 或实验方案允许的预注册等价口径选 best，last 用于训练恢复。确保设置、日志和文档的监控指标一致。
+2. 在真实 GPU 上做小 batch forward/backward，再从内部 train 确定性抽取 32–64 个样本进行有界过拟合。保存实际 loss 曲线和解码样例，用独立内部 val 检查数据流、checkpoint 保存重载以及统一 runner 的 raw_output、latex_pred、error_code、latency 和覆盖率。实测训练 resume 恢复 epoch、global step、optimizer 和 scheduler，并做小范围 CPU 兼容检查。提供实际命令、退出码、GPU 显存、步时及剩余训练预算估计。
+3. 按下方授权边界执行正式训练。获得明确授权后在预算内运行，监控进度并保留 best/last checkpoint、训练曲线和内部验证证据。暂缺授权时，先完成全部可独立推进的工作，将正式训练记为 NOT_RUN，交付验证过的启动／续跑／推理命令及 tmux 和日志监控方式。
+4. 写 docs/report/bttr_method.md，把架构、双向训练与搜索、损失、优化器和调度映射到锁定的源码。更新 configs/bttr.yaml、README、必要的 ADR 和 docs/progress/phase2.md。报告每项状态 PASS / FAIL / BLOCKED / NOT_RUN，指出实际完成的训练规模、产物路径、阻塞及下一阶段入口。只有小样本 smoke 的项目应如实标注。若兼容问题持续阻塞，先定位 Trainer 或 datamodule，再考虑复用原版 BTTR 的最小 PyTorch loop。更换为 CoMER 等模型需要课程方批准。
+
+运行授权与服务器约束
+
+GPU 0 实时可用时，我授权在该卡进行本阶段所需的小批和 32–64 样本短时验证。若验证均通过，确认已经能启动正式训练时，才可启动正式训练。若我在本消息明确补充 GPU、运行上限和允许启动正式训练，请按该授权执行。只使用指定 GPU，避免影响其他用户。禁止 sudo、系统 CUDA／驱动／Node 升级、全局代理变更、修改他人的环境或终止已有进程。保留现有工作树、数据、checkpoint 与日志，不擅自提交或推送。
+
+请现在开始执行。遇到阻塞先记录真实命令与结果，再尝试可恢复方案并继续独立任务；当前阶段结束后停止。
+注意，当前阶段结束时还需要给我写一份BTTR的结果示例报告，让我能看到目前已经实现的BTTR识别手写公式的几个真实结果，并标注清楚这些结果是在目前什么训练状态下得到的。

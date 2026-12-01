@@ -1,0 +1,6 @@
+<stdin>:45: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+PASS polarity inversion
+PASS collate zero-padding and True-is-padding mask
+PASS sampler coverage and epoch-order shuffle
+PASS module Adadelta/Norm-EM config and forward/backward 4.747296333312988

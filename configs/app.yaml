@@ -1,14 +1,30 @@
-# Phase 0 deployment template. The application is implemented in a later phase.
+# Local-only web application. Bind 127.0.0.1 and use SSH port forwarding;
+# do not expose this port to the public network.
 host: 127.0.0.1
-port: 8000
+port: 8100
 upload_max_bytes: 10485760
 image_max_pixels: 20000000
 queue_max_jobs: 4
 model_timeout_s: 120
 storage_dir: data/app
 db_path: data/app/cogniverse.sqlite3
+static_dir: app/frontend/dist
+
 worker_urls:
   bttr: http://127.0.0.1:8011
   vlm: http://127.0.0.1:8012
+
+models:
+  bttr:
+    label: BTTR（专用基线）
+    description: Phase 2 正式基线，内部 val Norm-EM 70.02%（beam 10 / max_len 200）
+    config_path: configs/bttr.yaml
+    artifact: checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt
+  qwen3vl_zero:
+    label: Qwen3-VL-4B-Instruct 零样本
+    description: 同一 base revision 的零样本转写，无 LoRA、无 few-shot、无二次修复
+    config_path: configs/vlm_zero.yaml
+    artifact: .cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17
+
 katex:
   trust: false

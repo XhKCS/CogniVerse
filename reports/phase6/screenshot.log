@@ -1,0 +1,9 @@
+{
+  "output": "reports/phase6/web-workbench.png",
+  "badges": [
+    "成功",
+    "成功"
+  ],
+  "clipboard": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+  "consoleErrors": []
+}

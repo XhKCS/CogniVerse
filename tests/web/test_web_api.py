@@ -1,0 +1,355 @@
+"""API, queue and note tests. Model workers are faked here; real E2E is separate."""
+
+from __future__ import annotations
+
+import io
+import time
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("fastapi")
+pytest.importorskip("httpx")
+
+from fastapi.testclient import TestClient  # noqa: E402
+from PIL import Image  # noqa: E402
+
+from cogniverse_app.config import ModelProfile, Settings  # noqa: E402
+from cogniverse_app.main import create_app  # noqa: E402
+from cogniverse_app.workers import WorkerHealth, WorkerTimeout  # noqa: E402
+
+MODELS = ("bttr", "qwen3vl_zero")
+
+
+class FakeClient:
+    def __init__(self, model_id: str, *, status: str = "ready", fail: str | None = None) -> None:
+        self.model_id = model_id
+        self.status = status
+        self.fail = fail
+
+    def health(self, timeout: float = 2.0) -> WorkerHealth:
+        return WorkerHealth(self.model_id, self.status, f"rev-{self.model_id}", "cuda:0")
+
+    def wait_ready(self, *, timeout_s: float, poll_s: float = 1.0) -> WorkerHealth:
+        return self.health()
+
+    def recognize(self, image_bytes: bytes, *, timeout_s: float) -> dict:
+        if self.fail == "timeout":
+            raise WorkerTimeout("超时")
+        if self.fail == "error":
+            raise RuntimeError("boom")
+        return {
+            "status": "ok",
+            "model_revision": f"rev-{self.model_id}",
+            "raw_output": "x ^ { 2 }",
+            "latex_pred": "x^{2}",
+            "latency_ms": 12.5,
+            "generated_tokens": 3,
+        }
+
+
+class FakePool:
+    def __init__(self, *, fails: dict[str, str] | None = None, statuses: dict[str, str] | None = None) -> None:
+        self.fails = fails or {}
+        self.statuses = statuses or {}
+
+    def get(self, model_id: str) -> FakeClient:
+        return FakeClient(model_id, status=self.statuses.get(model_id, "ready"), fail=self.fails.get(model_id))
+
+    def all_health(self) -> dict[str, WorkerHealth]:
+        return {
+            model_id: FakeClient(model_id, status=self.statuses.get(model_id, "ready")).health()
+            for model_id in MODELS
+        }
+
+
+def build_settings(tmp_path: Path, **changes) -> Settings:
+    models = {
+        model_id: ModelProfile(
+            model_id=model_id,
+            label=model_id,
+            worker_url=f"http://127.0.0.1:9{index}",
+            config_path="configs/bttr.yaml",
+            artifact="unused",
+        )
+        for index, model_id in enumerate(MODELS)
+    }
+    defaults = dict(
+        storage_dir=tmp_path / "store",
+        db_path=tmp_path / "db.sqlite3",
+        static_dir=tmp_path / "dist",
+        node="/bin/false",
+        models=models,
+        project_root=Path(__file__).resolve().parents[2],
+        queue_max_jobs=4,
+        upload_max_bytes=200_000,
+        image_max_pixels=1_000_000,
+    )
+    defaults.update(changes)
+    return Settings(**defaults)
+
+
+def png_bytes(width: int = 80, height: int = 40) -> bytes:
+    buffer = io.BytesIO()
+    Image.new("RGB", (width, height), "white").save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+def wait_job(client: TestClient, job_id: str, timeout: float = 5.0) -> dict:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        body = client.get(f"/api/v1/recognitions/{job_id}").json()
+        if body["status"] not in {"queued", "running"}:
+            return body
+        time.sleep(0.03)
+    raise AssertionError("job did not finish")
+
+
+def upload(client: TestClient, data: bytes | None = None, name: str = "formula.png") -> dict:
+    response = client.post(
+        "/api/v1/images",
+        files={"file": (name, data or png_bytes(), "image/png")},
+    )
+    assert response.status_code == 201, response.text
+    return response.json()
+
+
+def test_upload_validation_and_image_roundtrip(tmp_path):
+    with TestClient(create_app(build_settings(tmp_path), workers=FakePool())) as client:
+        image = upload(client)
+        assert image["width"] == 80
+        preview = client.get(f"/api/v1/images/{image['image_id']}")
+        assert preview.status_code == 200
+        assert preview.headers["content-type"].startswith("image/png")
+        assert preview.headers["x-content-type-options"] == "nosniff"
+
+        bad = client.post(
+            "/api/v1/images",
+            files={"file": ("bad.png", b"not an image", "image/png")},
+        )
+        assert bad.status_code == 422
+
+        gif = io.BytesIO()
+        Image.new("RGB", (8, 8), "white").save(gif, "GIF")
+        unsupported = client.post(
+            "/api/v1/images",
+            files={"file": ("a.gif", gif.getvalue(), "image/gif")},
+        )
+        assert unsupported.status_code == 415
+
+        tiny = build_settings(tmp_path, upload_max_bytes=10)
+        with TestClient(create_app(tiny, workers=FakePool())) as limited:
+            too_large = limited.post(
+                "/api/v1/images",
+                files={"file": ("a.png", png_bytes(), "image/png")},
+            )
+            assert too_large.status_code == 413
+
+
+def test_recognition_completes_and_partial_failure_is_visible(tmp_path):
+    with TestClient(create_app(build_settings(tmp_path), workers=FakePool())) as client:
+        image = upload(client)
+        response = client.post(
+            "/api/v1/recognitions",
+            json={"image_id": image["image_id"], "models": list(MODELS)},
+        )
+        assert response.status_code == 202
+        job = wait_job(client, response.json()["id"])
+        assert job["status"] == "completed"
+        assert [row["status"] for row in job["results"]] == ["ok", "ok"]
+
+    with TestClient(
+        create_app(build_settings(tmp_path / "partial"), workers=FakePool(fails={"bttr": "error"}))
+    ) as client:
+        image = upload(client)
+        response = client.post(
+            "/api/v1/recognitions",
+            json={"image_id": image["image_id"], "models": list(MODELS)},
+        )
+        job = wait_job(client, response.json()["id"])
+        assert job["status"] == "partial_failed"
+        by_model = {row["model_id"]: row for row in job["results"]}
+        assert by_model["bttr"]["status"] == "error"
+        assert by_model["qwen3vl_zero"]["status"] == "ok"
+
+    with TestClient(
+        create_app(build_settings(tmp_path / "timeout"), workers=FakePool(fails={"bttr": "timeout"}))
+    ) as client:
+        image = upload(client)
+        response = client.post(
+            "/api/v1/recognitions",
+            json={"image_id": image["image_id"], "models": ["bttr"]},
+        )
+        job = wait_job(client, response.json()["id"])
+        assert job["status"] == "failed"
+        assert job["results"][0]["error_code"] == "TIMEOUT"
+
+
+def test_unavailable_models_and_unknown_models(tmp_path):
+    with TestClient(
+        create_app(
+            build_settings(tmp_path),
+            workers=FakePool(statuses={model: "unavailable" for model in MODELS}),
+        )
+    ) as client:
+        image = upload(client)
+        response = client.post(
+            "/api/v1/recognitions",
+            json={"image_id": image["image_id"], "models": list(MODELS)},
+        )
+        assert response.status_code == 503
+
+    with TestClient(create_app(build_settings(tmp_path / "unknown"), workers=FakePool())) as client:
+        image = upload(client)
+        response = client.post(
+            "/api/v1/recognitions",
+            json={"image_id": image["image_id"], "models": ["bttr", "not_a_model"]},
+        )
+        assert response.status_code == 422
+
+
+def test_notes_persist_and_export(tmp_path):
+    settings = build_settings(tmp_path)
+    with TestClient(create_app(settings, workers=FakePool())) as client:
+        image = upload(client)
+        response = client.post(
+            "/api/v1/recognitions",
+            json={"image_id": image["image_id"], "models": ["bttr"]},
+        )
+        job = wait_job(client, response.json()["id"])
+        note = client.post("/api/v1/notes", json={"name": "第二章"}).json()
+        added = client.post(
+            f"/api/v1/notes/{note['id']}/items",
+            json={
+                "job_id": job["id"],
+                "model_id": "bttr",
+                "edited_latex": r"x^{2}+1",
+                "source": "model",
+            },
+        )
+        assert added.status_code == 201
+        item = added.json()["items"][0]
+        assert item["edited_latex"] == r"x^{2}+1"
+        assert item["model_id"] == "bttr"
+
+        unsafe = client.post(
+            f"/api/v1/notes/{note['id']}/items",
+            json={"edited_latex": r"\input{/etc/passwd}", "source": "manual"},
+        )
+        assert unsafe.status_code == 422
+
+        markdown = client.get(f"/api/v1/notes/{note['id']}/export?format=md")
+        assert markdown.status_code == 200
+        assert "x^{2}+1" in markdown.text
+        assert "attachment" in markdown.headers["content-disposition"]
+        tex = client.get(f"/api/v1/notes/{note['id']}/export?format=tex")
+        assert tex.status_code == 200
+        assert r"\documentclass" in tex.text
+
+    with TestClient(create_app(settings, workers=FakePool())) as client:
+        meta = client.get(f"/api/v1/notes/{note['id']}").json()
+        assert meta["name"] == "第二章"
+        assert len(meta["items"]) == 1
+
+
+def test_delete_referenced_image_and_queue_limit(tmp_path):
+    with TestClient(create_app(build_settings(tmp_path), workers=FakePool())) as client:
+        image = upload(client)
+        response = client.post(
+            "/api/v1/recognitions",
+            json={"image_id": image["image_id"], "models": ["bttr"]},
+        )
+        wait_job(client, response.json()["id"])
+        assert client.delete(f"/api/v1/images/{image['image_id']}").status_code == 409
+
+    with TestClient(
+        create_app(build_settings(tmp_path / "queue", queue_max_jobs=0), workers=FakePool())
+    ) as client:
+        image = upload(client)
+        response = client.post(
+            "/api/v1/recognitions",
+            json={"image_id": image["image_id"], "models": ["bttr"]},
+        )
+        assert response.status_code == 429
+
+
+def test_markdown_content_roundtrip_and_exports(tmp_path):
+    with TestClient(create_app(build_settings(tmp_path), workers=FakePool())) as client:
+        note = client.post(
+            "/api/v1/notes",
+            json={
+                "name": "线性代数",
+                "content_md": "# 特征值\n\n设 $A$ 可对角化：\n\n$$\nA = P D P^{-1}\n$$\n\n- 特征向量\n- 100% 手写\n",
+            },
+        ).json()
+        assert "# 特征值" in note["content_md"]
+
+        updated = client.patch(
+            f"/api/v1/notes/{note['id']}",
+            json={"content_md": "## 新标题\n\n任意 Markdown 内容，50% 文本。\n"},
+        )
+        assert updated.status_code == 200
+        assert updated.json()["content_md"].startswith("## 新标题")
+
+        markdown = client.get(f"/api/v1/notes/{note['id']}/export?format=md")
+        assert markdown.status_code == 200
+        assert "## 新标题" in markdown.text
+        assert "50% 文本" in markdown.text
+
+        tex = client.get(f"/api/v1/notes/{note['id']}/export?format=tex")
+        assert tex.status_code == 200
+        assert r"\subsection*{新标题}" in tex.text
+        assert r"50\% 文本" in tex.text
+
+        empty = client.patch(f"/api/v1/notes/{note['id']}", json={"content_md": ""})
+        assert empty.status_code == 200
+        assert client.get(f"/api/v1/notes/{note['id']}/export?format=md").status_code == 409
+
+
+def test_v1_note_items_are_backfilled_into_markdown(tmp_path):
+    import sqlite3
+
+    db = tmp_path / "v1.sqlite3"
+    connection = sqlite3.connect(db)
+    connection.executescript(
+        """
+        CREATE TABLE notes (
+            id TEXT PRIMARY KEY, name TEXT NOT NULL,
+            created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+        );
+        CREATE TABLE note_items (
+            id TEXT PRIMARY KEY, note_id TEXT NOT NULL,
+            prediction_id TEXT, source TEXT NOT NULL, edited_latex TEXT NOT NULL,
+            sort_order INTEGER NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+        );
+        INSERT INTO notes VALUES ('n1', '旧笔记', '2026-01-01', '2026-01-01');
+        INSERT INTO note_items VALUES
+          ('i1', 'n1', NULL, 'manual', 'x^{2}', 0, '2026-01-01', '2026-01-01'),
+          ('i2', 'n1', NULL, 'manual', '\\frac{a}{b}', 1, '2026-01-01', '2026-01-01');
+        """
+    )
+    connection.commit()
+    connection.close()
+
+    settings = build_settings(tmp_path, db_path=db)
+    with TestClient(create_app(settings, workers=FakePool(), start_dispatcher=False)) as client:
+        note = client.get("/api/v1/notes/n1").json()
+        assert note["content_md"] == "$$\nx^{2}\n$$\n\n$$\n\\frac{a}{b}\n$$"
+        assert note["item_count"] == 2
+
+
+def test_note_image_reference_blocks_image_delete(tmp_path):
+    with TestClient(create_app(build_settings(tmp_path), workers=FakePool())) as client:
+        image = upload(client)
+        note = client.post(
+            "/api/v1/notes",
+            json={
+                "name": "图片笔记",
+                "content_md": f"![示例](/api/v1/images/{image['image_id']})",
+            },
+        ).json()
+        blocked = client.delete(f"/api/v1/images/{image['image_id']}")
+        assert blocked.status_code == 409
+        client.patch(f"/api/v1/notes/{note['id']}", json={"content_md": "已删除图片引用"})
+        allowed = client.delete(f"/api/v1/images/{image['image_id']}")
+        assert allowed.status_code == 200

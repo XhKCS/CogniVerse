@@ -1,6 +1,6 @@
 # ADR 002｜用原版 BTTR 模型接入单卡 Lightning 2 训练
 
-日期 2026-11-30 · 状态 Phase 0 smoke 已采用
+日期 2026-11-30 · 状态 Phase 0 smoke 已采用；Phase 2 单卡训练方案见 [ADR 004](004-bttr-phase2-training.md)
 
 ## 已确认的上游行为
 

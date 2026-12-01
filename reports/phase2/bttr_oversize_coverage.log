@@ -1,0 +1,66 @@
+{
+  "upstream_threshold_pixels": 320000,
+  "batch_plan": {
+    "max_batch_size": 8,
+    "max_padded_pixels": 1500000
+  },
+  "train_oversize": [
+    {
+      "sample_id": "crohme_officialtrain_formulaire026-equation008",
+      "width": 1280,
+      "height": 258,
+      "pixels": 330240
+    }
+  ],
+  "val_oversize": [
+    {
+      "sample_id": "crohme_officialtrain_formulaire027-equation007",
+      "width": 2009,
+      "height": 183,
+      "pixels": 367647
+    }
+  ],
+  "coverage": [
+    {
+      "split": "train",
+      "sample_id": "crohme_officialtrain_formulaire026-equation008",
+      "width": 1280,
+      "height": 258,
+      "pixels": 330240,
+      "batch_index": 1041,
+      "batch_size": 1,
+      "batch_padded_pixels": 330240,
+      "batch_sample_ids": [
+        "crohme_officialtrain_formulaire026-equation008"
+      ],
+      "kept": true
+    },
+    {
+      "split": "val",
+      "sample_id": "crohme_officialtrain_formulaire027-equation007",
+      "width": 2009,
+      "height": 183,
+      "pixels": 367647,
+      "batch_size": 1,
+      "batch_padded_pixels": 367647,
+      "kept": true
+    }
+  ],
+  "val_oversize_cpu_probe": {
+    "sample_id": "crohme_officialtrain_formulaire027-equation007",
+    "image_shape": [
+      1,
+      1,
+      183,
+      2009
+    ],
+    "loss": 5.851213455200195,
+    "beam_size": 3,
+    "max_len": 120,
+    "hypotheses": 6,
+    "generated_tokens": 49,
+    "raw_output": "\\frac { n _ { 1 } } { a _ { 1 } } - \\frac { n _ { 2 } } { a _ { 2 } } = \\frac { n _ { 1 } - n _ { 2 } } { c }",
+    "elapsed_s": 4.584,
+    "gold_raw": "x _ { 1 } ^ { 2 } + \\ldots + x _ { i } ^ { 2 } - x _ { i + 1 } ^ { 2 } - \\ldots - x _ { j } ^ { 2 } = x _ { n }"
+  }
+}

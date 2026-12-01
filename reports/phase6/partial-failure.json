@@ -1,0 +1,48 @@
+{
+  "id": "d1c5c9a3-1e7a-42c8-a15a-a5d3e5b9f3ef",
+  "image_id": "c1854792-72c9-433e-942a-9f39d4aa38e5",
+  "status": "partial_failed",
+  "created_at": "2026-11-30T16:15:40.790455+00:00",
+  "updated_at": "2026-11-30T16:15:51.202885+00:00",
+  "error_code": "MODEL_UNAVAILABLE",
+  "requested_models": [
+    "bttr",
+    "qwen3vl_zero"
+  ],
+  "results": [
+    {
+      "id": "221d8a10-1547-417f-8704-bc304d9675b1",
+      "job_id": "d1c5c9a3-1e7a-42c8-a15a-a5d3e5b9f3ef",
+      "model_id": "bttr",
+      "revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+      "status": "ok",
+      "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }",
+      "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+      "latency_ms": 1212.9148468375206,
+      "error_code": null,
+      "error_message": null,
+      "finish_reason": "stop",
+      "renderable": true,
+      "generated_tokens": 32,
+      "created_at": "2026-11-30T16:15:40.790455+00:00",
+      "updated_at": "2026-11-30T16:15:42.672827+00:00"
+    },
+    {
+      "id": "ffd29fc4-7c83-4dfb-b320-3d7deb6d28e7",
+      "job_id": "d1c5c9a3-1e7a-42c8-a15a-a5d3e5b9f3ef",
+      "model_id": "qwen3vl_zero",
+      "revision": "",
+      "status": "error",
+      "raw_output": "",
+      "latex_pred": "",
+      "latency_ms": null,
+      "error_code": "MODEL_UNAVAILABLE",
+      "error_message": "模型服务未启动",
+      "finish_reason": null,
+      "renderable": null,
+      "generated_tokens": null,
+      "created_at": "2026-11-30T16:15:40.790455+00:00",
+      "updated_at": "2026-11-30T16:15:51.047117+00:00"
+    }
+  ]
+}

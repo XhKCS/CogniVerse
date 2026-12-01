@@ -1,0 +1,322 @@
+{
+  "categories": {
+    "correct": 471,
+    "format_only": 57,
+    "invalid_output": 1,
+    "relation_symbol": 4,
+    "structure": 3,
+    "symbol_or_order": 348
+  },
+  "correct": 471,
+  "examples": [
+    {
+      "category": "symbol_or_order",
+      "error_code": null,
+      "gold": "g",
+      "gold_target": "g",
+      "image_path": "processed/images/val/crohme_officialtrain_2009210-947-146.png",
+      "latency_ms": 94.20806914567947,
+      "pred": "9",
+      "raw_output": "9",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_2009210-947-146",
+      "status": "ok",
+      "tags": [
+        "plain"
+      ],
+      "tokens": 1
+    },
+    {
+      "category": "structure",
+      "error_code": null,
+      "gold": "i",
+      "gold_target": "i",
+      "image_path": "processed/images/val/crohme_officialtrain_200923-131-317.png",
+      "latency_ms": 469.5911519229412,
+      "pred": "\\frac{1}{1}",
+      "raw_output": "$$\\frac { 1 } { 1 }$$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_200923-131-317",
+      "status": "ok",
+      "tags": [
+        "plain"
+      ],
+      "tokens": 1
+    },
+    {
+      "category": "format_only",
+      "error_code": null,
+      "gold": "\\{ T \\}",
+      "gold_target": "\\{T\\}",
+      "image_path": "processed/images/val/crohme_officialtrain_2_em_3.png",
+      "latency_ms": 360.87406799197197,
+      "pred": "\\left\\{T\\right\\}",
+      "raw_output": "\\left\\{T\\right\\}",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_2_em_3",
+      "status": "ok",
+      "tags": [
+        "plain"
+      ],
+      "tokens": 3
+    },
+    {
+      "category": "invalid_output",
+      "error_code": "INVALID_FORMAT",
+      "gold": "\\frac { 8 } { 2 }",
+      "gold_target": "\\frac{8}{2}",
+      "image_path": "processed/images/val/crohme_officialtrain_MfrDB2716.png",
+      "latency_ms": 334.50765162706375,
+      "pred": ".$\\frac{8}{2}$",
+      "raw_output": ".$\\frac{8}{2}$",
+      "renderable": false,
+      "sample_id": "crohme_officialtrain_MfrDB2716",
+      "status": "invalid",
+      "tags": [
+        "fraction"
+      ],
+      "tokens": 7
+    },
+    {
+      "category": "relation_symbol",
+      "error_code": null,
+      "gold": "h ( x , y ) = x ^ { y + \\frac { 1 } { y } }",
+      "gold_target": "h(x,y)=x^{y+\\frac{1}{y}}",
+      "image_path": "processed/images/val/crohme_officialtrain_MfrDB3388.png",
+      "latency_ms": 1022.2109835594893,
+      "pred": "h(x,y)\\leq x^{0+\\frac{1}{2}}",
+      "raw_output": "$$h ( x , y ) \\leq x ^ { 0 + \\frac { 1 } { 2 } }$$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_MfrDB3388",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "tokens": 20
+    },
+    {
+      "category": "format_only",
+      "error_code": null,
+      "gold": "\\sum _ { n = 1 } ^ { \\infty } ( \\frac { \\sum _ { i = 1 } ^ { n } a _ { i } } { n } ) ^ { p } < ( \\frac { p } { p - 1 } ) ^ { p } \\sum _ { n = 1 } ^ { \\infty } a _ { n } ^ { p }",
+      "gold_target": "\\sum_{n=1}^{\\infty}(\\frac{\\sum_{i=1}^{n}a_{i}}{n})^{p}<(\\frac{p}{p-1})^{p}\\sum_{n=1}^{\\infty}a_{n}^{p}",
+      "image_path": "processed/images/val/crohme_officialtrain_MfrDB2859.png",
+      "latency_ms": 3384.9639128893614,
+      "pred": "\\sum_{n=1}^{\\infty}\\left(\\frac{\\sum_{i=1}^{n}a_{i}}{n}\\right)^{p}<\\left(\\frac{p}{p-1}\\right)^{p}\\sum_{n=1}^{\\infty}a_{n}^{p}",
+      "raw_output": "$$\\sum _ { n = 1 } ^ { \\infty } \\left( \\frac { \\sum _ { i = 1 } ^ { n } a _ { i } } { n } \\right) ^ { p } < \\left( \\frac { p } { p - 1 } \\right) ^ { p } \\sum _ { n = 1 } ^ { \\infty } a _ { n } ^ { p }$$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_MfrDB2859",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum",
+        "nested"
+      ],
+      "tokens": 75
+    },
+    {
+      "category": "symbol_or_order",
+      "error_code": null,
+      "gold": "\\sum _ { n = 1 } ^ { \\infty } ( \\frac { \\sum _ { i = 1 } ^ { n } a _ { i } } { n } ) ^ { p } < ( \\frac { p } { p - 1 } ) ^ { p } \\sum _ { n = 1 } ^ { \\infty } a _ { n } ^ { p }",
+      "gold_target": "\\sum_{n=1}^{\\infty}(\\frac{\\sum_{i=1}^{n}a_{i}}{n})^{p}<(\\frac{p}{p-1})^{p}\\sum_{n=1}^{\\infty}a_{n}^{p}",
+      "image_path": "processed/images/val/crohme_officialtrain_MfrDB3251.png",
+      "latency_ms": 3282.617123797536,
+      "pred": "\\sum_{n=1}^{\\infty}\\left(\\frac{\\frac{\\pi}{2}a_{i}}{h}\\right)^{p}<\\left(\\frac{p}{p-1}\\right)^{p}\\sum_{n=1}^{\\infty}a_{n}^{p}",
+      "raw_output": "$$\\sum _ { n = 1 } ^ { \\infty } \\left( \\frac { \\frac { \\pi } { 2 } a _ { i } } { h } \\right) ^ { p } < \\left( \\frac { p } { p - 1 } \\right) ^ { p } \\sum _ { n = 1 } ^ { \\infty } a _ { n } ^ { p }$$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_MfrDB3251",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum",
+        "nested"
+      ],
+      "tokens": 75
+    },
+    {
+      "category": "format_only",
+      "error_code": null,
+      "gold": "r ( r _ { 0 } \\sin ( \\theta - \\theta _ { 0 } ) - r _ { 1 } \\sin ( \\theta - \\theta _ { 1 } ) ) = r _ { 0 } r _ { 1 } \\sin ( \\theta _ { 1 } - \\theta _ { 0 } )",
+      "gold_target": "r(r_{0}\\sin(\\theta-\\theta_{0})-r_{1}\\sin(\\theta-\\theta_{1}))=r_{0}r_{1}\\sin(\\theta_{1}-\\theta_{0})",
+      "image_path": "processed/images/val/crohme_officialtrain_93_edwin.png",
+      "latency_ms": 1767.1543657779694,
+      "pred": "r\\left(r_{0}\\sin(\\theta-\\theta_{0})-r_{1}\\sin(\\theta-\\theta_{1})\\right)=r_{0}r_{1}\\sin(\\theta_{1}-\\theta_{0})",
+      "raw_output": "r\\left(r_{0}\\sin(\\theta-\\theta_{0})-r_{1}\\sin(\\theta-\\theta_{1})\\right)=r_{0}r_{1}\\sin(\\theta_{1}-\\theta_{0})",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_93_edwin",
+      "status": "ok",
+      "tags": [
+        "subscript"
+      ],
+      "tokens": 59
+    },
+    {
+      "category": "symbol_or_order",
+      "error_code": null,
+      "gold": "\\frac { b ^ { 2 } c ^ { 2 } - 4 b ^ { 3 } d - 4 a c ^ { 3 } + 1 8 a b c d - 2 7 a ^ { 2 } d ^ { 2 } } { a ^ { 4 } }",
+      "gold_target": "\\frac{b^{2}c^{2}-4b^{3}d-4ac^{3}+18abcd-27a^{2}d^{2}}{a^{4}}",
+      "image_path": "processed/images/val/crohme_officialtrain_105_leissi.png",
+      "latency_ms": 1706.6045235842466,
+      "pred": "\\frac{b^{2}c^{2}-4b^{3}d-4a^{3}c^{2}+18abcd-27a^{2}d^{2}}{a^{4}}",
+      "raw_output": "$\\frac{b^{2}c^{2}-4b^{3}d-4a^{3}c^{2}+18abcd-27a^{2}d^{2}}{a^{4}}$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_105_leissi",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "tokens": 56
+    },
+    {
+      "category": "symbol_or_order",
+      "error_code": null,
+      "gold": "\\sqrt { \\frac { 1 } { n } \\sum _ { k = 1 } ^ { n } ( a _ { k } ) ^ { 2 } } \\geq \\frac { 1 } { n } \\sum _ { k = 1 } ^ { n } a _ { k }",
+      "gold_target": "\\sqrt{\\frac{1}{n}\\sum_{k=1}^{n}(a_{k})^{2}}\\geq\\frac{1}{n}\\sum_{k=1}^{n}a_{k}",
+      "image_path": "processed/images/val/crohme_officialtrain_MfrDB1517.png",
+      "latency_ms": 2487.847164273262,
+      "pred": "\\sqrt{\\frac{1}{m}\\sum_{k=1}^{n}(a_{k})^{2}}\\geq\\frac{1}{m}\\sum_{k=1}^{m}a_{k}",
+      "raw_output": "$$\\sqrt { \\frac { 1 } { m } \\sum _ { k = 1 } ^ { n } ( a _ { k } ) ^ { 2 } } \\geq \\frac { 1 } { m } \\sum _ { k = 1 } ^ { m } a _ { k }$$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_MfrDB1517",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "root",
+        "integral_sum",
+        "nested"
+      ],
+      "tokens": 56
+    },
+    {
+      "category": "format_only",
+      "error_code": null,
+      "gold": "| x - \\frac { p _ { n } } { q _ { n } } | \\leq \\frac { 1 } { q _ { n } q _ { n + 1 } } < \\frac { 1 } { q _ { n } ^ { 2 } }",
+      "gold_target": "|x-\\frac{p_{n}}{q_{n}}|\\leq\\frac{1}{q_{n}q_{n+1}}<\\frac{1}{q_{n}^{2}}",
+      "image_path": "processed/images/val/crohme_officialtrain_126_edwin.png",
+      "latency_ms": 2404.8750530928373,
+      "pred": "\\left|x-\\frac{p_{n}}{q_{n}}\\right|\\leq\\frac{1}{q_{n}q_{n+1}}<\\frac{1}{q_{n}^{2}}",
+      "raw_output": "$$\\left| x - \\frac { p _ { n } } { q _ { n } } \\right| \\leq \\frac { 1 } { q _ { n } q _ { n + 1 } } < \\frac { 1 } { q _ { n } ^ { 2 } }$$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_126_edwin",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "nested"
+      ],
+      "tokens": 54
+    },
+    {
+      "category": "symbol_or_order",
+      "error_code": null,
+      "gold": "| x - \\frac { p _ { n } } { q _ { n } } | \\leq \\frac { 1 } { q _ { n } q _ { n + 1 } } < \\frac { 1 } { q _ { n } ^ { 2 } }",
+      "gold_target": "|x-\\frac{p_{n}}{q_{n}}|\\leq\\frac{1}{q_{n}q_{n+1}}<\\frac{1}{q_{n}^{2}}",
+      "image_path": "processed/images/val/crohme_officialtrain_126_leissi.png",
+      "latency_ms": 1571.3372733443975,
+      "pred": "\\left|x-\\frac{p_n}{q_n}\\right|\\leq\\frac{1}{q_nq_{n+1}}<\\frac{1}{q_n^2}",
+      "raw_output": "\\left| x - \\frac{p_n}{q_n} \\right| \\leq \\frac{1}{q_n q_{n+1}} < \\frac{1}{q_n^2}",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_126_leissi",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "nested"
+      ],
+      "tokens": 54
+    },
+    {
+      "category": "symbol_or_order",
+      "error_code": null,
+      "gold": "( \\frac { 1 + x ^ { 2 } } { 1 + y ^ { 2 } } ) ^ { k } \\leq 2 ^ { | t | } ( 1 + ( x - y ) ^ { 2 } ) ^ { | t | }",
+      "gold_target": "(\\frac{1+x^{2}}{1+y^{2}})^{k}\\leq2^{|t|}(1+(x-y)^{2})^{|t|}",
+      "image_path": "processed/images/val/crohme_officialtrain_MfrDB2860.png",
+      "latency_ms": 2616.983111947775,
+      "pred": "\\left(\\frac{1+x^{2}}{1+y^{2}}\\right)^{\\alpha}\\leq2^{|\\alpha|}\\left(1+(x-y)^{2}\\right)^{|\\alpha|}",
+      "raw_output": "$$\\left( \\frac { 1 + x ^ { 2 } } { 1 + y ^ { 2 } } \\right) ^ { \\alpha } \\leq 2 ^ { | \\alpha | } \\left( 1 + ( x - y ) ^ { 2 } \\right) ^ { | \\alpha | }$$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_MfrDB2860",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "tokens": 52
+    },
+    {
+      "category": "format_only",
+      "error_code": null,
+      "gold": "( z ^ { \\frac { n } { 2 } } + y ^ { \\frac { n } { 2 } } ) ( z ^ { \\frac { n } { 2 } } - y ^ { \\frac { n } { 2 } } ) = x",
+      "gold_target": "(z^{\\frac{n}{2}}+y^{\\frac{n}{2}})(z^{\\frac{n}{2}}-y^{\\frac{n}{2}})=x",
+      "image_path": "processed/images/val/crohme_officialtrain_TrainData1_8_sub_28.png",
+      "latency_ms": 1648.3872551470995,
+      "pred": "\\left(z^{\\frac{n}{2}}+y^{\\frac{n}{2}}\\right)\\left(z^{\\frac{n}{2}}-y^{\\frac{n}{2}}\\right)=x",
+      "raw_output": "$\\left(z^{\\frac{n}{2}} + y^{\\frac{n}{2}}\\right)\\left(z^{\\frac{n}{2}} - y^{\\frac{n}{2}}\\right) = x$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_TrainData1_8_sub_28",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "tokens": 52
+    },
+    {
+      "category": "symbol_or_order",
+      "error_code": null,
+      "gold": "x _ { 1 } ^ { 2 } + \\ldots + x _ { i } ^ { 2 } - x _ { i + 1 } ^ { 2 } - \\ldots - x _ { j } ^ { 2 } = x _ { n }",
+      "gold_target": "x_{1}^{2}+\\ldots+x_{i}^{2}-x_{i+1}^{2}-\\ldots-x_{j}^{2}=x_{n}",
+      "image_path": "processed/images/val/crohme_officialtrain_formulaire027-equation007.png",
+      "latency_ms": 2064.389867708087,
+      "pred": "x_{1}^{2}+\\ldots+x_{i}^{2}-x_{i+1}^{2}-\\ldots-x_{j}^{2}=x_{m}",
+      "raw_output": "x_{1}^{2} + \\ldots + x_{i}^{2} - x_{i+1}^{2} - \\ldots - x_{j}^{2} = x_{m}",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_formulaire027-equation007",
+      "status": "ok",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "tokens": 51
+    },
+    {
+      "category": "symbol_or_order",
+      "error_code": null,
+      "gold": "E _ { k } = \\frac { 1 } { 2 } m _ { 1 } v _ { 1 } ^ { 2 } + \\frac { 1 } { 2 } m _ { 2 } v _ { 2 } ^ { 2 }",
+      "gold_target": "E_{k}=\\frac{1}{2}m_{1}v_{1}^{2}+\\frac{1}{2}m_{2}v_{2}^{2}",
+      "image_path": "processed/images/val/crohme_officialtrain_MfrDB3539.png",
+      "latency_ms": 2898.688780143857,
+      "pred": "\\left[\\begin{array}{l}{}\\\\{}\\end{array}\\right]=\\frac{1}{2}m_{1}v_{1}^{2}+\\frac{1}{2}m_{2}v_{2}^{2}",
+      "raw_output": "$$\\left[ \\begin{array} { l } { } \\\\ { } \\end{array} \\right] = \\frac { 1 } { 2 } m _ { 1 } v _ { 1 } ^ { 2 } + \\frac { 1 } { 2 } m _ { 2 } v _ { 2 } ^ { 2 }$$",
+      "renderable": true,
+      "sample_id": "crohme_officialtrain_MfrDB3539",
+      "status": "ok",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript"
+      ],
+      "tokens": 49
+    }
+  ],
+  "failure_count": 413,
+  "format_only_failures": 57,
+  "prompt_echo": 0,
+  "run": "results/runs/phase3-vlm-zero-val884",
+  "samples": 884,
+  "tolerant_norm_em_diagnostic": 0.5972850678733032,
+  "wrapped_output": 470
+}

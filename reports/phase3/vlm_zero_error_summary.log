@@ -1,0 +1,18 @@
+{
+  "run": "results/runs/phase3-vlm-zero-val884",
+  "samples": 884,
+  "correct": 471,
+  "categories": {
+    "correct": 471,
+    "symbol_or_order": 348,
+    "format_only": 57,
+    "relation_symbol": 4,
+    "structure": 3,
+    "invalid_output": 1
+  },
+  "prompt_echo": 0,
+  "wrapped_output": 470,
+  "failure_count": 413,
+  "format_only_failures": 57,
+  "tolerant_norm_em_diagnostic": 0.5972850678733032
+}

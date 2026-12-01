@@ -1,0 +1,11 @@
+[1/10] completed bttr=ok(393.89655739068985ms) qwen3vl_zero=ok(1502.9934030026197ms)
+[2/10] completed bttr=ok(372.814055532217ms) qwen3vl_zero=ok(1518.4180084615946ms)
+[3/10] completed bttr=ok(353.9676070213318ms) qwen3vl_zero=ok(1556.6120203584433ms)
+[4/10] completed bttr=ok(381.54888339340687ms) qwen3vl_zero=ok(1503.1115803867579ms)
+[5/10] completed bttr=ok(352.6629526168108ms) qwen3vl_zero=ok(1519.0495122224092ms)
+[6/10] completed bttr=ok(380.4518673568964ms) qwen3vl_zero=ok(1490.322107449174ms)
+[7/10] completed bttr=ok(383.79859924316406ms) qwen3vl_zero=ok(1498.710747808218ms)
+[8/10] completed bttr=ok(361.56208999454975ms) qwen3vl_zero=ok(1537.5121515244246ms)
+[9/10] completed bttr=ok(358.68905670940876ms) qwen3vl_zero=ok(1514.78317566216ms)
+[10/10] completed bttr=ok(359.0984996408224ms) qwen3vl_zero=ok(1503.5529807209969ms)
+wrote reports/phase6/e2e-10.json

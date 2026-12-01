@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "table": 1,
+    "code": 1,
+    "quote": 1,
+    "bold": 1,
+    "inline_math": 2,
+    "block_math": 1,
+    "script": 0,
+    "xss_flag": false
+  },
+  "exported_has_table": true,
+  "exported_has_script": true,
+  "consoleErrors": []
+}

@@ -1,0 +1,243 @@
+# CogniVerse 本地 Web 应用 Runbook
+
+本 runbook 只针对课程演示：应用绑定服务器 `127.0.0.1`，通过 SSH 端口转发在本地 Windows 浏览器访问。不要把 `8100` 端口开放到公网，不要使用 `0.0.0.0`。
+
+## 0. 当前部署事实
+
+| 项目 | 值 |
+| --- | --- |
+| 服务器项目根 | `/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse` |
+| 服务器用户 / 主机名 | `cxh` / `ubuntu`（SSH 地址以你实际登录的域名为准） |
+| 应用端口 | `8100`（FastAPI + 已构建前端）；服务器 `8000` 已被其他用户服务占用，不要终止它 |
+| 模型 worker | BTTR `127.0.0.1:8011`，Qwen `127.0.0.1:8012`（不对外） |
+| GPU | 默认 `GPU_ID=0`；GPU 1 上有其他用户进程，不要改默认值去占用 |
+| BTTR checkpoint | `checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt` |
+| Qwen snapshot | `.cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17` |
+| 日志 | `reports/phase6/{bttr-worker,vlm-worker,api}.log` |
+| PID | `.cache/phase6/pids/*.pid` |
+| 应用数据 | `data/app/`（SQLite + 用户上传 PNG；`notes.content_md` 保存 Markdown 正文） |
+
+本阶段只接入 **BTTR 基线** 与 **Qwen3-VL-4B-Instruct 零样本**。LoRA 微调模型在 Phase 4 完成后加入；界面不会显示不存在的第三模型。
+
+## 1. 首次准备（服务器上执行一次）
+
+```bash
+cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
+
+# 检查两个模型和前端产物
+test -f checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt
+test -d .cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17
+
+# 构建生产前端（项目自带 Node 22.22.1）
+scripts/build_web.sh
+```
+
+`build_web.sh` 已固定 Node `v22.22.1`，并在 `node_modules` 不存在时执行 `npm ci`。构建完成应看到 `app/frontend/dist/index.html`。
+
+## 2. 启动应用
+
+```bash
+cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
+scripts/start_demo.sh
+```
+
+脚本会：
+
+1. 检查 `8100/8011/8012` 是否被占用；被占用会直接失败，不会杀别人的进程。
+2. 在 GPU 0 启动 BTTR worker（约 1–2 s 加载）。
+3. 在同一张 GPU 启动 Qwen worker（约 30–60 s 加载，约 8.5 GiB）。
+4. 等两个 worker 都 `ready` 后启动 FastAPI。
+5. 打印访问地址、日志位置、停止方式和 SSH 转发命令。
+
+成功输出类似：
+
+```text
+CogniVerse demo is running:
+  UI/API : http://127.0.0.1:8100
+  logs   : /data/.../reports/phase6
+  stop   : scripts/stop_demo.sh
+  forward: on your Windows machine run
+           ssh -N -L 8100:127.0.0.1:8100 <user>@<server>
+```
+
+自定义端口 / GPU：
+
+```bash
+GPU_ID=0 APP_PORT=8100 scripts/start_demo.sh
+```
+
+> 不要设置 `APP_HOST=0.0.0.0`。当前应用没有登录认证，按课程要求只允许 localhost + SSH 转发。
+
+### 2.1 验证服务
+
+在服务器上：
+
+```bash
+curl -s http://127.0.0.1:8100/api/v1/health | python3 -m json.tool
+curl -s http://127.0.0.1:8100/api/v1/models | python3 -m json.tool
+```
+
+两个模型的 `status` 应为 `ready`。若 Qwen 仍在加载，`/models` 会显示 `loading`，等 1–2 分钟再试。
+
+查看日志：
+
+```bash
+tail -f reports/phase6/api.log
+tail -f reports/phase6/bttr-worker.log
+tail -f reports/phase6/vlm-worker.log
+```
+
+## 3. 从 Windows 转发端口
+
+Windows 10/11 自带 OpenSSH 客户端。在你的 Windows PowerShell 中执行（把 `<服务器地址>` 换成你平时 SSH 登录的域名/IP）：
+
+```powershell
+ssh -N -L 8100:127.0.0.1:8100 cxh@<服务器地址>
+```
+
+- `-N`：只做转发，不打开远端 shell。
+- `-L 8100:127.0.0.1:8100`：本机 `8100` → 服务器的 `127.0.0.1:8100`。
+- 保持这个 PowerShell 窗口打开；关闭窗口就断开转发。
+- 然后在本地浏览器打开 **http://127.0.0.1:8100**。
+
+如果本地 `8100` 已被占用，改用本地 `8080`：
+
+```powershell
+ssh -N -L 8080:127.0.0.1:8100 cxh@<服务器地址>
+```
+
+浏览器打开 **http://127.0.0.1:8080**。
+
+建议加保持连接参数：
+
+```powershell
+ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 8100:127.0.0.1:8100 cxh@<服务器地址>
+```
+
+如果你使用 VS Code Remote-SSH，也可以不用命令行：打开 **Ports** 面板 → **Forward a Port** → 输入 `8100` → 点击本地地址打开。效果与 `ssh -L` 相同。
+
+## 4. 使用流程
+
+界面分三栏：左侧笔记列表，中间 Markdown 编辑器，右侧公式识别。
+
+### 4.1 Markdown 笔记
+
+1. 左侧输入名称并点 **新建**，或点击已有笔记。
+2. 中间编辑标题和正文；支持标题、段落、列表、表格、引用、代码块、粗体/斜体、行内代码、链接，以及 `$...$`、`$$...$$`、`\(...\)`、`\[...\]` 公式。
+3. 用 **编辑 / 分栏 / 预览** 切换视图；预览用 KaTeX 实时渲染公式。
+4. 自动保存 1.2 秒防抖；也可以点 **保存** 或按 Ctrl+S。切换笔记前会先保存。
+5. **插入 ▾** 菜单：
+   - **公式**：插入公式块（`$$ ... $$`）；上传图片识别公式（打开右侧公式面板）。
+   - **内容**：插入图片（选择本地图片，上传后插入同源图片链接）；插入表格（弹框选择行数/列数，行数含表头）；插入代码块（语言下拉第一项“默认（自动高亮）”，另有 Java/Python/C/C++/JavaScript/TypeScript/JSON/bash）。
+6. 代码块预览使用 highlight.js 语法高亮；“默认”代码块使用自动高亮；不需要语法正确。也可以直接编辑围栏第一行（三个反引号后写 `python`）来切换。
+7. **编辑 / 分栏 / 预览** 三种视图；预览与编辑使用同样的满宽面板。
+8. 插入图片上传较慢时，编辑器顶部显示“正在上传图片…”，预览区显示带转圈的占位图；上传完成后占位图替换为真实图片。
+9. **导出 .md** 下载 Markdown 正文；**导出 .tex** 下载 best-effort LaTeX 转换。
+10. 左侧搜索框按名称过滤；删除按钮删除当前笔记。
+
+### 4.2 多区域公式识别
+
+1. 右侧拖入或选择一张图片（PNG/JPEG/WebP，≤10 MB，≤20 MP）。
+2. 图片出现后，在图片上**按住拖动**画矩形；可以画多个。每个矩形是一个公式区域。
+3. **全图** 生成一个覆盖整图的区域；**清空框选** 恢复“未框选则识别整图”；区域列表可删除单个区域。
+4. 勾选 `BTTR`、`Qwen3-VL-4B-Instruct 零样本` 中的一个或两个；两个都选为对比模式。
+5. 点击 **识别 N 个区域**（未框选时显示 **识别整图**）。每个区域会单独裁剪成白底 PNG，依次上传和识别；某区域失败不影响其他区域。
+6. 结果按区域分组，显示状态、revision 短哈希、实测时延、生成 token 数、KaTeX 预览、可编辑 LaTeX、原始输出折叠。
+7. 修改 LaTeX 后点 **复制** 或 **插入到笔记**；插入位置为编辑器最后光标/选区。插入后会自动保存。
+
+说明：
+
+- 识别结果不会自动覆盖你正在编辑的正文；只有插入动作会改变正文。
+- `raw_output` 永远保留模型原始输出；插入的是你确认/编辑后的 LaTeX。
+- 页面展示真实服务状态和真实时延，不显示虚假置信度。
+- 多区域按顺序串行识别，总耗时约等于各区域之和。
+- Markdown 预览不渲染外部图片标签；如需保留图片链接，写成普通链接文本。
+
+## 5. 停止应用
+
+```bash
+cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
+scripts/stop_demo.sh
+```
+
+脚本只按 `.cache/phase6/pids/*.pid` 停止本脚本启动的进程，不会 `pkill` 其他用户进程。
+
+## 6. 一次性验收命令（可选）
+
+服务器上，应用已启动时：
+
+```bash
+cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
+python3 scripts/check_web_e2e.py \
+  --image data/processed/images/val/crohme_officialtrain_101_edwin.png \
+  --models bttr qwen3vl_zero --repeats 10 \
+  --output reports/phase6/e2e-10.json --note
+```
+
+它会真实上传、识别 10 次、保存一条笔记并导出 `reports/phase6/phase6-note.{md,tex}`。退出码非 0 表示至少一次任务没有完成/部分失败。
+
+真实浏览器截图（需要 `.cache/playwright-tools`）：
+
+```bash
+NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
+  node scripts/screenshot_web.cjs \
+  --image data/processed/images/val/crohme_officialtrain_101_edwin.png \
+  --output reports/phase6/web-workbench.png
+```
+
+多区域裁剪 + Markdown 笔记 + 插入 + 刷新持久化：
+
+```bash
+NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
+  node scripts/check_web_multicrop.cjs
+# 结果：reports/phase6/multicrop-result.json、web-multicrop{,-reload}.png
+```
+
+任意 Markdown/表格/代码/公式/XSS 清洗：
+
+```bash
+NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
+  node scripts/check_web_markdown.cjs
+# 结果：reports/phase6/markdown-result.json、web-markdown.png
+```
+
+插入菜单：
+
+```bash
+NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
+  node scripts/check_web_insert.cjs
+# 结果：reports/phase6/insert-menu-result.json
+```
+
+图片/表格/代码块插入、8 种显式语言 + 默认自动高亮、预览满宽：
+
+```bash
+NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
+  node scripts/check_web_content.cjs
+# 结果：reports/phase6/content-insert-result.json、web-content.png
+```
+
+## 7. 故障排查
+
+| 现象 | 检查 / 处理 |
+| --- | --- |
+| `port ... already in use` | 已有旧 demo 或别的服务占用。先 `scripts/stop_demo.sh`；仍占用则换 `APP_PORT=8080`，SSH 转发也改 8080。不要杀别人的进程。 |
+| 页面 503「前端尚未构建」 | 运行 `scripts/build_web.sh`。 |
+| `/models` 里某模型 `unavailable` | 看 `reports/phase6/*-worker.log`；常见原因是 checkpoint/snapshot 路径不存在、上游 BTTR commit 不匹配、CUDA 不可用。 |
+| Qwen 一直 `loading` | 首次加载约 30–60 s；若超过 4 分钟，看日志是否有 OOM 或 snapshot 缺文件。 |
+| `CUDA out of memory` | GPU 0 被其他任务占用。用 `nvidia-smi` 查看；换 `GPU_ID` 前必须确认该卡空闲并获得允许。不要终止他人进程。 |
+| 识别 `TIMEOUT` | 单模型默认 120 s。大图或 GPU 拥塞时可能超时；任务会标失败，不会伪造结果。稍后重试。 |
+| SSH 转发后打不开 | 确认 PowerShell 的 `ssh -L` 仍在运行；确认服务器 `curl http://127.0.0.1:8100/api/v1/health` 正常；浏览器用 `http://127.0.0.1:8100` 而不是 `https`。 |
+| 上传报 415/422/413 | 415=格式不支持（只收 PNG/JPEG/WebP）；422=文件无法解码或像素超限；413=超过 10 MB。 |
+| 多区域识别很慢 | 区域按顺序串行；减少区域数、缩小框选范围，或只勾选一个模型。 |
+| Markdown 图片不显示 | 预览只显示通过“插入图片”上传到本机的 `/api/v1/images/...` 图片；外部图片标签会被移除以避免第三方请求。 |
+| 旧笔记没有正文 | Phase 6 迁移会把旧公式条目回填为 `$$` 块；若仍为空，检查 `data/app/cogniverse.sqlite3` 的 `user_version` 与 `notes.content_md`。 |
+| 导出返回 409 | 笔记正文为空。先写内容或插入公式。 |
+
+## 8. 安全边界
+
+- 默认只绑定 `127.0.0.1`；不要改公网、不要关闭 SSH 转发直接暴露端口。
+- 上传图片重新编码为 PNG，随机 UUID 文件名；DB 只存相对 key，禁止路径遍历。
+- 后端不执行用户 LaTeX 或 shell；KaTeX `trust=false`，拒绝危险宏；导出只是文本。
+- 错误响应不回传内部路径；worker 的 `/health` 只暴露模型 ID、revision、状态和忙闲。
+- 用户图片存 `data/app/images`，可用图片删除接口清理未被引用文件；应用 DB 与实验 `results/` 分离。

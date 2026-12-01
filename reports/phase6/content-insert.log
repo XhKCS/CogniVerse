@@ -1,0 +1,45 @@
+{
+  "widths": {
+    "edit": 798,
+    "preview": 798,
+    "equal": true
+  },
+  "options": {
+    "image": true,
+    "table": true,
+    "code": true
+  },
+  "languageValues": [
+    "",
+    "java",
+    "python",
+    "c",
+    "cpp",
+    "javascript",
+    "typescript",
+    "json",
+    "bash"
+  ],
+  "menuCodeInserted": true,
+  "defaultCodeInserted": true,
+  "menuTableInserted": true,
+  "tablePipeLines": 5,
+  "uploadPlaceholderVisible": true,
+  "imageSrc": "/api/v1/images/e43696cb-5176-4ce5-b3c4-e78ceb81a495",
+  "tableCount": 1,
+  "imageCount": 1,
+  "codeBlocks": 9,
+  "highlighted": 9,
+  "languages": [
+    "language-java hljs",
+    "language-python hljs",
+    "language-c hljs",
+    "language-cpp hljs",
+    "language-javascript hljs",
+    "language-typescript hljs",
+    "language-json hljs",
+    "language-bash hljs",
+    "hljs"
+  ],
+  "consoleErrors": []
+}

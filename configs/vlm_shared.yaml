@@ -1,0 +1,29 @@
+# Shared VLM profile for M2 zero-shot and M3 LoRA (Phase 3/4).
+# This file is informational: configs/vlm_zero.yaml is the executable profile.
+# tests/unit/test_vlm_config.py asserts that every key here is identical in
+# vlm_zero.yaml, so Phase 4 must not silently change base revision, prompt,
+# processor template, image budget or generation settings.
+schema: vlm-shared-v1
+prompt_version: vlm-zero-prompt-v1
+
+model_id: Qwen/Qwen3-VL-4B-Instruct
+model_revision: ebb281ec70b05090aa6165b016eac8ec08e71b17
+dtype: bfloat16
+attention: sdpa
+
+prompt: |-
+  Transcribe the handwritten mathematical expression in the image into LaTeX.
+  Preserve all symbols and mathematical structures exactly as written.
+  Do not solve, simplify, correct, or add content.
+  Return only the LaTeX expression, without Markdown or explanations.
+
+processor_chat_template: processor_default
+image_regularizer: llamafactory.qwen3_vl
+image_min_pixels: 1024
+image_max_pixels: 262144
+
+do_sample: false
+use_model_defaults: false
+max_new_tokens: 256
+seed: 42
+timeout_s: 180

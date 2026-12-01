@@ -1,5 +1,7 @@
-# Model hyperparameters from the pinned upstream config.yaml.
-# The Phase 0 harness overrides only beam_size and max_len for bounded decode.
+# BTTR configuration pinned to upstream commit 43cabd43a3447ed62900182826325bd8810b9238.
+# The model block is also read by the inference adapter (beam_size/max_len/alpha);
+# keys are the upstream config.yaml defaults unless noted in docs/report/bttr_method.md.
+
 model:
   d_model: 256
   growth_rate: 24
@@ -13,8 +15,44 @@ model:
   alpha: 1.0
   learning_rate: 1.0
   patience: 20
+
 data:
-  zipfile_path: third_party/BTTR/data.zip
+  root: data
   train_manifest: data/manifests/train.jsonl
   val_manifest: data/manifests/val.jsonl
+  fingerprint: data/dataset_fingerprint.json
+  expected_fingerprint: d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae
+  vocab: third_party/BTTR/bttr/datamodule/dictionary.txt
+  verify_images: true
+  # Upstream data_iterator drops images above 320,000 px. The frozen train/val
+  # manifests each contain one such image; Phase 2 keeps it as an explicit
+  # (possibly singleton) batch instead of dropping it.
+  upstream_max_size_pixels: 320000
+
+training:
+  seed: 42
+  # Single A100: keep upstream per-GPU packing of 8 samples and accumulate 4
+  # micro-batches so one optimizer step sees ~32 samples, matching 4x8 DDP.
+  batch_size: 8
+  grad_accum: 4
+  max_padded_pixels: 1500000
+  num_workers: 4
+  max_epochs: 30
+  precision: "32"
+  log_every_n_steps: 10
+  verify_images: true
+  # Checkpoint selection and scheduling use internal val Norm-EM only.
+  # Pre-registered selection decode: beam 3 / max_len 120 (val gold max is
+  # 75 tokens; a correct completion needs <= 76). The selected checkpoint is
+  # re-evaluated with the frozen inference decode (beam 10 / max_len 200).
+  val_every_n_epochs: 2
+  val_beam_size: 3
+  val_max_len: 120
+  monitor: val_norm_em
+  early_stopping: true
+  early_stopping_patience: 15
+  # In scheduler updates; with val every 2 epochs this is 20 epochs, matching
+  # upstream patience=20 / check_val_every_n_epoch=2.
+  scheduler_patience: 10
+
 seed: 42

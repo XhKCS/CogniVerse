@@ -1,0 +1,43 @@
+
+== b3l120 ==
+{
+  "samples": 884,
+  "norm_em": 0.6900452488687783,
+  "raw_em": 0.6900452488687783,
+  "ser": 0.06796740994854203,
+  "ned": 0.09295699327553851,
+  "failure_rate": 0.02262443438914027,
+  "render_rate": 0.9773755656108597,
+  "strict_output_rate": 0.9773755656108597,
+  "p50_ms": 160.5311529710889,
+  "p95_ms": 345.84648720920035,
+  "failure_codes": {
+    "RENDER_SYNTAX": 1,
+    "UNBALANCED_BRACES": 19
+  }
+}
+correct 610 wrong 274
+val oversize: {"status": "ok", "error_code": null, "latency_ms": 285.2, "peak_vram_mb": 115.6298828125, "generated_tokens": 25, "match": false}
+  pred : x _ { 1 } ^ { 2 } - x _ { i } ^ { 2 } = x _ { m }
+  gold : x _ { 1 } ^ { 2 } + \ldots + x _ { i } ^ { 2 } - x _ { i + 1 } ^ { 2 } - \ldots - x _ { j } ^ { 2 } = x _ { n }
+
+== b10l200 ==
+{
+  "samples": 884,
+  "norm_em": 0.7002262443438914,
+  "raw_em": 0.7002262443438914,
+  "ser": 0.0631789594053745,
+  "ned": 0.08569516390181392,
+  "failure_rate": 0.016968325791855202,
+  "render_rate": 0.9830316742081447,
+  "strict_output_rate": 0.9830316742081447,
+  "p50_ms": 196.25772256404161,
+  "p95_ms": 427.3424877785146,
+  "failure_codes": {
+    "UNBALANCED_BRACES": 15
+  }
+}
+correct 619 wrong 265
+val oversize: {"status": "ok", "error_code": null, "latency_ms": 447.6, "peak_vram_mb": 115.6298828125, "generated_tokens": 27, "match": false}
+  pred : x _ { 1 } ^ { 2 } - x _ { i + 1 } ^ { 2 } = x _ { n }
+  gold : x _ { 1 } ^ { 2 } + \ldots + x _ { i } ^ { 2 } - x _ { i + 1 } ^ { 2 } - \ldots - x _ { j } ^ { 2 } = x _ { n }

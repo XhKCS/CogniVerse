@@ -1,0 +1,120 @@
+{
+  "last.ckpt": {
+    "epoch": 499,
+    "global_step": 3985,
+    "optimizer_class": "Adadelta",
+    "optimizer_param_groups": 1,
+    "optimizer_lr": 1.0,
+    "optimizer_eps": 1e-06,
+    "optimizer_weight_decay": 0.0001,
+    "optimizer_state_tensors": 362,
+    "scheduler_count": 1,
+    "scheduler_keys": [
+      "_last_lr",
+      "best",
+      "cooldown",
+      "cooldown_counter",
+      "default_min_lr",
+      "eps",
+      "factor",
+      "last_epoch",
+      "min_lrs",
+      "mode",
+      "mode_worse",
+      "num_bad_epochs",
+      "patience",
+      "threshold",
+      "threshold_mode"
+    ],
+    "scheduler_last_lr": [
+      1.0
+    ],
+    "scheduler_best": 0.0,
+    "scheduler_patience": 20,
+    "hyper_parameters": [
+      "alpha",
+      "beam_size",
+      "d_model",
+      "dim_feedforward",
+      "dropout",
+      "growth_rate",
+      "learning_rate",
+      "max_len",
+      "nhead",
+      "num_decoder_layers",
+      "num_layers",
+      "patience"
+    ],
+    "checkpoint_keys": [
+      "callbacks",
+      "epoch",
+      "global_step",
+      "hparams_name",
+      "hyper_parameters",
+      "loops",
+      "lr_schedulers",
+      "optimizer_states",
+      "pytorch-lightning_version",
+      "state_dict"
+    ]
+  },
+  "final.ckpt": {
+    "epoch": 502,
+    "global_step": 4000,
+    "optimizer_class": "Adadelta",
+    "optimizer_param_groups": 1,
+    "optimizer_lr": 1.0,
+    "optimizer_eps": 1e-06,
+    "optimizer_weight_decay": 0.0001,
+    "optimizer_state_tensors": 362,
+    "scheduler_count": 1,
+    "scheduler_keys": [
+      "_last_lr",
+      "best",
+      "cooldown",
+      "cooldown_counter",
+      "default_min_lr",
+      "eps",
+      "factor",
+      "last_epoch",
+      "min_lrs",
+      "mode",
+      "mode_worse",
+      "num_bad_epochs",
+      "patience",
+      "threshold",
+      "threshold_mode"
+    ],
+    "scheduler_last_lr": [
+      1.0
+    ],
+    "scheduler_best": 0.0,
+    "scheduler_patience": 20,
+    "hyper_parameters": [
+      "alpha",
+      "beam_size",
+      "d_model",
+      "dim_feedforward",
+      "dropout",
+      "growth_rate",
+      "learning_rate",
+      "max_len",
+      "nhead",
+      "num_decoder_layers",
+      "num_layers",
+      "patience"
+    ],
+    "checkpoint_keys": [
+      "callbacks",
+      "epoch",
+      "global_step",
+      "hparams_name",
+      "hyper_parameters",
+      "loops",
+      "lr_schedulers",
+      "optimizer_states",
+      "pytorch-lightning_version",
+      "state_dict"
+    ]
+  }
+}
