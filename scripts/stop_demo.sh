@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PID_DIR="${PID_DIR:-$ROOT/.cache/phase6/pids}"
 
-for name in api vlm-worker bttr-worker; do
+for name in api lora-worker vlm-worker bttr-worker; do
   pidfile="$PID_DIR/$name.pid"
   if [ ! -f "$pidfile" ]; then
     echo "$name: no PID file"

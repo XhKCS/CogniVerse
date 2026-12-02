@@ -2,6 +2,12 @@
 
 日期 2026-12-01（Asia/Shanghai）。范围为 Qwen3-VL-4B-Instruct 零样本 adapter、冻结配置、内部 val 真实推理、错误分析和接口一致性检查。**不训练模型、不运行官方 test、不运行 `photo_test`**。
 
+> **2026-12-03 配置变更**：按用户要求，`configs/vlm_zero.yaml` 与
+> `configs/vlm_shared.yaml` 的 prompt 已从四行 P4 切换为 P6，与同伴 LoRA
+> adapter 相同。本文件记录的 val884 Norm-EM 53.28%、配置 hash 和错误分析
+> 都是 **P4 历史结果**，未用 P6 重跑；不能把当前配置当作这些数字的复现配置。
+> 决策见 [ADR 009](../decisions/009-zero-shot-p6.md)。
+
 ## 目标与边界
 
 - 复用 Phase 0/1 的本地 snapshot、processor、官方 chat template 和 `cogniverse.evaluation.runner`。

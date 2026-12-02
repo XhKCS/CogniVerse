@@ -1,7 +1,8 @@
 # Local-only web application. Bind 127.0.0.1 and use SSH port forwarding;
 # do not expose this port to the public network.
 host: 127.0.0.1
-port: 8100
+# 8000 and 8100 are occupied by other users' services on this host.
+port: 8110
 upload_max_bytes: 10485760
 image_max_pixels: 20000000
 queue_max_jobs: 4
@@ -13,6 +14,7 @@ static_dir: app/frontend/dist
 worker_urls:
   bttr: http://127.0.0.1:8011
   vlm: http://127.0.0.1:8012
+  lora: http://127.0.0.1:8013
 
 models:
   bttr:
@@ -25,6 +27,12 @@ models:
     description: 同一 base revision 的零样本转写，无 LoRA、无 few-shot、无二次修复
     config_path: configs/vlm_zero.yaml
     artifact: .cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17
+  qwen3vl_lora:
+    label: Qwen3-VL-4B LoRA 微调
+    description: 同伴 Phase 4 LoRA（epoch3，P6 prompt）；仅用于演示，评测口径见 docs/progress/phase4.md
+    config_path: configs/vlm_lora.yaml
+    artifact: .cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17
+    adapter: checkpoints/qwen3vl_lora/phase4-cv-bundle
 
 katex:
   trust: false

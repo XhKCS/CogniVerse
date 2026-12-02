@@ -92,9 +92,11 @@ def save_note(base: str, job: dict, output: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base-url", default="http://127.0.0.1:8100")
+    parser.add_argument("--base-url", default="http://127.0.0.1:8110")
     parser.add_argument("--image", type=Path, required=True)
-    parser.add_argument("--models", nargs="+", default=["bttr", "qwen3vl_zero"])
+    parser.add_argument(
+        "--models", nargs="+", default=["bttr", "qwen3vl_zero", "qwen3vl_lora"]
+    )
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--timeout", type=float, default=180)
     parser.add_argument("--output", type=Path, required=True)

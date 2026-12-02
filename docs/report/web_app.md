@@ -16,22 +16,27 @@ Markdown 预览支持标题、粗体、行内代码、表格、引用、代码�
 
 ```text
 Windows browser
-  │  SSH -L 8100:127.0.0.1:8100
+  │  SSH -L 8110:127.0.0.1:8110
   ▼
-FastAPI (cv-web, 127.0.0.1:8100)
+FastAPI (cv-web, 127.0.0.1:8110)
   ├─ SQLite data/app/cogniverse.sqlite3
   │    notes.content_md  ← Markdown 正文（唯一来源）
   │    jobs/predictions  ← 真实模型输出
   ├─ images data/app/images/<uuid>.png
   ├─ bounded serial job queue
   │    ├─ HTTP → BTTR worker (cv-bttr, 127.0.0.1:8011, GPU 0)
-  │    └─ HTTP → Qwen worker (cv-vlm, 127.0.0.1:8012, GPU 0)
+  │    ├─ HTTP → Qwen zero worker (cv-vlm, 127.0.0.1:8012, GPU 0)
+  │    └─ HTTP → Qwen LoRA worker (cv-vlm, 127.0.0.1:8013, GPU 0)
   └─ static React build app/frontend/dist
 ```
 
 - 模型 worker 各自使用模型环境，Web 环境不安装 PyTorch。
-- 两个 worker 常驻 GPU 0；同一 worker 单飞，API 串行调度。
-- 当前只注册 `bttr` 与 `qwen3vl_zero`；Phase 4 的 `qwen3vl_lora` 作为第三个 worker 加入，前端按 `/models` 自动渲染。
+- 三个 worker 常驻 GPU 0；同一 worker 单飞，API 串行调度。
+- 注册 `bttr`、`qwen3vl_zero` 与 `qwen3vl_lora`；第三个模型使用同伴 Phase 4 adapter
+  （`checkpoints/qwen3vl_lora/phase4-cv-bundle/`），前端按 `/models` 自动渲染。
+- 零样本与 LoRA 现在都使用 P6 prompt（`chosen_prompt.txt`）；Phase 3 的 val884
+  53.28% 是旧四行 P4 的历史结果，未用 P6 重跑。详见
+  [Phase 4 进度](../progress/phase4.md) 与 [ADR 009](../decisions/009-zero-shot-p6.md)。
 
 ## 2. 用户流程
 
@@ -51,8 +56,8 @@ FastAPI (cv-web, 127.0.0.1:8100)
 ### 2.2 多区域公式识别
 
 1. 右侧上传 PNG/JPEG/WebP（≤10 MB、≤20 MP）。
-2. 在图片上拖拽多个矩形；每个矩形是一个公式区域。“全图”生成整图区域，“清空框选”恢复整图模式。
-3. 勾选 BTTR / Qwen 零样本；点击“识别 N 个区域”。
+2. 用工具栏 `−` / `+` / `复位` 缩放（50%–400%）；切到“拖动”可放大后移动画布，切到“框选”后拖拽多个矩形。每个矩形是一个公式区域。“全图”生成整图区域，“清空框选”恢复整图模式。
+3. 勾选 BTTR / Qwen 零样本 / Qwen LoRA 中的一个或多个；点击“识别 N 个区域”。
 4. 每个区域单独裁剪为白底 PNG，依次上传、识别；某区域失败不影响其他区域。
 5. 每个模型结果显示原始输出、规范化 LaTeX、时延、revision；可编辑、复制、插入笔记。
 
@@ -98,7 +103,9 @@ FastAPI (cv-web, 127.0.0.1:8100)
 | BTTR 时延 | median 367.2 ms，max 393.9 ms |
 | Qwen 零样本时延 | median 1,509.2 ms，max 1,556.6 ms |
 | job 墙钟 median | 3,900.4 ms |
-| 多区域裁剪 | 3/3 区域完成；BTTR/Qwen 均返回 |
+| 多区域裁剪 | 3/3 区域完成；BTTR/Qwen 零样本/Qwen LoRA 均返回 |
+| 裁剪缩放/拖动 | 100%→150% 图片宽 398→597 px；拖动 scrollLeft 100→199；50% 时 199 px；框选仍正常；console 0 |
+| 缩放后框选坐标 | 150% 且已拖动时，归一化矩形与理论值最大误差 4.8e-7 |
 | 区域输出 | `y^{4}+y+1=0`；BTTR `T<E` / Qwen `T\in E`；`\sqrt{9}` |
 | 插入与持久化 | 3 个公式块插入；刷新后标题、正文、3 块全部恢复 |
 | Markdown 渲染 | 表格/代码/引用/粗体/行内公式/块公式均渲染；`<script>` 不执行 |
@@ -108,10 +115,16 @@ FastAPI (cv-web, 127.0.0.1:8100)
 | 插入菜单 | 公式块/上传识别/图片/表格/代码块均存在；代码语言 8 种 |
 | 代码高亮 | 8 种显式语言生成 `hljs` + 语言类；默认围栏自动高亮；9/9 有高亮 span |
 | 图片/表格 | 本地图片插入并预览；表格渲染；预览宽度与编辑宽度 798 px 相等 |
+| LoRA 注册/权重校验 | base revision `ebb281ec…`；adapter SHA `cff9e863…41e4`；revision 带 `+cff9e863…` |
+| LoRA CPU 加载 | 504 个 LoRA 张量、33.030M 参数；PEFT 0.18.1 可加载 0.21.0 adapter（仅未知字段 warning） |
+| LoRA CPU 单图生成 | 样本 `MfrDB1141`，10.47 s（CPU），输出 `2x+1=3`，GT 一致；仅作链路验证，不是 benchmark |
+| 三模型 UI 列表 | 8110 实时 API + 浏览器：三个模型标签均出现；三 worker 就绪后均为 `ready`，console errors 0 |
+| Web 三模型真实联调 | 1/1 `completed`；BTTR 420.1 ms、Qwen 零样本 1666.8 ms、Qwen LoRA 1784.5 ms；笔记写入 3 条公式 |
+| LoRA 输出示例 | `S=(\sum_{i=1}^{n}\theta_{i}-(n-2)\pi)r^{2}`；该样本零样本原始输出仍带 `$$` 包裹，规范化后相同 |
 | 笔记 CRUD/导出 | 创建/改名/搜索/编辑/删除/md/tex 全部成功 |
 | 部分失败 | 停 VLM worker：bttr ok，qwen `MODEL_UNAVAILABLE`，job `partial_failed` |
 
-截图补充：[表格弹框](../../reports/phase6/web-table-modal.png)、[上传中占位](../../reports/phase6/web-uploading.png)。
+截图补充：[表格弹框](../../reports/phase6/web-table-modal.png)、[上传中占位](../../reports/phase6/web-uploading.png)、[三模型列表](../../reports/phase4/web-three-models-ready.png)、[裁剪缩放/拖动](../../reports/phase4/web-crop-zoom.png)、[缩放后框选](../../reports/phase4/web-crop-zoom-select.png)。
 
 细节与文件路径见 [Phase 6 进度](../progress/phase6.md)。
 
@@ -121,6 +134,10 @@ FastAPI (cv-web, 127.0.0.1:8100)
 - 运行中 GPU 任务不可取消；超时后 worker 可能仍在收尾，后续任务等待锁。
 - Markdown 预览不渲染外部图片标签，避免第三方请求；正文仍可保留图片链接文本。
 - 单用户、本地、无认证；不得公网暴露。
-- 服务器 8000 被其他用户占用，实际使用 8100；未终止他人进程。
+- 服务器 8000 与默认 8100 当前被其他用户服务占用；本报告示例使用 8110，未终止他人进程。
 - `.tex` 是 Markdown 子集 best-effort；中文需要 XeLaTeX/LuaLaTeX 与 CJK 宏包（如 ctex），`.md` 才是完整正文。
-- 只接入两个模型；LoRA 待 Phase 4。
+- 已注册三个模型；LoRA 是同伴 Phase 4 产物，训练划分覆盖本仓库 val 884，因此不能
+  作为本仓库受控 Phase 4 结果。公平结论需按 Phase 1 划分重训或按冻结协议重跑官方
+  test。零样本与 LoRA 的 prompt 现已统一为 P6，但零样本 Phase 3 指标仍是 P4 历史值。
+- Web 三模型单样本联调已通过；但本仓库内部 val 上的 Phase 4 指标仍为
+  `NOT_RUN / 不可比`，不能把单样本演示或同伴官方 test 数字当作本仓库结果。

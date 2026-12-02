@@ -1,0 +1,73 @@
+{
+  "base_url": "http://127.0.0.1:8110",
+  "image": "data/processed/images/train/crohme_officialtrain_65_daniel.png",
+  "models": [
+    "qwen3vl_zero"
+  ],
+  "health": {
+    "service": "cogniverse",
+    "version": "0.1.0",
+    "status": "ok",
+    "queue_active": 0,
+    "models": {
+      "bttr": {
+        "model_id": "bttr",
+        "status": "ready",
+        "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+        "device": "cuda:0",
+        "reason": null,
+        "busy": false
+      },
+      "qwen3vl_zero": {
+        "model_id": "qwen3vl_zero",
+        "status": "ready",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "device": "cuda:0",
+        "reason": null,
+        "busy": false
+      },
+      "qwen3vl_lora": {
+        "model_id": "qwen3vl_lora",
+        "status": "ready",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4",
+        "device": "cuda:0",
+        "reason": null,
+        "busy": false
+      }
+    }
+  },
+  "model_status": {
+    "bttr": {
+      "status": "ready",
+      "revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d"
+    },
+    "qwen3vl_zero": {
+      "status": "ready",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+    },
+    "qwen3vl_lora": {
+      "status": "ready",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4"
+    }
+  },
+  "records": [
+    {
+      "iteration": 1,
+      "image_id": "16a55131-b411-4490-a7cb-575893ff81f2",
+      "job_id": "dc48263d-6a28-4008-bbde-ef638c8d468e",
+      "status": "completed",
+      "wall_ms": 2027.979550883174,
+      "results": [
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 311.5737661719322,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "x=r\\cos\\theta",
+          "raw_output": "x = r \\cos \\theta"
+        }
+      ]
+    }
+  ]
+}

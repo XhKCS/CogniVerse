@@ -1,33 +1,44 @@
-# Bounded Phase 0 smoke profile. The CLI supplies the local snapshot and data paths.
+# Phase 4 LoRA profile for the Qwen3-VL-4B-Instruct adapter produced by the
+# VLM slice (cv_bundle, epoch3). The adapter is not trained by this repository.
+#
+# The adapter was trained with a five-line prompt: the original Phase 3
+# instruction plus a leading role sentence. Keep this prompt for inference so
+# the adapter sees the same instruction it was trained on. Since 2026-12-03
+# configs/vlm_zero.yaml uses the same P6 text, so both Web Qwen models share a
+# prompt. Phase 3's val884 53.28% is historical P4 data and was not rerun.
+# See docs/decisions/009-zero-shot-p6.md.
+schema: vlm-lora-v1
+prompt_version: phase4-p6-role-v1
+
+model_id: Qwen/Qwen3-VL-4B-Instruct
 model_revision: ebb281ec70b05090aa6165b016eac8ec08e71b17
-trust_remote_code: false
-template: qwen3_vl_nothink
-stage: sft
-do_train: true
-finetuning_type: lora
+dtype: bfloat16
+attention: sdpa
+
+prompt: |-
+  You are an expert in handwritten mathematical formula recognition, outputting only standard LaTeX.
+  Transcribe the handwritten mathematical expression in the image into LaTeX.
+  Preserve all symbols and mathematical structures exactly as written.
+  Do not solve, simplify, correct, or add content.
+  Return only the LaTeX expression, without Markdown or explanations.
+
+# Adapter training used processor min_pixels=64*32*32, max_pixels=256*32*32.
+processor_chat_template: processor_default
+image_regularizer: llamafactory.qwen3_vl
+image_min_pixels: 65536
+image_max_pixels: 262144
+
+do_sample: false
+use_model_defaults: false
+max_new_tokens: 256
+seed: 42
+timeout_s: 180
+
+# Provenance of the third-party artifact copied into
+# checkpoints/qwen3vl_lora/phase4-cv-bundle/. The SHA is checked at load time.
+adapter_source: cv_bundle/model
+adapter_sha256: cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4
+adapter_training_prompt_sha256: 458a172c966d763f0a73dc763e05789d85374788b22a283b49f91fe6c31d5754
 lora_rank: 16
 lora_alpha: 32
 lora_dropout: 0.05
-lora_target: all
-freeze_vision_tower: true
-freeze_multi_modal_projector: true
-freeze_language_model: false
-train_on_prompt: false
-packing: false
-cutoff_len: 2048
-per_device_train_batch_size: 1
-gradient_accumulation_steps: 1
-max_steps: 2
-learning_rate: 0.0001
-lr_scheduler_type: cosine
-warmup_ratio: 0.0
-bf16: true
-flash_attn: sdpa
-preprocessing_num_workers: 1
-dataloader_num_workers: 0
-logging_steps: 1
-save_strategy: "no"
-save_only_model: true
-report_to: none
-seed: 42
-data_seed: 42

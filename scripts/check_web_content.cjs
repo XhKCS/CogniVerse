@@ -21,7 +21,7 @@ const SAMPLES = {
 };
 
 async function main() {
-  const url = arg('url', 'http://127.0.0.1:8100');
+  const url = arg('url', 'http://127.0.0.1:8110');
   const image = arg('image', 'reports/phase6/multi-formula-input.png');
   const chrome = arg(
     'chrome',

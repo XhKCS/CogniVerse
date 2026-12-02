@@ -1,0 +1,2 @@
+GPU 0 memory used before start: 73565 MiB
+error: GPU 0 has 7589 MiB free; LoRA worker needs about 10-12 GiB. Re-run with ENABLE_LORA=0 to start only BTTR + zero-shot.

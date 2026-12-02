@@ -9,7 +9,7 @@ function arg(name, fallback) {
 }
 
 async function main() {
-  const url = arg('url', 'http://127.0.0.1:8100');
+  const url = arg('url', 'http://127.0.0.1:8110');
   const chrome = arg(
     'chrome',
     `${process.env.HOME}/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`,

@@ -10,7 +10,7 @@ import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "app.yaml"
-MODEL_ORDER = ("bttr", "qwen3vl_zero")
+MODEL_ORDER = ("bttr", "qwen3vl_zero", "qwen3vl_lora")
 
 
 @dataclass(frozen=True)
@@ -76,10 +76,23 @@ def _model_profiles(root: Path, raw: dict) -> dict[str, ModelProfile]:
             "config_path": "configs/vlm_zero.yaml",
             "artifact": ".cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17",
         },
+        "qwen3vl_lora": {
+            "label": "Qwen3-VL-4B LoRA 微调",
+            "config_path": "configs/vlm_lora.yaml",
+            "artifact": ".cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17",
+            "adapter": "checkpoints/qwen3vl_lora/phase4-cv-bundle",
+            "description": "同伴 Phase 4 LoRA（epoch3，P6 prompt）；仅用于演示，评测口径见 docs/progress/phase4.md",
+        },
     }
     default_urls = {
         "bttr": "http://127.0.0.1:8011",
         "qwen3vl_zero": "http://127.0.0.1:8012",
+        "qwen3vl_lora": "http://127.0.0.1:8013",
+    }
+    worker_keys = {
+        "bttr": "bttr",
+        "qwen3vl_zero": "vlm",
+        "qwen3vl_lora": "lora",
     }
     profiles = {}
     for model_id in MODEL_ORDER:
@@ -87,10 +100,7 @@ def _model_profiles(root: Path, raw: dict) -> dict[str, ModelProfile]:
         profiles[model_id] = ModelProfile(
             model_id=model_id,
             label=entry["label"],
-            worker_url=worker_urls.get(
-                "bttr" if model_id == "bttr" else "vlm",
-                default_urls[model_id],
-            ),
+            worker_url=worker_urls.get(worker_keys[model_id], default_urls[model_id]),
             config_path=entry["config_path"],
             artifact=entry["artifact"],
             adapter=entry.get("adapter"),
@@ -118,6 +128,10 @@ def load_settings(
     if "VLM_WORKER_URL" in environ:
         models["qwen3vl_zero"] = replace(
             models["qwen3vl_zero"], worker_url=environ["VLM_WORKER_URL"]
+        )
+    if "VLM_LORA_WORKER_URL" in environ:
+        models["qwen3vl_lora"] = replace(
+            models["qwen3vl_lora"], worker_url=environ["VLM_LORA_WORKER_URL"]
         )
 
     host = environ.get("APP_HOST", raw.get("host", "127.0.0.1"))

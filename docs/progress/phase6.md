@@ -1,6 +1,6 @@
 # Phase 6｜Web 应用、Markdown 笔记与多区域裁剪
 
-日期 2026-12-01（Asia/Shanghai）。范围：FastAPI + SQLite 后端、独立模型 worker、React + TypeScript + Vite + KaTeX 前端、Markdown 笔记、多区域裁剪识别、真实模型联调、SSH 端口转发 runbook。本阶段只接入 **BTTR 基线** 与 **Qwen3-VL-4B-Instruct 零样本**；LoRA 在 Phase 4 完成后加入。
+日期 2026-12-01（Asia/Shanghai）。范围：FastAPI + SQLite 后端、独立模型 worker、React + TypeScript + Vite + KaTeX 前端、Markdown 笔记、多区域裁剪识别、真实模型联调、SSH 端口转发 runbook。本阶段当时只接入 **BTTR 基线** 与 **Qwen3-VL-4B-Instruct 零样本**；Phase 4 后已把同伴 LoRA adapter 作为第三个 worker 接入，见 [Phase 4 进度](phase4.md) 与 [ADR 007](../decisions/007-phase4-lora-bundle-integration.md)。
 
 本轮在初版 Web 工作台上增加了两项需求：
 
@@ -29,6 +29,7 @@
 - **插入菜单**：公式（插入公式块 / 上传图片识别）、内容（插入图片 / 插入表格 / 插入代码块）。表格通过弹框选择行数/列数（行数含表头）；代码块语言第一项为“默认（自动高亮）”，另有 Java、Python、C、C++、JavaScript、TypeScript、JSON、bash；预览使用 highlight.js 高亮。
 - **Markdown 渲染**：标题、段落、列表、表格、引用、代码块、粗体/斜体/行内代码、链接、本机上传图片、`$...$` / `$$...$$` / `\(...\)` / `\[...\]` 公式。`marked` 输出经 DOMPurify 清洗；KaTeX `trust=false`；只允许 `/api/v1/images/` 或 data:image 图片，外部图片与 script/iframe 被移除；代码块用 highlight.js 高亮。
 - **多区域裁剪**：`CropSelector` 在图片上拖拽多个矩形；归一化坐标；Canvas 裁剪成白底 PNG；每个区域依次上传、识别；“全图”“清空框选”“删除区域”。
+- **裁剪缩放/拖动**：裁剪区工具栏支持 `50%–400%` 缩放、复位、`框选`/`拖动` 模式切换；缩放保持视口中心；放大后可拖动画布查看细节，框选坐标仍是相对原图的归一化坐标。
 - **图片上传反馈**：插入图片时编辑器顶部显示“正在上传图片…”，预览区显示带转圈的空图片占位；完成后替换为真实图片。
 - **结果插入**：每个模型结果有“复制”“插入到笔记”；插入位置为编辑器最后光标/选区；插入后自动保存。
 - **失败隔离**：某区域或某模型失败只影响自己的卡片；`partial_failed` 明确显示。
@@ -40,6 +41,7 @@
 - `scripts/check_web_multicrop.cjs`：Playwright 真实多区域裁剪 + Markdown 笔记 + 插入 + 导出 + 刷新持久化。
 - `scripts/check_web_markdown.cjs`：Playwright 任意 Markdown/表格/代码/公式/XSS 清洗测试。
 - `scripts/check_web_insert.cjs`：插入菜单两项的真实浏览器测试。
+- `scripts/check_web_crop_zoom.cjs`：裁剪区缩放/拖动/框选坐标不变性的真实浏览器测试。
 - `scripts/screenshot_web.cjs`：单图识别、复制、插入、保存、截图。
 
 ## 2. 真实运行状态
@@ -144,6 +146,15 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 - `.md`、`.tex` 均下载成功；复制剪贴板为 `y^{4}+y+1=0`；
 - 证据 `reports/phase6/multicrop-result.json`、`multicrop.log`、`multicrop-note.{md,tex}`；
 - 截图 `reports/phase6/web-multicrop.png`、`web-multicrop-reload.png`。
+- 缩放/拖动浏览器实测：100% → 150% 时图片宽 398 → 597 px；拖动后
+  `scrollLeft` 100 → 199；缩小到 50% 时宽 199 px；随后框选仍能生成 1 个区域；
+  控制台错误 0。证据 `reports/phase4/crop-zoom-result.json`、截图
+  `reports/phase4/web-crop-zoom.png`。
+- 在 150% 且已拖动、`scrollLeft=100` 的状态下框选，读取 DOM 归一化矩形并与
+  鼠标坐标按 `stage.getBoundingClientRect()` 计算的理论值比较：四个分量最大
+  绝对误差 `4.8e-7`，证明缩放/平移没有改变框选坐标语义。证据
+  `reports/phase4/crop-zoom-select-result.json`、截图
+  `reports/phase4/web-crop-zoom-select.png`。
 
 ### 3.7 Markdown 笔记渲染
 
@@ -235,6 +246,8 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 | --- | --- |
 | 单图截图 | `reports/phase6/web-workbench.png` |
 | 多区域截图 | `reports/phase6/web-multicrop.png`、`web-multicrop-reload.png` |
+| 裁剪缩放/拖动 | `reports/phase4/crop-zoom-result.json`、`web-crop-zoom.png` |
+| 缩放后框选坐标 | `reports/phase4/crop-zoom-select-result.json`、`web-crop-zoom-select.png` |
 | Markdown 截图 | `reports/phase6/web-markdown.png` |
 | 多区域结果 | `reports/phase6/multicrop-result.json`、`multicrop.log` |
 | 多区域导出 | `reports/phase6/multicrop-note.{md,tex}` |
@@ -262,11 +275,11 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 - 没有账号/认证，默认只允许 localhost + SSH 转发；不得公网暴露。
 - 服务器 8000 被其他用户服务占用，本 demo 使用 8100；未终止他人进程。
 - `.tex` 是 Markdown 子集 best-effort；中文需要 XeLaTeX/LuaLaTeX 与 CJK 宏包（如 ctex），`.md` 才是完整正文。
-- 只接入两个模型；LoRA 在 Phase 4 后作为第三个 worker 加入，协议不变。
+- Phase 6 当时只接入两个模型；Phase 4 后第三个 LoRA worker 已接入（端口 8013），协议不变。三模型同时常驻约需 18–20 GiB 显存。
 - 应用 DB 是用户数据，不是实验结果来源；实验指标仍以 `results/runs/*` 为准。
 
 ## 8. 下一阶段入口
 
-- Phase 4：训练 LoRA adapter 后，在 `configs/app.yaml` 增加 `qwen3vl_lora` worker（同一 base snapshot + adapter），前端自动出现第三个模型；不修改现有两个模型的协议。
+- Phase 4：同伴 adapter 已接入为 `qwen3vl_lora` worker（同一 base snapshot + adapter，端口 8013）；它的 P6 prompt 和训练划分与本仓库不同，只作演示，不能替代本仓库 Phase 4 评测。详见 [Phase 4 进度](phase4.md)。
 - Phase 5：用冻结配置跑官方 test 与 `photo_test`，结果写入 `results/runs`，不要从应用 DB 取实验指标。
 - Phase 7：报告/PPT 使用 `docs/report/vlm_zero_results.md`、`docs/report/bttr_formal_results_example.md`、本文件、`web_app.md` 与截图。

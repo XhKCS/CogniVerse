@@ -18,7 +18,7 @@ from cogniverse_app.config import ModelProfile, Settings  # noqa: E402
 from cogniverse_app.main import create_app  # noqa: E402
 from cogniverse_app.workers import WorkerHealth, WorkerTimeout  # noqa: E402
 
-MODELS = ("bttr", "qwen3vl_zero")
+MODELS = ("bttr", "qwen3vl_zero", "qwen3vl_lora")
 
 
 class FakeClient:
@@ -146,6 +146,13 @@ def test_upload_validation_and_image_roundtrip(tmp_path):
             assert too_large.status_code == 413
 
 
+def test_models_endpoint_lists_all_three_models(tmp_path):
+    with TestClient(create_app(build_settings(tmp_path), workers=FakePool())) as client:
+        rows = client.get("/api/v1/models").json()["models"]
+        assert [row["id"] for row in rows] == list(MODELS)
+        assert all(row["status"] == "ready" for row in rows)
+
+
 def test_recognition_completes_and_partial_failure_is_visible(tmp_path):
     with TestClient(create_app(build_settings(tmp_path), workers=FakePool())) as client:
         image = upload(client)
@@ -156,7 +163,7 @@ def test_recognition_completes_and_partial_failure_is_visible(tmp_path):
         assert response.status_code == 202
         job = wait_job(client, response.json()["id"])
         assert job["status"] == "completed"
-        assert [row["status"] for row in job["results"]] == ["ok", "ok"]
+        assert [row["status"] for row in job["results"]] == ["ok", "ok", "ok"]
 
     with TestClient(
         create_app(build_settings(tmp_path / "partial"), workers=FakePool(fails={"bttr": "error"}))
@@ -171,6 +178,7 @@ def test_recognition_completes_and_partial_failure_is_visible(tmp_path):
         by_model = {row["model_id"]: row for row in job["results"]}
         assert by_model["bttr"]["status"] == "error"
         assert by_model["qwen3vl_zero"]["status"] == "ok"
+        assert by_model["qwen3vl_lora"]["status"] == "ok"
 
     with TestClient(
         create_app(build_settings(tmp_path / "timeout"), workers=FakePool(fails={"bttr": "timeout"}))

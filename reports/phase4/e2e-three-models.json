@@ -1,0 +1,102 @@
+{
+  "base_url": "http://127.0.0.1:8110",
+  "image": "data/processed/images/val/crohme_officialtrain_101_edwin.png",
+  "models": [
+    "bttr",
+    "qwen3vl_zero",
+    "qwen3vl_lora"
+  ],
+  "health": {
+    "service": "cogniverse",
+    "version": "0.1.0",
+    "status": "ok",
+    "queue_active": 0,
+    "models": {
+      "bttr": {
+        "model_id": "bttr",
+        "status": "ready",
+        "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+        "device": "cuda:0",
+        "reason": null,
+        "busy": false
+      },
+      "qwen3vl_zero": {
+        "model_id": "qwen3vl_zero",
+        "status": "ready",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "device": "cuda:0",
+        "reason": null,
+        "busy": false
+      },
+      "qwen3vl_lora": {
+        "model_id": "qwen3vl_lora",
+        "status": "ready",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4",
+        "device": "cuda:0",
+        "reason": null,
+        "busy": false
+      }
+    }
+  },
+  "model_status": {
+    "bttr": {
+      "status": "ready",
+      "revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d"
+    },
+    "qwen3vl_zero": {
+      "status": "ready",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+    },
+    "qwen3vl_lora": {
+      "status": "ready",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4"
+    }
+  },
+  "records": [
+    {
+      "iteration": 1,
+      "image_id": "53d43413-1037-49af-b660-b800ab9d26af",
+      "job_id": "f9464659-2865-432c-bda1-a0ab203fe9a2",
+      "status": "completed",
+      "wall_ms": 6283.410280942917,
+      "results": [
+        {
+          "model_id": "bttr",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 420.0719874352217,
+          "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S = ( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi ) r ^ { 2 }"
+        },
+        {
+          "model_id": "qwen3vl_zero",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1666.8414529412985,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "latex_pred": "S=\\left(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi\\right)r^{2}",
+          "raw_output": "$$ S = \\left( \\sum _ { i = 1 } ^ { n } \\theta _ { i } - ( n - 2 ) \\pi \\right) r ^ { 2 }$$"
+        },
+        {
+          "model_id": "qwen3vl_lora",
+          "status": "ok",
+          "error_code": null,
+          "latency_ms": 1784.50564481318,
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4",
+          "latex_pred": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+          "raw_output": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}"
+        }
+      ]
+    }
+  ],
+  "note": {
+    "note_id": "129ad909-d533-40c1-abb8-1aba0c204351",
+    "items": [
+      "bttr",
+      "qwen3vl_zero",
+      "qwen3vl_lora"
+    ],
+    "item_count": 3
+  }
+}

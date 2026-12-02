@@ -1,0 +1,48 @@
+{
+  "adapter_sha256": "cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4",
+  "base_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "registry_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4",
+  "base_parameters_billion": 4.437815808,
+  "lora_tensors": 504,
+  "lora_parameters_million": 33.030144,
+  "cpu_load_seconds": 3.03,
+  "cpu_inference_seconds": 10.47,
+  "cpu_smoke_sample": "crohme_officialtrain_MfrDB1141.png",
+  "cpu_smoke_gt": "2x+1=3",
+  "cpu_smoke_output": "2x+1=3",
+  "environment": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.18.1"
+  },
+  "peft_warning": "unknown adapter_config keys ignored: kasa_config, lora_ga_config, monteclora_config, use_bdlora, velora_config",
+  "live_web_smoke": {
+    "status": "passed",
+    "url": "http://127.0.0.1:8110",
+    "models": [
+      "bttr",
+      "qwen3vl_zero",
+      "qwen3vl_lora"
+    ],
+    "job_status": "completed",
+    "latency_ms": {
+      "bttr": 420.1,
+      "qwen3vl_zero": 1666.8,
+      "qwen3vl_lora": 1784.5
+    },
+    "note_items": 3,
+    "evidence": "reports/phase4/e2e-three-models.json",
+    "note": "One sample, qualitative integration check; not a benchmark."
+  },
+  "note": "CPU smoke proves adapter loading/generation; live E2E proves the three-model Web path. Neither is a benchmark; the sample is in the adapter training split.",
+  "prompt_switch_2026_12_03": {
+    "zero_config": "configs/vlm_zero.yaml",
+    "prompt_version": "vlm-zero-prompt-v2-p6",
+    "prompt_matches_lora": true,
+    "prompt_matches_bundle": true,
+    "worker_restart": "8012 ready",
+    "e2e": "reports/phase4/e2e-p6-zero.json",
+    "note": "Phase 3 val884 53.28% is historical P4 data; not rerun.",
+    "discriminator_check": "reports/phase4/zero-p6-check.json (65_daniel: P4 $x = r \\cos \\theta$ -> P6 x = r \\cos \\theta)"
+  }
+}

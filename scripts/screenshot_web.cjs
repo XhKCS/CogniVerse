@@ -11,7 +11,7 @@ function arg(name, fallback) {
 const {chromium} = require('playwright');
 
 async function main() {
-  const url = arg('url', 'http://127.0.0.1:8100');
+  const url = arg('url', 'http://127.0.0.1:8110');
   const image = arg('image');
   const output = arg('output', 'reports/phase6/web-workbench.png');
   const chrome = arg(
@@ -44,7 +44,7 @@ async function main() {
     null,
     {timeout: 60000},
   );
-  await page.setInputFiles('input[type=file]', image);
+  await page.locator('.formula-panel input[type=file]').setInputFiles(image);
   await page.waitForSelector('.crop-stage', {timeout: 30000});
   await page.getByRole('button', {name: /识别整图|识别 \d+ 个区域/}).click();
   await page.waitForSelector('.region-result', {timeout: 30000});

@@ -37,15 +37,15 @@ Phase 6 需要在同一台 A100 服务器上提供本地上传、BTTR/Qwen 零�
    - 导出为 UTF-8 Markdown/TeX 文本；KaTeX `trust=false`，后端拒绝 `\input` 等危险宏。
    - 应用 DB 不作为实验结果来源；实验仍以 `results/runs/*/predictions.jsonl` 为准。
 
-6. **本阶段只接入两个模型。**
+6. **Phase 6 先接入两个模型，Phase 4 后增加第三个。**
    - `bttr` 使用 Phase 2 `best-025-006786.ckpt`；`qwen3vl_zero` 使用 Phase 3 冻结的 base revision 与 prompt。
-   - `qwen3vl_lora` 在 Phase 4 完成后作为第三个 worker 加入；前端按模型列表渲染，不需要改协议。
+   - `qwen3vl_lora` 已作为第三个 worker 接入（同伴 adapter，端口 8013）；前端按模型列表渲染，协议不变。详见 ADR 007。
    - 不在 Web 层调用额外大模型改写公式，不做静默 fallback。
 
 ## 后果
 
 - 首次启动有冷加载时间（Qwen 约数十秒），UI 显示 `loading`；推理时延与离线 runner 同量级。
-- 单卡上 BTTR 与 Qwen 同时常驻约 15–17 GiB；A100 80GB 足够，但其他用户占卡时启动脚本会提示显存。
+- 单卡上 BTTR 与 Qwen 同时常驻约 15–17 GiB；再加 LoRA worker 约 18–20 GiB。A100 80GB 足够，但其他用户占卡时启动脚本会提示显存。
 - HTTP 超时后 worker 可能仍在收尾；API 将结果标 `TIMEOUT`，后续请求会等待 worker 锁，不会并发送第二份 GPU 任务。课程演示接受这一限制，未实现 GPU 进程强杀。
 - 未实现 P1 的裁剪/旋转和实验看板；笔记搜索、删除、导出已实现。裁剪旋转留待后续，不冒充已完成。
 - 自定义 worker 协议比通用推理服务器简单，但只适合本机单用户；若未来多用户或公网部署，需要认证、TLS、独立队列和进程隔离，已超出课程边界。

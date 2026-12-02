@@ -83,12 +83,29 @@ def build_recognizer(
         weights = adapter / "adapter_model.safetensors"
         adapter_config = json.loads(config.read_text())
         base = adapter_config.get("base_model_name_or_path", "").rstrip("/")
-        if base not in (cfg["model_id"],) and Path(base).name != revision:
+        # The adapter may record either the Hub id, the local snapshot directory
+        # (named by revision), or the model directory name. All three identify
+        # the base pinned in cfg["model_revision"].
+        expected_base_name = cfg["model_id"].rsplit("/", 1)[-1]
+        if base not in (cfg["model_id"],) and Path(base).name not in {
+            revision,
+            expected_base_name,
+        }:
             raise ValueError("Adapter declares a different base model")
+        for config_key, adapter_key in (
+            ("lora_rank", "r"),
+            ("lora_alpha", "lora_alpha"),
+        ):
+            if config_key in cfg and adapter_config.get(adapter_key) != cfg[config_key]:
+                raise ValueError(f"Adapter {adapter_key} does not match {config_key}")
+        adapter_sha = sha256_file(weights)
+        expected_sha = cfg.get("adapter_sha256")
+        if expected_sha and adapter_sha != expected_sha:
+            raise ValueError("Adapter weights do not match adapter_sha256")
         info.update(
             adapter_path=str(adapter.resolve()),
             adapter_config_sha256=sha256_file(config),
-            adapter_sha256=sha256_file(weights),
+            adapter_sha256=adapter_sha,
         )
-        revision += "+" + info["adapter_sha256"]
+        revision += "+" + adapter_sha
     return QwenRecognizer(model_id, snapshot, adapter, revision, device, cfg), info

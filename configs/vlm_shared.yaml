@@ -1,10 +1,16 @@
-# Shared VLM profile for M2 zero-shot and M3 LoRA (Phase 3/4).
-# This file is informational: configs/vlm_zero.yaml is the executable profile.
-# tests/unit/test_vlm_config.py asserts that every key here is identical in
-# vlm_zero.yaml, so Phase 4 must not silently change base revision, prompt,
-# processor template, image budget or generation settings.
+# Shared VLM profile for the repository's own M2 zero-shot and M3 LoRA run.
+# This file is informational: configs/vlm_zero.yaml is the executable
+# zero-shot profile. tests/unit/test_vlm_config.py asserts that every key here
+# is identical in vlm_zero.yaml, so a future in-repo Phase 4 must not silently
+# change base revision, prompt, processor template, image budget or generation
+# settings.
+#
+# 2026-12-03: both zero-shot and the cv_bundle LoRA adapter now use P6
+# (vlm-zero-prompt-v2-p6). The historical Phase 3 val884 53.28% was measured
+# with the old four-line P4 and must not be attributed to this prompt. See
+# docs/decisions/009-zero-shot-p6.md.
 schema: vlm-shared-v1
-prompt_version: vlm-zero-prompt-v1
+prompt_version: vlm-zero-prompt-v2-p6
 
 model_id: Qwen/Qwen3-VL-4B-Instruct
 model_revision: ebb281ec70b05090aa6165b016eac8ec08e71b17
@@ -12,6 +18,7 @@ dtype: bfloat16
 attention: sdpa
 
 prompt: |-
+  You are an expert in handwritten mathematical formula recognition, outputting only standard LaTeX.
   Transcribe the handwritten mathematical expression in the image into LaTeX.
   Preserve all symbols and mathematical structures exactly as written.
   Do not solve, simplify, correct, or add content.

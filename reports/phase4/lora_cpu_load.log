@@ -1,0 +1,12 @@
+loading processor
+processor ok Qwen3VLProcessor 0.942673921585083
+loading model
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  8.18it/s]
+base ok 4.437815808 B params 1.3496956825256348
+/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-vlm/.venv/lib/python3.12/site-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config', 'lora_ga_config', 'monteclora_config', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+adapter ok 3.0259053707122803
+lora tensors 504 params 33.030144 M
+first ('base_model.model.model.language_model.layers.0.self_attn.q_proj.lora_A.default.weight', torch.Size([16, 2560]))
+last ('base_model.model.model.language_model.layers.35.mlp.down_proj.lora_B.default.weight', torch.Size([2560, 16]))
+OK

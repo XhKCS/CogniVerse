@@ -47,25 +47,43 @@ MPLCONFIGDIR="$PWD/.cache/matplotlib" PYTHONPATH=src envs/cv-eval/.venv/bin/pyth
 
 ## Phase 3 Qwen3-VL 零样本
 
-固定 base revision `ebb281ec70b05090aa6165b016eac8ec08e71b17`、英文转写 prompt、`do_sample=false`、`max_new_tokens=256`、图像预算和 BF16/SDPA。内部 val 884/884 真实推理，Norm-EM 53.28%（471/884），render 99.89%，p50 491 ms，无截断、无 prompt 复述；16 条错误分析见 [零样本结果](docs/report/vlm_zero_results.md)。配置：[vlm_zero.yaml](configs/vlm_zero.yaml) · 共享契约：[vlm_shared.yaml](configs/vlm_shared.yaml)。官方 test 与 `photo_test` 仍为 `NOT_RUN`。
+固定 base revision `ebb281ec70b05090aa6165b016eac8ec08e71b17`、`do_sample=false`、`max_new_tokens=256`、图像预算和 BF16/SDPA。**内部 val 884/884 的 Norm-EM 53.28%（471/884）、render 99.89%、p50 491 ms 是旧四行 P4 prompt 的历史结果**；2026-12-03 按用户要求已把零样本 prompt 切换为 P6（与 LoRA 相同），未重跑 val884，见 [ADR 009](docs/decisions/009-zero-shot-p6.md)。16 条错误分析见 [零样本结果](docs/report/vlm_zero_results.md)。配置：[vlm_zero.yaml](configs/vlm_zero.yaml) · 共享契约：[vlm_shared.yaml](configs/vlm_shared.yaml)。官方 test 与 `photo_test` 仍为 `NOT_RUN`。
+
+## Phase 4 LoRA adapter 整合
+
+组内同伴交付了 Qwen3-VL-4B LoRA adapter。本仓库把它复制到
+`checkpoints/qwen3vl_lora/phase4-cv-bundle/`（SHA `cff9e863…41e4`），并作为第三个
+Web 模型接入；配置见 [vlm_lora.yaml](configs/vlm_lora.yaml)。adapter 使用同伴的 P6
+prompt，训练划分为 8194/441/200；本仓库 Phase 3 原用四行 P4、7,951/884 划分，
+因此本仓库 val 884 全部落在同伴训练/验证/prompt 池中，该 adapter **只用于演示，
+不能作为本仓库受控 Phase 4 结果**。CPU smoke 已验证 504 个 LoRA 张量、33.030M
+参数加载成功并输出 `2x+1=3`；Web 三模型单样本 E2E 也已通过（BTTR 420 ms、
+零样本 1667 ms、LoRA 1785 ms）。16 条 base 模型 P4/P6 配对 A/B 打平（9/9），
+但用户随后要求统一 prompt；现在零样本与 LoRA 都使用 P6，见
+[ADR 009](docs/decisions/009-zero-shot-p6.md)（ADR 008 为历史决策）。详见
+[Phase 4 进度](docs/progress/phase4.md)、[ADR 007](docs/decisions/007-phase4-lora-bundle-integration.md)
+与同伴报告副本 [docs/report/phase4_vlm_slice/](docs/report/phase4_vlm_slice/)。
 
 ## Phase 6 本地 Web 工作台
 
-FastAPI + SQLite + React/TS/Vite/KaTeX。当前接入 **BTTR 基线** 与 **Qwen3-VL 零样本**；LoRA 待 Phase 4。应用是一个真正的 Markdown 笔记工作台：正文支持标题、列表、表格、图片、代码（Java/Python/C/C++/JavaScript/TypeScript/JSON/bash 语法高亮）和公式；“插入”可插入公式块、上传图片识别、图片、可选行列的表格和代码块（语言含“默认”自动高亮）。上传图片后可拖拽框选多个公式区域，每个区域单独裁剪、依次识别，结果可编辑并插入当前笔记。md/tex 导出、复制、自动保存、重启/刷新持久化均已在真实服务上验证。
+FastAPI + SQLite + React/TS/Vite/KaTeX。当前接入 **BTTR 基线**、**Qwen3-VL 零样本**
+与 **Qwen3-VL LoRA** 三个模型。应用是一个真正的 Markdown 笔记工作台：正文支持标题、列表、表格、图片、代码（Java/Python/C/C++/JavaScript/TypeScript/JSON/bash 语法高亮）和公式；“插入”可插入公式块、上传图片识别、图片、可选行列的表格和代码块（语言含“默认”自动高亮）。上传图片后可 50%–400% 缩放、拖动/框选切换并框选多个公式区域，每个区域单独裁剪、依次识别，结果可编辑并插入当前笔记。md/tex 导出、复制、自动保存、重启/刷新持久化均已在真实服务上验证。
 
 ```bash
 cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
 scripts/build_web.sh
-scripts/start_demo.sh          # 默认 127.0.0.1:8100；GPU 0
+scripts/start_demo.sh          # 默认 127.0.0.1:8110；GPU 0
+# 显存不足时：ENABLE_LORA=0 scripts/start_demo.sh（LoRA 显示 unavailable）
 
-# Windows PowerShell：把服务器 8100 转发到本地 8100
-ssh -N -L 8100:127.0.0.1:8100 cxh@<服务器地址>
-# 浏览器打开 http://127.0.0.1:8100
+# Windows PowerShell：把服务器 8110 转发到本地 8110
+ssh -N -L 8110:127.0.0.1:8110 cxh@<服务器地址>
+# 浏览器打开 http://127.0.0.1:8110
 
 scripts/stop_demo.sh
 ```
 
-服务器 `8000` 已被其他用户服务占用，因此本项目默认使用 `8100`，没有终止他人进程。完整启动、排障和端口转发说明见 [Runbook](docs/runbook.md)；架构见 [ADR 005](docs/decisions/005-web-app-architecture.md) 与 [ADR 006](docs/decisions/006-markdown-notes-and-cropping.md)；真实截图与联调结果见 [Web 报告](docs/report/web_app.md)。多区域截图：[web-multicrop.png](reports/phase6/web-multicrop.png)；Markdown 截图：[web-markdown.png](reports/phase6/web-markdown.png)；图片/表格/代码高亮截图：[web-content.png](reports/phase6/web-content.png)。
+服务器 `8000` 与原 `8100` 已被其他用户服务占用，因此本项目默认使用 `8110`，没有
+终止他人进程。三个模型同时常驻约需 18–20 GiB 显存。完整启动、排障和端口转发说明见 [Runbook](docs/runbook.md)；架构见 [ADR 005](docs/decisions/005-web-app-architecture.md) 与 [ADR 006](docs/decisions/006-markdown-notes-and-cropping.md)；真实截图与联调结果见 [Web 报告](docs/report/web_app.md)。多区域截图：[web-multicrop.png](reports/phase6/web-multicrop.png)；Markdown 截图：[web-markdown.png](reports/phase6/web-markdown.png)；图片/表格/代码高亮截图：[web-content.png](reports/phase6/web-content.png)。
 
 ## Phase 1 数据与评测
 

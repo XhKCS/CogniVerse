@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 class RecognitionRequest(BaseModel):
     image_id: str = Field(min_length=1, max_length=64)
-    models: list[str] = Field(min_length=1, max_length=2)
+    models: list[str] = Field(min_length=1, max_length=3)
 
     @field_validator("models")
     @classmethod

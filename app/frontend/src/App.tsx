@@ -1110,8 +1110,8 @@ function App() {
       </main>
 
       <footer className="footer">
-        <span>BTTR 正式基线 + Qwen3-VL 零样本 · 本地 Markdown 工作台</span>
-        <span>LoRA 微调模型将在 Phase 4 完成后加入</span>
+        <span>BTTR 基线 + Qwen3-VL 零样本 + Qwen3-VL LoRA · 本地 Markdown 工作台</span>
+        <span>三路推理共用同一 base revision；LoRA 为同伴 Phase 4 产物</span>
       </footer>
 
       {tableDialogOpen && (

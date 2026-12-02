@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:8110",
+  "api": "live FastAPI with no model workers (all unavailable)",
+  "models_visible": [
+    "BTTR（专用基线）",
+    "Qwen3-VL-4B-Instruct 零样本",
+    "Qwen3-VL-4B LoRA 微调"
+  ],
+  "console_errors": [],
+  "recognition": "NOT_RUN: no workers loaded; GPU 0 free memory insufficient",
+  "screenshot": "reports/phase4/web-three-models.png"
+}

@@ -10,7 +10,7 @@ function arg(name, fallback) {
 }
 
 async function main() {
-  const url = arg('url', 'http://127.0.0.1:8100');
+  const url = arg('url', 'http://127.0.0.1:8110');
   const image = arg('image', 'reports/phase6/multi-formula-input.png');
   const boxesFile = arg('boxes', 'reports/phase6/multi-formula-boxes.json');
   const output = arg('output', 'reports/phase6/web-multicrop.png');
@@ -62,7 +62,7 @@ async function main() {
   );
   await page.waitForTimeout(1500);
 
-  await page.setInputFiles('input[type=file]', image);
+  await page.locator('.formula-panel input[type=file]').setInputFiles(image);
   await page.waitForSelector('.crop-stage');
   const stage = page.locator('.crop-stage');
   const box = await stage.boundingBox();

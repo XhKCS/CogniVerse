@@ -1,6 +1,6 @@
 # CogniVerse 本地 Web 应用 Runbook
 
-本 runbook 只针对课程演示：应用绑定服务器 `127.0.0.1`，通过 SSH 端口转发在本地 Windows 浏览器访问。不要把 `8100` 端口开放到公网，不要使用 `0.0.0.0`。
+本 runbook 只针对课程演示：应用绑定服务器 `127.0.0.1`，通过 SSH 端口转发在本地 Windows 浏览器访问。不要把应用端口开放到公网，不要使用 `0.0.0.0`。
 
 ## 0. 当前部署事实
 
@@ -8,25 +8,37 @@
 | --- | --- |
 | 服务器项目根 | `/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse` |
 | 服务器用户 / 主机名 | `cxh` / `ubuntu`（SSH 地址以你实际登录的域名为准） |
-| 应用端口 | `8100`（FastAPI + 已构建前端）；服务器 `8000` 已被其他用户服务占用，不要终止它 |
-| 模型 worker | BTTR `127.0.0.1:8011`，Qwen `127.0.0.1:8012`（不对外） |
+| 应用端口 | `8110`（`configs/app.yaml` 与启动脚本默认值）；服务器 `8000` 和原 `8100` 当前被其他用户服务占用，不要终止它们 |
+| 模型 worker | BTTR `127.0.0.1:8011`，Qwen 零样本 `127.0.0.1:8012`，Qwen LoRA `127.0.0.1:8013`（不对外） |
 | GPU | 默认 `GPU_ID=0`；GPU 1 上有其他用户进程，不要改默认值去占用 |
 | BTTR checkpoint | `checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt` |
 | Qwen snapshot | `.cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17` |
-| 日志 | `reports/phase6/{bttr-worker,vlm-worker,api}.log` |
+| LoRA adapter | `checkpoints/qwen3vl_lora/phase4-cv-bundle/`（SHA `cff9e863…41e4`） |
+| 日志 | `reports/phase6/{bttr-worker,vlm-worker,lora-worker,api}.log` |
 | PID | `.cache/phase6/pids/*.pid` |
 | 应用数据 | `data/app/`（SQLite + 用户上传 PNG；`notes.content_md` 保存 Markdown 正文） |
 
-本阶段只接入 **BTTR 基线** 与 **Qwen3-VL-4B-Instruct 零样本**。LoRA 微调模型在 Phase 4 完成后加入；界面不会显示不存在的第三模型。
+> 2026-12-02 22:25 快照：三模型 demo 正在 `127.0.0.1:8110` 运行，BTTR/Qwen 零样本/
+> LoRA 三个 worker 均 `ready`；GPU 0 约 76 GiB 被根用户 vLLM（57 GiB）和本 demo
+> 三个 worker（约 19 GiB）共同占用，仅约 5 GiB 空闲。端口 8100 仍是根用户 vLLM，
+> 不要重复启动本 demo，也不要终止他人进程。三模型单样本 E2E 已通过，见
+> `reports/phase4/e2e-three-models.json`。若当前 demo 已在运行，不要重复执行
+> `start_demo.sh`；直接按第 3 节转发 8110 即可。
+
+当前接入 **BTTR 基线**、**Qwen3-VL-4B-Instruct 零样本** 与 **Qwen3-VL-4B LoRA**
+三个模型。LoRA adapter 来自组内同伴的 Phase 4 交付包；它使用 P6 prompt，且训练
+划分与本仓库不同，只用于演示，不能把同伴的官方 test 数字当作本仓库 Phase 4 结果。
+详见 [Phase 4 进度](progress/phase4.md) 与 [ADR 007](decisions/007-phase4-lora-bundle-integration.md)。
 
 ## 1. 首次准备（服务器上执行一次）
 
 ```bash
 cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
 
-# 检查两个模型和前端产物
+# 检查三个模型和前端产物
 test -f checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt
 test -d .cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17
+test -f checkpoints/qwen3vl_lora/phase4-cv-bundle/adapter_model.safetensors
 
 # 构建生产前端（项目自带 Node 22.22.1）
 scripts/build_web.sh
@@ -41,29 +53,35 @@ cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
 scripts/start_demo.sh
 ```
 
-脚本会：
+默认端口已是 `8110`；如需改端口用 `APP_PORT=...`。脚本会：
 
-1. 检查 `8100/8011/8012` 是否被占用；被占用会直接失败，不会杀别人的进程。
+1. 检查 `8110/8011/8012/8013` 是否被占用；被占用会直接失败，不会杀别人的进程。
 2. 在 GPU 0 启动 BTTR worker（约 1–2 s 加载）。
-3. 在同一张 GPU 启动 Qwen worker（约 30–60 s 加载，约 8.5 GiB）。
-4. 等两个 worker 都 `ready` 后启动 FastAPI。
-5. 打印访问地址、日志位置、停止方式和 SSH 转发命令。
+3. 在同一张 GPU 启动 Qwen 零样本 worker（约 30–60 s 加载，约 8.5 GiB）。
+4. 在同一张 GPU 启动 Qwen LoRA worker（base + adapter，约 30–90 s，约 8.6 GiB）。
+5. 等三个 worker 都 `ready` 后启动 FastAPI。
+6. 打印访问地址、日志位置、停止方式和 SSH 转发命令。
+
+三个模型同时常驻约需 18–20 GiB 显存。启动前先看 `nvidia-smi`；脚本要求 LoRA
+启动前 GPU 0 至少有 12 GiB 空闲（可用 `LORA_MIN_FREE_MIB` 调整）。不足时用
+`ENABLE_LORA=0 scripts/start_demo.sh` 只启动 BTTR 与零样本，界面会把 LoRA 显示为
+unavailable；不要去占用 GPU 1 上其他用户的进程。
 
 成功输出类似：
 
 ```text
 CogniVerse demo is running:
-  UI/API : http://127.0.0.1:8100
+  UI/API : http://127.0.0.1:8110
   logs   : /data/.../reports/phase6
   stop   : scripts/stop_demo.sh
   forward: on your Windows machine run
-           ssh -N -L 8100:127.0.0.1:8100 <user>@<server>
+           ssh -N -L 8110:127.0.0.1:8110 <user>@<server>
 ```
 
 自定义端口 / GPU：
 
 ```bash
-GPU_ID=0 APP_PORT=8100 scripts/start_demo.sh
+GPU_ID=0 APP_PORT=8110 scripts/start_demo.sh   # 8110 已是默认值
 ```
 
 > 不要设置 `APP_HOST=0.0.0.0`。当前应用没有登录认证，按课程要求只允许 localhost + SSH 转发。
@@ -73,11 +91,11 @@ GPU_ID=0 APP_PORT=8100 scripts/start_demo.sh
 在服务器上：
 
 ```bash
-curl -s http://127.0.0.1:8100/api/v1/health | python3 -m json.tool
-curl -s http://127.0.0.1:8100/api/v1/models | python3 -m json.tool
+curl -s http://127.0.0.1:8110/api/v1/health | python3 -m json.tool
+curl -s http://127.0.0.1:8110/api/v1/models | python3 -m json.tool
 ```
 
-两个模型的 `status` 应为 `ready`。若 Qwen 仍在加载，`/models` 会显示 `loading`，等 1–2 分钟再试。
+三个模型的 `status` 应为 `ready`。若 Qwen 仍在加载，`/models` 会显示 `loading`，等 1–2 分钟再试。
 
 查看日志：
 
@@ -85,6 +103,7 @@ curl -s http://127.0.0.1:8100/api/v1/models | python3 -m json.tool
 tail -f reports/phase6/api.log
 tail -f reports/phase6/bttr-worker.log
 tail -f reports/phase6/vlm-worker.log
+tail -f reports/phase6/lora-worker.log
 ```
 
 ## 3. 从 Windows 转发端口
@@ -92,18 +111,18 @@ tail -f reports/phase6/vlm-worker.log
 Windows 10/11 自带 OpenSSH 客户端。在你的 Windows PowerShell 中执行（把 `<服务器地址>` 换成你平时 SSH 登录的域名/IP）：
 
 ```powershell
-ssh -N -L 8100:127.0.0.1:8100 cxh@<服务器地址>
+ssh -N -L 8110:127.0.0.1:8110 cxh@<服务器地址>
 ```
 
 - `-N`：只做转发，不打开远端 shell。
-- `-L 8100:127.0.0.1:8100`：本机 `8100` → 服务器的 `127.0.0.1:8100`。
+- `-L 8110:127.0.0.1:8110`：本机 `8110` → 服务器的 `127.0.0.1:8110`。
 - 保持这个 PowerShell 窗口打开；关闭窗口就断开转发。
-- 然后在本地浏览器打开 **http://127.0.0.1:8100**。
+- 然后在本地浏览器打开 **http://127.0.0.1:8110**。
 
-如果本地 `8100` 已被占用，改用本地 `8080`：
+如果本地 `8110` 已被占用，改用本地 `8080`：
 
 ```powershell
-ssh -N -L 8080:127.0.0.1:8100 cxh@<服务器地址>
+ssh -N -L 8080:127.0.0.1:8110 cxh@<服务器地址>
 ```
 
 浏览器打开 **http://127.0.0.1:8080**。
@@ -111,10 +130,10 @@ ssh -N -L 8080:127.0.0.1:8100 cxh@<服务器地址>
 建议加保持连接参数：
 
 ```powershell
-ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 8100:127.0.0.1:8100 cxh@<服务器地址>
+ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 8110:127.0.0.1:8110 cxh@<服务器地址>
 ```
 
-如果你使用 VS Code Remote-SSH，也可以不用命令行：打开 **Ports** 面板 → **Forward a Port** → 输入 `8100` → 点击本地地址打开。效果与 `ssh -L` 相同。
+如果你使用 VS Code Remote-SSH，也可以不用命令行：打开 **Ports** 面板 → **Forward a Port** → 输入 `8110` → 点击本地地址打开。效果与 `ssh -L` 相同。
 
 ## 4. 使用流程
 
@@ -138,9 +157,12 @@ ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 8100:127.0.0.1:8100
 ### 4.2 多区域公式识别
 
 1. 右侧拖入或选择一张图片（PNG/JPEG/WebP，≤10 MB，≤20 MP）。
-2. 图片出现后，在图片上**按住拖动**画矩形；可以画多个。每个矩形是一个公式区域。
+2. 图片出现后，可先用裁剪区工具栏的 `−` / `+` 缩放（50%–400%）、`复位`；
+   选择 `拖动` 后按住在画布上移动，放大查看细节；选择 `框选` 后在图片上
+   **按住拖动**画矩形。可以画多个，每个矩形是一个公式区域。
 3. **全图** 生成一个覆盖整图的区域；**清空框选** 恢复“未框选则识别整图”；区域列表可删除单个区域。
-4. 勾选 `BTTR`、`Qwen3-VL-4B-Instruct 零样本` 中的一个或两个；两个都选为对比模式。
+4. 勾选 `BTTR`、`Qwen3-VL-4B-Instruct 零样本`、`Qwen3-VL-4B LoRA 微调` 中的
+   一个或多个；多选为对比模式。
 5. 点击 **识别 N 个区域**（未框选时显示 **识别整图**）。每个区域会单独裁剪成白底 PNG，依次上传和识别；某区域失败不影响其他区域。
 6. 结果按区域分组，显示状态、revision 短哈希、实测时延、生成 token 数、KaTeX 预览、可编辑 LaTeX、原始输出折叠。
 7. 修改 LaTeX 后点 **复制** 或 **插入到笔记**；插入位置为编辑器最后光标/选区。插入后会自动保存。
@@ -151,6 +173,10 @@ ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 8100:127.0.0.1:8100
 - `raw_output` 永远保留模型原始输出；插入的是你确认/编辑后的 LaTeX。
 - 页面展示真实服务状态和真实时延，不显示虚假置信度。
 - 多区域按顺序串行识别，总耗时约等于各区域之和。
+- **零样本与 LoRA 现在都使用 P6**（`cv_bundle/prompts/chosen_prompt.txt`）。
+  Phase 3 的 val884 53.28% 是旧四行 P4 的历史结果，未用 P6 重跑；LoRA 的数字
+  仍只用于演示，不能替代本仓库 Phase 4 评测。
+- 三个模型同时识别时，界面会依次串行请求三个 worker；总耗时约等于三者之和。
 - Markdown 预览不渲染外部图片标签；如需保留图片链接，写成普通链接文本。
 
 ## 5. 停止应用
@@ -170,7 +196,7 @@ scripts/stop_demo.sh
 cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
 python3 scripts/check_web_e2e.py \
   --image data/processed/images/val/crohme_officialtrain_101_edwin.png \
-  --models bttr qwen3vl_zero --repeats 10 \
+  --models bttr qwen3vl_zero qwen3vl_lora --repeats 10 \
   --output reports/phase6/e2e-10.json --note
 ```
 
@@ -217,6 +243,14 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 # 结果：reports/phase6/content-insert-result.json、web-content.png
 ```
 
+裁剪区缩放/拖动与坐标不变性：
+
+```bash
+NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
+  node scripts/check_web_crop_zoom.cjs
+# 结果：reports/phase4/crop-zoom-result.json、web-crop-zoom.png
+```
+
 ## 7. 故障排查
 
 | 现象 | 检查 / 处理 |
@@ -225,9 +259,10 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 | 页面 503「前端尚未构建」 | 运行 `scripts/build_web.sh`。 |
 | `/models` 里某模型 `unavailable` | 看 `reports/phase6/*-worker.log`；常见原因是 checkpoint/snapshot 路径不存在、上游 BTTR commit 不匹配、CUDA 不可用。 |
 | Qwen 一直 `loading` | 首次加载约 30–60 s；若超过 4 分钟，看日志是否有 OOM 或 snapshot 缺文件。 |
-| `CUDA out of memory` | GPU 0 被其他任务占用。用 `nvidia-smi` 查看；换 `GPU_ID` 前必须确认该卡空闲并获得允许。不要终止他人进程。 |
+| LoRA `unavailable` / 加载失败 | 看 `reports/phase6/lora-worker.log`；确认 adapter SHA 为 `cff9e863…41e4`，base snapshot 存在，PEFT 能加载。加载时会校验 `adapter_sha256`。 |
+| `CUDA out of memory` | GPU 0 被其他任务占用。三模型常驻需约 18–20 GiB；用 `nvidia-smi` 查看。不要终止他人进程，也不要未经允许占用 GPU 1。 |
 | 识别 `TIMEOUT` | 单模型默认 120 s。大图或 GPU 拥塞时可能超时；任务会标失败，不会伪造结果。稍后重试。 |
-| SSH 转发后打不开 | 确认 PowerShell 的 `ssh -L` 仍在运行；确认服务器 `curl http://127.0.0.1:8100/api/v1/health` 正常；浏览器用 `http://127.0.0.1:8100` 而不是 `https`。 |
+| SSH 转发后打不开 | 确认 PowerShell 的 `ssh -L` 仍在运行；确认服务器 `curl http://127.0.0.1:8110/api/v1/health` 正常；浏览器用 `http://127.0.0.1:8110` 而不是 `https`。 |
 | 上传报 415/422/413 | 415=格式不支持（只收 PNG/JPEG/WebP）；422=文件无法解码或像素超限；413=超过 10 MB。 |
 | 多区域识别很慢 | 区域按顺序串行；减少区域数、缩小框选范围，或只勾选一个模型。 |
 | Markdown 图片不显示 | 预览只显示通过“插入图片”上传到本机的 `/api/v1/images/...` 图片；外部图片标签会被移除以避免第三方请求。 |

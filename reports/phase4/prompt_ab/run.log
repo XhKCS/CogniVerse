@@ -1,0 +1,15 @@
+samples 16 [('train/2009210-947-185', 1), ('train/200926-1617-216', 1), ('train/MfrDB1641', 3), ('train/65_daniel', 5), ('train/formulaire039-equation058', 6), ('train/formulaire028-equation022', 8), ('train/MfrDB0009', 11), ('train/TrainData2_9_sub_39', 12), ('train/200926-1550-42', 14), ('train/108_david', 18), ('train/formulaire014-equation055', 20), ('train/200924-1312-30', 22), ('train/formulaire002-equation025', 25), ('train/200923-1556-8', 30), ('train/KME2G3_13_sub_22', 35), ('train/MfrDB3158', 75)]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  3.70it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.83it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.80it/s]
+loaded
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+batch 4/16
+batch 8/16
+batch 12/16
+batch 16/16
+P4 done 204.4 s
+batch 4/16
+batch 8/16
+batch 12/16
+batch 16/16
+P6 done 179.6 s
+{"n": 16, "set": "cv_bundle dev_prompt 16 stratified samples, base model, CPU bf16", "max_new_tokens": 96, "p4_exact": 9, "p6_exact": 9, "p4_only": 0, "p6_only": 0, "both_ok": 9, "neither": 7}

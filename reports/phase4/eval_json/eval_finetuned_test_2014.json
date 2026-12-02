@@ -1,0 +1,5412 @@
+{
+ "metrics": {
+  "test_2014": {
+   "n": 986,
+   "exprate": 0.6612576064908722,
+   "exprate_le1": 0.7809330628803245,
+   "exprate_le2": 0.8600405679513184,
+   "mean_edit_dist": 1.5050709939148073,
+   "mean_norm_sim": 1.0,
+   "team_norm_em": 0.6602434077079108,
+   "buckets": {
+    "frac": {
+     "n": 266,
+     "exprate": 0.6729323308270677,
+     "mean_edit_dist": 1.6616541353383458
+    },
+    "subsup": {
+     "n": 476,
+     "exprate": 0.5609243697478992,
+     "mean_edit_dist": 2.392857142857143
+    },
+    "sqrt": {
+     "n": 125,
+     "exprate": 0.76,
+     "mean_edit_dist": 1.032
+    },
+    "deep": {
+     "n": 87,
+     "exprate": 0.5402298850574713,
+     "mean_edit_dist": 7.126436781609195
+    }
+   },
+   "render_rate": 0.9989858012170385
+  }
+ },
+ "examples": [
+  {
+   "id": "2014/20_em_27",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_27.bmp",
+   "gt": "R_o=\\frac{(\\frac{\\beta+1}{\\beta})r_e+(\\beta+2+\\frac{2}{\\beta})r_o}{2+\\frac{2}{\\beta}}",
+   "pred": "t_0=\\frac{(\\frac{r^{p+1}}{p})x+(\\frac{r^p+2+\\frac{2}{p^0}}{2+\\frac{2}{r^0}})x}{2+\\frac{2}{r^0}}",
+   "dist": 37
+  },
+  {
+   "id": "2014/18_em_0",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/18_em_0.bmp",
+   "gt": "x_kxx_k+y_kyx_k",
+   "pred": "x_kx_{2_k}+y_ky_{2_k}",
+   "dist": 8
+  },
+  {
+   "id": "2014/23_em_68",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/23_em_68.bmp",
+   "gt": "\\frac{q-p}{\\sqrt{pq}}",
+   "pred": "\\frac{a-b}{\\sqrt{pq}}",
+   "dist": 2
+  },
+  {
+   "id": "2014/20_em_43",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_43.bmp",
+   "gt": "(648+648)^{\\frac{1}{4}}+8",
+   "pred": "(698+648)^{\\frac{1}{4}}+8",
+   "dist": 1
+  }
+ ],
+ "errors_full": [
+  {
+   "_set": "test_2014",
+   "id": "2014/18_em_0",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/18_em_0.bmp",
+   "gt": "x_{k}xx_{k}+y_{k}yx_{k}",
+   "raw_pred": "x_{k}x_{2_{k}}+y_{k}y_{2_{k}}",
+   "exact": false,
+   "dist": 8,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/18_em_11",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/18_em_11.bmp",
+   "gt": "q_{t}=2q",
+   "raw_pred": "v_{t}=2q",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/18_em_15",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/18_em_15.bmp",
+   "gt": "k=1000000000",
+   "raw_pred": "k=10000000000",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/18_em_22",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/18_em_22.bmp",
+   "gt": "p_{1}^{\\gamma_{1}}p_{2}^{\\gamma_{2}}\\cdots p_{n}^{\\gamma_{n}}",
+   "raw_pred": "p_{1}^{r_{1}}p_{2}^{r_{2}}\\ldots p_{n}^{r_{n}}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/18_em_2",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/18_em_2.bmp",
+   "gt": "C_{1}y_{1}^{(n-1)}+C_{2}y_{2}^{(n-1)}+\\ldots+C_{n}y_{n}^{(n-1)}=0",
+   "raw_pred": "c_{1}y_{1}^{(n-1)}+c_{2}y_{2}^{(n-1)}+\\cdots+c_{n}y_{n}^{(n-1)}=0",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/18_em_5",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/18_em_5.bmp",
+   "gt": "\\int g=\\lim_{n\\rightarrow\\infty}\\int g_{n}",
+   "raw_pred": "\\int\\theta=\\lim_{n\\rightarrow\\infty}\\int g_{n}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/18_em_6",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/18_em_6.bmp",
+   "gt": "g(b)-g(a)=b-a",
+   "raw_pred": "f(b)-f(a)=b-a",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/20_em_27",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_27.bmp",
+   "gt": "R_{o}=\\frac{(\\frac{\\beta+1}{\\beta})r_{e}+(\\beta+2+\\frac{2}{\\beta})r_{o}}{2+\\frac{2}{\\beta}}",
+   "raw_pred": "t_{0}=\\frac{(\\frac{r^{p+1}}{p})x+(\\frac{r^{p}+2+\\frac{2}{p^{0}}}{2+\\frac{2}{r^{0}}})x}{2+\\frac{2}{r^{0}}}",
+   "exact": false,
+   "dist": 37,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/20_em_28",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_28.bmp",
+   "gt": "1.379194171",
+   "raw_pred": "1379194171",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/20_em_30",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_30.bmp",
+   "gt": "I_{S}",
+   "raw_pred": "I_{s}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/20_em_31",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_31.bmp",
+   "gt": "XX^{-1}=X^{-1}X=I",
+   "raw_pred": "xx^{-1}=x^{-1}x=I",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/20_em_37",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_37.bmp",
+   "gt": "\\frac{3\\times3^{2}}{2}+\\frac{5\\times(-5)^{2}}{2}=\\frac{3\\times v_{1}^{2}}{2}+\\frac{5\\times v_{2}^{2}}{2}",
+   "raw_pred": "\\frac{3\\times3^{2}}{2}+\\frac{5\\times(-5)^{2}}{2}=\\frac{3\\times9^{2}}{2}+\\frac{5\\times2^{2}}{2}",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/20_em_38",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_38.bmp",
+   "gt": "Y_{t+1}",
+   "raw_pred": "Y_{t+H}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/20_em_43",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_43.bmp",
+   "gt": "(648+648)^{\\frac{1}{4}}+8",
+   "raw_pred": "(698+648)^{\\frac{1}{4}}+8",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/20_em_47",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_47.bmp",
+   "gt": "5395",
+   "raw_pred": "\\sqrt{395}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/20_em_48",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/20_em_48.bmp",
+   "gt": "f(1.99)=3.99219201",
+   "raw_pred": "f(1,77)=3\\cdot19219201",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/23_em_59",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/23_em_59.bmp",
+   "gt": "\\sum_{r=1}^{n}ar^{b}=a\\sum_{r=1}^{n}r^{b}",
+   "raw_pred": "\\sum_{r=1}^{n}a^{r}b=a\\sum_{r=1}^{n}r^{b}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/23_em_68",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/23_em_68.bmp",
+   "gt": "\\frac{q-p}{\\sqrt{pq}}",
+   "raw_pred": "\\frac{a-b}{\\sqrt{pq}}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/23_em_71",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/23_em_71.bmp",
+   "gt": "cT^{\\prime}",
+   "raw_pred": "cT^{l}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/23_em_73",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/23_em_73.bmp",
+   "gt": "B_{m+1}",
+   "raw_pred": "\\beta_{n+1}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/26_em_76",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/26_em_76.bmp",
+   "gt": "-mp",
+   "raw_pred": "-m_{p}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/26_em_84",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/26_em_84.bmp",
+   "gt": "S_{\\infty}=\\lim_{n\\rightarrow\\infty}\\frac{a(1-r^{n})}{1-r}=\\frac{a}{1-r}",
+   "raw_pred": "S_{\\infty}=\\lim_{n\\rightarrow\\infty}a\\frac{1-r^{n}}{1-r}=\\frac{a}{1-r}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/26_em_88",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/26_em_88.bmp",
+   "gt": "v^{2}-v_{v}^{2}=v_{v}^{2}",
+   "raw_pred": "v_{z}^{2}-v_{v}^{2}=v_{g}^{2}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/26_em_89",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/26_em_89.bmp",
+   "gt": "x^{2}+y^{2}=l_{1}^{2}+l_{2}^{2}+2l_{1}l_{2}c_{2}",
+   "raw_pred": "x_{1}^{2}+y_{1}^{2}=l_{1}^{2}+l_{2}^{2}+2l_{1}l_{2}\\cos\\alpha",
+   "exact": false,
+   "dist": 7,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/26_em_99",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/26_em_99.bmp",
+   "gt": "10,000+1,000=11,000",
+   "raw_pred": "10000+1000=11000",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_100",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_100.bmp",
+   "gt": "\\sqrt{45}",
+   "raw_pred": "\\sqrt{15}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_102",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_102.bmp",
+   "gt": "\\lim_{a\\rightarrow\\infty}f(a)",
+   "raw_pred": "\\lim_{a\\rightarrow0}f(a)",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_103",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_103.bmp",
+   "gt": "\\exists y\\exists xF",
+   "raw_pred": "\\exists y\\exists_{x}F",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_108",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_108.bmp",
+   "gt": "0+A",
+   "raw_pred": "o+A",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_109",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_109.bmp",
+   "gt": "f^{(i+k)}(0)=f^{(i)}(0)f^{(k)}(0)",
+   "raw_pred": "f^{(i+1)}(0)=f^{(i)}(0)f^{(k)}(0)",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_113",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_113.bmp",
+   "gt": "x=\\frac{af(b)-bf(a)}{f(b)-f(a)}",
+   "raw_pred": "x=\\frac{a\\prime(b)-b\\prime(a)}{b\\prime(b)-a\\prime(a)}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_116",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_116.bmp",
+   "gt": "v_{7}+v_{3}+v_{4}-v_{8}=0",
+   "raw_pred": "v_{1}+v_{3}+v_{4}-v_{8}=0",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_122",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_122.bmp",
+   "gt": "\\pm\\sqrt[x]{b}",
+   "raw_pred": "\\pm2\\sqrt{b}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_123",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_123.bmp",
+   "gt": "\\int2x^{-2}dx",
+   "raw_pred": "\\int2x^{2}dx",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/27_em_124",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/27_em_124.bmp",
+   "gt": "a\\div b",
+   "raw_pred": "a\\frac{o}{o}b",
+   "exact": false,
+   "dist": 8,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_125",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_125.bmp",
+   "gt": "\\frac{2}{\\sqrt{2+\\sqrt{2}}}",
+   "raw_pred": "\\frac{2}{\\sqrt{2}+\\sqrt{2}}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_126",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_126.bmp",
+   "gt": "\\frac{\\sum_{k=1}^{N}k^{2}}{a}",
+   "raw_pred": "\\frac{\\sum_{k=1}^{N}k^{2}}{0}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_127",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_127.bmp",
+   "gt": "X,X_{t}",
+   "raw_pred": "X_{i}X_{t}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_131",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_131.bmp",
+   "gt": "zy+2zy+2z+2y",
+   "raw_pred": "zy+zy+zz+zy",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_132",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_132.bmp",
+   "gt": "S/V",
+   "raw_pred": "s/v",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_134",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_134.bmp",
+   "gt": "\\frac{n_{A}}{n}",
+   "raw_pred": "\\frac{r_{a}}{r}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_136",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_136.bmp",
+   "gt": "\\pi_{t+1}",
+   "raw_pred": "\\pi_{6}+l",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_138",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_138.bmp",
+   "gt": "R_{0}^{0}",
+   "raw_pred": "R^{o}o",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_139",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_139.bmp",
+   "gt": "xyx+xy+yx+y=x^{2}y+xy+xy+y",
+   "raw_pred": "xyx+x_{y}+yx+y=x^{2}y+xy+x_{y}+y",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_143",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_143.bmp",
+   "gt": "[[S]]=[S]",
+   "raw_pred": "[[s]]=[s]",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_144",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_144.bmp",
+   "gt": "\\sum_{i}k_{i}",
+   "raw_pred": "\\sum_{C}k_{C}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/28_em_147",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/28_em_147.bmp",
+   "gt": "[B]",
+   "raw_pred": "[8]",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_150",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_150.bmp",
+   "gt": "60^{o}",
+   "raw_pred": "60^{\\circ}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_155",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_155.bmp",
+   "gt": "z^{5}+z=z",
+   "raw_pred": "z^{5}+z=y",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_157",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_157.bmp",
+   "gt": "y=y\\prime",
+   "raw_pred": "y=y",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_158",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_158.bmp",
+   "gt": "\\alpha^{4}+\\alpha^{6}+\\alpha^{7}+\\alpha^{9}",
+   "raw_pred": "x^{4}+x^{6}+x^{7}+x^{9}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_160",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_160.bmp",
+   "gt": "\\sum a_{j}x_{j}",
+   "raw_pred": "\\sum a_{f}x_{j}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_162",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_162.bmp",
+   "gt": "\\frac{f\\prime(x)}{g\\prime(x)}",
+   "raw_pred": "\\frac{f^{'}(x)}{g^{'}(x)}",
+   "exact": false,
+   "dist": 8,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_163",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_163.bmp",
+   "gt": "C_{t}=C+C=2C",
+   "raw_pred": "c_{t}=c+c=2c",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_165",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_165.bmp",
+   "gt": "7x^{7-1}+4x^{4-1}+1x^{1-1}",
+   "raw_pred": "7x^{7-1}+4x^{4-1}+12x^{1-1}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_167",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_167.bmp",
+   "gt": "\\cos(nx)=2\\cos(x)\\cos[(n-1)x]-\\cos[(n-2)x]",
+   "raw_pred": "\\cos(nx)=2\\cos(kx)[\\cos((n-1)x]-\\cos((n+1)x)]",
+   "exact": false,
+   "dist": 7,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_169",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_169.bmp",
+   "gt": "\\frac{df}{dx}=\\frac{1}{\\frac{dx}{df}}",
+   "raw_pred": "\\frac{df}{dx}=\\frac{1}{\\frac{df}{dx}}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/29_em_174",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/29_em_174.bmp",
+   "gt": "\\lim\\frac{|a_{n+1}x|}{|a_{n}|}<1",
+   "raw_pred": "\\lim\\frac{|a_{n+1}|}{|a_{n}|}<1",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_176",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_176.bmp",
+   "gt": "(\\frac{\\pi}{\\sqrt{2}})",
+   "raw_pred": "(\\frac{\\pi}{\\sqrt{1}})",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_182",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_182.bmp",
+   "gt": "(Y)(1)=(Y)(\\frac{Y}{Y})",
+   "raw_pred": "(Y)(1)=(X)(\\frac{Y}{X})",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_185",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_185.bmp",
+   "gt": "-P(V_{2}-V_{1})",
+   "raw_pred": "-p(v_{2}-v_{1})",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_187",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_187.bmp",
+   "gt": "50",
+   "raw_pred": "5a",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_188",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_188.bmp",
+   "gt": "\\tan a=\\frac{\\sin a}{\\cos a}",
+   "raw_pred": "\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_189",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_189.bmp",
+   "gt": "x.y",
+   "raw_pred": "x-y",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_192",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_192.bmp",
+   "gt": "\\int_{a}^{x}f(x)dx",
+   "raw_pred": "\\int\\limits_{a}^{x}f(x)dx",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_193",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_193.bmp",
+   "gt": "r_{i}+dr_{i},p_{i}+dp_{i}",
+   "raw_pred": "x_{i}+dr_{i}g_{i}p_{i}+dp_{i}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_194",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_194.bmp",
+   "gt": "\\frac{b^{2x}}{b^{y}}",
+   "raw_pred": "\\frac{b^{22}}{b^{y}}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/31_em_196",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/31_em_196.bmp",
+   "gt": "\\frac{3+9+7+3+6+10+4}{7}=6",
+   "raw_pred": "\\frac{3+9+7+3+6+16+4}{7}=6",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_201",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_201.bmp",
+   "gt": "\\sum_{k=1}^{n}(ca_{k})=c\\sum_{i=1}^{n}(a_{k})",
+   "raw_pred": "\\sum_{k=1}^{n}(c_{a_{k}})=\\sum_{i=1}^{n}(c_{a_{i}})",
+   "exact": false,
+   "dist": 9,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_203",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_203.bmp",
+   "gt": "l-1",
+   "raw_pred": "(-1)",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_205",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_205.bmp",
+   "gt": "(a+bi)-(c+di)=(a-c)+(b-d)i",
+   "raw_pred": "(a+b\\mathrm{i})-(c+d\\mathrm{i})=(a-c)+(b-d)\\mathrm{i}",
+   "exact": false,
+   "dist": 9,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_206",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_206.bmp",
+   "gt": "[[S]]",
+   "raw_pred": "[[s]]",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_208",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_208.bmp",
+   "gt": "b_{u}",
+   "raw_pred": "br",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_211",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_211.bmp",
+   "gt": "H_{cl}",
+   "raw_pred": "Hcl",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_212",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_212.bmp",
+   "gt": "q-\\sqrt{2}",
+   "raw_pred": "2-\\sqrt{2}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_216",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_216.bmp",
+   "gt": "g(y)-g(x)",
+   "raw_pred": "f(y)-f(x)",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_220a",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_220a.bmp",
+   "gt": "d=(24z^{5}+48cz^{3}+8z^{3}+24c^{2}z+16cz)",
+   "raw_pred": "d=(24z^{4}+48z^{3}+8z^{2}+24z^{2}+16z+2)",
+   "exact": false,
+   "dist": 8,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_220b",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_220b.bmp",
+   "gt": "8z^{7}+29cz^{5}+29c^{2}z^{3}",
+   "raw_pred": "8z^{7}+24cz^{5}+24c^{2}z^{3}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_221",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_221.bmp",
+   "gt": "n\\geq N",
+   "raw_pred": "\\pi>N",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/32_em_223",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/32_em_223.bmp",
+   "gt": "(\\pi)",
+   "raw_pred": "(\\alpha)",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/34_em_229",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/34_em_229.bmp",
+   "gt": "1/t",
+   "raw_pred": "\\sqrt{t}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/34_em_231",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/34_em_231.bmp",
+   "gt": "q_{eq}=1-p_{eq}",
+   "raw_pred": "q_{eg}=1-p_{eg}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/34_em_232",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/34_em_232.bmp",
+   "gt": "t_{\\theta}^{-1}=t_{-\\theta}",
+   "raw_pred": "t_{\\theta}^{-1}=t-\\theta",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/34_em_238",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/34_em_238.bmp",
+   "gt": "x_{1}+x_{2}+\\cdots+x_{n}\\neq0",
+   "raw_pred": "x_{1}+x_{2}+\\ldots+x_{n}\\neq0",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/34_em_242",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/34_em_242.bmp",
+   "gt": "\\frac{x^{2}}{x^{2}}\\frac{x+1}{x+2}",
+   "raw_pred": "x^{\\frac{x+1}{x+2}}",
+   "exact": false,
+   "dist": 9,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/34_em_244",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/34_em_244.bmp",
+   "gt": "\\frac{10}{3}=3.333333333333333\\ldots",
+   "raw_pred": "\\frac{10}{3}=3.3333333333333\\ldots",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/34_em_245",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/34_em_245.bmp",
+   "gt": "r\\rightarrow\\infty",
+   "raw_pred": "\\gamma\\rightarrow\\infty",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/34_em_246",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/34_em_246.bmp",
+   "gt": "v=(v_{x}v_{y}v_{z})",
+   "raw_pred": "v=(v_{x},v_{y},v_{z})",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/34_em_248",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/34_em_248.bmp",
+   "gt": "q_{i}+a",
+   "raw_pred": "qi+a",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/35_em_10",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/35_em_10.bmp",
+   "gt": "g_{ab}",
+   "raw_pred": "q_{ab}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/35_em_11",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/35_em_11.bmp",
+   "gt": "B=C_{1}+C_{2}+\\ldots+C_{n}",
+   "raw_pred": "B=c_{1}+c_{2}+\\ldots+c_{n}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/35_em_12",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/35_em_12.bmp",
+   "gt": "\\int\\frac{1}{p}dp=\\int\\frac{z}{a}dt",
+   "raw_pred": "\\int\\frac{1}{p}dp=\\int\\frac{a}{2}dt",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/35_em_13",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/35_em_13.bmp",
+   "gt": "(x\\times x\\times x)\\times(x\\times x)",
+   "raw_pred": "(xx(xx))\\times(xx)",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/35_em_14",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/35_em_14.bmp",
+   "gt": "x^{3}(x-(2x+3)(2x-3))",
+   "raw_pred": "x^{3}(x-(2x+3))(2x-3))",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/35_em_16",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/35_em_16.bmp",
+   "gt": "\\sum_{m=1}^{\\infty}\\sum_{n=1}^{\\infty}\\frac{m^{2}n}{3^{m}(m3^{n}+n3^{m})}",
+   "raw_pred": "\\sum_{m=1}^{\\infty}\\sum_{n=1}^{\\infty}\\frac{m^{2}-n}{3^{m}(m3^{n}+n3^{m})}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/35_em_23",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/35_em_23.bmp",
+   "gt": "y=y_{o}+m(x-x_{o})",
+   "raw_pred": "y=y_{0}+m(x-x_{0})",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/35_em_24",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/35_em_24.bmp",
+   "gt": "\\sqrt{(\\frac{\\Delta x}{x})^{2}+(\\frac{\\Delta y}{y})^{2}}",
+   "raw_pred": "\\sqrt{(\\frac{\\Delta x}{a})^{2}+(\\frac{\\Delta y}{b})^{2}}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/35_em_3",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/35_em_3.bmp",
+   "gt": "\\beta(F)",
+   "raw_pred": "p(F)",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/36_em_26",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/36_em_26.bmp",
+   "gt": "\\sum_{n=1}^{5}(2n+1)",
+   "raw_pred": "\\sum_{m=1}^{5}(2m+1)",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/36_em_29",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/36_em_29.bmp",
+   "gt": "C_{1}y_{1}+C_{2}y_{2}",
+   "raw_pred": "c_{1}y_{1}+c_{2}y_{2}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/36_em_30",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/36_em_30.bmp",
+   "gt": "\\tan\\gamma_{i}",
+   "raw_pred": "t^{\\sigma n}Y_{i}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/36_em_41",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/36_em_41.bmp",
+   "gt": "y=C_{1}y_{1}+C_{2}y_{2}+\\ldots+C_{n}y_{n}",
+   "raw_pred": "y=c_{1}y_{1}+c_{2}y_{2}+\\ldots+c_{n}y_{n}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/36_em_43",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/36_em_43.bmp",
+   "gt": "(x^{\\prime},t^{\\prime})",
+   "raw_pred": "(x^{l},t^{l})",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/36_em_44",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/36_em_44.bmp",
+   "gt": "p\\geq1",
+   "raw_pred": "p>1",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/36_em_45",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/36_em_45.bmp",
+   "gt": "x+(-x)\\geq0+(-x)",
+   "raw_pred": "x+(-x)\\geq0+(-0)",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/36_em_47",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/36_em_47.bmp",
+   "gt": "70^{o}",
+   "raw_pred": "70",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/36_em_48",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/36_em_48.bmp",
+   "gt": "\\sum_{k}j[k]",
+   "raw_pred": "\\sum_{\\mu}j[\\mu]",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_0",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_0.bmp",
+   "gt": "g_{\\theta}=g\\sin\\theta",
+   "raw_pred": "gc=g\\sin\\theta",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_10",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_10.bmp",
+   "gt": "\\frac{X}{V}",
+   "raw_pred": "\\frac{x}{v}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_12",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_12.bmp",
+   "gt": "u(x_{b})=u_{b}(x_{b})",
+   "raw_pred": "u_{1}(x_{b})=u_{b}(z_{b})",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_13",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_13.bmp",
+   "gt": "80^{o}",
+   "raw_pred": "80",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_16",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_16.bmp",
+   "gt": "8\\sqrt{5}",
+   "raw_pred": "\\sqrt[8]{5}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_18",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_18.bmp",
+   "gt": "\\frac{x\\times x\\times x\\times x}{x\\times x}=x\\times x=x^{2}",
+   "raw_pred": "\\frac{2\\times2\\times2\\times2\\times2}{2\\times2}=2\\times2=2^{2}",
+   "exact": false,
+   "dist": 16,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_22",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_22.bmp",
+   "gt": "\\int X(x)e^{-ax}a^{x}dx",
+   "raw_pred": "\\int X(x)e^{-ax}dx",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_25",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_25.bmp",
+   "gt": "\\sqrt[x]{b}",
+   "raw_pred": "\\sqrt{b}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_26",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_26.bmp",
+   "gt": "\\int_{a}^{b}f(x)dx=\\int_{a}^{b}g(x)dx",
+   "raw_pred": "\\int\\limits_{a}^{b}f(x)dx=\\int\\limits_{a}^{b}g(x)dx",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_4",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_4.bmp",
+   "gt": "(a_{1}b_{1})(a_{1}b_{2})=(a_{1}b_{2})(b_{1}b_{2})",
+   "raw_pred": "(a_{1}b_{1})(a_{2}b_{2})=(a_{1}a_{2})(b_{1}b_{2})",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/37_em_6",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/37_em_6.bmp",
+   "gt": "y^{\\prime}(x)",
+   "raw_pred": "f^{'}(x)",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_10",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_10.bmp",
+   "gt": "P_{t}=R_{t}-I_{t}=(1+i)P_{t-1}+(R_{t}-R_{t-1})",
+   "raw_pred": "p_{i}=R_{i}-I_{i}=(1+i)p_{i-1}+(R_{i}-R_{i-1})",
+   "exact": false,
+   "dist": 8,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_11",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_11.bmp",
+   "gt": "F=\\{\\{L_{1,1},\\ldots,L_{1,n_{1}}\\},\\ldots,\\{L_{k,1},\\ldots,L_{k,n_{k}}\\}\\}",
+   "raw_pred": "F=\\{L_{1,1},\\ldots,L_{1,n_{1}},\\ldots,L_{k,1},\\ldots,L_{k,n_{k}}\\}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_12",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_12.bmp",
+   "gt": "\\frac{T_{H}^{\\frac{f}{2}}V_{2}}{T_{H}^{\\frac{f}{2}}V_{1}}=\\frac{T_{C}^{\\frac{f}{2}}V_{3}}{T_{C}^{\\frac{f}{2}}V_{4}}",
+   "raw_pred": "\\frac{T_{\\frac{f}{2}H}^{f}v_{2}}{T_{\\frac{f}{2}H}^{f}v_{1}}=\\frac{T_{\\frac{f}{2}C}^{f}v_{3}}{T_{\\frac{f}{2}C}^{f}v_{4}}",
+   "exact": false,
+   "dist": 24,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_13",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_13.bmp",
+   "gt": "y<y\\prime",
+   "raw_pred": "y<y^{j}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_14",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_14.bmp",
+   "gt": "2\\pi n!e=2\\pi n!+\\frac{2\\pi n!}{2}+\\frac{2\\pi n!}{3!}+\\frac{2\\pi n!}{4!}+\\ldots",
+   "raw_pred": "2\\pi n^{\\prime}e=2\\pi n^{\\prime}+\\frac{2\\pi n^{\\prime}}{2!}+\\frac{2\\pi n^{\\prime}}{3!}+\\frac{2\\pi n^{\\prime}}{4!}+\\ldots",
+   "exact": false,
+   "dist": 21,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_16",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_16.bmp",
+   "gt": "N_{XY}",
+   "raw_pred": "N_{x_{\\gamma}}",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_17",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_17.bmp",
+   "gt": "\\mu\\pm\\sigma",
+   "raw_pred": "p\\pm\\delta",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_18",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_18.bmp",
+   "gt": "\\frac{2GMr-2r^{3}\\pm r\\sqrt{4r^{4}-8GMr^{2}+4G^{2}M^{2}-4r^{4}+4GMr^{2}}}{2(r^{2}-GM)}",
+   "raw_pred": "\\frac{2GMr-2r^{3}\\pm r\\sqrt{4r^{4}-8GMr^{2}+4G^{2}M^{2}-4r^{4}+4GrM^{2}}}{2(r^{2}-GM)}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_22",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_22.bmp",
+   "gt": "\\forall\\gamma\\in X",
+   "raw_pred": "\\forall x\\in X",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_24",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_24.bmp",
+   "gt": "\\log v=b\\log2",
+   "raw_pred": "\\log o=b\\log r",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_4",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_4.bmp",
+   "gt": "SupE\\leq SupF",
+   "raw_pred": "\\sup E\\leq\\sup F",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/501_em_9",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/501_em_9.bmp",
+   "gt": "\\int\\sum_{j=0}^{\\infty}a_{j}z^{j}dz=\\sum_{j=1}^{\\infty}\\frac{a_{j-1}}{j}x^{j}",
+   "raw_pred": "\\int\\sum_{j=D}^{\\infty}a_{j}z^{j}dz=\\sum_{j=1}^{\\infty}\\frac{a_{j-1}}{j}z^{j}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/502_em_11",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/502_em_11.bmp",
+   "gt": "(1-2^{-s})(1+\\frac{1}{2^{s}}+\\frac{1}{3^{s}}+\\frac{1}{4^{s}}+\\frac{1}{5^{s}}+\\ldots)",
+   "raw_pred": "(1-2^{-n})(1+\\frac{1}{2^{n}}+\\frac{1}{3^{n}}+\\frac{1}{4^{n}}+\\frac{1}{5^{n}}+\\cdots)",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/502_em_14",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/502_em_14.bmp",
+   "gt": "p(\\alpha)=\\alpha^{m}+b_{m-2}\\alpha^{m-1}+\\ldots+b_{3}\\alpha^{4}+b_{1}\\alpha+b_{0}",
+   "raw_pred": "p(x)=a^{n}+b_{n-1}a^{n-1}+\\cdots+b_{3}a^{4}+b_{1}a+b_{0}",
+   "exact": false,
+   "dist": 10,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/502_em_16",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/502_em_16.bmp",
+   "gt": "\\sqrt{v^{2}-v_{v}^{2}}=\\frac{v_{v}^{2}}{\\sqrt{v^{2}-v_{v}^{2}}}",
+   "raw_pred": "\\sqrt{v^{2}-v^{2}}=\\frac{v^{2}}{\\sqrt{v^{2}-v^{2}}}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/502_em_8",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/502_em_8.bmp",
+   "gt": "\\int_{-\\infty}^{\\infty}e^{-w^{2}}dw=\\sqrt{\\pi}",
+   "raw_pred": "\\int\\limits_{-\\infty}^{\\infty}e^{-w^{2}}dw=\\sqrt{\\pi}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/503_em_25",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/503_em_25.bmp",
+   "gt": "\\sum Y_{i}",
+   "raw_pred": "\\sum x_{i}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/503_em_28",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/503_em_28.bmp",
+   "gt": "y^{\\frac{1}{b}}\\leq x^{\\frac{1}{b}}",
+   "raw_pred": "y^{\\frac{1}{b}}\\leq x^{\\frac{1}{a}}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/503_em_33",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/503_em_33.bmp",
+   "gt": "\\mu_{eff}=\\mu_{0}\\mu_{r}",
+   "raw_pred": "\\mu_{e88}=\\mu_{0}\\mu_{r}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/504_em_40",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/504_em_40.bmp",
+   "gt": "2^{n-1}+2^{n-2}\\cdots2+1=2^{n}-1",
+   "raw_pred": "2^{n-1}+2^{n-2}+\\cdots2+1=2^{n}-1",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/504_em_42",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/504_em_42.bmp",
+   "gt": "\\frac{1}{1-z}=1+x+x^{2}+\\ldots+x^{n}+\\ldots",
+   "raw_pred": "\\frac{1}{1-x}=1+x+x^{2}+\\ldots+x^{n}+\\ldots",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/504_em_44",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/504_em_44.bmp",
+   "gt": "8_{16}",
+   "raw_pred": "8^{16}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/505_em_51",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/505_em_51.bmp",
+   "gt": "|x^{\\frac{1}{n}}-c^{\\frac{1}{n}}|=\\frac{|x^{\\frac{1}{n}}-c^{\\frac{1}{n}}||x^{\\frac{n-1}{n}}+x^{\\frac{n-2}{n}}c^{\\frac{1}{n}}+\\cdots+x^{\\frac{1}{n}}c^{\\frac{n-2}{n}}|}{|x^{\\frac{n-1}{n}}+x^{\\frac{n-2}{n}}c^{\\frac{1}{n}}+\\cdots+x^{\\frac{1}{n}}c^{\\frac{n-2}{n}}+c^{\\frac{n-1}{n}}|}",
+   "raw_pred": "|x^{\\frac{4}{n}}-c^{\\frac{4}{n}}|=\\frac{|x^{\\frac{1}{n}}-c^{\\frac{1}{n}}||x^{\\frac{n-1}{n}}+x^{\\frac{n-2}{n}}c^{\\frac{1}{n}}+\\ldots+x^{\\frac{2}{n}}c^{\\frac{n-3}{n}}+c^{\\frac{n-1}{n}}|}{|x^{\\frac{n-1}{n}}+x^{\\frac{n-2}{n}}c^{\\frac{1}{n}}+\\ldots+x^{\\frac{2}{n}}c^{\\frac{n-3}{n}}+c^{\\frac{n-1}{n}}|}",
+   "exact": false,
+   "dist": 22,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/505_em_55",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/505_em_55.bmp",
+   "gt": "\\int\\frac{dv}{v}=\\int2dx",
+   "raw_pred": "\\int\\frac{d\\sigma}{\\sigma}=\\int2dx",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/506_em_60",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/506_em_60.bmp",
+   "gt": "bag_{1}",
+   "raw_pred": "fa_{y_{1}}",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/506_em_61",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/506_em_61.bmp",
+   "gt": "\\sqrt{\\sqrt{\\sqrt{4^{4!}}}}",
+   "raw_pred": "\\sqrt{\\sqrt{\\sqrt{4^{4}}}}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/506_em_63",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/506_em_63.bmp",
+   "gt": "\\sqrt{x}\\sqrt{y}=\\sqrt{x}y",
+   "raw_pred": "\\sqrt{z}\\sqrt{y}=\\sqrt{zy}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/507_em_68",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/507_em_68.bmp",
+   "gt": "3x^{3}e^{3x}",
+   "raw_pred": "3x^{3}+2^{3}x",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/507_em_71",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/507_em_71.bmp",
+   "gt": "\\sum_{n=1}^{10000}(10001-n)^{-2}",
+   "raw_pred": "\\sum_{i=1}^{10000}(10001-i)^{-2}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/507_em_73",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/507_em_73.bmp",
+   "gt": "a(t)=\\int a^{(1)}dt=\\int a_{0}^{(1)}dt",
+   "raw_pred": "x(t)=\\int x_{0}^{(1)}dt=\\int v_{0}^{(1)}dt",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/507_em_75",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/507_em_75.bmp",
+   "gt": "[b]",
+   "raw_pred": "[6]",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/508_em_83",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/508_em_83.bmp",
+   "gt": "(a_{1}b_{3}-a_{3}b_{1})",
+   "raw_pred": "(a_{1}b_{2}-a_{2}b_{1})",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/509_em_92",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/509_em_92.bmp",
+   "gt": "\\lim_{x\\rightarrow\\infty}p_{k}(x)=\\infty",
+   "raw_pred": "\\lim_{x\\rightarrow\\infty}P_{A}(x)=\\infty",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/509_em_99",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/509_em_99.bmp",
+   "gt": "\\int\\frac{xdx}{s^{3}}=-\\frac{1}{s}",
+   "raw_pred": "\\int\\frac{x}{s^{3}}ds=-\\frac{1}{s}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/510_em_102",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/510_em_102.bmp",
+   "gt": "mv",
+   "raw_pred": "mV",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/510_em_103",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/510_em_103.bmp",
+   "gt": "\\int x\\sin xdx",
+   "raw_pred": "\\int\\sin xdx",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_253",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_253.bmp",
+   "gt": "X_{fg}",
+   "raw_pred": "X_{f,g}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_255",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_255.bmp",
+   "gt": "[A]A",
+   "raw_pred": "[A]_{A}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_257",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_257.bmp",
+   "gt": "Hz",
+   "raw_pred": "H_{z}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_260",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_260.bmp",
+   "gt": "\\int Idt",
+   "raw_pred": "\\int I.dH",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_262",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_262.bmp",
+   "gt": "\\lim_{n\\rightarrow\\infty}\\frac{x^{3}}{n^{3}}\\frac{2n^{3}+3n^{2}+n}{6}",
+   "raw_pred": "\\lim_{n\\rightarrow\\infty}\\frac{n^{3}}{n^{3}}\\frac{2n^{3}+3n^{2}+n}{6}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_264",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_264.bmp",
+   "gt": "(e^{8}-9)/9",
+   "raw_pred": "(e^{s}-q)/q",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_265",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_265.bmp",
+   "gt": "b_{R}",
+   "raw_pred": "b_{k}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_266",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_266.bmp",
+   "gt": "F_{0}^{1}",
+   "raw_pred": "F_{o}^{1}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_269",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_269.bmp",
+   "gt": "\\sum_{k=2}^{100}(-1)^{k}\\frac{1}{k^{2}}",
+   "raw_pred": "\\sum_{k=2}^{100}(-1)^{k}\\frac{1}{k}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_271",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_271.bmp",
+   "gt": "f+g",
+   "raw_pred": "1+8",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/511_em_274",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/511_em_274.bmp",
+   "gt": "x^{8}+x^{4}+1",
+   "raw_pred": "X^{8}+X^{4}+1",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/512_em_277",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/512_em_277.bmp",
+   "gt": "ab^{2}+a(b-c)-bc^{2}",
+   "raw_pred": "ab^{2}+a(b-c)-b^{2}c",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/512_em_279",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/512_em_279.bmp",
+   "gt": "\\frac{z^{-1}(1+4z^{-1}+z^{-2})}{(1-z^{-1})^{4}}",
+   "raw_pred": "\\frac{z^{1}(1+4z^{-1}+z^{-2})}{(1-z^{-1})^{4}}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/512_em_281",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/512_em_281.bmp",
+   "gt": "\\frac{p}{t}",
+   "raw_pred": "\\frac{P}{t}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/512_em_285",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/512_em_285.bmp",
+   "gt": "X_{n}^{2}",
+   "raw_pred": "x_{n}^{2}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/512_em_296",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/512_em_296.bmp",
+   "gt": "kg",
+   "raw_pred": "k_{g}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/512_em_297",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/512_em_297.bmp",
+   "gt": "allz",
+   "raw_pred": "all t",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/513_em_302",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/513_em_302.bmp",
+   "gt": "c\\geq b",
+   "raw_pred": "c>b",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/513_em_306",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/513_em_306.bmp",
+   "gt": "R_{f}",
+   "raw_pred": "R_{Y}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/513_em_313",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/513_em_313.bmp",
+   "gt": "P_{1}",
+   "raw_pred": "p_{A}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/513_em_314",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/513_em_314.bmp",
+   "gt": "\\int_{-1}^{1}(f(z)-1/2)^{2}dx",
+   "raw_pred": "\\int\\limits_{-a}^{a}\\{f(x)-\\frac{1}{2}L\\}^{2}dx",
+   "exact": false,
+   "dist": 12,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/513_em_316",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/513_em_316.bmp",
+   "gt": "\\lim F_{x_{n}}(a)=F_{x}(a)",
+   "raw_pred": "\\lim F_{x_{n}}(q)=F_{x}(q)",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/513_em_321",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/513_em_321.bmp",
+   "gt": "q_{1},q_{2},\\ldots,q_{m}",
+   "raw_pred": "q_{1},q_{2},\\ldots,q_{p_{n}}",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/513_em_322",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/513_em_322.bmp",
+   "gt": "x_{LL}\\leq x_{L}",
+   "raw_pred": "x_{L}\\leq x_{L}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_325",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_325.bmp",
+   "gt": "\\frac{x\\times x\\times x\\times x\\times x}{x\\times x\\times x}",
+   "raw_pred": "\\frac{x\\times x\\times x\\times x\\times x\\times x}{x\\times x\\times x}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_326",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_326.bmp",
+   "gt": "\\frac{1}{6}\\int\\frac{u^{6}}{2}du+\\frac{1}{6}\\int\\frac{2u^{5}}{2}",
+   "raw_pred": "\\frac{1}{6}\\int\\frac{u^{6}}{2}du+\\frac{1}{6}\\int\\frac{7u^{5}}{2}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_329",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_329.bmp",
+   "gt": "(1-1)^{3}+1^{3}<\\frac{1}{4}2^{4}<1^{3}+2^{3}",
+   "raw_pred": "(1-1)^{3}+1^{3}<\\frac{1}{2}2^{4}<1^{3}+2^{3}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_330",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_330.bmp",
+   "gt": "kg",
+   "raw_pred": "k_{g}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_337",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_337.bmp",
+   "gt": "VV^{-1}",
+   "raw_pred": "vV^{-1}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_338",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_338.bmp",
+   "gt": "8z^{7}+24cz^{5}+24c^{2}z^{3}+8cz^{3}+8c^{3}z+8c^{2}z",
+   "raw_pred": "8z^{7}+24cz^{5}+24cz^{3}+8cz+8cz^{3}+8c^{2}z",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_342",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_342.bmp",
+   "gt": "\\sqrt{x}=\\frac{x}{\\sqrt{x}}",
+   "raw_pred": "\\sqrt{x}-\\frac{x}{\\sqrt{x}}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_345",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_345.bmp",
+   "gt": "\\frac{\\pm\\infty}{\\pm\\infty}",
+   "raw_pred": "\\frac{+\\infty}{-\\infty}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_346",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_346.bmp",
+   "gt": "m^{2}",
+   "raw_pred": "\\mu^{z}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/514_em_347",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/514_em_347.bmp",
+   "gt": "r=\\lim\\frac{|a_{n}|}{|a_{n+1}|}",
+   "raw_pred": "r:=\\lim\\frac{|a_{n}|}{|a_{n+1}|}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/515_em_355",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/515_em_355.bmp",
+   "gt": "\\frac{1}{1}-\\frac{1}{n+1}=\\frac{n}{n+1}",
+   "raw_pred": "\\frac{1}{n}-\\frac{1}{n+1}=\\frac{1}{n(n+1)}",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/515_em_356",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/515_em_356.bmp",
+   "gt": "x\\rightarrow0",
+   "raw_pred": "X\\rightarrow0",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/515_em_360",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/515_em_360.bmp",
+   "gt": "C^{\\alpha}",
+   "raw_pred": "c^{\\alpha}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/515_em_362",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/515_em_362.bmp",
+   "gt": "v\\geq0",
+   "raw_pred": "V\\geq0",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/515_em_363",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/515_em_363.bmp",
+   "gt": "\\frac{d_{2}}{d_{2}-2}",
+   "raw_pred": "\\frac{d_{1}}{d_{2}-2}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/515_em_364",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/515_em_364.bmp",
+   "gt": "\\sin x-\\sin y=2\\cos(\\frac{x+y}{2})",
+   "raw_pred": "\\sin x-\\sin y=2\\cos(\\frac{x+y}{2})\\sin(\\frac{x-y}{2})",
+   "exact": false,
+   "dist": 12,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/515_em_368",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/515_em_368.bmp",
+   "gt": "Im",
+   "raw_pred": "I_{M}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/515_em_370",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/515_em_370.bmp",
+   "gt": "x_{B5}",
+   "raw_pred": "X_{B5}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/515_em_371",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/515_em_371.bmp",
+   "gt": "\\frac{1}{4\\pi E_{0}}",
+   "raw_pred": "\\frac{1}{\\sqrt{-z}}",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/516_em_376",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/516_em_376.bmp",
+   "gt": "2^{-4}",
+   "raw_pred": "2^{-l}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/516_em_380",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/516_em_380.bmp",
+   "gt": "4+4-4+\\sqrt{4}",
+   "raw_pred": "41+4-4+\\sqrt{47}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/516_em_382",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/516_em_382.bmp",
+   "gt": "0=X^{3}+2X^{2}-X+1",
+   "raw_pred": "0=x^{3}+2x^{2}-x+1",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/516_em_383",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/516_em_383.bmp",
+   "gt": "r(x)",
+   "raw_pred": "v(x)",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/516_em_384",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/516_em_384.bmp",
+   "gt": "x_{k}xy_{k}+y_{k}yy_{k}",
+   "raw_pred": "x_{k}x_{y_{k}}+y_{k}y_{y_{k}}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/516_em_386",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/516_em_386.bmp",
+   "gt": "\\{a\\}",
+   "raw_pred": "\\{a_{n}\\}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/516_em_388",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/516_em_388.bmp",
+   "gt": "\\sqrt{\\alpha^{2}-\\beta^{2}}t",
+   "raw_pred": "\\sqrt{\\alpha^{e}-\\beta^{e+t}}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/516_em_393",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/516_em_393.bmp",
+   "gt": "Nm",
+   "raw_pred": "N_{m}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/517_em_405",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/517_em_405.bmp",
+   "gt": "4+4+\\frac{4}{\\sqrt{4}}",
+   "raw_pred": "4+4+\\frac{4}{4}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/517_em_406",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/517_em_406.bmp",
+   "gt": "\\sum b_{n}",
+   "raw_pred": "Eb_{n}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/517_em_407",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/517_em_407.bmp",
+   "gt": "\\log_{b}a=\\frac{\\log_{c}a}{\\log_{c}b}",
+   "raw_pred": "\\log_{a}x=\\frac{\\log_{b}x}{\\log_{b}a}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/517_em_409",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/517_em_409.bmp",
+   "gt": "1(1)=(1)(\\frac{1}{1})",
+   "raw_pred": "1(\\frac{1}{1})=(1)(\\frac{1}{1})",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/517_em_410",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/517_em_410.bmp",
+   "gt": "C^{\\beta}",
+   "raw_pred": "C^{p}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/517_em_413",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/517_em_413.bmp",
+   "gt": "\\frac{9+3\\sqrt{65}}{-56}",
+   "raw_pred": "\\frac{9+3\\sqrt{65}}{-16}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/518_em_418",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/518_em_418.bmp",
+   "gt": "r\\times n",
+   "raw_pred": "\\gamma\\times n",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/518_em_420",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/518_em_420.bmp",
+   "gt": "\\frac{3\\div3}{9\\div3}=\\frac{1}{3}",
+   "raw_pred": "\\frac{3\\frac{a}{6}3}{9\\frac{a}{2}3}=\\frac{1}{3}",
+   "exact": false,
+   "dist": 14,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/518_em_422",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/518_em_422.bmp",
+   "gt": "a_{n}=a_{n}-2+a_{n-1}+1",
+   "raw_pred": "a_{n}=a_{n-2}+a_{n-1}+1",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/518_em_426",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/518_em_426.bmp",
+   "gt": "\\pi\\int_{-R}^{R}R^{2}dx-\\pi\\int_{-R}^{R}x^{2}dx",
+   "raw_pred": "\\pi\\int_{-R}^{R}x^{2}dx-\\pi\\int_{-R}^{R}x^{2}dx",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_439",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_439.bmp",
+   "gt": "-k(ka_{i,j}+a_{i,j})+ka_{i,j}+a_{i,j}",
+   "raw_pred": "-h(k_{a_{i,j}}+a_{i,j})+k_{a_{i,j}}+a_{i,j}",
+   "exact": false,
+   "dist": 7,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_440",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_440.bmp",
+   "gt": "\\frac{8993}{7873}",
+   "raw_pred": "\\frac{8995}{7873}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_443",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_443.bmp",
+   "gt": "121=1x10^{2}+2x10^{1}+1x10^{0}=100+20+1",
+   "raw_pred": "121=1\\times10^{2}+2\\times10^{1}+1\\times10^{0}=100+20+1",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_448",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_448.bmp",
+   "gt": "((\\frac{1}{4}(3)^{4}-3(3)^{2})-(\\frac{1}{4}(2)^{4}-3(2)^{2}))",
+   "raw_pred": "((\\frac{4}{4}|z|^{4}-3|z|^{2})-(\\frac{4}{4}(2)^{4}-3(2)^{2}))",
+   "exact": false,
+   "dist": 8,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_452",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_452.bmp",
+   "gt": "-\\frac{1}{6x^{6}}+c",
+   "raw_pred": "-\\frac{1}{6x^{6}}+C",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_454",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_454.bmp",
+   "gt": "\\int f(x)-g(x)dx=\\int f(x)dx-\\int g(x)dx",
+   "raw_pred": "\\int\\{f(x)-g(x)\\}dx=\\int f(x)dx-\\int g(x)dx",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_457",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_457.bmp",
+   "gt": "\\sqrt{x-16}=\\sqrt{7-16}=\\sqrt{-9}",
+   "raw_pred": "\\sqrt{2-16}-\\sqrt{7-16}-\\sqrt{-9}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_460",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_460.bmp",
+   "gt": "2x+4y+8z-3x-7y-2z+4x",
+   "raw_pred": "2x+4y+8z-3x-7y-2z+4z",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_462",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_462.bmp",
+   "gt": "\\sum_{r=1}^{n}r",
+   "raw_pred": "\\sum_{t=1}^{\\infty}r",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/519_em_463",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/519_em_463.bmp",
+   "gt": "P_{0}",
+   "raw_pred": "p_{0}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/520_em_464",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/520_em_464.bmp",
+   "gt": "\\forall\\lambda\\in[\\lambda_{0},\\lambda_{\\infty}],\\exists\\lambda_{i}",
+   "raw_pred": "\\forall\\lambda\\in[\\lambda_{0},\\lambda_{\\infty}],\\exists\\lambda_{2}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/520_em_466",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/520_em_466.bmp",
+   "gt": "\\lambda(t)=\\lambda_{0}(1-e^{-\\frac{t}{\\lambda}})",
+   "raw_pred": "h(t)=h_{0}(1-e^{-\\frac{t}{\\lambda}})",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_102",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_102.bmp",
+   "gt": "m^{\\prime}+N=[m^{\\prime}]",
+   "raw_pred": "m^{\\prime}+N=[m]",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_108",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_108.bmp",
+   "gt": "\\frac{2^{2}+7}{2^{5}7^{2}}",
+   "raw_pred": "\\frac{2^{2}+7}{2^{5}-7^{2}}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_110",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_110.bmp",
+   "gt": "f_{a}^{7}",
+   "raw_pred": "f_{a}^{q}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_111",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_111.bmp",
+   "gt": "p_{1}^{\\beta_{1}}p_{2}^{\\beta2}\\ldots p_{n}^{\\beta n}",
+   "raw_pred": "p_{1}^{\\beta_{1}}p_{2}^{\\beta_{2}}\\ldots p_{n}^{\\beta_{n}}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_115",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_115.bmp",
+   "gt": "G_{eq}",
+   "raw_pred": "G_{ea}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_11",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_11.bmp",
+   "gt": "n_{N}=N_{N}",
+   "raw_pred": "r_{N}=N_{N}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_124",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_124.bmp",
+   "gt": "\\pi e\\sqrt{x}",
+   "raw_pred": "\\pi e\\sqrt{\\pi}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_127",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_127.bmp",
+   "gt": "q_{=}q_{1}q_{2}",
+   "raw_pred": "q=q_{1}q_{2}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_129",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_129.bmp",
+   "gt": "\\int_{2}^{b}fd\\alpha",
+   "raw_pred": "\\int_{a}^{b}fdx",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_139",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_139.bmp",
+   "gt": "M_{1}",
+   "raw_pred": "M",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_141",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_141.bmp",
+   "gt": "udu=-\\frac{dy}{2y^{2}}",
+   "raw_pred": "vdv=-\\frac{dy}{2y^{2}}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_146",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_146.bmp",
+   "gt": "a_{11}a_{22}-a_{12}a_{2_{1}}",
+   "raw_pred": "a_{11}a_{22}-a_{12}a_{21}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_147",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_147.bmp",
+   "gt": "(a(b^{2}))+(d^{3})",
+   "raw_pred": "(a(b^{2}))+((d^{3}))",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_153",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_153.bmp",
+   "gt": "\\log_{b}b^{x}=X",
+   "raw_pred": "\\log_{b}b^{x}=x",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_156",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_156.bmp",
+   "gt": "-1",
+   "raw_pred": "-I",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_159",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_159.bmp",
+   "gt": "\\frac{(X)(X)(X)(X)(X)}{(X)}",
+   "raw_pred": "\\frac{(\\lambda)(X)\\lambda X(\\lambda X)}{(\\lambda)}",
+   "exact": false,
+   "dist": 9,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_160",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_160.bmp",
+   "gt": "\\sigma_{a},\\sigma_{m}",
+   "raw_pred": "\\theta_{a},\\theta_{n}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_162",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_162.bmp",
+   "gt": "\\frac{\\sum_{i=0}^{m}b^{i}s^{i}}{\\sum_{i=0}^{n}a^{i}s^{i}}",
+   "raw_pred": "\\frac{\\sum_{i=0}^{m}b_{i}s^{i}}{\\sum_{i=0}^{n}a_{i}s^{i}}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_164",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_164.bmp",
+   "gt": "n-n_{1}-\\ldots-n_{p_{-1}}",
+   "raw_pred": "n=n_{1}+\\ldots+n_{p-1}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_165",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_165.bmp",
+   "gt": "p_{1}^{\\beta_{1}}p_{2}^{\\beta2}\\ldots p_{n}^{\\beta n}",
+   "raw_pred": "p_{1}^{\\beta_{1}}p_{2}^{\\beta_{2}}\\ldots p_{n}^{\\beta_{n}}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_167",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_167.bmp",
+   "gt": "\\sqrt{c^{2}}=\\sqrt{810000+562500}",
+   "raw_pred": "\\sqrt{c^{2}}=\\sqrt{1810000+562500}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_168",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_168.bmp",
+   "gt": "2\\pi n!e=2\\pi n!+\\frac{2\\pi n!}{2}+\\frac{2\\pi n!}{3!}+\\frac{2\\pi n^{!}}{4!}+\\ldots",
+   "raw_pred": "2\\pi n!e=2\\pi n!+\\frac{2\\pi n!}{2}+\\frac{2\\pi n!}{3!}+\\frac{2\\pi n!}{4!}+\\ldots",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_171",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_171.bmp",
+   "gt": "\\frac{((j))((j)+1)}{2}+(j+1)",
+   "raw_pred": "\\frac{((j))((j)+1)}{a}+(j+1)",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_173",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_173.bmp",
+   "gt": "p_{i}=\\frac{q_{i}+a}{\\sum(q_{i}+c)}",
+   "raw_pred": "p_{i}=\\frac{z_{i+a}}{\\sum(z_{i+c})}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_174",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_174.bmp",
+   "gt": "\\frac{7}{6}y_{n}(-y_{n+1}+2y_{n}-y_{n-1})",
+   "raw_pred": "\\frac{1}{6}y_{n}(-y_{n+1}+2y_{n}-y_{n-1})",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_175",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_175.bmp",
+   "gt": "\\cos(\\sigma)>1-2(\\frac{\\sigma}{2})^{2}=1-\\frac{\\sigma^{2}}{2}",
+   "raw_pred": "\\cos(\\theta)>1-2(\\frac{\\theta}{2})^{2}=1-\\frac{\\theta^{2}}{2}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_176",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_176.bmp",
+   "gt": "18z",
+   "raw_pred": "182",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_178",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_178.bmp",
+   "gt": "x^{\\frac{p}{q}}=\\sqrt[q]{x^{p}}=\\sqrt[q]{x^{p}}",
+   "raw_pred": "X^{\\frac{p}{q}}=\\sqrt[q]{X^{p}}=\\sqrt[p]{X^{\\frac{q}{p}}}",
+   "exact": false,
+   "dist": 12,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_183",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_183.bmp",
+   "gt": "\\lim_{x\\rightarrow\\infty}p_{2}(x)>0",
+   "raw_pred": "\\lim_{X\\rightarrow\\infty}P_{2}(X)>0",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_185",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_185.bmp",
+   "gt": "\\lim_{n\\rightarrow\\infty}n\\sin(\\frac{2^{\\pi}}{n+1})-\\lim_{n\\rightarrow\\infty}n\\frac{2\\pi}{n+1}-2\\pi",
+   "raw_pred": "\\lim_{n\\rightarrow\\infty}n\\sin(\\frac{2\\pi}{n+1})-\\lim_{n\\rightarrow\\infty}n\\frac{2\\pi}{n+1}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_188",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_188.bmp",
+   "gt": "\\cos(x+y)-\\cos x\\cos y-\\sin x\\sin y",
+   "raw_pred": "\\cos(x+y)=\\cos x\\cos y-\\sin x\\sin y",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_189",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_189.bmp",
+   "gt": "\\sqrt[4]{648+648}+8",
+   "raw_pred": "\\sqrt[4]{648+648+8}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_18",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_18.bmp",
+   "gt": "\\int d_{X}=\\int gtdt",
+   "raw_pred": "\\int dx=\\int gtdt",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_190",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_190.bmp",
+   "gt": "B\\sin(n\\pi y)=\\sin(\\pi y)+\\frac{1}{5}\\sin(3\\pi y)",
+   "raw_pred": "B\\sin(n\\pi y)=\\sin(n\\pi y)+\\frac{1}{2}\\sin(3n\\pi y)",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_191",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_191.bmp",
+   "gt": "x[\\infty]=\\lim_{z\\rightarrow1(z-1)x(z)}",
+   "raw_pred": "x[\\infty]=\\lim_{z\\rightarrow1}(z-1)x(z)",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_193",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_193.bmp",
+   "gt": "E_{tot}=\\sum_{n}E_{n}",
+   "raw_pred": "E=\\sum_{n}E_{n}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_195",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_195.bmp",
+   "gt": "\\sqrt[m]{\\sqrt[n]{x}}",
+   "raw_pred": "\\sqrt{y^{x}}",
+   "exact": false,
+   "dist": 9,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_198",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_198.bmp",
+   "gt": "|x||y|=|xy|",
+   "raw_pred": "x\\|y=|xy|",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_19",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_19.bmp",
+   "gt": "2^{2^{2^{65536}}}-3",
+   "raw_pred": "2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{2^{",
+   "exact": false,
+   "dist": 375,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_1",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_1.bmp",
+   "gt": "k<1",
+   "raw_pred": "k<l",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_202",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_202.bmp",
+   "gt": "c_{1}x_{1}+c_{2}x_{2}+\\ldots+c_{m}x_{m}",
+   "raw_pred": "c_{1}x_{1}+c_{2}x_{2}+\\ldots+c_{n}x_{n}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_205",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_205.bmp",
+   "gt": "\\sigma_{a},\\sigma_{m}",
+   "raw_pred": "\\theta_{a},\\theta_{n}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_211",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_211.bmp",
+   "gt": "\\lim_{n\\rightarrow\\infty}\\frac{2}{n}\\sum_{i=1}^{n}(\\frac{2i}{n})^{2}",
+   "raw_pred": "\\lim_{n\\rightarrow\\infty}\\frac{z}{n}\\sum_{i=1}^{n}(\\frac{2i}{n})^{2}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_216",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_216.bmp",
+   "gt": "\\lim_{y\\rightarrow xf(y)=f(x)}",
+   "raw_pred": "\\lim_{y\\rightarrow x}f(y)=f(x)",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_217",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_217.bmp",
+   "gt": "v_{\\pm1,\\pm2_{,}\\pm3}",
+   "raw_pred": "\\pm1,\\pm2,\\pm3",
+   "exact": false,
+   "dist": 7,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_219",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_219.bmp",
+   "gt": "m/q",
+   "raw_pred": "onR",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_220",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_220.bmp",
+   "gt": "x^{n-1}+x^{n-2}+\\ldots+x^{2}+x+1",
+   "raw_pred": "x^{n-1}+x^{n-2}+\\cdots+x^{2}+x+1",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_222",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_222.bmp",
+   "gt": "\\frac{1}{(x+1)(x+2)^{2}}=\\frac{1}{x+1}\\frac{1}{x+2}-\\frac{1}{(x+2)^{2}}",
+   "raw_pred": "\\frac{1}{(x+1)(x+2)^{2}}=\\frac{1}{x+1}-\\frac{1}{x+2}-\\frac{1}{(x+2)^{2}}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_224",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_224.bmp",
+   "gt": "\\pm\\frac{0.05}{50}=\\pm0.001",
+   "raw_pred": "\\pm\\frac{0,05}{50}=\\pm0,001",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_225",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_225.bmp",
+   "gt": "d(x,y)+d(y_{,}z)\\geq d(x_{,}z)",
+   "raw_pred": "d(x,y)+d(y,z)\\geq d(x,z)",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_228",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_228.bmp",
+   "gt": "\\int u^{8}\\frac{du}{12}",
+   "raw_pred": "\\int^{8}\\frac{du}{12}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_229",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_229.bmp",
+   "gt": "\\frac{d}{d\\theta}\\sqrt{\\theta}=\\frac{1}{2\\sqrt{\\theta}}",
+   "raw_pred": "\\frac{d\\sqrt{\\theta}}{d\\theta}=\\frac{1}{2\\sqrt{\\theta}}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_230",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_230.bmp",
+   "gt": "(x^{2}+2)^{2}-(2x)^{2}",
+   "raw_pred": "(y^{2}+2)^{2}-(2x)^{2}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_236",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_236.bmp",
+   "gt": "n\\neq a",
+   "raw_pred": "x\\neq a",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_237",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_237.bmp",
+   "gt": "y^{4}+y^{3}+y^{2}+1=0",
+   "raw_pred": "y^{4}+y^{3}+y^{2}+y+1=0",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_238",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_238.bmp",
+   "gt": "r^{-k}",
+   "raw_pred": "x^{-k}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_239",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_239.bmp",
+   "gt": "\\frac{z^{-1}(1+z^{-1})}{(1-z^{-1})^{3}}",
+   "raw_pred": "\\frac{z^{1}(1+z^{1})}{(1-z^{-1})^{3}}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_23",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_23.bmp",
+   "gt": "1s^{2}2s^{2}2p^{1}",
+   "raw_pred": "1s^{2}2s^{2}2p^{6}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_242",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_242.bmp",
+   "gt": "\\{a_{1},a_{2},a_{3},a_{4}\\}",
+   "raw_pred": "\\sum a_{1,a_{2},a_{3},a_{4}}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_243",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_243.bmp",
+   "gt": "\\sum_{n=5}^{10}(2_{n}+1)",
+   "raw_pred": "\\sum_{n=5}^{10}(2n+1)",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_244",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_244.bmp",
+   "gt": "1x^{3}+3x^{2_{+}}3x+1",
+   "raw_pred": "x^{3}+3x^{2}+3x+1",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_253",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_253.bmp",
+   "gt": "(y^{\\frac{1}{b}})^{b}\\leq(x^{\\frac{1}{b}})^{b}",
+   "raw_pred": "(Y^{\\frac{1}{b}})^{b}\\leq(X^{\\frac{1}{b}})^{b}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_256",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_256.bmp",
+   "gt": "c_{1},c_{2},\\ldots,c_{m},c_{m+1}",
+   "raw_pred": "c_{1},c_{2},\\ldots,c_{n},c_{n+1}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_259",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_259.bmp",
+   "gt": "-\\sum_{i}P_{i}\\log_{n}P_{i}",
+   "raw_pred": "-\\sum_{i}p_{i}\\log p_{i}",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_25",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_25.bmp",
+   "gt": "\\sin(t)/\\cos(t)=\\sin(t)/\\cos(t)",
+   "raw_pred": "\\sin(xt)/\\cos(t)=\\sin(t)/\\cos(x)",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_260",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_260.bmp",
+   "gt": "\\beta\\neq0",
+   "raw_pred": "p\\neq0",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_261",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_261.bmp",
+   "gt": "d\\neq0",
+   "raw_pred": "\\alpha\\neq0",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_269",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_269.bmp",
+   "gt": "BB^{-1}",
+   "raw_pred": "3B^{-1}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_274",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_274.bmp",
+   "gt": "\\alpha(ab)=(\\alpha a)b=a(\\alpha b)",
+   "raw_pred": "\\alpha(ab)=(\\alpha a)b=\\alpha(ab)",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_276",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_276.bmp",
+   "gt": "\\sigma=\\frac{1}{2}n/1_{1}+\\frac{1}{2}n/_{22}^{-y}12",
+   "raw_pred": "\\sigma=\\frac{1}{2}\\gamma_{1}+\\frac{1}{2}\\gamma_{22}-\\gamma_{12}",
+   "exact": false,
+   "dist": 11,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_281",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_281.bmp",
+   "gt": "100,000",
+   "raw_pred": "100000",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_292",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_292.bmp",
+   "gt": "x-8",
+   "raw_pred": "X.8",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_298",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_298.bmp",
+   "gt": "\\Delta^{kx}",
+   "raw_pred": "\\Delta l_{x}",
+   "exact": false,
+   "dist": 5,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_301",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_301.bmp",
+   "gt": "1+1=2[\\frac{1(1+1)}{2}]^{9}=2",
+   "raw_pred": "1+1=2[\\frac{1(1+1)}{2}]^{2}=2",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_304",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_304.bmp",
+   "gt": "\\lim_{x\\rightarrow-\\infty}P_{k+1}(x)<0",
+   "raw_pred": "\\lim_{x\\rightarrow-\\infty}p_{k+1}(x)<0",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_306",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_306.bmp",
+   "gt": "(a+b)u=au+bv",
+   "raw_pred": "(a+b)n=an+bn",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_30",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_30.bmp",
+   "gt": "\\frac{az^{-1}(1+az^{-1})}{(1-az^{-1})3}",
+   "raw_pred": "\\frac{az^{-1}(1+az^{-1})}{(1-az^{-1})^{3}}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_31",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_31.bmp",
+   "gt": "y^{2},\\sqrt{y}\\cos y",
+   "raw_pred": "y^{2},dy\\cos y",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_37",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_37.bmp",
+   "gt": "\\cos(z)+i\\sin(z)",
+   "raw_pred": "(\\cos(z)+i\\sin(z))",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_38",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_38.bmp",
+   "gt": "-\\frac{11}{12}y_{n+1}+\\frac{5}{3}y_{n}-\\frac{1}{2}y_{n-1}-\\frac{1}{3}y_{n-2}+\\frac{1}{12}y_{n-3}",
+   "raw_pred": "-\\frac{1}{12}y_{n+1}+\\frac{5}{3}y_{n}-\\frac{1}{2}y_{n-1}-\\frac{1}{3}y_{n-2}+\\frac{1}{12}y_{n-3}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_40",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_40.bmp",
+   "gt": "cod",
+   "raw_pred": "cool",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_42",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_42.bmp",
+   "gt": "\\sum\\alpha\\beta=\\alpha\\beta+\\alpha\\gamma+\\beta\\gamma",
+   "raw_pred": "\\sum d\\beta=d\\beta+dd\\gamma+df",
+   "exact": false,
+   "dist": 7,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_44",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_44.bmp",
+   "gt": "\\sin3x-\\sqrt{3}\\cos3x=-\\sqrt{3}",
+   "raw_pred": "\\sin3x-\\sqrt{3}\\cos3x=\\sqrt{3}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_48",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_48.bmp",
+   "gt": "q-(q-\\sqrt{2})=\\sqrt{2}",
+   "raw_pred": "9-(9-\\sqrt{2})=\\sqrt{2}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": true,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_49",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_49.bmp",
+   "gt": "a_{j}^{\\gamma_{j}}a_{j+1}^{\\gamma_{j_{+1}}}",
+   "raw_pred": "a_{j}^{\\gamma_{j}}a_{j+1}^{\\gamma_{j+1}}",
+   "exact": false,
+   "dist": 3,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_51",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_51.bmp",
+   "gt": "1,000_{,}000_{,}000",
+   "raw_pred": "1000000000",
+   "exact": false,
+   "dist": 9,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_52",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_52.bmp",
+   "gt": "\\int x+5dx",
+   "raw_pred": "\\int X+5dx",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_56",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_56.bmp",
+   "gt": "a_{1}+2a_{2}x+3a_{3}x^{2}",
+   "raw_pred": "a_{1}+2a_{2}n+3a_{3}n^{2}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_5",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_5.bmp",
+   "gt": "\\frac{m}{mm}",
+   "raw_pred": "\\frac{n}{mm}",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_66",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_66.bmp",
+   "gt": "\\sum_{k=1}^{n}a_{k}=\\sum_{i=1}^{n}a=\\sum_{j=1}^{n}a_{j}",
+   "raw_pred": "\\sum_{k=1}^{n}a_{k}=\\sum_{i=1}^{n}a_{i}=\\sum_{j=1}^{n}a_{j}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_68",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_68.bmp",
+   "gt": "e^{-t}\\cos2^{t}",
+   "raw_pred": "e^{-t}\\cos2t",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_69",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_69.bmp",
+   "gt": "\\sqrt{\\frac{1+x}{1-x}}=\\sqrt{\\frac{1+x}{1+x}\\frac{1+x}{1-x}}=\\frac{1+x}{\\sqrt{1-x^{2}}}",
+   "raw_pred": "\\sqrt{\\frac{1+x}{1-x}}",
+   "exact": false,
+   "dist": 43,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": true,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_70",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_70.bmp",
+   "gt": "1+1+1+1+1=5",
+   "raw_pred": "1+1+1+1=5",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_71",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_71.bmp",
+   "gt": "(-7x+38)\\sin(x)-7\\cos(x)",
+   "raw_pred": "(-7x+38)\\sin(x)=7\\cos(x)",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_72",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_72.bmp",
+   "gt": "x^{2}+5/6x+1/6",
+   "raw_pred": "x^{2}+\\frac{5}{6}x+\\frac{1}{6}",
+   "exact": false,
+   "dist": 10,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_73",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_73.bmp",
+   "gt": "\\{7,7\\}=\\{7\\}",
+   "raw_pred": "\\{7,7\\}^{2}=\\{7,7\\}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_77",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_77.bmp",
+   "gt": "\\frac{V_{2}}{V_{1}}=\\frac{V_{3}}{V_{4}}",
+   "raw_pred": "\\frac{\\sqrt{2}}{\\sqrt{1}}=\\frac{\\sqrt{3}}{\\sqrt{4}}",
+   "exact": false,
+   "dist": 12,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_79",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_79.bmp",
+   "gt": "a_{0}+a\\alpha+\\ldots+a_{n-1}\\alpha^{n-1}",
+   "raw_pred": "a_{0}+a_{1}x+\\ldots+a_{n-1}x^{n-1}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_83",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_83.bmp",
+   "gt": "C=\\frac{q_{1}}{q_{1^{-}}q_{2}}",
+   "raw_pred": "c=\\frac{q_{1}}{q_{2}}",
+   "exact": false,
+   "dist": 10,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": true,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_86",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_86.bmp",
+   "gt": "\\frac{x(7)-x(2)}{7-2}",
+   "raw_pred": "\\frac{x(z+1)-x(z)}{z+1}",
+   "exact": false,
+   "dist": 7,
+   "buckets": {
+    "frac": true,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_90",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_90.bmp",
+   "gt": "m\\geq1",
+   "raw_pred": "\\sqrt{z}",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_91",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_91.bmp",
+   "gt": "\\sum_{r=1}^{n}r^{3}",
+   "raw_pred": "\\sum_{i=1}^{n}i^{3}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_92",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_92.bmp",
+   "gt": "\\frac{d}{dx}a^{x}",
+   "raw_pred": "\\frac{d}{dx}d^{X}",
+   "exact": false,
+   "dist": 2,
+   "buckets": {
+    "frac": true,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_93",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_93.bmp",
+   "gt": "y>z",
+   "raw_pred": "Y>z",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_96",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_96.bmp",
+   "gt": "N+233=236",
+   "raw_pred": "17+233=250",
+   "exact": false,
+   "dist": 4,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_97",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_97.bmp",
+   "gt": "12",
+   "raw_pred": "1z",
+   "exact": false,
+   "dist": 1,
+   "buckets": {
+    "frac": false,
+    "subsup": false,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  },
+  {
+   "_set": "test_2014",
+   "id": "2014/RIT_2014_98",
+   "image": "/data/liucong/homework/CogniVerse/data/bttr/2014/RIT_2014_98.bmp",
+   "gt": "G_{b}=gG_{a}g^{-1}",
+   "raw_pred": "G_{i}=f_{a,g^{-1}}",
+   "exact": false,
+   "dist": 6,
+   "buckets": {
+    "frac": false,
+    "subsup": true,
+    "sqrt": false,
+    "deep": false,
+    "matrix": false
+   }
+  }
+ ]
+}
