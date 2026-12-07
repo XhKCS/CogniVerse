@@ -24,16 +24,16 @@ FastAPI (cv-web, 127.0.0.1:8110)
   │    jobs/predictions  ← 真实模型输出
   ├─ images data/app/images/<uuid>.png
   ├─ bounded serial job queue
-  │    ├─ HTTP → BTTR worker (cv-bttr, 127.0.0.1:8011, GPU 0)
+  │    ├─ HTTP → BTTR worker (cv-bttr, 127.0.0.1:8011, GPU 0; photo binarization)
+  │    ├─ HTTP → BTTR seed7 worker (cv-bttr, 127.0.0.1:8014, GPU 0; partner preprocessing)
   │    ├─ HTTP → Qwen zero worker (cv-vlm, 127.0.0.1:8012, GPU 0)
   │    └─ HTTP → Qwen LoRA worker (cv-vlm, 127.0.0.1:8013, GPU 0)
   └─ static React build app/frontend/dist
 ```
 
 - 模型 worker 各自使用模型环境，Web 环境不安装 PyTorch。
-- 三个 worker 常驻 GPU 0；同一 worker 单飞，API 串行调度。
-- 注册 `bttr`、`qwen3vl_zero` 与 `qwen3vl_lora`；第三个模型使用同伴 Phase 4 adapter
-  （`checkpoints/qwen3vl_lora/phase4-cv-bundle/`），前端按 `/models` 自动渲染。
+- 四个 worker 常驻 GPU 0；同一 worker 单飞，API 串行调度。
+- 注册 `bttr`、`bttr_seed7`、`qwen3vl_zero` 与 `qwen3vl_lora`；`bttr_seed7` 是同伴独立重训的 BTTR，`qwen3vl_lora` 使用同伴 Phase 4 adapter（`checkpoints/qwen3vl_lora/phase4-cv-bundle/`）。前端按 `/models` 自动渲染。
 - 零样本与 LoRA 现在都使用 P6 prompt（`chosen_prompt.txt`）；Phase 3 的 val884
   53.28% 是旧四行 P4 的历史结果，未用 P6 重跑。详见
   [Phase 4 进度](../progress/phase4.md) 与 [ADR 009](../decisions/009-zero-shot-p6.md)。
@@ -58,6 +58,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 1. 右侧上传 PNG/JPEG/WebP（≤10 MB、≤20 MP）。
 2. 用工具栏 `−` / `+` / `复位` 缩放（50%–400%）；切到“拖动”可放大后移动画布，切到“框选”后拖拽多个矩形。每个矩形是一个公式区域。“全图”生成整图区域，“清空框选”恢复整图模式。
 3. 勾选 BTTR / Qwen 零样本 / Qwen LoRA 中的一个或多个；点击“识别 N 个区域”。
+   BTTR worker 对照片类非二值图自动做背景归一化 + Otsu 二值化；Qwen 保持原图。
 4. 每个区域单独裁剪为白底 PNG，依次上传、识别；某区域失败不影响其他区域。
 5. 每个模型结果显示原始输出、规范化 LaTeX、时延、revision；可编辑、复制、插入笔记。
 
@@ -103,7 +104,9 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | BTTR 时延 | median 367.2 ms，max 393.9 ms |
 | Qwen 零样本时延 | median 1,509.2 ms，max 1,556.6 ms |
 | job 墙钟 median | 3,900.4 ms |
-| 多区域裁剪 | 3/3 区域完成；BTTR/Qwen 零样本/Qwen LoRA 均返回 |
+| 多区域裁剪 | 3/3 区域完成；我方 BTTR、同伴 seed7、Qwen 零样本、Qwen LoRA 均返回 |
+| BTTR 照片二值化 | 16 张干净 val：原逻辑 9/16，二值化 9/16；照片模拟：0/16 → 9/16；真实照片二值化+宽度上限后更像公式但仍不正确，同图 Qwen 可正确识别 |
+| 同伴 BTTR seed7 | Web 只勾选 seed7 上传 `001.jpg`，输出 `k_{0}1+k_{1}(x-1)+k_{1}(x-1)^{3}=0`，与同伴包内结果一致；截图 `reports/phase4/web-seed7-001.png` |
 | 裁剪缩放/拖动 | 100%→150% 图片宽 398→597 px；拖动 scrollLeft 100→199；50% 时 199 px；框选仍正常；console 0 |
 | 缩放后框选坐标 | 150% 且已拖动时，归一化矩形与理论值最大误差 4.8e-7 |
 | 区域输出 | `y^{4}+y+1=0`；BTTR `T<E` / Qwen `T\in E`；`\sqrt{9}` |
@@ -118,13 +121,13 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | LoRA 注册/权重校验 | base revision `ebb281ec…`；adapter SHA `cff9e863…41e4`；revision 带 `+cff9e863…` |
 | LoRA CPU 加载 | 504 个 LoRA 张量、33.030M 参数；PEFT 0.18.1 可加载 0.21.0 adapter（仅未知字段 warning） |
 | LoRA CPU 单图生成 | 样本 `MfrDB1141`，10.47 s（CPU），输出 `2x+1=3`，GT 一致；仅作链路验证，不是 benchmark |
-| 三模型 UI 列表 | 8110 实时 API + 浏览器：三个模型标签均出现；三 worker 就绪后均为 `ready`，console errors 0 |
-| Web 三模型真实联调 | 1/1 `completed`；BTTR 420.1 ms、Qwen 零样本 1666.8 ms、Qwen LoRA 1784.5 ms；笔记写入 3 条公式 |
+| 四模型 UI 列表 | 8110 实时 API + 浏览器：四个模型标签均出现；四 worker 就绪后均为 `ready`，console errors 0 |
+| Web 四模型真实联调 | 1/1 `completed`；BTTR 368.8 ms、BTTR seed7 408.2 ms、Qwen 零样本 1641.8 ms、Qwen LoRA 1774.0 ms；笔记写入 4 条公式 |
 | LoRA 输出示例 | `S=(\sum_{i=1}^{n}\theta_{i}-(n-2)\pi)r^{2}`；该样本零样本原始输出仍带 `$$` 包裹，规范化后相同 |
 | 笔记 CRUD/导出 | 创建/改名/搜索/编辑/删除/md/tex 全部成功 |
 | 部分失败 | 停 VLM worker：bttr ok，qwen `MODEL_UNAVAILABLE`，job `partial_failed` |
 
-截图补充：[表格弹框](../../reports/phase6/web-table-modal.png)、[上传中占位](../../reports/phase6/web-uploading.png)、[三模型列表](../../reports/phase4/web-three-models-ready.png)、[裁剪缩放/拖动](../../reports/phase4/web-crop-zoom.png)、[缩放后框选](../../reports/phase4/web-crop-zoom-select.png)。
+截图补充：[四模型列表](../../reports/phase4/web-four-models.png)、[表格弹框](../../reports/phase6/web-table-modal.png)、[上传中占位](../../reports/phase6/web-uploading.png)、[三模型列表](../../reports/phase4/web-three-models-ready.png)、[裁剪缩放/拖动](../../reports/phase4/web-crop-zoom.png)、[缩放后框选](../../reports/phase4/web-crop-zoom-select.png)。
 
 细节与文件路径见 [Phase 6 进度](../progress/phase6.md)。
 
@@ -136,8 +139,10 @@ FastAPI (cv-web, 127.0.0.1:8110)
 - 单用户、本地、无认证；不得公网暴露。
 - 服务器 8000 与默认 8100 当前被其他用户服务占用；本报告示例使用 8110，未终止他人进程。
 - `.tex` 是 Markdown 子集 best-effort；中文需要 XeLaTeX/LuaLaTeX 与 CJK 宏包（如 ctex），`.md` 才是完整正文。
-- 已注册三个模型；LoRA 是同伴 Phase 4 产物，训练划分覆盖本仓库 val 884，因此不能
-  作为本仓库受控 Phase 4 结果。公平结论需按 Phase 1 划分重训或按冻结协议重跑官方
+- 已注册四个模型；`bttr_seed7` 和 LoRA 都是同伴外部产物，不能把它们的报告数字当作
+  本仓库受控结果。公平结论需按 Phase 1 划分重训或按冻结协议重跑官方
   test。零样本与 LoRA 的 prompt 现已统一为 P6，但零样本 Phase 3 指标仍是 P4 历史值。
-- Web 三模型单样本联调已通过；但本仓库内部 val 上的 Phase 4 指标仍为
+- BTTR 的 Web 二值化是预处理改进，不是通用照片 OCR：干净 CROHME 路径保持不变，
+  照片模拟 0/16→9/16，但 3 张真实上传照片仍输出乱码；照片场景应优先用 VLM。
+- Web 四模型单样本联调已通过；但本仓库内部 val 上的 Phase 4 指标仍为
   `NOT_RUN / 不可比`，不能把单样本演示或同伴官方 test 数字当作本仓库结果。

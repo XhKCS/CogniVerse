@@ -23,6 +23,11 @@ adapter into this repository. It is **not** a benchmark run.
 - `zero-p6-check.json` — `65_daniel` output changed from P4's
   `$x = r \cos \theta$` to P6's bare `x = r \cos \theta`, confirming the
   restarted worker loaded the new prompt.
+- `binarize_probe/` — BTTR photo preprocessing study: clean canonical 9/16
+  before and after; synthetic photo 0/16 → 9/16 with background-normalized
+  Otsu. Three real uploads still produce garbage; on one of them Qwen zero/LoRA
+  produce the correct formula, so binarization is reasonable but insufficient.
+  See ADR 010.
 - `start_preflight.log` — historical preflight: `scripts/start_demo.sh`
   refused to start the LoRA worker with only 7.6 GiB free on GPU 0; no worker
   was launched. Later, after memory was freed, the three-model E2E ran.
@@ -40,3 +45,14 @@ adapter into this repository. It is **not** a benchmark run.
 
 The adapter itself is at `checkpoints/qwen3vl_lora/phase4-cv-bundle/`. See
 `docs/progress/phase4.md` and ADR 007 for the prompt/split caveats.
+
+## Teammate BTTR seed7 (2026-12-07)
+
+- `checkpoints/bttr/official-seed7/` — teammate checkpoint (SHA
+  `1d5a08be…493f03`) and `run_meta.json`.
+- `bttr_seed7_samples/` — four test photos from the bundle.
+- `bttr_seed7_bundle/eval/` — external official-eval JSON.
+- `e2e-four-models.json` — live four-model E2E; all four `ok`.
+- `web-four-models.png` — four model labels ready.
+- `web_seed7_*` / `partner_web_*` — per-photo comparison runs.
+- `docs/progress/bttr_seed7.md`, `docs/decisions/011-bttr-seed7-integration.md`.

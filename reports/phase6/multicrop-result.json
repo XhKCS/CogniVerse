@@ -16,6 +16,11 @@
           "latex": "y^{4}+y+1=0"
         },
         {
+          "label": "BTTR（同伴 seed7 重训）",
+          "badge": "成功",
+          "latex": "y^{y}+y+1=0"
+        },
+        {
           "label": "Qwen3-VL-4B-Instruct 零样本",
           "badge": "成功",
           "latex": "y^{4}+y+1=0"
@@ -36,6 +41,11 @@
           "latex": "T<E"
         },
         {
+          "label": "BTTR（同伴 seed7 重训）",
+          "badge": "成功",
+          "latex": "T\\in E"
+        },
+        {
           "label": "Qwen3-VL-4B-Instruct 零样本",
           "badge": "成功",
           "latex": "T\\in E"
@@ -54,6 +64,11 @@
           "label": "BTTR（专用基线）",
           "badge": "成功",
           "latex": "\\sqrt{9}"
+        },
+        {
+          "label": "BTTR（同伴 seed7 重训）",
+          "badge": "成功",
+          "latex": "\\sqrt{q}"
         },
         {
           "label": "Qwen3-VL-4B-Instruct 零样本",

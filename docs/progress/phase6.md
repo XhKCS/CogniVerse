@@ -1,6 +1,6 @@
 # Phase 6｜Web 应用、Markdown 笔记与多区域裁剪
 
-日期 2026-12-01（Asia/Shanghai）。范围：FastAPI + SQLite 后端、独立模型 worker、React + TypeScript + Vite + KaTeX 前端、Markdown 笔记、多区域裁剪识别、真实模型联调、SSH 端口转发 runbook。本阶段当时只接入 **BTTR 基线** 与 **Qwen3-VL-4B-Instruct 零样本**；Phase 4 后已把同伴 LoRA adapter 作为第三个 worker 接入，见 [Phase 4 进度](phase4.md) 与 [ADR 007](../decisions/007-phase4-lora-bundle-integration.md)。
+日期 2026-12-01（Asia/Shanghai）。范围：FastAPI + SQLite 后端、独立模型 worker、React + TypeScript + Vite + KaTeX 前端、Markdown 笔记、多区域裁剪识别、真实模型联调、SSH 端口转发 runbook。本阶段当时只接入 **BTTR 基线** 与 **Qwen3-VL-4B-Instruct 零样本**；Phase 4 后已把同伴 LoRA adapter 作为第三个 worker 接入；2026-12-07 又把同伴 BTTR seed7 作为第四个 worker 接入，见 [Phase 4 进度](phase4.md)、[BTTR seed7](bttr_seed7.md) 与相关 ADR。
 
 本轮在初版 Web 工作台上增加了两项需求：
 
@@ -30,6 +30,8 @@
 - **Markdown 渲染**：标题、段落、列表、表格、引用、代码块、粗体/斜体/行内代码、链接、本机上传图片、`$...$` / `$$...$$` / `\(...\)` / `\[...\]` 公式。`marked` 输出经 DOMPurify 清洗；KaTeX `trust=false`；只允许 `/api/v1/images/` 或 data:image 图片，外部图片与 script/iframe 被移除；代码块用 highlight.js 高亮。
 - **多区域裁剪**：`CropSelector` 在图片上拖拽多个矩形；归一化坐标；Canvas 裁剪成白底 PNG；每个区域依次上传、识别；“全图”“清空框选”“删除区域”。
 - **裁剪缩放/拖动**：裁剪区工具栏支持 `50%–400%` 缩放、复位、`框选`/`拖动` 模式切换；缩放保持视口中心；放大后可拖动画布查看细节，框选坐标仍是相对原图的归一化坐标。
+- **BTTR 照片预处理**：我方 Web worker 使用 `configs/bttr_web.yaml` 的 `binarize: auto`；照片类非二值图先做背景归一化 + Otsu，再转成 BTTR 的黑底白字；过宽照片再加 `max_width=450` 上限。canonical CROHME 二值图走原路径、不缩放，离线 Phase 2 评测仍用 `binarize: false`，历史指标不受影响。实现见 `src/cogniverse/models/bttr_preprocess.py`。
+- **同伴 BTTR seed7**：`bttr_seed7` 使用同伴 checkpoint 和 `preprocess: partner`（边缘极性、单行高 100、全局 Otsu），端口 8014；与我方 BTTR 并列，供 Web 实拍对照。
 - **图片上传反馈**：插入图片时编辑器顶部显示“正在上传图片…”，预览区显示带转圈的空图片占位；完成后替换为真实图片。
 - **结果插入**：每个模型结果有“复制”“插入到笔记”；插入位置为编辑器最后光标/选区；插入后自动保存。
 - **失败隔离**：某区域或某模型失败只影响自己的卡片；`partial_failed` 明确显示。
@@ -193,6 +195,24 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 
 `scripts/screenshot_web.cjs` 真实浏览器：上传单图 → 识别整图 → 两个模型成功 → 复制（剪贴板一致）→ 插入到笔记 → 保存 → 截图。截图 `reports/phase6/web-workbench.png`，控制台错误 0。
 
+### 3.10 BTTR 照片二值化
+
+在 16 张内部 val 图上同时测试干净 canonical 和“灰底/渐变/噪声”照片模拟图：
+
+| 预处理 | 干净 exact | 照片模拟 exact |
+| --- | ---: | ---: |
+| 原灰度 + 反色 | 9/16 | 0/16 |
+| 直接 Otsu | 0/16 | 6/16 |
+| 背景归一化 + Otsu | 9/16 | 9/16 |
+
+真实上传照片二值化并限制宽度后，输出从完全乱码变为更像公式（如 `(\lambda+h)A=1A+uA`），但仍不正确；同一张图上 Qwen 零样本输出
+`(\lambda+\mu)A=\lambda A+\mu A`，LoRA 输出相同（零样本带 `$$` 包裹）。二值化是
+合理且必要的预处理，但不能消除手写风格/域偏移；照片场景优先用 VLM。Web 开关为
+`binarize: auto`，离线评测保持关闭。证据：`reports/phase4/binarize_probe/eval_result2.json`、
+`production_eval.json`、`actual_result.json`、`vlm_actual_photo.json`；决策见
+`docs/decisions/010-bttr-binarization.md`，完整审计见
+[BTTR 照片审计](bttr_photo_audit.md)。
+
 ## 4. 测试
 
 ### Mock 边界
@@ -203,8 +223,8 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 
 | 命令 | 退出码 | 结果 |
 | --- | ---: | --- |
-| `PYTHONPATH=src:app/backend envs/cv-web/.venv/bin/python -m pytest -q tests/web tests/unit/test_vlm_config.py` | 0 | 10 passed |
-| `CV_NODE=…/node v22.22.1 PYTHONPATH=src envs/cv-eval/.venv/bin/python -m pytest -q` | 0 | 43 passed, 2 skipped（web 测试在无 FastAPI 的 cv-eval 中跳过） |
+| `PYTHONPATH=src:app/backend envs/cv-web/.venv/bin/python -m pytest -q tests/web tests/unit/test_vlm_config.py` | 0 | 14 passed |
+| `CV_NODE=…/node v22.22.1 PYTHONPATH=src envs/cv-eval/.venv/bin/python -m pytest -q` | 0 | 55 passed, 2 skipped（web 测试在无 FastAPI 的 cv-eval 中跳过） |
 | `npm --prefix app/frontend test` | 0 | 3 passed（KaTeX） |
 | `npm --prefix app/frontend run typecheck` | 0 | 通过 |
 | `npm --prefix app/frontend run build` | 0 | 生产构建成功（chunk 592 kB，仅提示） |
@@ -247,6 +267,8 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 | 单图截图 | `reports/phase6/web-workbench.png` |
 | 多区域截图 | `reports/phase6/web-multicrop.png`、`web-multicrop-reload.png` |
 | 裁剪缩放/拖动 | `reports/phase4/crop-zoom-result.json`、`web-crop-zoom.png` |
+| BTTR 照片二值化 | `reports/phase4/binarize_probe/`（`production_eval.json`、`actual_result.json`、变体图） |
+| 同伴 BTTR seed7 | `checkpoints/bttr/official-seed7/`、`reports/phase4/bttr_seed7_samples/`、`web-four-models.png` |
 | 缩放后框选坐标 | `reports/phase4/crop-zoom-select-result.json`、`web-crop-zoom-select.png` |
 | Markdown 截图 | `reports/phase6/web-markdown.png` |
 | 多区域结果 | `reports/phase6/multicrop-result.json`、`multicrop.log` |
@@ -275,7 +297,7 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 - 没有账号/认证，默认只允许 localhost + SSH 转发；不得公网暴露。
 - 服务器 8000 被其他用户服务占用，本 demo 使用 8100；未终止他人进程。
 - `.tex` 是 Markdown 子集 best-effort；中文需要 XeLaTeX/LuaLaTeX 与 CJK 宏包（如 ctex），`.md` 才是完整正文。
-- Phase 6 当时只接入两个模型；Phase 4 后第三个 LoRA worker 已接入（端口 8013），协议不变。三模型同时常驻约需 18–20 GiB 显存。
+- Phase 6 当时只接入两个模型；Phase 4 后 LoRA worker（8013）和同伴 BTTR seed7（8014）已接入，协议不变。四模型同时常驻约需 19–21 GiB 显存。
 - 应用 DB 是用户数据，不是实验结果来源；实验指标仍以 `results/runs/*` 为准。
 
 ## 8. 下一阶段入口

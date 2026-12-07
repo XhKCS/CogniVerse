@@ -13,6 +13,8 @@ model:
   beam_size: 10
   max_len: 200
   alpha: 1.0
+  # Offline evaluation keeps the legacy grayscale-inversion path.
+  binarize: false
   learning_rate: 1.0
   patience: 20
 

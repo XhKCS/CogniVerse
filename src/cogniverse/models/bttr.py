@@ -4,15 +4,22 @@ from dataclasses import replace
 from pathlib import Path
 
 import torch
-from PIL import Image, ImageOps
+from PIL import Image
 from torchvision.transforms import ToTensor
 
 from cogniverse.common.schemas import InferenceOptions, ModelHealth, RecognitionResult
+from cogniverse.models.bttr_preprocess import partner_normalize, to_bttr_input
 
 
 class BTTRRecognizer:
     def __init__(
-        self, checkpoint: Path, revision: str, device: str, config: dict
+        self,
+        checkpoint: Path,
+        revision: str,
+        device: str,
+        config: dict,
+        *,
+        model_id: str = "bttr",
     ) -> None:
         self.checkpoint, self.revision, self.device, self.config = (
             checkpoint,
@@ -20,6 +27,7 @@ class BTTRRecognizer:
             device,
             config,
         )
+        self.model_id = model_id
         self.model = None
 
     def load(self) -> None:
@@ -38,17 +46,21 @@ class BTTRRecognizer:
     ) -> RecognitionResult:
         from bttr.datamodule.datamodule import vocab
 
-        if self.model is None or options.model_id != "bttr":
+        if self.model is None or options.model_id != self.model_id:
             raise RuntimeError("BTTR adapter is unavailable or mismatched")
         cuda = self.device.startswith("cuda")
         if cuda:
             torch.cuda.reset_peak_memory_stats(self.device)
         try:
-            pixels = (
-                ToTensor()(ImageOps.invert(image.convert("L")))
-                .unsqueeze(0)
-                .to(self.device)
-            )
+            if self.config.get("preprocess") == "partner":
+                processed = partner_normalize(image)
+            else:
+                processed = to_bttr_input(
+                    image,
+                    self.config.get("binarize", False),
+                    max_width=self.config.get("max_width"),
+                )
+            pixels = ToTensor()(processed).unsqueeze(0).to(self.device)
             mask = torch.zeros(
                 pixels.shape[:1] + pixels.shape[2:],
                 dtype=torch.bool,
@@ -65,7 +77,7 @@ class BTTRRecognizer:
                 raw = vocab.indices2label(best.seq)
             capped = len(best.seq) >= self.config["max_len"]
             result = RecognitionResult(
-                "bttr",
+                self.model_id,
                 self.revision,
                 "invalid" if capped else "ok",
                 raw,
@@ -86,7 +98,7 @@ class BTTRRecognizer:
 
     def health(self) -> ModelHealth:
         return ModelHealth(
-            "bttr",
+            self.model_id,
             self.revision,
             "ready" if self.model is not None else "unavailable",
             self.device,

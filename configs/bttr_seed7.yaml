@@ -1,0 +1,20 @@
+# Teammate's independently retrained BTTR checkpoint (official upstream code,
+# seed 7, 60 epochs). Kept separate from our Phase 2 baseline.
+# Checkpoint SHA256: 1d5a08be73ba37fedc362e0d59df85abbeecefbc52b7c051ff1a6a7e1a493f03
+# Source: bttr_bundle.zip / bttr_bundle/checkpoints/official-seed7.
+schema: bttr-seed7-v1
+
+model:
+  d_model: 256
+  growth_rate: 24
+  num_layers: 16
+  nhead: 8
+  num_decoder_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+  beam_size: 10
+  max_len: 200
+  alpha: 1.0
+  # Use the teammate bundle's own preprocessing (edge polarity, single-line
+  # height 100, global Otsu) to reproduce their advertised photo behavior.
+  preprocess: partner

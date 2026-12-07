@@ -9,24 +9,23 @@
 | 服务器项目根 | `/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse` |
 | 服务器用户 / 主机名 | `cxh` / `ubuntu`（SSH 地址以你实际登录的域名为准） |
 | 应用端口 | `8110`（`configs/app.yaml` 与启动脚本默认值）；服务器 `8000` 和原 `8100` 当前被其他用户服务占用，不要终止它们 |
-| 模型 worker | BTTR `127.0.0.1:8011`，Qwen 零样本 `127.0.0.1:8012`，Qwen LoRA `127.0.0.1:8013`（不对外） |
+| 模型 worker | BTTR 我方 `127.0.0.1:8011`，BTTR 同伴 `8014`，Qwen 零样本 `8012`，Qwen LoRA `8013`（不对外） |
 | GPU | 默认 `GPU_ID=0`；GPU 1 上有其他用户进程，不要改默认值去占用 |
 | BTTR checkpoint | `checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt` |
+| BTTR 配置 | 我方 Web：`configs/bttr_web.yaml`（`binarize: auto`, `max_width: 450`）；同伴：`configs/bttr_seed7.yaml`（`preprocess: partner`）；离线评测：`configs/bttr.yaml`（`binarize: false`） |
 | Qwen snapshot | `.cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17` |
 | LoRA adapter | `checkpoints/qwen3vl_lora/phase4-cv-bundle/`（SHA `cff9e863…41e4`） |
-| 日志 | `reports/phase6/{bttr-worker,vlm-worker,lora-worker,api}.log` |
+| 日志 | `reports/phase6/{bttr-worker,bttr-seed7-worker,vlm-worker,lora-worker,api}.log` |
 | PID | `.cache/phase6/pids/*.pid` |
 | 应用数据 | `data/app/`（SQLite + 用户上传 PNG；`notes.content_md` 保存 Markdown 正文） |
 
-> 2026-12-02 22:25 快照：三模型 demo 正在 `127.0.0.1:8110` 运行，BTTR/Qwen 零样本/
-> LoRA 三个 worker 均 `ready`；GPU 0 约 76 GiB 被根用户 vLLM（57 GiB）和本 demo
-> 三个 worker（约 19 GiB）共同占用，仅约 5 GiB 空闲。端口 8100 仍是根用户 vLLM，
-> 不要重复启动本 demo，也不要终止他人进程。三模型单样本 E2E 已通过，见
-> `reports/phase4/e2e-three-models.json`。若当前 demo 已在运行，不要重复执行
+> 2026-12-07 快照：四模型 demo 正在 `127.0.0.1:8110` 运行，BTTR 我方/同伴、Qwen 零样本/
+> LoRA 四个 worker 均 `ready`；GPU 0 被根用户 vLLM 和本 demo 共同占用。端口 8100 仍是
+> 根用户 vLLM，不要重复启动本 demo，也不要终止他人进程。四模型单样本 E2E 已通过，见
+> `reports/phase4/e2e-four-models.json`。若当前 demo 已在运行，不要重复执行
 > `start_demo.sh`；直接按第 3 节转发 8110 即可。
 
-当前接入 **BTTR 基线**、**Qwen3-VL-4B-Instruct 零样本** 与 **Qwen3-VL-4B LoRA**
-三个模型。LoRA adapter 来自组内同伴的 Phase 4 交付包；它使用 P6 prompt，且训练
+当前接入 **BTTR（我方 Phase 2）**、**BTTR（同伴 seed7 重训）**、**Qwen3-VL-4B-Instruct 零样本** 与 **Qwen3-VL-4B LoRA** 四个模型。LoRA adapter 来自组内同伴的 Phase 4 交付包；它使用 P6 prompt，且训练
 划分与本仓库不同，只用于演示，不能把同伴的官方 test 数字当作本仓库 Phase 4 结果。
 详见 [Phase 4 进度](progress/phase4.md) 与 [ADR 007](decisions/007-phase4-lora-bundle-integration.md)。
 
@@ -35,8 +34,9 @@
 ```bash
 cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
 
-# 检查三个模型和前端产物
+# 检查四个模型和前端产物
 test -f checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt
+test -f checkpoints/bttr/official-seed7/best.ckpt
 test -d .cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17
 test -f checkpoints/qwen3vl_lora/phase4-cv-bundle/adapter_model.safetensors
 
@@ -55,14 +55,15 @@ scripts/start_demo.sh
 
 默认端口已是 `8110`；如需改端口用 `APP_PORT=...`。脚本会：
 
-1. 检查 `8110/8011/8012/8013` 是否被占用；被占用会直接失败，不会杀别人的进程。
+1. 检查 `8110/8011/8014/8012/8013` 是否被占用；被占用会直接失败，不会杀别人的进程。
 2. 在 GPU 0 启动 BTTR worker（约 1–2 s 加载）。
-3. 在同一张 GPU 启动 Qwen 零样本 worker（约 30–60 s 加载，约 8.5 GiB）。
-4. 在同一张 GPU 启动 Qwen LoRA worker（base + adapter，约 30–90 s，约 8.6 GiB）。
-5. 等三个 worker 都 `ready` 后启动 FastAPI。
-6. 打印访问地址、日志位置、停止方式和 SSH 转发命令。
+3. 在同一张 GPU 启动同伴 BTTR seed7 worker（约 1–2 s 加载）。
+4. 在同一张 GPU 启动 Qwen 零样本 worker（约 30–60 s 加载，约 8.5 GiB）。
+5. 在同一张 GPU 启动 Qwen LoRA worker（base + adapter，约 30–90 s，约 8.6 GiB）。
+6. 等四个 worker 都 `ready` 后启动 FastAPI。
+7. 打印访问地址、日志位置、停止方式和 SSH 转发命令。
 
-三个模型同时常驻约需 18–20 GiB 显存。启动前先看 `nvidia-smi`；脚本要求 LoRA
+四个模型同时常驻约需 19–21 GiB 显存。启动前先看 `nvidia-smi`；脚本要求 LoRA
 启动前 GPU 0 至少有 12 GiB 空闲（可用 `LORA_MIN_FREE_MIB` 调整）。不足时用
 `ENABLE_LORA=0 scripts/start_demo.sh` 只启动 BTTR 与零样本，界面会把 LoRA 显示为
 unavailable；不要去占用 GPU 1 上其他用户的进程。
@@ -95,13 +96,14 @@ curl -s http://127.0.0.1:8110/api/v1/health | python3 -m json.tool
 curl -s http://127.0.0.1:8110/api/v1/models | python3 -m json.tool
 ```
 
-三个模型的 `status` 应为 `ready`。若 Qwen 仍在加载，`/models` 会显示 `loading`，等 1–2 分钟再试。
+四个模型的 `status` 应为 `ready`。若 Qwen 仍在加载，`/models` 会显示 `loading`，等 1–2 分钟再试。
 
 查看日志：
 
 ```bash
 tail -f reports/phase6/api.log
 tail -f reports/phase6/bttr-worker.log
+tail -f reports/phase6/bttr-seed7-worker.log
 tail -f reports/phase6/vlm-worker.log
 tail -f reports/phase6/lora-worker.log
 ```
@@ -161,8 +163,7 @@ ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 8110:127.0.0.1:8110
    选择 `拖动` 后按住在画布上移动，放大查看细节；选择 `框选` 后在图片上
    **按住拖动**画矩形。可以画多个，每个矩形是一个公式区域。
 3. **全图** 生成一个覆盖整图的区域；**清空框选** 恢复“未框选则识别整图”；区域列表可删除单个区域。
-4. 勾选 `BTTR`、`Qwen3-VL-4B-Instruct 零样本`、`Qwen3-VL-4B LoRA 微调` 中的
-   一个或多个；多选为对比模式。
+4. 勾选 `BTTR（专用基线）`、`BTTR（同伴 seed7 重训）`、`Qwen3-VL-4B-Instruct 零样本`、`Qwen3-VL-4B LoRA 微调` 中的一个或多个；多选为对比模式。
 5. 点击 **识别 N 个区域**（未框选时显示 **识别整图**）。每个区域会单独裁剪成白底 PNG，依次上传和识别；某区域失败不影响其他区域。
 6. 结果按区域分组，显示状态、revision 短哈希、实测时延、生成 token 数、KaTeX 预览、可编辑 LaTeX、原始输出折叠。
 7. 修改 LaTeX 后点 **复制** 或 **插入到笔记**；插入位置为编辑器最后光标/选区。插入后会自动保存。
@@ -173,10 +174,13 @@ ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 8110:127.0.0.1:8110
 - `raw_output` 永远保留模型原始输出；插入的是你确认/编辑后的 LaTeX。
 - 页面展示真实服务状态和真实时延，不显示虚假置信度。
 - 多区域按顺序串行识别，总耗时约等于各区域之和。
+- BTTR 在 Web 端会对照片类非二值图自动做背景归一化 + Otsu 二值化后再识别；
+  canonical CROHME 二值图不受影响。二值化能改善对比度，但真实照片仍可能因
+  手写风格/域偏移识别失败；照片场景优先用 Qwen 零样本或 LoRA。
 - **零样本与 LoRA 现在都使用 P6**（`cv_bundle/prompts/chosen_prompt.txt`）。
   Phase 3 的 val884 53.28% 是旧四行 P4 的历史结果，未用 P6 重跑；LoRA 的数字
   仍只用于演示，不能替代本仓库 Phase 4 评测。
-- 三个模型同时识别时，界面会依次串行请求三个 worker；总耗时约等于三者之和。
+- 四个模型同时识别时，界面会依次串行请求四个 worker；总耗时约等于四者之和。
 - Markdown 预览不渲染外部图片标签；如需保留图片链接，写成普通链接文本。
 
 ## 5. 停止应用
@@ -196,7 +200,7 @@ scripts/stop_demo.sh
 cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
 python3 scripts/check_web_e2e.py \
   --image data/processed/images/val/crohme_officialtrain_101_edwin.png \
-  --models bttr qwen3vl_zero qwen3vl_lora --repeats 10 \
+  --models bttr bttr_seed7 qwen3vl_zero qwen3vl_lora --repeats 10 \
   --output reports/phase6/e2e-10.json --note
 ```
 
@@ -251,6 +255,14 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 # 结果：reports/phase4/crop-zoom-result.json、web-crop-zoom.png
 ```
 
+同伴 BTTR seed7 的 Web 上传测试：
+
+```bash
+NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
+  node scripts/check_web_seed7.cjs
+# 结果：reports/phase4/web-seed7-001.json、web-seed7-001.png
+```
+
 ## 7. 故障排查
 
 | 现象 | 检查 / 处理 |
@@ -260,8 +272,9 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 | `/models` 里某模型 `unavailable` | 看 `reports/phase6/*-worker.log`；常见原因是 checkpoint/snapshot 路径不存在、上游 BTTR commit 不匹配、CUDA 不可用。 |
 | Qwen 一直 `loading` | 首次加载约 30–60 s；若超过 4 分钟，看日志是否有 OOM 或 snapshot 缺文件。 |
 | LoRA `unavailable` / 加载失败 | 看 `reports/phase6/lora-worker.log`；确认 adapter SHA 为 `cff9e863…41e4`，base snapshot 存在，PEFT 能加载。加载时会校验 `adapter_sha256`。 |
-| `CUDA out of memory` | GPU 0 被其他任务占用。三模型常驻需约 18–20 GiB；用 `nvidia-smi` 查看。不要终止他人进程，也不要未经允许占用 GPU 1。 |
+| `CUDA out of memory` | GPU 0 被其他任务占用。四模型常驻需约 19–21 GiB；用 `nvidia-smi` 查看。不要终止他人进程，也不要未经允许占用 GPU 1。 |
 | 识别 `TIMEOUT` | 单模型默认 120 s。大图或 GPU 拥塞时可能超时；任务会标失败，不会伪造结果。稍后重试。 |
+| BTTR 对照片输出乱码 | Web 已默认自动二值化（`configs/bttr_web.yaml`）；若仍失败，多半是手写风格/域偏移，不是预处理漏了。用 Qwen 零样本或 LoRA 对照，或重新框选更紧的区域。离线评测仍用 `configs/bttr.yaml`（不二值化）。 |
 | SSH 转发后打不开 | 确认 PowerShell 的 `ssh -L` 仍在运行；确认服务器 `curl http://127.0.0.1:8110/api/v1/health` 正常；浏览器用 `http://127.0.0.1:8110` 而不是 `https`。 |
 | 上传报 415/422/413 | 415=格式不支持（只收 PNG/JPEG/WebP）；422=文件无法解码或像素超限；413=超过 10 MB。 |
 | 多区域识别很慢 | 区域按顺序串行；减少区域数、缩小框选范围，或只勾选一个模型。 |

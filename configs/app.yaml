@@ -13,15 +13,21 @@ static_dir: app/frontend/dist
 
 worker_urls:
   bttr: http://127.0.0.1:8011
+  bttr_seed7: http://127.0.0.1:8014
   vlm: http://127.0.0.1:8012
   lora: http://127.0.0.1:8013
 
 models:
   bttr:
     label: BTTR（专用基线）
-    description: Phase 2 正式基线，内部 val Norm-EM 70.02%（beam 10 / max_len 200）
-    config_path: configs/bttr.yaml
+    description: Phase 2 正式基线；Web 对照片自动二值化并限制宽度，内部 val Norm-EM 70.02%（beam 10 / max_len 200）
+    config_path: configs/bttr_web.yaml
     artifact: checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt
+  bttr_seed7:
+    label: BTTR（同伴 seed7 重训）
+    description: 同伴独立重训的 BTTR（官方代码，seed7/60 epoch，val441 ExpRate 56.69%）；用于真实照片对照
+    config_path: configs/bttr_seed7.yaml
+    artifact: checkpoints/bttr/official-seed7/best.ckpt
   qwen3vl_zero:
     label: Qwen3-VL-4B-Instruct 零样本
     description: 同一 base revision 的零样本转写，无 LoRA、无 few-shot、无二次修复

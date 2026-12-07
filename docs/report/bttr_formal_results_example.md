@@ -2,6 +2,10 @@
 
 这是 Phase 2 的**正式 BTTR 基线**在**内部验证集**上的真实结果。它只使用冻结的 7,951 条内部 train 训练、884 条内部 val 选模与报告；**没有**运行 CROHME 2014/2016/2019 或 `photo_test`，因此不能与后续官方测试集结果混用，也不宣称复现论文数值。
 
+> Web 端另有照片二值化/宽度上限预处理（`configs/bttr_web.yaml`，`binarize: auto`, `max_width: 450`）；
+> 本报告和离线评测使用 `configs/bttr.yaml` 的 `binarize: false`，历史预测不受影响。
+> 见 [ADR 010](../decisions/010-bttr-binarization.md)。
+
 训练曲线：[`bttr_formal_curve.png`](../../reports/phase2/bttr_formal_curve.png)  
 示例拼图：[`bttr_formal_examples.png`](../../reports/phase2/bttr_formal_examples.png)  
 逐样本预测：`results/runs/phase2-bttr-val-b10l200/bttr/predictions.jsonl`  

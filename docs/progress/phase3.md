@@ -44,7 +44,7 @@
 | `runner score --run results/runs/phase3-vlm-zero-val884` | 0 | Norm-EM 53.28%；`.../scored/metrics.json` |
 | `scripts/analyze_vlm_errors.py` | 0 | 413 条失败，16 条样例；`reports/phase3/vlm_zero_error_analysis.json` |
 | `scripts/plot_vlm_examples.py` | 0 | `reports/phase3/vlm_zero_examples.png` |
-| `CV_NODE=…/node v22.22.1 pytest`（项目测试） | 0 | `43 passed, 2 skipped`；web 测试在 cv-eval 无 FastAPI 时跳过 |
+| `CV_NODE=…/node v22.22.1 pytest`（项目测试） | 0 | 当时 `43 passed, 2 skipped`；web 测试在 cv-eval 无 FastAPI 时跳过 |
 
 关键指标：
 

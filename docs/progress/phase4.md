@@ -262,7 +262,7 @@ PYTHONPATH=src:app/backend envs/cv-web/.venv/bin/python -m pytest \
 # cv-eval 环境全量（web 测试由 cv-web 单独跑）
 PATH=".cache/nvm/versions/node/v22.22.1/bin:$PATH" \
   PYTHONPATH=src:app/backend envs/cv-eval/.venv/bin/python -m pytest -q
-46 passed, 2 skipped
+55 passed, 2 skipped
 
 前端 npm run typecheck：通过
 前端 npm run build：通过

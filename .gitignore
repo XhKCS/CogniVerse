@@ -21,3 +21,6 @@ __pycache__/
 
 # LLaMA-Factory prints a raw supervised example in its full local log.
 /reports/phase0/qwen_lora.log
+reports/**/*.png
+reports/**/*.log
+reports/**/*.json

@@ -10,7 +10,7 @@ import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "app.yaml"
-MODEL_ORDER = ("bttr", "qwen3vl_zero", "qwen3vl_lora")
+MODEL_ORDER = ("bttr", "bttr_seed7", "qwen3vl_zero", "qwen3vl_lora")
 
 
 @dataclass(frozen=True)
@@ -68,8 +68,15 @@ def _model_profiles(root: Path, raw: dict) -> dict[str, ModelProfile]:
     defaults = {
         "bttr": {
             "label": "BTTR（专用基线）",
-            "config_path": "configs/bttr.yaml",
+            "config_path": "configs/bttr_web.yaml",
+            "description": "Phase 2 基线；Web 对照片自动二值化并限制宽度",
             "artifact": "checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt",
+        },
+        "bttr_seed7": {
+            "label": "BTTR（同伴 seed7 重训）",
+            "config_path": "configs/bttr_seed7.yaml",
+            "artifact": "checkpoints/bttr/official-seed7/best.ckpt",
+            "description": "同伴独立重训的 BTTR（官方代码，seed7/60 epoch）；用于真实照片效果对照",
         },
         "qwen3vl_zero": {
             "label": "Qwen3-VL-4B-Instruct 零样本",
@@ -86,11 +93,13 @@ def _model_profiles(root: Path, raw: dict) -> dict[str, ModelProfile]:
     }
     default_urls = {
         "bttr": "http://127.0.0.1:8011",
+        "bttr_seed7": "http://127.0.0.1:8014",
         "qwen3vl_zero": "http://127.0.0.1:8012",
         "qwen3vl_lora": "http://127.0.0.1:8013",
     }
     worker_keys = {
         "bttr": "bttr",
+        "bttr_seed7": "bttr_seed7",
         "qwen3vl_zero": "vlm",
         "qwen3vl_lora": "lora",
     }
@@ -125,6 +134,10 @@ def load_settings(
     models = _model_profiles(root, raw)
     if "BTTR_WORKER_URL" in environ:
         models["bttr"] = replace(models["bttr"], worker_url=environ["BTTR_WORKER_URL"])
+    if "BTTR_SEED7_WORKER_URL" in environ:
+        models["bttr_seed7"] = replace(
+            models["bttr_seed7"], worker_url=environ["BTTR_SEED7_WORKER_URL"]
+        )
     if "VLM_WORKER_URL" in environ:
         models["qwen3vl_zero"] = replace(
             models["qwen3vl_zero"], worker_url=environ["VLM_WORKER_URL"]

@@ -191,7 +191,7 @@ def make_handler(state: ModelState, max_bytes: int):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("bttr", "qwen3vl_zero", "qwen3vl_lora"), required=True)
+    parser.add_argument("--model", choices=("bttr", "bttr_seed7", "qwen3vl_zero", "qwen3vl_lora"), required=True)
     parser.add_argument("--config", required=True)
     parser.add_argument("--artifact", required=True)
     parser.add_argument("--adapter")

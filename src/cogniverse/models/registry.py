@@ -24,7 +24,7 @@ def build_recognizer(
         "configuration_file_sha256": sha256_file(config_path),
         "artifact": str(artifact.resolve()),
     }
-    if model_id == "bttr":
+    if model_id in ("bttr", "bttr_seed7"):
         from cogniverse.models.bttr import BTTRRecognizer
 
         checkout = Path(__file__).resolve().parents[3] / "third_party/BTTR"
@@ -41,11 +41,14 @@ def build_recognizer(
         inference = {
             key: cfg["model"][key] for key in ("beam_size", "max_len", "alpha")
         }
+        inference["binarize"] = cfg["model"].get("binarize", False)
+        inference["max_width"] = cfg["model"].get("max_width")
+        inference["preprocess"] = cfg["model"].get("preprocess")
         revision = sha256_file(artifact)
         info.update(
             upstream_revision=commit, settings=inference, checkpoint_sha256=revision
         )
-        return BTTRRecognizer(artifact, revision, device, inference), info
+        return BTTRRecognizer(artifact, revision, device, inference, model_id=model_id), info
 
     from cogniverse.models.qwen import QwenRecognizer, local_snapshot
 

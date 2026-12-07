@@ -95,7 +95,7 @@ def main() -> None:
     parser.add_argument("--base-url", default="http://127.0.0.1:8110")
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument(
-        "--models", nargs="+", default=["bttr", "qwen3vl_zero", "qwen3vl_lora"]
+        "--models", nargs="+", default=["bttr", "bttr_seed7", "qwen3vl_zero", "qwen3vl_lora"]
     )
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--timeout", type=float, default=180)

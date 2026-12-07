@@ -5,9 +5,9 @@ from typing import Literal, Protocol
 
 from PIL import Image
 
-ModelID = Literal["bttr", "qwen3vl_zero", "qwen3vl_lora"]
+ModelID = Literal["bttr", "bttr_seed7", "qwen3vl_zero", "qwen3vl_lora"]
 Status = Literal["ok", "invalid", "timeout", "error"]
-MODEL_IDS = ("bttr", "qwen3vl_zero", "qwen3vl_lora")
+MODEL_IDS = ("bttr", "bttr_seed7", "qwen3vl_zero", "qwen3vl_lora")
 OFFICIAL_TESTS = ("test2014", "test2016", "test2019")
 SPLITS = ("train", "val", *OFFICIAL_TESTS, "photo_dev", "photo_test")
 
