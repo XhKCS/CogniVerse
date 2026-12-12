@@ -453,6 +453,46 @@ def create_app(
     def experiments_live():
         return experiments.live_monitor(settings)
 
+    @app.get("/api/v1/experiments/runs/{run_id}")
+    def experiments_run_detail(
+        run_id: str,
+        errors_only: bool = False,
+        tag: str | None = None,
+        writer: str | None = None,
+        q: str | None = None,
+        offset: int = 0,
+        limit: int = 25,
+    ):
+        try:
+            return experiments.run_detail(
+                settings,
+                run_id,
+                errors_only=errors_only,
+                tag=tag,
+                writer=writer,
+                query=q,
+                offset=offset,
+                limit=limit,
+            )
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.get("/api/v1/experiments/runs/{run_id}/samples/{sample_id}/image")
+    def experiments_sample_image(run_id: str, sample_id: str):
+        try:
+            path = experiments.sample_image(settings, run_id, sample_id)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return FileResponse(
+            path,
+            media_type="image/png",
+            headers={"Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff"},
+        )
+
     # -- read-only experiment summary ---------------------------------
     @app.get("/api/v1/experiments/summary")
     def experiments_summary():

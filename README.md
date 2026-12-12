@@ -2,7 +2,7 @@
 
 《深度学习》课程第 8 题。把单张手写数学公式图像转写为可编辑 LaTeX，对比 **BTTR 重新训练**、**Qwen3-VL-4B-Instruct 零样本**和**同一 Qwen3-VL 的 LoRA SFT**。正式实验按 CROHME 2014/2016/2019 与独立纸面实拍分集报告，最终提交技术报告、可操作的网页和 10 分钟汇报材料。
 
-当前完成 **Phase 1 数据与统一评测框架**、**Phase 2 BTTR 专用基线**、**Phase 3 Qwen3-VL 零样本**、**Phase 4 adapter 整合**、**Phase 6 本地 Web 工作台**，并进入 **Phase 5 统一评测准备**（实验计划已冻结，官方 test 等待确认）。BTTR 正式 30 epoch run：best epoch 25，内部 val Norm-EM 69.00%（3/120 选模）/ 70.02%（10/200 最终）；Qwen 零样本内部 val 884 条 Norm-EM 55.43%（v2 层 A，v1 为 53.28%），render 99.89%；Web 工作台已在 A100 上真实联调 BTTR 与零样本。总体设计见 [实验方案](docs/specs/01_实验方案.md) 与 [系统需求](docs/specs/02_系统需求规格说明书.md)。阶段记录：[Phase 0](docs/progress/phase0.md) · [Phase 2](docs/progress/phase2.md) · [Phase 3](docs/progress/phase3.md) · [Phase 6](docs/progress/phase6.md)。
+当前完成 **Phase 1 数据与统一评测框架**、**Phase 2 BTTR 专用基线**、**Phase 3 Qwen3-VL 零样本**、**Phase 4 adapter 整合**、**Phase 5 E1/E2/E5 评测** 和 **Phase 6 本地 Web 工作台**。官方 test 9/9 完成（M1 28.57%、M2 52.31%、M3 62.15%）；490 条实拍 E2 完成（16.73% / 62.45% / 83.67%）；E5 合成退化完成（200 条 test2019 × 7 条件）：BTTR 重模糊 3.5%、重亮度/阴影 6.5%，旋转基本不变；Qwen 零样本 53–57%、LoRA 64–68%，所有配对 CI 含 0。详见 [E5 报告](docs/report/e5_degradation_results.md)。BTTR 正式 30 epoch run：best epoch 25，内部 val Norm-EM 69.00%（3/120 选模）/ 70.02%（10/200 最终）；Qwen 零样本内部 val 884 条 Norm-EM 55.43%（v2 层 A，v1 为 53.28%），render 99.89%；Web 工作台已在 A100 上真实联调 BTTR 与零样本。总体设计见 [实验方案](docs/specs/01_实验方案.md) 与 [系统需求](docs/specs/02_系统需求规格说明书.md)。阶段记录：[Phase 0](docs/progress/phase0.md) · [Phase 2](docs/progress/phase2.md) · [Phase 3](docs/progress/phase3.md) · [Phase 5](docs/progress/phase5.md) · [Phase 6](docs/progress/phase6.md) · [Phase 7](docs/progress/phase7.md)。
 
 ## Phase 2 BTTR 基线
 
@@ -81,7 +81,13 @@ scripts/stop_demo.sh
 ```
 
 服务器 `8000` 与原 `8100` 已被其他用户服务占用，因此本项目默认使用 `8110`，没有
-终止他人进程。四个模型同时常驻约需 19–21 GiB 显存。完整启动、排障和端口转发说明见 [Runbook](docs/runbook.md)；架构见 [ADR 005](docs/decisions/005-web-app-architecture.md) 与 [ADR 006](docs/decisions/006-markdown-notes-and-cropping.md)；真实截图与联调结果见 [Web 报告](docs/report/web_app.md)。多区域截图：[web-multicrop.png](reports/phase6/web-multicrop.png)；Markdown 截图：[web-markdown.png](reports/phase6/web-markdown.png)；图片/表格/代码高亮截图：[web-content.png](reports/phase6/web-content.png)。
+终止他人进程。四个模型同时常驻约需 19–21 GiB 显存。完整启动、排障和端口转发说明见 [Runbook](docs/runbook.md)；架构见 [ADR 005](docs/decisions/005-web-app-architecture.md) 与 [ADR 006](docs/decisions/006-markdown-notes-and-cropping.md)；真实截图与联调结果见 [Web 报告](docs/report/web_app.md)。
+
+实验看板支持逐 run 详情：点击“详情”可切换同 split 的其他模型，查看每例原测试图、Gold、原始输出、规范化预测、编辑距离和结构标签；支持仅看错误、tag/writer 筛选、分页，并展示按 tag/writer 汇总的重灾区和典型 bad case。URL 可直接使用 `?view=experiments&run=<run_id>`。多区域截图：[web-multicrop.png](reports/phase6/web-multicrop.png)；Markdown 截图：[web-markdown.png](reports/phase6/web-markdown.png)；图片/表格/代码高亮截图：[web-content.png](reports/phase6/web-content.png)。
+
+## Phase 7 技术报告
+
+完整技术报告 Markdown 初稿：[docs/report/report.md](docs/report/report.md)。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：Word/PDF、PPT、逐页讲稿、QA 和最终验收仍待制作；210 条 test-only 公式清单已生成，照片与 E2-B 结果 `NOT_RUN`。
 
 ## Phase 5 统一评测准备
 
@@ -97,6 +103,16 @@ scripts/stop_demo.sh
 - 实验看板读取 `results/runs`、训练日志和 `nvidia-smi`，显示已完成指标、训练曲线、实时评测/训练进度和 GPU；见 [Phase 5 进度](docs/progress/phase5.md)。
 - E1 结果汇总在 [results/summary/main_results.json](results/summary/main_results.json) 与 `main_results.csv`；配对 bootstrap 见 `results/summary/bootstrap.json`。E1 脚本 [scripts/run_phase5_e1.sh](scripts/run_phase5_e1.sh) 仍需 `CONFIRM=E1`。
 - E1-AUX（seed7 附录对照）合并 31.45%，只进附录，不替换 M1；见 [experiment_findings.md](docs/report/experiment_findings.md)。
+- **E5 合成退化已完成**：test2019 结构分层 200 条 × 7 条件（clean、轻/重模糊、轻/重旋转、轻/重亮度-阴影），三模型各 200 条；重复测量配对分析，详见 [E5 报告](docs/report/e5_degradation_results.md) 与主报告 §8.1。变换先在 val 校准并冻结，未用 test 调参。
+- E5 复现命令：
+  ```bash
+  PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/calibrate_e5_degradation.py
+  PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/build_e5_degradation.py --n 200 --seed 42
+  CONFIRM=E5 scripts/run_phase5_e5.sh       # 仅 GPU 0；已有 scored 会跳过
+  PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e5_degradation.py
+  PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/plot_e5_degradation.py
+  PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/check_e5_completeness.py
+  ```
 - E1 失败归因：[failure_analysis.md](docs/report/failure_analysis.md)。重灾区是 integral_sum、subscript、nested、长公式、上下标附着和近形符号；当前官方 v2（层 A）M2 52.31%；层 B 额外诊断 58.16%；v1 下曾有 34 个别名失败。不能用官方 test 反向调 prompt。
 
 ## Phase 1 数据与评测

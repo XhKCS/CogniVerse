@@ -1,6 +1,6 @@
 # Phase 5｜统一评测、实验看板与 photo_test 标注准备
 
-日期 2026-12-07 至 2026-12-12。范围：冻结 Phase 5 实验计划；按用户决定用同伴 LoRA adapter 作为 M3；重跑 P6 零样本；准备 490 条批量实拍公式和 Web 标注平台；实现 Web 实验看板；用户确认后完成 E1 官方 test。2026-12-12 已导入 490 张实拍照片并完成 E2（M1/M2/M3 主表 + seed7 E2-AUX 附录）；E3/E5 未运行。
+日期 2026-12-07 至 2026-12-13。范围：冻结 Phase 5 实验计划；按用户决定用同伴 LoRA adapter 作为 M3；重跑 P6 零样本；准备 490 条批量实拍公式和 Web 标注平台；实现 Web 实验看板；用户确认后完成 E1 官方 test。2026-12-12 已导入 490 张实拍照片并完成 E2（M1/M2/M3 主表 + seed7 E2-AUX 附录）；E3 未运行；E5 合成退化已完成（200 条 × 7 条件，21/21 run）。
 
 ## 1. 用户决定与范围
 
@@ -276,18 +276,18 @@ E1 完成后计划状态更新为 `E1_COMPLETE`，`official_test_started=true`�
 
 - **E1-AUX 已完成**：seed7 合并 31.45%，只进附录，不替换 M1。
 - **E2 已完成**：490 张照片（7 位成员各 70）；主表 M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%，详见 [E2 报告](../report/e2_photo_test_results.md)。
-- **E3/E5 未运行**：结构/长度分组、失败案例、合成退化尚未做。
+- **E3 未运行、E5 已完成**：结构/长度分组和失败案例人工复核尚未做；E5 200×7 已完成并写入报告。
 - **E4 `BLOCKED`**：没有本仓库 LoRA 训练；不使用 25% adapter。
 - **结构 ExpRate**：官方 SymLG 全量映射未做；报告中明确 `NOT_RUN` 或覆盖率不足。
 - **M3 provenance**：同伴 adapter、训练划分不同；报告必须披露。
 - **单 seed**：主表不夸大统计显著性；bootstrap 只覆盖样本抽样。
-- **看板**：文件轮询 3 s；官方 test 完成后可继续用于 E3/E5。
+- **看板**：文件轮询 3 s；E5 的 21 个 run 已可查看条件图；E3 仍待人工复核。
 
 ## 10. 下一步
 
 1. 完成 E1-AUX 并记录附录表；
 2. 运行 E3 结构/长度分组与失败案例抽样；
-3. 运行 E5 合成退化（P1，预算允许）；
+3. E5 合成退化已完成（见 §14；P1）；
 4. 490 张照片已导入 photo_test（2026-12-12），确认后运行 E2；
 5. 生成 `results/summary`、`docs/report/experiment_findings.md`；
 6. 结果冻结后进入 Phase 7 报告/PPT/讲稿。
@@ -445,3 +445,44 @@ scripts/render/photo_test_210_pdf.mjs
 用途：将来按 `1.png` … `210.png` 采集照片后，作为**训练公式不相交**的 E2-B
 补充测试；与 E1 共享官方 test 公式标签分布，因此不能声称与 E1 完全独立，
 也不能用于调参。
+
+## 14. 2026-12-12/13 E5 合成退化（完成）
+
+在 E1/E2 完成后新增 E5：从冻结的 `test2019` manifest 按 gold 结构分层抽取
+200 条源公式，生成 7 个条件（clean、blur-light/heavy、rotate-light/heavy、
+illumination-light/heavy），三个主模型各跑 200 条。选择只看结构/长度，
+不看模型输出；变换参数先在 `val` 的 6 条上做可读性校准并冻结，test 不再调参。
+M1 使用与 E1 相同的 `configs/bttr.yaml`（legacy 反转）；M2/M3 使用 E1
+相同 prompt/decode。200×6 个退化副本是重复测量，不按独立 N 统计。
+
+产物与命令：
+
+```bash
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/calibrate_e5_degradation.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/build_e5_degradation.py --n 200 --seed 42
+CONFIRM=E5 scripts/run_phase5_e5.sh          # 仅 GPU 0；已有 scored 会跳过
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e5_degradation.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/plot_e5_degradation.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/check_e5_completeness.py
+```
+
+数据：`data/e5/<condition>/`（每条件独立 manifest/fingerprint，sample_id 对齐）；
+汇总：`results/summary/e5_degradation_results.{json,csv}`；
+报告：`docs/report/e5_degradation_results.md`、主报告 §8.1。
+状态：**完成**；`check_e5_completeness.py` 通过（3 模型 × 7 条件 × 200 条，1,400
+source-condition pairs）。21 个 run 全部有 `predictions.jsonl`、`run_meta.json`、
+`scored/metrics.json` 和 200 条 `sample_metrics.jsonl`。
+
+| 条件 | M1 BTTR | M2 零样本 | M3 LoRA |
+| --- | ---: | ---: | ---: |
+| clean | 25.50% | 54.00% | 65.50% |
+| blur-light | 21.50% | 57.00% | 65.00% |
+| blur-heavy | **3.50%** | 56.50% | 66.00% |
+| rotate-light | 26.00% | 55.00% | 66.50% |
+| rotate-heavy | 25.00% | 54.00% | 68.00% |
+| illumination-light | 25.00% | 55.50% | 67.00% |
+| illumination-heavy | **6.50%** | 53.00% | 64.00% |
+
+M1 的 blur-heavy 与 illumination-heavy 配对 Δ 分别为 −22.0 pp（[−28.0,−16.5]）
+和 −19.0 pp（[−25.0,−13.5]）；M2/M3 全部条件 95% CI 含 0。详细结构/失败分析见
+`docs/report/e5_degradation_results.md`。

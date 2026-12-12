@@ -924,3 +924,159 @@ code, pre, .latex-editor, .markdown-editor { font-family: "JetBrains Mono", "SFM
 .metric-definitions code { font-size: 10.5px; }
 @media (max-width: 1080px) { .metric-definitions { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .metric-definitions { grid-template-columns: 1fr; } }
+
+/* ---------- experiment run detail ---------- */
+.run-detail { display: grid; gap: 12px; }
+.run-detail-title { align-items: flex-start; }
+.run-detail-title h2 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.run-detail-title h2 code { font-size: 12px; color: var(--muted); font-weight: 500; }
+.run-detail-title p { margin: 4px 0 0; }
+.run-detail-title .actions { align-items: flex-end; flex-wrap: wrap; }
+.detail-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.run-metric-strip { display: flex; gap: 5px; flex-wrap: wrap; }
+.run-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.run-subpanel {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  padding: 10px;
+  min-width: 0;
+}
+.run-subpanel .panel-title { margin-bottom: 6px; }
+.run-subpanel h3 { font-size: 14px; margin: 0; }
+.hotspot-list { display: grid; gap: 4px; }
+.hotspot-row {
+  display: grid;
+  grid-template-columns: 92px minmax(70px, 1fr) 52px 54px;
+  gap: 7px;
+  align-items: center;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 4px;
+  padding: 4px 5px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 11px;
+}
+.hotspot-row:hover { background: var(--surface-2); }
+.hotspot-row.active { background: var(--blue-soft); border-color: #b7d0e2; }
+.hotspot-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hotspot-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.hotspot-row small { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.badcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.badcase-card {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.badcase-card header { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.badcase-card header strong { font-size: 11.5px; overflow-wrap: anywhere; }
+.badcase-card header small { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+.badcase-card > img {
+  width: 100%;
+  height: 92px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.badcase-formula { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 3px 5px; align-items: center; }
+.badcase-formula > span { color: var(--muted); font-size: 10px; }
+.badcase-formula .formula-preview { font-size: 0.78rem; min-height: 18px; overflow: auto; max-height: 52px; }
+.detail-filter-row { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; margin: 6px 0 8px; }
+.inline-field { display: grid; gap: 3px; font-size: 10.5px; color: var(--muted); }
+.inline-field select, .inline-field input {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 6px;
+  background: #fff;
+  font-size: 11.5px;
+}
+.inline-check { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--ink); padding-bottom: 5px; }
+.grow-field { flex: 1 1 220px; }
+.inline-search { display: flex; gap: 4px; }
+.inline-search input { min-width: 120px; flex: 1; }
+.detail-table-scroll { max-height: 620px; }
+.sample-table { white-space: normal; }
+.sample-table th, .sample-table td { vertical-align: top; }
+.sample-table td:nth-child(1) { width: 94px; }
+.sample-table td:nth-child(3) { min-width: 82px; }
+.sample-table td:nth-child(4), .sample-table td:nth-child(5) { min-width: 180px; max-width: 360px; }
+.sample-table td:nth-child(6) { min-width: 58px; }
+.sample-table .formula-preview { font-size: 0.82rem; max-height: 130px; overflow: auto; }
+.sample-table tr.error-row td { background: #fdf7f4; }
+.sample-thumb {
+  width: 86px;
+  height: 56px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.pagination-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 7px; }
+@media (max-width: 1080px) {
+  .run-detail-grid { grid-template-columns: 1fr; }
+  .badcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .detail-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .badcase-grid { grid-template-columns: 1fr; }
+  .hotspot-row { grid-template-columns: 78px minmax(50px, 1fr) 44px 46px; }
+  .sample-table td:nth-child(1) { width: 66px; }
+  .sample-thumb { width: 60px; height: 42px; }
+}
+
+.run-analysis {
+  border-left: 3px solid var(--amber);
+  background: var(--amber-soft, #fbf5e8);
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.view-toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  font-size: 10.5px;
+  color: var(--muted);
+  padding-bottom: 1px;
+}
+.view-toggle-group > span { margin-left: 4px; }
+.view-toggle-group > span:first-child { margin-left: 0; }
+.view-toggle-group button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-size: 10.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.view-toggle-group button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.raw-formula {
+  display: block;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  max-height: 130px;
+  overflow: auto;
+}
+.badcase-card .raw-formula { max-height: 82px; font-size: 9.5px; }
+
+.sample-raw { margin-top: 4px; border-top: 0; padding-top: 2px; }
+.sample-raw pre { max-height: 90px; font-size: 9.8px; }
+.badcase-formula > div { min-width: 0; }
+.badcase-formula .raw-output { margin-top: 3px; border-top: 0; padding-top: 1px; }
+.badcase-formula .raw-output summary { font-size: 9.5px; }
+.badcase-formula .raw-output pre { max-height: 86px; font-size: 9.2px; padding: 4px; }

@@ -1,6 +1,7 @@
 import type {
   ExperimentDashboard,
   ExperimentLive,
+  ExperimentRunDetail,
   Health,
   ImageInfo,
   Job,
@@ -153,5 +154,19 @@ export const api = {
     }),
   experimentsDashboard: () => request<ExperimentDashboard>('/experiments/dashboard'),
   experimentsLive: () => request<ExperimentLive>('/experiments/live'),
+  experimentRun: (
+    runId: string,
+    params: {errorsOnly?: boolean; tag?: string; writer?: string; q?: string; offset?: number; limit?: number} = {},
+  ) => {
+    const query = new URLSearchParams();
+    if (params.errorsOnly) query.set('errors_only', 'true');
+    if (params.tag) query.set('tag', params.tag);
+    if (params.writer) query.set('writer', params.writer);
+    if (params.q) query.set('q', params.q);
+    if (params.offset) query.set('offset', String(params.offset));
+    if (params.limit) query.set('limit', String(params.limit));
+    const suffix = query.toString();
+    return request<ExperimentRunDetail>(`/experiments/runs/${encodeURIComponent(runId)}${suffix ? `?${suffix}` : ''}`);
+  },
   photoManifestUrl: () => `${BASE}/photo-test/manifest`,
 };

@@ -73,6 +73,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 3. 实时区显示评测 `predictions.jsonl` 进度、错误数、训练 epoch/step、GPU 显存/利用率、Web 队列。
 4. 看板顶部“指标说明”用中文解释 Norm-EM、Raw EM、SER、NED、Render/Failure、p50/p95；完整定义见 [metrics.md](metrics.md)。
 4. 官方 test 未启动时显示“等待确认”，不展示预置数字。
+5. **实验详情（2026-12-12 新增）**：点击任一已完成 run 的“详情”，可切换同 split 的其他模型 run；逐例显示原测试图片、Gold、模型原始输出、规范化预测、status、编辑距离和结构标签；支持仅看错误、按结构/writer 筛选、搜索 sample；Gold 与预测**同时**显示渲染公式和 Raw 原文，Raw 默认折叠、点击展开，便于看出空格、外层 `$`、花括号和别名等渲染后不明显的差异；并展示按标签/writer 汇总的重灾区和按编辑距离排序的典型 bad case。详情 URL 支持 `?view=experiments&run=<run_id>` 直接打开。 E5 的 21 个 run 也能在详情中查看：后端按 run 的 `data_root` 解析对应退化条件的 manifest，因此显示的是该条件的原图，而不是 canonical 原图。
 
 ### 2.3 photo_test 实拍标注
 
@@ -116,6 +117,8 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | GET | `/experiments/summary` | 只读真实评分汇总（兼容接口） |
 | GET | `/experiments/dashboard` | 计划 + 已完成指标 + 训练曲线 + 计划状态 |
 | GET | `/experiments/live` | 实时评测/训练进度、GPU、队列 |
+| GET | `/experiments/runs/{run_id}` | 单 run 详情：指标、逐例 Gold/预测、tag/writer 重灾区、bad case；支持 `errors_only/tag/writer/q/offset/limit` |
+| GET | `/experiments/runs/{run_id}/samples/{sample_id}/image` | 该 run 对应 manifest 的只读原测试图 |
 | GET | `/photo-test/formulas` | 120 条公式及标注状态 |
 | GET | `/photo-test/stats` | 待上传/已上传/已通过统计 |
 | POST | `/photo-test/formulas/{id}/photo` | 上传/替换一条公式照片 |
@@ -167,7 +170,8 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | LoRA 输出示例 | `S=(\sum_{i=1}^{n}\theta_{i}-(n-2)\pi)r^{2}`；该样本零样本原始输出仍带 `$$` 包裹，规范化后相同 |
 | 笔记 CRUD/导出 | 创建/改名/搜索/编辑/删除/md/tex 全部成功 |
 | E1 官方 test（看板/runner） | 9/9 run，3,332 条/模型；合并 Norm-EM：BTTR 28.57%、零样本 52.31%、LoRA 62.15%；E1-AUX seed7 31.45% 仅附录 |
-| 实验看板 | 真实 API 返回 3 个已评分 run、2 个训练 run、7 个计划项；P6 实时进度可见；GPU 0/1 读取正常 |
+| 实验看板 | 真实 API 返回全部已评分 run、训练 run、计划项；E1/E2 后 20 个 run；GPU 0/1 读取正常 |
+| 实验详情 | 真实 E2 LoRA run：490 样本、80 错误、12 个 bad case；tag/writer 汇总、图片 endpoint、筛选/分页通过；E1 1,199 样本按 nested 筛选 106 条通过 |
 | photo_test 标注 | 120 条公式 seed；真实上传/通过/删除 smoke 通过；导出生成独立 manifest/fingerprint 由测试验证 |
 | 部分失败 | 停 VLM worker：bttr ok，qwen `MODEL_UNAVAILABLE`，job `partial_failed` |
 
@@ -177,7 +181,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 
 ## 6. 限制
 
-- 90° 旋转未实现；按时间筛选、实验看板前端未完成。
+- 90° 旋转未实现；按时间筛选未实现；实验看板已有主表、计划、实时监控和逐例详情。
 - 运行中 GPU 任务不可取消；超时后 worker 可能仍在收尾，后续任务等待锁。
 - Markdown 预览不渲染外部图片标签，避免第三方请求；正文仍可保留图片链接文本。
 - 单用户、本地、无认证；不得公网暴露。

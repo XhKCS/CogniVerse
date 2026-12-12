@@ -2,7 +2,7 @@
   "schema": "cogniverse-experiment-plan-v1",
   "created_at": "2026-12-10T02:47:15.006806+00:00",
   "phase": 5,
-  "status": "E1_COMPLETE",
+  "status": "E1_E2_E5_COMPLETE",
   "official_test_started": true,
   "requires_user_confirmation": true,
   "decisions": {
@@ -281,17 +281,39 @@
       "id": "E5",
       "priority": "P1",
       "title": "合成退化鲁棒性",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "models": [
         "M1",
         "M2",
         "M3"
       ],
       "splits": [
-        "frozen test subset ~200"
+        "test2019-e5-200"
       ],
-      "runs": [],
-      "note": "Fixed seed, same degraded images to all models; calibrate on val first."
+      "runs": [
+        "phase5-e5-bttr-clean",
+        "phase5-e5-bttr-blur_light",
+        "phase5-e5-bttr-blur_heavy",
+        "phase5-e5-bttr-rotate_light",
+        "phase5-e5-bttr-rotate_heavy",
+        "phase5-e5-bttr-illumination_light",
+        "phase5-e5-bttr-illumination_heavy",
+        "phase5-e5-qwen3vl_zero-clean",
+        "phase5-e5-qwen3vl_zero-blur_light",
+        "phase5-e5-qwen3vl_zero-blur_heavy",
+        "phase5-e5-qwen3vl_zero-rotate_light",
+        "phase5-e5-qwen3vl_zero-rotate_heavy",
+        "phase5-e5-qwen3vl_zero-illumination_light",
+        "phase5-e5-qwen3vl_zero-illumination_heavy",
+        "phase5-e5-qwen3vl_lora-clean",
+        "phase5-e5-qwen3vl_lora-blur_light",
+        "phase5-e5-qwen3vl_lora-blur_heavy",
+        "phase5-e5-qwen3vl_lora-rotate_light",
+        "phase5-e5-qwen3vl_lora-rotate_heavy",
+        "phase5-e5-qwen3vl_lora-illumination_light",
+        "phase5-e5-qwen3vl_lora-illumination_heavy"
+      ],
+      "note": "200 structure-stratified test2019 sources x 7 conditions; val-calibrated frozen transforms; M1 configs/bttr.yaml (legacy inversion), M2/M3 E1 decode; repeated measures with paired bootstrap. 21 full runs; all 21 scored; check_e5_completeness.py passed."
     },
     {
       "id": "E6",
@@ -331,5 +353,50 @@
     "findings": "docs/report/experiment_findings.md",
     "dashboard": "/api/v1/experiments/dashboard and /api/v1/experiments/live"
   },
-  "plan_sha256": "0de1ca40c31a580182f97a7a453a606fbaf5d89f9a848a0b51e3a4865a61c8b0"
+  "plan_sha256": "0de1ca40c31a580182f97a7a453a606fbaf5d89f9a848a0b51e3a4865a61c8b0",
+  "e5": {
+    "source_split": "test2019",
+    "n_sources": 200,
+    "conditions": [
+      "clean",
+      "blur_light",
+      "blur_heavy",
+      "rotate_light",
+      "rotate_heavy",
+      "illumination_light",
+      "illumination_heavy"
+    ],
+    "models": [
+      "bttr",
+      "qwen3vl_zero",
+      "qwen3vl_lora"
+    ],
+    "data_root": "data/e5",
+    "run_ids": [
+      "phase5-e5-bttr-clean",
+      "phase5-e5-bttr-blur_light",
+      "phase5-e5-bttr-blur_heavy",
+      "phase5-e5-bttr-rotate_light",
+      "phase5-e5-bttr-rotate_heavy",
+      "phase5-e5-bttr-illumination_light",
+      "phase5-e5-bttr-illumination_heavy",
+      "phase5-e5-qwen3vl_zero-clean",
+      "phase5-e5-qwen3vl_zero-blur_light",
+      "phase5-e5-qwen3vl_zero-blur_heavy",
+      "phase5-e5-qwen3vl_zero-rotate_light",
+      "phase5-e5-qwen3vl_zero-rotate_heavy",
+      "phase5-e5-qwen3vl_zero-illumination_light",
+      "phase5-e5-qwen3vl_zero-illumination_heavy",
+      "phase5-e5-qwen3vl_lora-clean",
+      "phase5-e5-qwen3vl_lora-blur_light",
+      "phase5-e5-qwen3vl_lora-blur_heavy",
+      "phase5-e5-qwen3vl_lora-rotate_light",
+      "phase5-e5-qwen3vl_lora-rotate_heavy",
+      "phase5-e5-qwen3vl_lora-illumination_light",
+      "phase5-e5-qwen3vl_lora-illumination_heavy"
+    ],
+    "results": "results/summary/e5_degradation_results.json",
+    "report": "docs/report/e5_degradation_results.md",
+    "completed_at": "2026-12-13T00:38:00+08:00"
+  }
 }

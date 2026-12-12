@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import re
 import statistics
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
+
+from cogniverse.common.files import safe_path
 
 from .config import Settings
 from .db import reader
@@ -341,3 +344,258 @@ def live_monitor(settings: Settings) -> dict:
         ),
         "active_training": sum(1 for row in training if row["status"] == "running"),
     }
+
+RUN_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
+MAX_DETAIL_LIMIT = 200
+
+
+def _run_dir(root: Path, run_id: str) -> Path:
+    if not RUN_ID_RE.fullmatch(run_id):
+        raise ValueError("invalid run_id")
+    base = (root / "results" / "runs").resolve()
+    path = (base / run_id).resolve()
+    if not path.is_relative_to(base) or not path.is_dir():
+        raise FileNotFoundError(f"run not found: {run_id}")
+    return path
+
+
+def _run_data_root(root: Path, plan: dict) -> Path:
+    """Resolve a run's data root, sandboxed to the project's ``data/`` tree."""
+    base = (root / "data").resolve()
+    raw = plan.get("data_root")
+    path = Path(raw) if raw else base
+    if not path.is_absolute():
+        path = root / path
+    path = path.resolve()
+    if not path.is_relative_to(base):
+        raise ValueError("run data_root escapes the project data directory")
+    return path
+
+
+def _manifest_by_id(data_root: Path, split: str) -> dict[str, dict]:
+    rows = _read_jsonl(data_root / "manifests" / f"{split}.jsonl")
+    return {row["sample_id"]: row for row in rows if row.get("sample_id")}
+
+
+def _sample_rows(
+    *, run_id: str, split: str, sample_ids: list[str], manifest: dict[str, dict],
+    predictions: dict[str, dict], sample_metrics: dict[str, dict],
+) -> list[dict]:
+    rows = []
+    for sample_id in sample_ids:
+        meta = manifest.get(sample_id, {})
+        pred = predictions.get(sample_id, {})
+        metric = sample_metrics.get(sample_id, {})
+        rows.append(
+            {
+                "sample_id": sample_id,
+                "image_url": f"/api/v1/experiments/runs/{run_id}/samples/{sample_id}/image",
+                "gold": meta.get("latex_target", ""),
+                "latex_raw": meta.get("latex_raw", ""),
+                "tags": meta.get("tags") or [],
+                "token_count": meta.get("token_count"),
+                "writer_id": meta.get("writer_id"),
+                "width": meta.get("width"),
+                "height": meta.get("height"),
+                "status": pred.get("status", "missing"),
+                "raw_output": pred.get("raw_output", ""),
+                "latex_pred": pred.get("latex_pred", ""),
+                "error_code": pred.get("error_code"),
+                "norm_match": bool(metric.get("norm_match")),
+                "raw_match": bool(metric.get("raw_match")),
+                "symbol_edits": metric.get("symbol_edits"),
+                "target_tokens": metric.get("target_tokens"),
+                "renderable": metric.get("renderable"),
+            }
+        )
+    return rows
+
+
+def run_detail(
+    settings: Settings,
+    run_id: str,
+    *,
+    errors_only: bool = False,
+    tag: str | None = None,
+    writer: str | None = None,
+    query: str | None = None,
+    offset: int = 0,
+    limit: int = 25,
+) -> dict:
+    """Read one scored run, join manifest/predictions/metrics, and page samples."""
+    root = settings.project_root
+    run_dir = _run_dir(root, run_id)
+    meta = _read_json(run_dir / "run_meta.json")
+    metrics = _read_json(run_dir / "scored" / "metrics.json")
+    if not meta or not metrics:
+        raise FileNotFoundError(f"run is not scored: {run_id}")
+    plan = meta.get("plan") or {}
+    split = plan.get("split") or metrics.get("split")
+    if not split:
+        raise ValueError("run has no split")
+    data_root = _run_data_root(root, plan)
+    manifest = _manifest_by_id(data_root, split)
+    predictions = {
+        row.get("sample_id"): row
+        for row in _read_jsonl(run_dir / "predictions.jsonl")
+        if row.get("sample_id")
+    }
+    sample_metrics = {
+        row.get("sample_id"): row
+        for row in _read_jsonl(run_dir / "scored" / "sample_metrics.jsonl")
+        if row.get("sample_id")
+    }
+    sample_ids = plan.get("sample_ids") or sorted(manifest)
+    rows = _sample_rows(
+        run_id=run_id,
+        split=split,
+        sample_ids=sample_ids,
+        manifest=manifest,
+        predictions=predictions,
+        sample_metrics=sample_metrics,
+    )
+
+    all_errors = [row for row in rows if not row["norm_match"]]
+    status_counts: dict[str, int] = {}
+    for row in rows:
+        status = str(row.get("status") or "missing")
+        status_counts[status] = status_counts.get(status, 0) + 1
+
+    tag_stats = []
+    tags = sorted({tag_name for row in rows for tag_name in row["tags"]})
+    for tag_name in tags:
+        group = [row for row in rows if tag_name in row["tags"]]
+        correct = sum(1 for row in group if row["norm_match"])
+        tag_stats.append(
+            {
+                "tag": tag_name,
+                "n": len(group),
+                "correct": correct,
+                "errors": len(group) - correct,
+                "norm_em": correct / len(group) if group else 0.0,
+                "failure": sum(1 for row in group if row["status"] != "ok"),
+            }
+        )
+    tag_stats.sort(key=lambda item: (-item["errors"], -item["n"]))
+
+    writer_stats = []
+    writers = sorted({row["writer_id"] for row in rows if row.get("writer_id")})
+    for writer_id in writers:
+        group = [row for row in rows if row.get("writer_id") == writer_id]
+        correct = sum(1 for row in group if row["norm_match"])
+        writer_stats.append(
+            {
+                "writer_id": writer_id,
+                "n": len(group),
+                "correct": correct,
+                "errors": len(group) - correct,
+                "norm_em": correct / len(group) if group else 0.0,
+            }
+        )
+
+    selected = list(rows)
+    if errors_only:
+        selected = [row for row in selected if not row["norm_match"]]
+    if tag:
+        selected = [row for row in selected if tag in row["tags"]]
+    if writer:
+        selected = [row for row in selected if row.get("writer_id") == writer]
+    if query:
+        needle = query.strip().lower()
+        selected = [
+            row
+            for row in selected
+            if needle in row["sample_id"].lower()
+            or needle in row["gold"].lower()
+            or needle in row["latex_pred"].lower()
+        ]
+
+    total = len(rows)
+    filtered_total = len(selected)
+    offset = max(0, min(int(offset), filtered_total))
+    limit = max(1, min(int(limit), MAX_DETAIL_LIMIT))
+    page = selected[offset:offset + limit]
+
+    bad_cases = sorted(
+        all_errors,
+        key=lambda row: (
+            -(float(row["symbol_edits"]) if isinstance(row["symbol_edits"], (int, float)) else 0.0),
+            row["sample_id"],
+        ),
+    )[:12]
+
+    available_runs = []
+    for candidate in _metrics_runs(root):
+        if candidate.get("split") == split and candidate.get("purpose") == plan.get("purpose"):
+            available_runs.append(
+                {
+                    "run_id": candidate.get("run_id"),
+                    "model_id": candidate.get("model_id"),
+                    "split": candidate.get("split"),
+                    "purpose": candidate.get("purpose"),
+                    "norm_em": candidate.get("norm_em"),
+                }
+            )
+    available_runs.sort(key=lambda item: item.get("run_id") or "")
+
+    return {
+        "run": {
+            "run_id": run_id,
+            "model_id": plan.get("model_id") or metrics.get("model_id"),
+            "split": split,
+            "purpose": plan.get("purpose"),
+            "model_revision": plan.get("model_revision") or metrics.get("model_revision"),
+            "metrics": metrics,
+            "source": run_dir.relative_to(root).as_posix(),
+            "updated_at": _mtime(run_dir / "scored" / "metrics.json"),
+        },
+        "summary": {
+            "samples": total,
+            "correct": total - len(all_errors),
+            "errors": len(all_errors),
+            "failure": sum(1 for row in rows if row["status"] != "ok"),
+            "failure_rate": sum(1 for row in rows if row["status"] != "ok") / total if total else 0.0,
+            "status_counts": status_counts,
+            "tag_stats": tag_stats,
+            "writer_stats": writer_stats,
+            "analysis": {
+                "error_rate": len(all_errors) / total if total else 0.0,
+                "top_tags": tag_stats[:3],
+                "top_writers": sorted(writer_stats, key=lambda item: (-item["errors"], item["writer_id"]))[:3],
+            },
+        },
+        "bad_cases": bad_cases,
+        "bad_case_count": len(all_errors),
+        "samples": page,
+        "available_runs": available_runs,
+        "pagination": {
+            "total": total,
+            "filtered": filtered_total,
+            "offset": offset,
+            "limit": limit,
+            "errors_only": errors_only,
+            "tag": tag,
+            "writer": writer,
+            "q": query,
+        },
+    }
+
+
+def sample_image(settings: Settings, run_id: str, sample_id: str) -> Path:
+    """Resolve a scored run's manifest image with the data-root sandbox."""
+    root = settings.project_root
+    run_dir = _run_dir(root, run_id)
+    meta = _read_json(run_dir / "run_meta.json")
+    plan = (meta or {}).get("plan") or {}
+    split = plan.get("split")
+    if not split:
+        raise ValueError("run has no split")
+    data_root = _run_data_root(root, plan)
+    manifest = _manifest_by_id(data_root, split)
+    row = manifest.get(sample_id)
+    if not row or not row.get("image_path"):
+        raise FileNotFoundError(f"sample not found: {sample_id}")
+    path = safe_path(data_root, row["image_path"])
+    if not path.is_file():
+        raise FileNotFoundError(f"image not found: {sample_id}")
+    return path

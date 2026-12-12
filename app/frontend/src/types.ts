@@ -234,3 +234,91 @@ export interface ExperimentLive {
   active_evaluations: number;
   active_training: number;
 }
+
+export interface ExperimentSample {
+  sample_id: string;
+  image_url: string;
+  gold: string;
+  latex_raw: string;
+  tags: string[];
+  token_count: number | null;
+  writer_id: string | null;
+  width: number | null;
+  height: number | null;
+  status: string;
+  raw_output: string;
+  latex_pred: string;
+  error_code: string | null;
+  norm_match: boolean;
+  raw_match: boolean;
+  symbol_edits: number | null;
+  target_tokens: number | null;
+  renderable: boolean | null;
+}
+
+export interface ExperimentTagStat {
+  tag: string;
+  n: number;
+  correct: number;
+  errors: number;
+  norm_em: number;
+  failure: number;
+}
+
+export interface ExperimentWriterStat {
+  writer_id: string;
+  n: number;
+  correct: number;
+  errors: number;
+  norm_em: number;
+}
+
+export interface ExperimentAvailableRun {
+  run_id: string;
+  model_id: string;
+  split: string;
+  purpose: string;
+  norm_em: number | null;
+}
+
+export interface ExperimentRunDetail {
+  run: {
+    run_id: string;
+    model_id: string;
+    split: string;
+    purpose: string;
+    model_revision: string | null;
+    metrics: Record<string, unknown>;
+    source: string;
+    updated_at: string | null;
+  };
+  summary: {
+    samples: number;
+    correct: number;
+    errors: number;
+    failure: number;
+    failure_rate: number;
+    status_counts: Record<string, number>;
+    tag_stats: ExperimentTagStat[];
+    writer_stats: ExperimentWriterStat[];
+    analysis: {
+      error_rate: number;
+      top_tags: ExperimentTagStat[];
+      top_writers: ExperimentWriterStat[];
+    };
+  };
+  bad_cases: ExperimentSample[];
+  bad_case_count: number;
+  samples: ExperimentSample[];
+  available_runs: ExperimentAvailableRun[];
+  pagination: {
+    total: number;
+    filtered: number;
+    offset: number;
+    limit: number;
+    errors_only: boolean;
+    tag: string | null;
+    writer: string | null;
+    q: string | null;
+  };
+}

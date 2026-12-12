@@ -306,3 +306,22 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 - Phase 4：同伴 adapter 已接入为 `qwen3vl_lora` worker（同一 base snapshot + adapter，端口 8013）；它的 P6 prompt 和训练划分与本仓库不同，只作演示，不能替代本仓库 Phase 4 评测。详见 [Phase 4 进度](phase4.md)。
 - Phase 5：用冻结配置跑官方 test 与 `photo_test`，结果写入 `results/runs`，不要从应用 DB 取实验指标。
 - Phase 7：报告/PPT 使用 `docs/report/vlm_zero_results.md`、`docs/report/bttr_formal_results_example.md`、本文件、`web_app.md` 与截图。
+
+## 9. 2026-12-12 实验看板详情增强
+
+在原有实验看板基础上新增：
+
+- 点击任意已完成 run 的“详情”，展示单 run 指标、逐例原测试图片、Gold、原始输出、
+  规范化预测、status、符号编辑距离和结构标签；
+- 可在同 split 的其他模型 run 之间切换（E1 的 test2014/16/19 与 E2 的 photo_test）；
+- 支持“仅看错误”、按 tag/writer 筛选、搜索 sample、分页；
+- Gold 与预测同时展示渲染公式与 Raw 原文（`latex_raw` / `raw_output`）；Raw 默认折叠、点击展开，用于观察渲染后不明显的空格、外层 `$`、花括号和别名差异；
+- 自动汇总 tag/writer 重灾区，并按编辑距离展示典型 bad case；
+- 详情使用只读 endpoint，图片通过 manifest 的安全路径解析，不写实验数据；
+- `?view=experiments&run=<run_id>` 可直接打开详情。
+
+验证：
+
+- E2 LoRA run：490 样本、80 错误、12 个 bad case；tag/writer 汇总与图片 endpoint 正常；
+- E1 LoRA test2019：1,199 样本，按 `nested` 过滤 106 条，分页正常；
+- Web API 测试 12 passed；前端 build/test 通过。

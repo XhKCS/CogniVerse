@@ -1,0 +1,40 @@
+[skip] phase5-e5-bttr-clean already scored
+[run] phase5-e5-bttr-blur_light
+[done] phase5-e5-bttr-blur_light
+[run] phase5-e5-bttr-blur_heavy
+[done] phase5-e5-bttr-blur_heavy
+[run] phase5-e5-bttr-rotate_light
+[done] phase5-e5-bttr-rotate_light
+[run] phase5-e5-bttr-rotate_heavy
+[done] phase5-e5-bttr-rotate_heavy
+[run] phase5-e5-bttr-illumination_light
+[done] phase5-e5-bttr-illumination_light
+[run] phase5-e5-bttr-illumination_heavy
+[done] phase5-e5-bttr-illumination_heavy
+[skip] phase5-e5-qwen3vl_zero-clean already scored
+[run] phase5-e5-qwen3vl_zero-blur_light
+[done] phase5-e5-qwen3vl_zero-blur_light
+[run] phase5-e5-qwen3vl_zero-blur_heavy
+[done] phase5-e5-qwen3vl_zero-blur_heavy
+[run] phase5-e5-qwen3vl_zero-rotate_light
+[done] phase5-e5-qwen3vl_zero-rotate_light
+[run] phase5-e5-qwen3vl_zero-rotate_heavy
+[done] phase5-e5-qwen3vl_zero-rotate_heavy
+[run] phase5-e5-qwen3vl_zero-illumination_light
+[done] phase5-e5-qwen3vl_zero-illumination_light
+[run] phase5-e5-qwen3vl_zero-illumination_heavy
+[done] phase5-e5-qwen3vl_zero-illumination_heavy
+[skip] phase5-e5-qwen3vl_lora-clean already scored
+[run] phase5-e5-qwen3vl_lora-blur_light
+[done] phase5-e5-qwen3vl_lora-blur_light
+[run] phase5-e5-qwen3vl_lora-blur_heavy
+[done] phase5-e5-qwen3vl_lora-blur_heavy
+[run] phase5-e5-qwen3vl_lora-rotate_light
+[done] phase5-e5-qwen3vl_lora-rotate_light
+[run] phase5-e5-qwen3vl_lora-rotate_heavy
+[done] phase5-e5-qwen3vl_lora-rotate_heavy
+[run] phase5-e5-qwen3vl_lora-illumination_light
+[done] phase5-e5-qwen3vl_lora-illumination_light
+[run] phase5-e5-qwen3vl_lora-illumination_heavy
+[done] phase5-e5-qwen3vl_lora-illumination_heavy
+E5 complete. See /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/reports/phase5 and /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/results/runs.

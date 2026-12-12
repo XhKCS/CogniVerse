@@ -489,3 +489,93 @@ def test_experiment_dashboard_reads_real_metrics(tmp_path):
         live = client.get("/api/v1/experiments/live").json()
         assert live["evaluations"][0]["done"] == 2
         assert live["evaluations"][0]["expected"] == 4
+
+
+def test_experiment_run_detail_lists_samples_bad_cases_and_images(tmp_path):
+    project = tmp_path / "project"
+    (project / "data/manifests").mkdir(parents=True)
+    (project / "data/processed/images/val").mkdir(parents=True)
+    rows = []
+    for index, (sample_id, gold) in enumerate((("val_0001", "x^{2}+1"), ("val_0002", r"\frac{a}{b}")), 1):
+        image_path = project / f"data/processed/images/val/{sample_id}.png"
+        Image.new("RGB", (60, 30), "white").save(image_path)
+        rows.append(
+            {
+                "sample_id": sample_id,
+                "source": "fixture",
+                "source_id": sample_id,
+                "split": "val",
+                "image_path": f"processed/images/val/{sample_id}.png",
+                "latex_raw": gold,
+                "latex_target": gold,
+                "width": 60,
+                "height": 30,
+                "sha256": "0" * 64,
+                "pixel_sha256": "1" * 64,
+                "phash": "0" * 16,
+                "group_id": "writer:w1",
+                "writer_id": "w1" if index == 1 else "w2",
+                "tags": ["superscript"] if index == 1 else ["fraction"],
+                "token_count": 4,
+            }
+        )
+    with (project / "data/manifests/val.jsonl").open("w", encoding="utf-8") as file:
+        for row in rows:
+            file.write(json.dumps(row) + "\n")
+    run = project / "results/runs/detail-fixture"
+    (run / "scored").mkdir(parents=True)
+    (run / "run_meta.json").write_text(
+        json.dumps(
+            {
+                "plan": {
+                    "run_id": "detail-fixture",
+                    "model_id": "bttr",
+                    "split": "val",
+                    "purpose": "frozen_eval",
+                    "sample_ids": ["val_0001", "val_0002"],
+                }
+            }
+        )
+    )
+    predictions = [
+        {"sample_id": "val_0001", "status": "ok", "raw_output": "x ^ { 2 } + 1", "latex_pred": "x^{2}+1", "error_code": None},
+        {"sample_id": "val_0002", "status": "ok", "raw_output": r"\frac{a}{c}", "latex_pred": r"\frac{a}{c}", "error_code": None},
+    ]
+    (run / "predictions.jsonl").write_text("".join(json.dumps(row) + "\n" for row in predictions))
+    metrics = [
+        {"sample_id": "val_0001", "norm_match": True, "raw_match": False, "renderable": True, "symbol_edits": 0, "target_tokens": 4},
+        {"sample_id": "val_0002", "norm_match": False, "raw_match": False, "renderable": True, "symbol_edits": 2, "target_tokens": 4},
+    ]
+    (run / "scored/sample_metrics.jsonl").write_text("".join(json.dumps(row) + "\n" for row in metrics))
+    (run / "scored/metrics.json").write_text(
+        json.dumps({"run_id": "detail-fixture", "model_id": "bttr", "split": "val", "purpose": "frozen_eval", "samples": 2, "norm_em": 0.5})
+    )
+
+    settings = build_settings(tmp_path, project_root=project)
+    with TestClient(create_app(settings, workers=FakePool())) as client:
+        response = client.get("/api/v1/experiments/runs/detail-fixture?limit=1")
+        assert response.status_code == 200, response.text
+        body = response.json()
+        assert body["summary"]["samples"] == 2
+        assert body["summary"]["errors"] == 1
+        assert body["pagination"]["filtered"] == 2
+        assert len(body["samples"]) == 1
+        assert body["bad_cases"][0]["sample_id"] == "val_0002"
+        assert body["bad_cases"][0]["symbol_edits"] == 2
+        assert body["available_runs"][0]["run_id"] == "detail-fixture"
+
+        image = client.get(body["samples"][0]["image_url"])
+        assert image.status_code == 200
+        assert image.headers["content-type"].startswith("image/png")
+
+        errors = client.get("/api/v1/experiments/runs/detail-fixture?errors_only=true")
+        assert errors.status_code == 200
+        assert errors.json()["pagination"]["filtered"] == 1
+        assert errors.json()["samples"][0]["sample_id"] == "val_0002"
+
+        tagged = client.get("/api/v1/experiments/runs/detail-fixture?tag=fraction")
+        assert tagged.status_code == 200
+        assert tagged.json()["pagination"]["filtered"] == 1
+
+        missing = client.get("/api/v1/experiments/runs/not-a-run")
+        assert missing.status_code == 404

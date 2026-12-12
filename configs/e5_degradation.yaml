@@ -1,0 +1,36 @@
+# Frozen E5 synthetic-degradation protocol (2026-12-12).
+# Source subset: 200 structure-stratified formulas from the frozen test2019
+# manifest. Transform parameters were selected on val only and frozen before
+# any test inference. The authoritative implementation is
+# cogniverse.data.degrade; this file records the protocol for reproducibility.
+schema: e5-degradation-v1
+source_split: test2019
+n_sources: 200
+seed: 42
+selection:
+  primary_priority: [integral_sum, root, fraction, superscript, subscript, plain]
+  quota: proportional to test2019 primary structure
+  within_primary: proportional to token-length bins
+  duplicate_targets: at most one per normalized latex_target
+conditions:
+  clean: {}
+  blur_light: {type: blur, base_sigma: 0.7}
+  blur_heavy: {type: blur, base_sigma: 1.5}
+  rotate_light: {type: rotate, max_degrees: 5.0}
+  rotate_heavy: {type: rotate, max_degrees: 12.0}
+  illumination_light: {type: illumination, gamma: 0.85, shadow: 0.12}
+  illumination_heavy: {type: illumination, gamma: 0.65, shadow: 0.30}
+calibration:
+  split: val
+  samples: 6
+  artifact: reports/phase5/e5_val_calibration.png
+  rule: "Human legibility check; no model scores used to choose parameters."
+models:
+  M1: {model: bttr, config: configs/bttr.yaml, artifact: checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt}
+  M2: {model: qwen3vl_zero, config: configs/vlm_zero.yaml}
+  M3: {model: qwen3vl_lora, config: configs/vlm_lora.yaml, adapter: checkpoints/qwen3vl_lora/phase4-cv-bundle}
+analysis:
+  metric: Norm-EM (latex-v2-strict)
+  pairing: same sample_id across conditions
+  bootstrap: paired sample_id, 5000 resamples, seed 20261212
+  independent_n: false

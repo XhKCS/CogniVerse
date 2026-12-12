@@ -1,6 +1,6 @@
 # Phase 5 实验发现（E1 官方 test）
 
-日期 2026-12-08（2026-12-12 更新 photo_test 状态）。范围：M1/M2/M3 在 CROHME test2014/2016/2019 的完整冻结评测。所有数字来自 `results/runs/phase5-e1-*/scored/metrics.json`；没有使用论文数值、mock 或同伴报告数字替代本仓库运行。E2 `photo_test` 已完成 490 条实拍评测（主表 M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%）；E3/E5 尚未完成。
+日期 2026-12-08（2026-12-12 更新 photo_test 状态）。范围：M1/M2/M3 在 CROHME test2014/2016/2019 的完整冻结评测。所有数字来自 `results/runs/phase5-e1-*/scored/metrics.json`；没有使用论文数值、mock 或同伴报告数字替代本仓库运行。E2 `photo_test` 已完成 490 条实拍评测（主表 M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%）；E5 合成退化已完成（test2019 200 条 × 7 条件，见 `docs/report/e5_degradation_results.md`）；E3 人工复核尚未完成。
 
 ## 0. 指标速查
 
@@ -152,3 +152,32 @@ M2/M3 使用 RGB 原图、不做二值化。seed7 因会话中断在 295/490 处
 photo_test 的 490 条公式全部取自官方 train（459/490 标签出现在同伴 adapter
 训练 manifest），因此 83.67% 不能当作完全公式无关的泛化结果；E2 也不能替代
 E1 的官方 test 主表。
+
+## E5：合成退化鲁棒性（2026-12-12/13）
+
+从冻结的 `test2019` 按主结构分层抽 200 条（integral_sum 23、root 32、fraction 39、
+superscript 35、subscript 18、plain 53），每条形变 6 个退化条件 + clean；三个模型
+各 200 条/条件。变换参数在 val 校准后冻结；200 条公式与 adapter train 的精确标签
+重叠 **0/200**。每个模型 1,400 条预测（三模型共 4,200 条）是重复测量；统计单位是 200 条源公式，所有区间按 sample_id 配对 bootstrap。
+
+| 条件 | M1 BTTR | M2 零样本 | M3 LoRA |
+| --- | ---: | ---: | ---: |
+| clean | 25.50% | 54.00% | 65.50% |
+| blur-light | 21.50% | 57.00% | 65.00% |
+| blur-heavy | **3.50%** | 56.50% | 66.00% |
+| rotate-light | 26.00% | 55.00% | 66.50% |
+| rotate-heavy | 25.00% | 54.00% | 68.00% |
+| illumination-light | 25.00% | 55.50% | 67.00% |
+| illumination-heavy | **6.50%** | 53.00% | 64.00% |
+
+- M1 只有 blur-heavy（−22.0 pp，95% CI [−28.0,−16.5]）和 illumination-heavy
+  （−19.0 pp，[−25.0,−13.5]）显著下降；51 条 clean-correct 中分别丢掉 44 条和 39 条。
+  旋转/轻退化净变化在 ±0.5 pp 内。
+- M2 所有条件 Δ 为 −1.0 到 +3.0 pp，M3 为 −1.5 到 +2.5 pp，所有配对 CI 含 0；
+  M3 仍是全部条件绝对值最高。
+- 重退化下 M1 的 subscript/root/fraction 平均损伤 −30.6/−26.6/−24.4 pp；
+  M3 只有 subscript −8.3 pp 较明显，M2 fraction −5.1 pp。
+- 失败：M1 4.0%–7.5%（几乎全是 `UNBALANCED_BRACES`），M2 仅 clean 1 条 truncation，
+  M3 仅 2 条 failure。
+- 不能把 E5 外推到真实照片/任意退化；M1 使用 E1 的 legacy 反色，重亮度下降包含
+  预处理因素。完整报告：[e5_degradation_results.md](e5_degradation_results.md)。
