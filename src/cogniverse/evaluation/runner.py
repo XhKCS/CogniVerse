@@ -26,7 +26,7 @@ from cogniverse.common.files import (
     write_json,
     write_jsonl,
 )
-from cogniverse.common.latex import NORMALIZER_VERSION, analyze_latex
+from cogniverse.common.latex import NORMALIZER_VERSION, SCORING_NORMALIZER_VERSION, analyze_latex
 from cogniverse.common.schemas import (
     MODEL_IDS,
     SPLITS,
@@ -207,7 +207,8 @@ def run_predictions(args: argparse.Namespace) -> None:
         "model_revision": model.health().model_revision,
         "dataset_sha256": fp["sha256"],
         "manifest_sha256": sha256_file(path),
-        "normalizer": NORMALIZER_VERSION,
+        # Scoring normalizer; data preparation/display still uses latex-v1.
+        "normalizer": SCORING_NORMALIZER_VERSION,
         "split": args.split,
         "purpose": args.purpose,
         "sample_ids": [row.sample_id for row in samples],
@@ -304,7 +305,7 @@ def score_run(args: argparse.Namespace) -> None:
         if (
             fp["sha256"] != plan["dataset_sha256"]
             or sha256_file(manifest) != plan["manifest_sha256"]
-            or plan["normalizer"] != NORMALIZER_VERSION
+            or plan["normalizer"] not in {NORMALIZER_VERSION, SCORING_NORMALIZER_VERSION}
         ):
             raise ValueError(
                 "Run references a different frozen dataset or normalization version"

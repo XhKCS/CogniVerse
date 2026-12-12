@@ -35,6 +35,7 @@ class Settings:
     storage_dir: Path = PROJECT_ROOT / "data" / "app"
     db_path: Path = PROJECT_ROOT / "data" / "app" / "cogniverse.sqlite3"
     static_dir: Path = PROJECT_ROOT / "app" / "frontend" / "dist"
+    photo_formulas_path: Path = PROJECT_ROOT / "data" / "photo_test" / "formulas.json"
     node: str = "node"
     cors_origins: tuple[str, ...] = ()
     models: dict[str, ModelProfile] = field(default_factory=dict)
@@ -43,6 +44,10 @@ class Settings:
     @property
     def image_dir(self) -> Path:
         return self.storage_dir / "images"
+
+    @property
+    def data_root(self) -> Path:
+        return self.project_root / "data"
 
     def public_dict(self) -> dict:
         return {
@@ -73,7 +78,7 @@ def _model_profiles(root: Path, raw: dict) -> dict[str, ModelProfile]:
             "artifact": "checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt",
         },
         "bttr_seed7": {
-            "label": "BTTR（同伴 seed7 重训）",
+            "label": "BTTR（同伴 seed7 辅助对照）",
             "config_path": "configs/bttr_seed7.yaml",
             "artifact": "checkpoints/bttr/official-seed7/best.ckpt",
             "description": "同伴独立重训的 BTTR（官方代码，seed7/60 epoch）；用于真实照片效果对照",
@@ -88,7 +93,7 @@ def _model_profiles(root: Path, raw: dict) -> dict[str, ModelProfile]:
             "config_path": "configs/vlm_lora.yaml",
             "artifact": ".cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17",
             "adapter": "checkpoints/qwen3vl_lora/phase4-cv-bundle",
-            "description": "同伴 Phase 4 LoRA（epoch3，P6 prompt）；仅用于演示，评测口径见 docs/progress/phase4.md",
+            "description": "同伴 Phase 4 LoRA（epoch3，P6）；作为 M3 使用；官方 test 可用，val884 不可比，见 docs/progress/phase4.md",
         },
     }
     default_urls = {
@@ -131,6 +136,9 @@ def load_settings(
     storage = environ.get("APP_STORAGE_DIR", raw.get("storage_dir", "data/app"))
     db_path = environ.get("APP_DB_PATH", raw.get("db_path", "data/app/cogniverse.sqlite3"))
     static = environ.get("APP_STATIC_DIR", raw.get("static_dir", "app/frontend/dist"))
+    photo_formulas = environ.get(
+        "APP_PHOTO_FORMULAS", raw.get("photo_formulas", "data/photo_test/formulas.json")
+    )
     models = _model_profiles(root, raw)
     if "BTTR_WORKER_URL" in environ:
         models["bttr"] = replace(models["bttr"], worker_url=environ["BTTR_WORKER_URL"])
@@ -163,6 +171,7 @@ def load_settings(
         storage_dir=_resolve(root, storage),
         db_path=_resolve(root, db_path),
         static_dir=_resolve(root, static),
+        photo_formulas_path=_resolve(root, photo_formulas),
         node=environ.get("CV_NODE", raw.get("node", "node")),
         cors_origins=tuple(origins),
         models=models,

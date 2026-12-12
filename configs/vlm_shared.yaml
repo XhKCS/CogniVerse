@@ -6,9 +6,9 @@
 # settings.
 #
 # 2026-12-03: both zero-shot and the cv_bundle LoRA adapter now use P6
-# (vlm-zero-prompt-v2-p6). The historical Phase 3 val884 53.28% was measured
-# with the old four-line P4 and must not be attributed to this prompt. See
-# docs/decisions/009-zero-shot-p6.md.
+# (vlm-zero-prompt-v2-p6). The historical Phase 3 val884 53.28% used P4 + 1024;
+# the current P6 + 65536 rerun is 52.83% in
+# results/runs/phase5-vlm-zero-p6-val884. See docs/decisions/009-zero-shot-p6.md.
 schema: vlm-shared-v1
 prompt_version: vlm-zero-prompt-v2-p6
 
@@ -26,7 +26,9 @@ prompt: |-
 
 processor_chat_template: processor_default
 image_regularizer: llamafactory.qwen3_vl
-image_min_pixels: 1024
+# Must match the executable zero-shot profile and the Phase 4 adapter's
+# training/inference image budget.
+image_min_pixels: 65536
 image_max_pixels: 262144
 
 do_sample: false

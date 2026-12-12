@@ -1,0 +1,817 @@
+{
+  "schema": "cogniverse-e2-photo-test-analysis-v1",
+  "generated_at": "2026-12-12",
+  "protocol": {
+    "split": "photo_test",
+    "samples": 490,
+    "writers": 7,
+    "manifest_sha256": "84861f986a879c91dc6ada2b0960f948acdd852c4d1aa3f2deb89df816f5f1d8",
+    "official_normalizer": "latex-v2-strict",
+    "preprocessing": {
+      "bttr": "configs/bttr_photo.yaml: binarize=always, max_width=450",
+      "qwen3vl_zero": "RGB, image_min_pixels=65536, image_max_pixels=262144, no binarization",
+      "qwen3vl_lora": "RGB, image_min_pixels=65536, image_max_pixels=262144, no binarization",
+      "bttr_seed7": "configs/bttr_seed7.yaml: partner edge/Otsu, single-line height 100"
+    }
+  },
+  "overall": [
+    {
+      "model": "bttr",
+      "label": "M1 BTTR",
+      "run_id": "phase5-e2-bttr-photo_test",
+      "samples": 490,
+      "norm_em": 0.1673469387755102,
+      "raw_em": 0,
+      "ser": 0.48933002481389576,
+      "ned": 0.42810055181314505,
+      "render_rate": 0.8510204081632653,
+      "failure_rate": 0.1510204081632653,
+      "p50_ms": 2133.5085928440094,
+      "p95_ms": 3915.4883143492043,
+      "peak_allocated_mib": 73.271484375
+    },
+    {
+      "model": "qwen3vl_zero",
+      "label": "M2 Qwen zero-shot",
+      "run_id": "phase5-e2-qwen3vl_zero-photo_test",
+      "samples": 490,
+      "norm_em": 0.6244897959183674,
+      "raw_em": 0.08775510204081632,
+      "ser": 0.06439205955334988,
+      "ned": 0.07026134457797291,
+      "render_rate": 0.9979591836734694,
+      "failure_rate": 0.0020408163265306124,
+      "p50_ms": 839.4528115168214,
+      "p95_ms": 1755.1881069317446,
+      "peak_allocated_mib": 8563.0595703125
+    },
+    {
+      "model": "qwen3vl_lora",
+      "label": "M3 Qwen LoRA",
+      "run_id": "phase5-e2-qwen3vl_lora-photo_test",
+      "samples": 490,
+      "norm_em": 0.8367346938775511,
+      "raw_em": 0.8367346938775511,
+      "ser": 0.021464019851116626,
+      "ned": 0.023902747912958797,
+      "render_rate": 1,
+      "failure_rate": 0,
+      "p50_ms": 1215.5804578214884,
+      "p95_ms": 2300.8577449247236,
+      "peak_allocated_mib": 8711.3154296875
+    },
+    {
+      "model": "bttr_seed7",
+      "label": "AUX BTTR seed7",
+      "run_id": "phase5-e2-bttr_seed7-photo_test",
+      "samples": 490,
+      "norm_em": 0.06326530612244897,
+      "raw_em": 0,
+      "ser": 1.2696029776674937,
+      "ned": 0.624613378987878,
+      "render_rate": 0.6857142857142857,
+      "failure_rate": 0.3306122448979592,
+      "p50_ms": 2683.565776795149,
+      "p95_ms": 14058.643506281054,
+      "peak_allocated_mib": 404.71826171875
+    }
+  ],
+  "groups": {
+    "bttr": {
+      "writer": {
+        "member1": {
+          "n": 70,
+          "norm_em": 0.18571428571428572
+        },
+        "member2": {
+          "n": 70,
+          "norm_em": 0.2857142857142857
+        },
+        "member3": {
+          "n": 70,
+          "norm_em": 0.04285714285714286
+        },
+        "member4": {
+          "n": 70,
+          "norm_em": 0.1
+        },
+        "member5": {
+          "n": 70,
+          "norm_em": 0.2
+        },
+        "member6": {
+          "n": 70,
+          "norm_em": 0.21428571428571427
+        },
+        "member7": {
+          "n": 70,
+          "norm_em": 0.14285714285714285
+        }
+      },
+      "category": {
+        "分式与分式运算": {
+          "n": 70,
+          "norm_em": 0.18571428571428572
+        },
+        "根式与幂": {
+          "n": 70,
+          "norm_em": 0.15714285714285714
+        },
+        "上下标与求和/积分": {
+          "n": 70,
+          "norm_em": 0.12857142857142856
+        },
+        "上标与指数": {
+          "n": 70,
+          "norm_em": 0.15714285714285714
+        },
+        "下标与基础方程": {
+          "n": 70,
+          "norm_em": 0.2
+        },
+        "复杂嵌套": {
+          "n": 70,
+          "norm_em": 0.1
+        },
+        "基础表达式与不等式": {
+          "n": 70,
+          "norm_em": 0.24285714285714285
+        }
+      },
+      "tag": {
+        "plain": {
+          "n": 70,
+          "norm_em": 0.24285714285714285
+        },
+        "fraction": {
+          "n": 132,
+          "norm_em": 0.1590909090909091
+        },
+        "root": {
+          "n": 107,
+          "norm_em": 0.16822429906542055
+        },
+        "superscript": {
+          "n": 211,
+          "norm_em": 0.11848341232227488
+        },
+        "subscript": {
+          "n": 180,
+          "norm_em": 0.11666666666666667
+        },
+        "integral_sum": {
+          "n": 77,
+          "norm_em": 0.11688311688311688
+        },
+        "nested": {
+          "n": 70,
+          "norm_em": 0.1
+        }
+      },
+      "length": {
+        "<10": {
+          "n": 109,
+          "norm_em": 0.21100917431192662
+        },
+        "10-14": {
+          "n": 126,
+          "norm_em": 0.19047619047619047
+        },
+        "15-19": {
+          "n": 96,
+          "norm_em": 0.19791666666666666
+        },
+        "20-29": {
+          "n": 118,
+          "norm_em": 0.11864406779661017
+        },
+        "30+": {
+          "n": 41,
+          "norm_em": 0.04878048780487805
+        }
+      }
+    },
+    "qwen3vl_zero": {
+      "writer": {
+        "member1": {
+          "n": 70,
+          "norm_em": 0.6857142857142857
+        },
+        "member2": {
+          "n": 70,
+          "norm_em": 0.6142857142857143
+        },
+        "member3": {
+          "n": 70,
+          "norm_em": 0.5142857142857142
+        },
+        "member4": {
+          "n": 70,
+          "norm_em": 0.6285714285714286
+        },
+        "member5": {
+          "n": 70,
+          "norm_em": 0.7428571428571429
+        },
+        "member6": {
+          "n": 70,
+          "norm_em": 0.45714285714285713
+        },
+        "member7": {
+          "n": 70,
+          "norm_em": 0.7285714285714285
+        }
+      },
+      "category": {
+        "分式与分式运算": {
+          "n": 70,
+          "norm_em": 0.6857142857142857
+        },
+        "根式与幂": {
+          "n": 70,
+          "norm_em": 0.5285714285714286
+        },
+        "上下标与求和/积分": {
+          "n": 70,
+          "norm_em": 0.42857142857142855
+        },
+        "上标与指数": {
+          "n": 70,
+          "norm_em": 0.7142857142857143
+        },
+        "下标与基础方程": {
+          "n": 70,
+          "norm_em": 0.5285714285714286
+        },
+        "复杂嵌套": {
+          "n": 70,
+          "norm_em": 0.6428571428571429
+        },
+        "基础表达式与不等式": {
+          "n": 70,
+          "norm_em": 0.8428571428571429
+        }
+      },
+      "tag": {
+        "plain": {
+          "n": 70,
+          "norm_em": 0.8428571428571429
+        },
+        "fraction": {
+          "n": 132,
+          "norm_em": 0.6666666666666666
+        },
+        "root": {
+          "n": 107,
+          "norm_em": 0.5981308411214953
+        },
+        "superscript": {
+          "n": 211,
+          "norm_em": 0.5781990521327014
+        },
+        "subscript": {
+          "n": 180,
+          "norm_em": 0.48333333333333334
+        },
+        "integral_sum": {
+          "n": 77,
+          "norm_em": 0.42857142857142855
+        },
+        "nested": {
+          "n": 70,
+          "norm_em": 0.6428571428571429
+        }
+      },
+      "length": {
+        "<10": {
+          "n": 109,
+          "norm_em": 0.6238532110091743
+        },
+        "10-14": {
+          "n": 126,
+          "norm_em": 0.626984126984127
+        },
+        "15-19": {
+          "n": 96,
+          "norm_em": 0.6145833333333334
+        },
+        "20-29": {
+          "n": 118,
+          "norm_em": 0.652542372881356
+        },
+        "30+": {
+          "n": 41,
+          "norm_em": 0.5609756097560976
+        }
+      }
+    },
+    "qwen3vl_lora": {
+      "writer": {
+        "member1": {
+          "n": 70,
+          "norm_em": 0.8571428571428571
+        },
+        "member2": {
+          "n": 70,
+          "norm_em": 0.7571428571428571
+        },
+        "member3": {
+          "n": 70,
+          "norm_em": 0.7714285714285715
+        },
+        "member4": {
+          "n": 70,
+          "norm_em": 0.9571428571428572
+        },
+        "member5": {
+          "n": 70,
+          "norm_em": 0.9
+        },
+        "member6": {
+          "n": 70,
+          "norm_em": 0.7714285714285715
+        },
+        "member7": {
+          "n": 70,
+          "norm_em": 0.8428571428571429
+        }
+      },
+      "category": {
+        "分式与分式运算": {
+          "n": 70,
+          "norm_em": 0.8714285714285714
+        },
+        "根式与幂": {
+          "n": 70,
+          "norm_em": 0.7857142857142857
+        },
+        "上下标与求和/积分": {
+          "n": 70,
+          "norm_em": 0.7571428571428571
+        },
+        "上标与指数": {
+          "n": 70,
+          "norm_em": 0.8571428571428571
+        },
+        "下标与基础方程": {
+          "n": 70,
+          "norm_em": 0.8714285714285714
+        },
+        "复杂嵌套": {
+          "n": 70,
+          "norm_em": 0.8142857142857143
+        },
+        "基础表达式与不等式": {
+          "n": 70,
+          "norm_em": 0.9
+        }
+      },
+      "tag": {
+        "plain": {
+          "n": 70,
+          "norm_em": 0.9
+        },
+        "fraction": {
+          "n": 132,
+          "norm_em": 0.8484848484848485
+        },
+        "root": {
+          "n": 107,
+          "norm_em": 0.8411214953271028
+        },
+        "superscript": {
+          "n": 211,
+          "norm_em": 0.7914691943127962
+        },
+        "subscript": {
+          "n": 180,
+          "norm_em": 0.8
+        },
+        "integral_sum": {
+          "n": 77,
+          "norm_em": 0.7142857142857143
+        },
+        "nested": {
+          "n": 70,
+          "norm_em": 0.8142857142857143
+        }
+      },
+      "length": {
+        "<10": {
+          "n": 109,
+          "norm_em": 0.8348623853211009
+        },
+        "10-14": {
+          "n": 126,
+          "norm_em": 0.8333333333333334
+        },
+        "15-19": {
+          "n": 96,
+          "norm_em": 0.8645833333333334
+        },
+        "20-29": {
+          "n": 118,
+          "norm_em": 0.8050847457627118
+        },
+        "30+": {
+          "n": 41,
+          "norm_em": 0.8780487804878049
+        }
+      }
+    },
+    "bttr_seed7": {
+      "writer": {
+        "member1": {
+          "n": 70,
+          "norm_em": 0.04285714285714286
+        },
+        "member2": {
+          "n": 70,
+          "norm_em": 0.11428571428571428
+        },
+        "member3": {
+          "n": 70,
+          "norm_em": 0.02857142857142857
+        },
+        "member4": {
+          "n": 70,
+          "norm_em": 0.0
+        },
+        "member5": {
+          "n": 70,
+          "norm_em": 0.0
+        },
+        "member6": {
+          "n": 70,
+          "norm_em": 0.14285714285714285
+        },
+        "member7": {
+          "n": 70,
+          "norm_em": 0.11428571428571428
+        }
+      },
+      "category": {
+        "分式与分式运算": {
+          "n": 70,
+          "norm_em": 0.08571428571428572
+        },
+        "根式与幂": {
+          "n": 70,
+          "norm_em": 0.04285714285714286
+        },
+        "上下标与求和/积分": {
+          "n": 70,
+          "norm_em": 0.02857142857142857
+        },
+        "上标与指数": {
+          "n": 70,
+          "norm_em": 0.02857142857142857
+        },
+        "下标与基础方程": {
+          "n": 70,
+          "norm_em": 0.07142857142857142
+        },
+        "复杂嵌套": {
+          "n": 70,
+          "norm_em": 0.05714285714285714
+        },
+        "基础表达式与不等式": {
+          "n": 70,
+          "norm_em": 0.12857142857142856
+        }
+      },
+      "tag": {
+        "plain": {
+          "n": 70,
+          "norm_em": 0.12857142857142856
+        },
+        "fraction": {
+          "n": 132,
+          "norm_em": 0.06818181818181818
+        },
+        "root": {
+          "n": 107,
+          "norm_em": 0.056074766355140186
+        },
+        "superscript": {
+          "n": 211,
+          "norm_em": 0.03317535545023697
+        },
+        "subscript": {
+          "n": 180,
+          "norm_em": 0.044444444444444446
+        },
+        "integral_sum": {
+          "n": 77,
+          "norm_em": 0.025974025974025976
+        },
+        "nested": {
+          "n": 70,
+          "norm_em": 0.05714285714285714
+        }
+      },
+      "length": {
+        "<10": {
+          "n": 109,
+          "norm_em": 0.13761467889908258
+        },
+        "10-14": {
+          "n": 126,
+          "norm_em": 0.047619047619047616
+        },
+        "15-19": {
+          "n": 96,
+          "norm_em": 0.0625
+        },
+        "20-29": {
+          "n": 118,
+          "norm_em": 0.03389830508474576
+        },
+        "30+": {
+          "n": 41,
+          "norm_em": 0.0
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "bttr": {
+      "official_norm_em": 0.1673469387755102,
+      "structural_diagnostic": 0.1673469387755102,
+      "format_diagnostic": 0.16938775510204082,
+      "format_only_errors": 1,
+      "errors": 408,
+      "error_edit_median": 6.5,
+      "error_edit_mean": 9.666666666666666,
+      "error_edit_le_1": 61,
+      "error_edit_le_2": 105,
+      "note": "structural removes left/right and single-token braces; format also removes limits/spacing controls. Both are descriptive only, not official."
+    },
+    "qwen3vl_zero": {
+      "official_norm_em": 0.6244897959183674,
+      "structural_diagnostic": 0.7183673469387755,
+      "format_diagnostic": 0.7489795918367347,
+      "format_only_errors": 61,
+      "errors": 184,
+      "error_edit_median": 2.0,
+      "error_edit_mean": 2.8206521739130435,
+      "error_edit_le_1": 60,
+      "error_edit_le_2": 122,
+      "note": "structural removes left/right and single-token braces; format also removes limits/spacing controls. Both are descriptive only, not official."
+    },
+    "qwen3vl_lora": {
+      "official_norm_em": 0.8367346938775511,
+      "structural_diagnostic": 0.8367346938775511,
+      "format_diagnostic": 0.8428571428571429,
+      "format_only_errors": 3,
+      "errors": 80,
+      "error_edit_median": 1.0,
+      "error_edit_mean": 2.1625,
+      "error_edit_le_1": 42,
+      "error_edit_le_2": 61,
+      "note": "structural removes left/right and single-token braces; format also removes limits/spacing controls. Both are descriptive only, not official."
+    },
+    "bttr_seed7": {
+      "official_norm_em": 0.06326530612244897,
+      "structural_diagnostic": 0.06326530612244897,
+      "format_diagnostic": 0.06326530612244897,
+      "format_only_errors": 0,
+      "errors": 459,
+      "error_edit_median": 14,
+      "error_edit_mean": 22.294117647058822,
+      "error_edit_le_1": 34,
+      "error_edit_le_2": 65,
+      "note": "structural removes left/right and single-token braces; format also removes limits/spacing controls. Both are descriptive only, not official."
+    }
+  },
+  "cross_model": {
+    "bttr__qwen3vl_zero": {
+      "both": 59,
+      "only_bttr": 23,
+      "only_qwen3vl_zero": 247,
+      "neither": 161
+    },
+    "bttr__qwen3vl_lora": {
+      "both": 71,
+      "only_bttr": 11,
+      "only_qwen3vl_lora": 339,
+      "neither": 69
+    },
+    "bttr__bttr_seed7": {
+      "both": 14,
+      "only_bttr": 68,
+      "only_bttr_seed7": 17,
+      "neither": 391
+    },
+    "qwen3vl_zero__qwen3vl_lora": {
+      "both": 288,
+      "only_qwen3vl_zero": 18,
+      "only_qwen3vl_lora": 122,
+      "neither": 62
+    },
+    "qwen3vl_zero__bttr_seed7": {
+      "both": 20,
+      "only_qwen3vl_zero": 286,
+      "only_bttr_seed7": 11,
+      "neither": 173
+    },
+    "qwen3vl_lora__bttr_seed7": {
+      "both": 29,
+      "only_qwen3vl_lora": 381,
+      "only_bttr_seed7": 2,
+      "neither": 78
+    }
+  },
+  "bootstrap": {
+    "bttr__qwen3vl_zero": {
+      "sample": {
+        "delta": 0.4571428571428572,
+        "ci95_low": 0.4,
+        "ci95_median": 0.45510204081632655,
+        "ci95_high": 0.5102040816326531,
+        "resamples": 2000,
+        "cluster": "sample_id"
+      },
+      "writer_cluster": {
+        "delta": 0.4571428571428572,
+        "ci95_low": 0.36734693877551017,
+        "ci95_median": 0.46122448979591835,
+        "ci95_high": 0.5327040816326528,
+        "resamples": 2000,
+        "cluster": "writer_id"
+      }
+    },
+    "bttr__qwen3vl_lora": {
+      "sample": {
+        "delta": 0.6693877551020408,
+        "ci95_low": 0.6224489795918368,
+        "ci95_median": 0.6693877551020408,
+        "ci95_high": 0.7163265306122448,
+        "resamples": 2000,
+        "cluster": "sample_id"
+      },
+      "writer_cluster": {
+        "delta": 0.6693877551020408,
+        "ci95_low": 0.5816326530612245,
+        "ci95_median": 0.6693877551020408,
+        "ci95_high": 0.7510714285714283,
+        "resamples": 2000,
+        "cluster": "writer_id"
+      }
+    },
+    "bttr__bttr_seed7": {
+      "sample": {
+        "delta": -0.10408163265306124,
+        "ci95_low": -0.13877551020408163,
+        "ci95_median": -0.10408163265306122,
+        "ci95_high": -0.0673469387755102,
+        "resamples": 2000,
+        "cluster": "sample_id"
+      },
+      "writer_cluster": {
+        "delta": -0.10408163265306124,
+        "ci95_low": -0.15306122448979592,
+        "ci95_median": -0.10408163265306122,
+        "ci95_high": -0.05714285714285715,
+        "resamples": 2000,
+        "cluster": "writer_id"
+      }
+    },
+    "qwen3vl_zero__qwen3vl_lora": {
+      "sample": {
+        "delta": 0.21224489795918366,
+        "ci95_low": 0.16938775510204074,
+        "ci95_median": 0.21428571428571425,
+        "ci95_high": 0.25918367346938775,
+        "resamples": 2000,
+        "cluster": "sample_id"
+      },
+      "writer_cluster": {
+        "delta": 0.21224489795918366,
+        "ci95_low": 0.1551020408163265,
+        "ci95_median": 0.21224489795918366,
+        "ci95_high": 0.2734693877551021,
+        "resamples": 2000,
+        "cluster": "writer_id"
+      }
+    },
+    "qwen3vl_zero__bttr_seed7": {
+      "sample": {
+        "delta": -0.5612244897959184,
+        "ci95_low": -0.6081632653061224,
+        "ci95_median": -0.5612244897959183,
+        "ci95_high": -0.5122448979591837,
+        "resamples": 2000,
+        "cluster": "sample_id"
+      },
+      "writer_cluster": {
+        "delta": -0.5612244897959184,
+        "ci95_low": -0.649030612244898,
+        "ci95_median": -0.5653061224489796,
+        "ci95_high": -0.4591836734693878,
+        "resamples": 2000,
+        "cluster": "writer_id"
+      }
+    },
+    "qwen3vl_lora__bttr_seed7": {
+      "sample": {
+        "delta": -0.7734693877551021,
+        "ci95_low": -0.8122448979591836,
+        "ci95_median": -0.7734693877551021,
+        "ci95_high": -0.7346938775510203,
+        "resamples": 2000,
+        "cluster": "sample_id"
+      },
+      "writer_cluster": {
+        "delta": -0.7734693877551021,
+        "ci95_low": -0.8571938775510205,
+        "ci95_median": -0.7734693877551021,
+        "ci95_high": -0.6918367346938776,
+        "resamples": 2000,
+        "cluster": "writer_id"
+      }
+    }
+  },
+  "adapter_label_overlap": {
+    "adapter_train_labels": 4505,
+    "photo_labels": 490,
+    "seen_in_adapter_train": 459,
+    "seen_fraction": 0.936734693877551,
+    "unseen": [
+      "1+z=\\frac{a_{0}}{a(t)}",
+      "2^{x}=50x",
+      "2x+1=5",
+      "X=\\frac{x}{27}+\\frac{y}{13}",
+      "\\cos(a+b)=\\cos(a)\\cos(b)-\\sin(a)\\sin(b)",
+      "\\frac{1}{g(y)}\\frac{dy}{dx}=f(x)",
+      "\\frac{p}{1-e}=a+c",
+      "\\sqrt{-t-o+h}",
+      "\\sqrt{13h}",
+      "\\sqrt{n-\\gamma}",
+      "\\sum d(s)=2a",
+      "\\sum x-\\frac{\\beta}{k}\\neq\\frac{T-o}{y^{e}(\\phi)}",
+      "\\theta_{2}=-\\theta_{1}",
+      "a=\\frac{\\pm1}{\\sqrt{1-\\beta^{2}}}",
+      "a_{2}=-1",
+      "c=\\sqrt{a^{2}+b^{2}}=\\sqrt{2}",
+      "f(0)=f(1)=x",
+      "f(\\alpha)=\\frac{1}{2\\pi}",
+      "f(s)=\\sum_{n=1}^{\\infty}\\frac{a_{n}}{n^{s}}",
+      "f(x)=\\sqrt{x}",
+      "g(z)=\\frac{az+b}{cz+d}",
+      "j=a_{1}a_{2}a_{3}",
+      "j^{2}=-1",
+      "m\\frac{d^{2}x}{dt^{2}}=f(x)",
+      "t=k\\sqrt{\\frac{m}{q}}",
+      "x=\\sin(\\frac{\\alpha}{2})",
+      "x^{2}+3m=3i",
+      "x_{0}=\\sqrt{2-\\sqrt{2+\\sqrt{2+\\sqrt{2+\\sqrt{3}}}}}",
+      "x_{k+1}=x_{k}+\\alpha_{k}p_{k}",
+      "y=a\\cdot\\sin(2\\pi ft)",
+      "y_{2}+y_{4}=-\\sqrt{z_{2}}"
+    ],
+    "by_model": {
+      "bttr": {
+        "seen_in_adapter_train": {
+          "n": 459,
+          "norm_em": 0.1721132897603486
+        },
+        "unseen_in_adapter_train": {
+          "n": 31,
+          "norm_em": 0.0967741935483871
+        }
+      },
+      "qwen3vl_zero": {
+        "seen_in_adapter_train": {
+          "n": 459,
+          "norm_em": 0.616557734204793
+        },
+        "unseen_in_adapter_train": {
+          "n": 31,
+          "norm_em": 0.7419354838709677
+        }
+      },
+      "qwen3vl_lora": {
+        "seen_in_adapter_train": {
+          "n": 459,
+          "norm_em": 0.8387799564270153
+        },
+        "unseen_in_adapter_train": {
+          "n": 31,
+          "norm_em": 0.8064516129032258
+        }
+      },
+      "bttr_seed7": {
+        "seen_in_adapter_train": {
+          "n": 459,
+          "norm_em": 0.06318082788671024
+        },
+        "unseen_in_adapter_train": {
+          "n": 31,
+          "norm_em": 0.06451612903225806
+        }
+      }
+    },
+    "note": "All photo_test formulas were sampled from official CROHME train; this is a label-overlap caveat, not image overlap."
+  }
+}

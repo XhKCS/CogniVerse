@@ -1,0 +1,335 @@
+{
+  "schema": "cogniverse-experiment-plan-v1",
+  "created_at": "2026-12-10T02:47:15.006806+00:00",
+  "phase": 5,
+  "status": "E1_COMPLETE",
+  "official_test_started": true,
+  "requires_user_confirmation": true,
+  "decisions": {
+    "m3": "Use the teammate cv_bundle LoRA adapter as the in-project M3; do not train another LoRA.",
+    "m2": "Rerun P6 zero-shot once with image_min_pixels=65536 to match the adapter image budget.",
+    "photo_test": "490 numbered photos imported 2026-12-12; E2 is READY but still requires explicit user confirmation before running.",
+    "bttr_seed7": "Auxiliary appendix model only; not in the main table."
+  },
+  "models": {
+    "M1": {
+      "model_id": "bttr",
+      "label": "BTTR 专用基线（本仓库 Phase 2）",
+      "role": "main",
+      "checkpoint": "checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt",
+      "checkpoint_sha256": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+      "config": "configs/bttr.yaml",
+      "config_sha256": "114810c19fa1bdd3eeae828a445a60ef2044a8042254cc72099f7cf469b98b78",
+      "decode": {
+        "beam_size": 10,
+        "max_len": 200,
+        "alpha": 1.0
+      },
+      "selection": "internal val884 Norm-EM, beam3/120; final decode beam10/200",
+      "reported_internal_val_norm_em": 0.700226,
+      "official_test": "NOT_RUN",
+      "photo_test_config": "configs/bttr_photo.yaml",
+      "photo_test_config_sha256": "750a516a817502a7a74f79eedb0e740cf534e05fc17fcb173a8dadc9909e0572"
+    },
+    "M2": {
+      "model_id": "qwen3vl_zero",
+      "label": "Qwen3-VL-4B-Instruct zero-shot",
+      "role": "main",
+      "model_id_hf": "Qwen/Qwen3-VL-4B-Instruct",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "config": "configs/vlm_zero.yaml",
+      "config_sha256": "1f3226746fb956e08eb7a1bdc864dbd3abd6befa13647e919145d8f887748a90",
+      "prompt_version": "vlm-zero-prompt-v2-p6",
+      "prompt_sha256": "1f3226746fb956e08eb7a1bdc864dbd3abd6befa13647e919145d8f887748a90",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 256,
+        "image_min_pixels": 65536,
+        "image_max_pixels": 262144
+      },
+      "historical_phase3_norm_em": 0.5328,
+      "historical_note": "Phase 3 val884 was P4 with image_min_pixels=1024; current P6 run is separate.",
+      "official_test": "NOT_RUN"
+    },
+    "M3": {
+      "model_id": "qwen3vl_lora",
+      "label": "Qwen3-VL-4B-Instruct + teammate LoRA adapter",
+      "role": "main",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "adapter": "checkpoints/qwen3vl_lora/phase4-cv-bundle",
+      "adapter_sha256": "cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4",
+      "config": "configs/vlm_lora.yaml",
+      "config_sha256": "9f8589af8670269e004a40975fec58330f68ce614c61331f4c8e4d5209106bdc",
+      "prompt_version": "phase4-p6-role-v1",
+      "provenance": "cv_bundle Phase 4 adapter; not trained by this repository",
+      "training_split": "train 8194 / val 441 / dev 200 (random image-level split)",
+      "selection": "teammate val441 ExpRate, epoch 3",
+      "official_test": "EXTERNAL_ONLY (61.7% ExpRate on 3332 official test samples; not reproduced here)",
+      "comparability": "official test is clean for this adapter, but our val884 is contaminated (827/884 in its training pool); no in-repo Phase 4 val metric"
+    },
+    "AUX_BTTR": {
+      "model_id": "bttr_seed7",
+      "label": "Teammate BTTR seed7 retrain (auxiliary)",
+      "role": "auxiliary",
+      "checkpoint": "checkpoints/bttr/official-seed7/best.ckpt",
+      "checkpoint_sha256": "1d5a08be73ba37fedc362e0d59df85abbeecefbc52b7c051ff1a6a7e1a493f03",
+      "config": "configs/bttr_seed7.yaml",
+      "config_sha256": "703d4cfdc2080de71a79424f85c0160709dd00de405d6028e0f2776efc042128",
+      "training_split": "train 8194 / val 441 (random image-level split)",
+      "reported_internal_val_exp_rate": 0.5669,
+      "official_test": "EXTERNAL_ONLY (0.3327/0.3182/0.2961)",
+      "comparability": "not M1; not mixed into the main table",
+      "photo_test_config": "configs/bttr_seed7.yaml",
+      "photo_test_config_sha256": "703d4cfdc2080de71a79424f85c0160709dd00de405d6028e0f2776efc042128"
+    }
+  },
+  "data": {
+    "dataset_fingerprint": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+    "dataset_fingerprint_file": "9c8a80778e76ee18872b18fc29915edc1aa975eaaf9d60fa5de9b1c61d134530",
+    "manifest_sha256": {
+      "train": "521fc3668e2acba97f8897c6fb1e722650608bab8185c7f49035a68e60b6be75",
+      "val": "65812ed394771af36e07cea07faf4d76da92beeddcdd17ccad8c25f7a1bda79c",
+      "test2014": "2ea747dc13218d35f2523a268376d64ca8a6410543f68a6968b86b5d478c368a",
+      "test2016": "3e421b5e0954cbbf115a730568b6f0d90b2908ab0b891a4dfe5a1f5bc6b2c24b",
+      "test2019": "dbfb5f1fcd6df6c8b7e2db03b73f71e953d320c9b6968cb5aa23600425a0bb35"
+    },
+    "manifest_counts": {
+      "train": 7951,
+      "val": 884,
+      "test2014": 986,
+      "test2016": 1147,
+      "test2019": 1199
+    },
+    "photo_test": {
+      "status": "READY",
+      "formula_catalogue": "data/photo_test/formulas_490.json",
+      "formula_catalogue_sha256": "eb01c7e7f4bfd9088ce88bf004ba9cd27c2e916f6afe22217f322dadd0a32cc4",
+      "formula_count": 490,
+      "annotation_platform_catalogue": "data/photo_test/formulas.json",
+      "annotation_platform_count": 120,
+      "manifest_count": 490,
+      "fingerprint": "e5230a4f0c8dfaf75f8d0adb72e985cef754c40694bc373c6b3eeb1d3a662fd5",
+      "note": "490 numbered photos imported 2026-12-12 (7 members x 70; PNG/JPG normalized to canonical PNG). E2 is ready and awaits explicit CONFIRM=E2.",
+      "manifest_sha256": "84861f986a879c91dc6ada2b0960f948acdd852c4d1aa3f2deb89df816f5f1d8"
+    }
+  },
+  "metrics": {
+    "normalizer": "latex-v2-strict",
+    "normalizer_history": [
+      "latex-v1: original scoring, preserved in results/runs/*/scored-v1",
+      "latex-v2-strict: 2026-12-10 layer-A aliases; all scores rerun"
+    ],
+    "primary": "norm_em",
+    "secondary": [
+      "raw_em",
+      "ser",
+      "ned",
+      "render_rate",
+      "failure_rate",
+      "p50_ms",
+      "p95_ms",
+      "peak_allocated_mib",
+      "params"
+    ],
+    "structural_exp_rate": "NOT_RUN; document unavailable coverage if conversion cannot be completed",
+    "bootstrap": {
+      "method": "paired bootstrap percentile",
+      "confidence": 0.95,
+      "resamples": 2000,
+      "unit": "sample_id; cluster by writer_id for photo_test"
+    }
+  },
+  "preflight_runs": [
+    {
+      "run_id": "phase5-vlm-zero-p6-val884",
+      "model": "M2",
+      "split": "val",
+      "purpose": "frozen_eval",
+      "note": "P6 zero-shot rerun with image_min_pixels=65536; not an official test.",
+      "observed": {
+        "norm_em": 0.5282805429864253,
+        "raw_em": 0.06561085972850679,
+        "render_rate": 0.997737556561086,
+        "p50_ms": 534.3264546245337,
+        "samples": 884
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E1",
+      "priority": "P0",
+      "title": "三模型官方 test 全量主实验",
+      "status": "PLANNED",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "splits": [
+        "test2014",
+        "test2016",
+        "test2019"
+      ],
+      "runs": [
+        "phase5-e1-bttr-test2014",
+        "phase5-e1-qwen3vl_zero-test2014",
+        "phase5-e1-qwen3vl_lora-test2014",
+        "phase5-e1-bttr-test2016",
+        "phase5-e1-qwen3vl_zero-test2016",
+        "phase5-e1-qwen3vl_lora-test2016",
+        "phase5-e1-bttr-test2019",
+        "phase5-e1-qwen3vl_zero-test2019",
+        "phase5-e1-qwen3vl_lora-test2019"
+      ],
+      "note": "Frozen configs; no test-time tuning; raw predictions and run_meta retained."
+    },
+    {
+      "id": "E1-AUX",
+      "priority": "APPENDIX",
+      "title": "同伴 BTTR seed7 官方 test 对照",
+      "status": "PLANNED",
+      "models": [
+        "AUX_BTTR"
+      ],
+      "splits": [
+        "test2014",
+        "test2016",
+        "test2019"
+      ],
+      "runs": [
+        "phase5-aux-bttr_seed7-test2014",
+        "phase5-aux-bttr_seed7-test2016",
+        "phase5-aux-bttr_seed7-test2019"
+      ],
+      "note": "Auxiliary only; never inserted into the M1/M2/M3 main table."
+    },
+    {
+      "id": "E2",
+      "priority": "P0",
+      "title": "独立实拍 photo_test",
+      "status": "READY",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "splits": [
+        "photo_test"
+      ],
+      "runs": [
+        "phase5-e2-bttr-photo_test",
+        "phase5-e2-qwen3vl_zero-photo_test",
+        "phase5-e2-qwen3vl_lora-photo_test"
+      ],
+      "note": "490 photos imported and frozen in data/manifests/photo_test.jsonl (7 members x 70); M1 uses configs/bttr_photo.yaml (binarize: always, max_width=450) so all 490 photos take the same BTTR photo path; M2/M3 use the same configs as E1 and stay RGB (no binarization). seed7 is evaluated separately in E2-AUX."
+    },
+    {
+      "id": "E2-AUX",
+      "priority": "APPENDIX",
+      "title": "同伴 BTTR seed7 photo_test 附录",
+      "status": "READY",
+      "models": [
+        "AUX_BTTR"
+      ],
+      "splits": [
+        "photo_test"
+      ],
+      "runs": [
+        "phase5-e2-bttr_seed7-photo_test"
+      ],
+      "note": "Appendix only; seed7 uses configs/bttr_seed7.yaml with the partner preprocessing (edge polarity, single-line height 100, global Otsu). Never inserted into the M1/M2/M3 photo_test main table."
+    },
+    {
+      "id": "E3",
+      "priority": "P0",
+      "title": "结构/长度分组与失败案例",
+      "status": "PLANNED",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "splits": [
+        "test2014",
+        "test2016",
+        "test2019",
+        "photo_test"
+      ],
+      "runs": [
+        "derived-from-E1-E2"
+      ],
+      "note": "Group by gold tags; fixed-seed error case sampling; human review unmarked until done."
+    },
+    {
+      "id": "E4",
+      "priority": "P1",
+      "title": "LoRA 25% vs 100% 数据效率",
+      "status": "BLOCKED",
+      "models": [
+        "M3"
+      ],
+      "splits": [
+        "test2014",
+        "test2016",
+        "test2019"
+      ],
+      "runs": [],
+      "note": "User decision 2026-12-07: no in-repo LoRA training; use teammate adapter. E4 cannot be run without a 25% adapter."
+    },
+    {
+      "id": "E5",
+      "priority": "P1",
+      "title": "合成退化鲁棒性",
+      "status": "PLANNED",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "splits": [
+        "frozen test subset ~200"
+      ],
+      "runs": [],
+      "note": "Fixed seed, same degraded images to all models; calibrate on val first."
+    },
+    {
+      "id": "E6",
+      "priority": "P2",
+      "title": "LoRA rank/projector 消融",
+      "status": "NOT_PLANNED",
+      "models": [
+        "M3"
+      ],
+      "splits": [],
+      "runs": [],
+      "note": "Requires training; out of scope for this course run."
+    },
+    {
+      "id": "E7",
+      "priority": "P2",
+      "title": "8B 或额外 seed",
+      "status": "NOT_PLANNED",
+      "models": [],
+      "splits": [],
+      "runs": [],
+      "note": "Out of scope; do not add unsupported numbers."
+    }
+  ],
+  "execution": {
+    "runner": "python -m cogniverse.evaluation.runner",
+    "purpose": "frozen_eval",
+    "device": "cuda:0",
+    "gpu_policy": "Only GPU 0; stop the local demo workers before launching a full run.",
+    "no_cherry_pick": true,
+    "failure_records_required": true,
+    "official_test_confirmation_required": true
+  },
+  "artefacts": {
+    "runs": "results/runs",
+    "summary": "results/summary",
+    "findings": "docs/report/experiment_findings.md",
+    "dashboard": "/api/v1/experiments/dashboard and /api/v1/experiments/live"
+  },
+  "plan_sha256": "0de1ca40c31a580182f97a7a453a606fbaf5d89f9a848a0b51e3a4865a61c8b0"
+}

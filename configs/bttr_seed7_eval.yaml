@@ -1,0 +1,18 @@
+# Offline evaluation profile for the teammate seed7 checkpoint.
+# CROHME official-test PNGs are already canonical white-background images, so
+# use the same legacy grayscale inversion as configs/bttr.yaml.  The partner
+# edge/Otsu normalization is only for photo uploads (configs/bttr_seed7.yaml).
+schema: bttr-seed7-eval-v1
+
+model:
+  d_model: 256
+  growth_rate: 24
+  num_layers: 16
+  nhead: 8
+  num_decoder_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+  beam_size: 10
+  max_len: 200
+  alpha: 1.0
+  binarize: false

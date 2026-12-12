@@ -2,7 +2,9 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {api, ApiError} from './api';
 import {cropToFile, fullImageRect, type CropRect} from './crop';
 import CropSelector from './components/CropSelector';
+import ExperimentDashboard from './components/ExperimentDashboard';
 import MarkdownView from './components/MarkdownView';
+import PhotoTestAnnotator from './components/PhotoTestAnnotator';
 import ResultCard from './components/ResultCard';
 import StatusBadge, {STATUS_TEXT, statusClass} from './components/StatusBadge';
 import type {
@@ -16,6 +18,7 @@ import type {
 
 type Toast = {kind: 'ok' | 'err'; text: string} | null;
 type ViewMode = 'split' | 'edit' | 'preview';
+type AppView = 'workspace' | 'experiments' | 'annotate';
 
 interface RegionRun {
   id: string;
@@ -68,7 +71,13 @@ function formatDate(value: string): string {
   });
 }
 
+function initialView(): AppView {
+  const value = new URLSearchParams(window.location.search).get('view');
+  return value === 'experiments' || value === 'annotate' ? value : 'workspace';
+}
+
 function App() {
+  const [appView, setAppView] = useState<AppView>(initialView);
   const [models, setModels] = useState<ModelInfo[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [apiOnline, setApiOnline] = useState(false);
@@ -117,6 +126,14 @@ function App() {
   const notify = useCallback((kind: 'ok' | 'err', text: string) => {
     setToast({kind, text});
   }, []);
+
+  const changeView = (next: AppView) => {
+    setAppView(next);
+    const url = new URL(window.location.href);
+    if (next === 'workspace') url.searchParams.delete('view');
+    else url.searchParams.set('view', next);
+    window.history.replaceState(null, '', url);
+  };
 
   useEffect(() => {
     if (!toast) return;
@@ -658,9 +675,20 @@ function App() {
           <span className="brand-mark">∑</span>
           <div>
             <h1>CogniVerse</h1>
-            <p>手写公式识别 · Markdown 笔记</p>
+            <p>手写公式识别 · Markdown 笔记 · 实验看板</p>
           </div>
         </div>
+        <nav className="app-nav" aria-label="主导航">
+          <button type="button" className={appView === 'workspace' ? 'active' : ''} onClick={() => changeView('workspace')}>
+            笔记工作台
+          </button>
+          <button type="button" className={appView === 'experiments' ? 'active' : ''} onClick={() => changeView('experiments')}>
+            实验看板
+          </button>
+          <button type="button" className={appView === 'annotate' ? 'active' : ''} onClick={() => changeView('annotate')}>
+            实拍标注
+          </button>
+        </nav>
         <div className="top-status">
           <span className={`badge ${apiOnline ? 'good' : 'bad'}`}>
             API {apiOnline ? '在线' : '离线'}
@@ -674,6 +702,7 @@ function App() {
         </div>
       </header>
 
+      {appView === 'workspace' && (
       <main className="workspace">
         <aside className="panel notes-sidebar" aria-labelledby="notes-title">
           <div className="panel-title">
@@ -1108,10 +1137,14 @@ function App() {
           </div>
         </aside>
       </main>
+      )}
+
+      {appView === 'experiments' && <ExperimentDashboard />}
+      {appView === 'annotate' && <PhotoTestAnnotator />}
 
       <footer className="footer">
-        <span>BTTR 基线 + Qwen3-VL 零样本 + Qwen3-VL LoRA · 本地 Markdown 工作台</span>
-        <span>三路推理共用同一 base revision；LoRA 为同伴 Phase 4 产物</span>
+        <span>BTTR 基线 + Qwen3-VL 零样本 + Qwen3-VL LoRA · 本地工作台</span>
+        <span>实验数字来自 results/runs；标注数据来自 data/app，导出后冻结为 photo_test</span>
       </footer>
 
       {tableDialogOpen && (

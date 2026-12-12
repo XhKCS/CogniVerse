@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-07T19:37:51.592403+00:00",
+  "model_id": "bttr_seed7",
+  "role": "auxiliary_appendix_only",
+  "runs": [
+    {
+      "run_id": "phase5-aux-bttr_seed7-test2014",
+      "model_id": "bttr_seed7",
+      "split": "test2014",
+      "norm_em": 0.332657200811359,
+      "raw_em": 0.332657200811359,
+      "ser": 0.22985468956406868,
+      "ned": 0.23987645492465492,
+      "render_rate": 0.9198782961460447,
+      "failure_rate": 0.08012170385395538,
+      "p50_ms": 268.3376148343086,
+      "p95_ms": 590.6640160828829,
+      "samples": 986
+    },
+    {
+      "run_id": "phase5-aux-bttr_seed7-test2016",
+      "model_id": "bttr_seed7",
+      "split": "test2016",
+      "norm_em": 0.3182214472537053,
+      "raw_em": 0.3182214472537053,
+      "ser": 0.23448038202136562,
+      "ned": 0.25067707679974643,
+      "render_rate": 0.9110723626852659,
+      "failure_rate": 0.08892763731473409,
+      "p50_ms": 297.20667377114296,
+      "p95_ms": 642.7419714629651,
+      "samples": 1147
+    },
+    {
+      "run_id": "phase5-aux-bttr_seed7-test2019",
+      "model_id": "bttr_seed7",
+      "split": "test2019",
+      "norm_em": 0.29608006672226855,
+      "raw_em": 0.29608006672226855,
+      "ser": 0.23776014373409193,
+      "ned": 0.26209002566519163,
+      "render_rate": 0.9057547956630525,
+      "failure_rate": 0.09424520433694746,
+      "p50_ms": 295.45759595930576,
+      "p95_ms": 624.7470956295729,
+      "samples": 1199
+    }
+  ],
+  "pooled": {
+    "samples": 3332,
+    "norm_em": 0.31452581032412963,
+    "raw_em": 0.31452581032412963,
+    "ser": 0.2342917570305685,
+    "ned": 0.251587854867222,
+    "render_rate": 0.9117647058823529,
+    "failure_rate": 0.08823529411764706
+  },
+  "note": "offline configs/bttr_seed7_eval.yaml; matches teammate external 33.27/31.82/29.61."
+}

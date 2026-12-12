@@ -42,6 +42,8 @@ def test_lora_profile_reuses_the_pinned_base_and_decoding():
     assert LORA["dtype"] == "bfloat16"
     assert LORA["do_sample"] is False
     assert LORA["max_new_tokens"] == 256
+    assert LORA["image_min_pixels"] == ZERO["image_min_pixels"]
+    assert LORA["image_max_pixels"] == ZERO["image_max_pixels"]
     assert LORA["lora_rank"] == 16
     assert LORA["lora_alpha"] == 32
 

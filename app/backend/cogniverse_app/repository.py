@@ -41,7 +41,10 @@ def image_references(path: Path, image_id: str) -> dict:
             "SELECT COUNT(*) FROM notes WHERE content_md LIKE ?",
             (f"%/api/v1/images/{image_id}%",),
         ).fetchone()[0]
-    return {"jobs": jobs, "note_items": items, "notes": notes}
+        photos = connection.execute(
+            "SELECT COUNT(*) FROM photo_samples WHERE image_id = ?", (image_id,)
+        ).fetchone()[0]
+    return {"jobs": jobs, "note_items": items, "notes": notes, "photo_samples": photos}
 
 
 def delete_image(path: Path, image_id: str) -> bool:

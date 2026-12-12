@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS images (
@@ -71,6 +71,28 @@ CREATE INDEX IF NOT EXISTS idx_jobs_created ON jobs(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs(status);
 CREATE INDEX IF NOT EXISTS idx_predictions_job ON predictions(job_id);
 CREATE INDEX IF NOT EXISTS idx_note_items_note ON note_items(note_id, sort_order);
+CREATE TABLE IF NOT EXISTS photo_formulas (
+    id TEXT PRIMARY KEY,
+    seq INTEGER NOT NULL UNIQUE,
+    latex_raw TEXT NOT NULL,
+    latex_target TEXT NOT NULL,
+    category TEXT NOT NULL,
+    tags_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS photo_samples (
+    id TEXT PRIMARY KEY,
+    formula_id TEXT NOT NULL UNIQUE REFERENCES photo_formulas(id) ON DELETE CASCADE,
+    image_id TEXT NOT NULL REFERENCES images(id) ON DELETE RESTRICT,
+    writer_id TEXT NOT NULL,
+    status TEXT NOT NULL,
+    notes TEXT NOT NULL DEFAULT '',
+    capture_meta_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_photo_samples_status ON photo_samples(status);
+CREATE INDEX IF NOT EXISTS idx_photo_formulas_seq ON photo_formulas(seq);
 """
 
 

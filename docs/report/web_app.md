@@ -22,6 +22,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
   ├─ SQLite data/app/cogniverse.sqlite3
   │    notes.content_md  ← Markdown 正文（唯一来源）
   │    jobs/predictions  ← 真实模型输出
+  │    photo_formulas/photo_samples ← 120 条实拍标注工作数据
   ├─ images data/app/images/<uuid>.png
   ├─ bounded serial job queue
   │    ├─ HTTP → BTTR worker (cv-bttr, 127.0.0.1:8011, GPU 0; photo binarization)
@@ -34,9 +35,21 @@ FastAPI (cv-web, 127.0.0.1:8110)
 - 模型 worker 各自使用模型环境，Web 环境不安装 PyTorch。
 - 四个 worker 常驻 GPU 0；同一 worker 单飞，API 串行调度。
 - 注册 `bttr`、`bttr_seed7`、`qwen3vl_zero` 与 `qwen3vl_lora`；`bttr_seed7` 是同伴独立重训的 BTTR，`qwen3vl_lora` 使用同伴 Phase 4 adapter（`checkpoints/qwen3vl_lora/phase4-cv-bundle/`）。前端按 `/models` 自动渲染。
-- 零样本与 LoRA 现在都使用 P6 prompt（`chosen_prompt.txt`）；Phase 3 的 val884
-  53.28% 是旧四行 P4 的历史结果，未用 P6 重跑。详见
-  [Phase 4 进度](../progress/phase4.md) 与 [ADR 009](../decisions/009-zero-shot-p6.md)。
+- 顶部三个视图：笔记工作台、实验看板、实拍标注。实验看板只读 `results/runs`、`results/experiment_plan.json`、`checkpoints/bttr` 和 `nvidia-smi`；标注数据存 app DB，只有导出后才冻结成 `photo_test`。
+- 零样本与 LoRA 现在都使用 P6 prompt（`chosen_prompt.txt`）和 `image_min_pixels=65536`；
+  P6 zero-shot 的 val884 在 v2 层 A 下为 Norm-EM 54.52%，Phase 3 的 P4+1024
+  v2 重评分为 55.43%；v1 历史值保留在 `scored-v1/`。详见 [Phase 4 进度](../progress/phase4.md)、[Phase 5 进度](../progress/phase5.md)
+  与 [ADR 009](../decisions/009-zero-shot-p6.md)。
+
+## 1.1 指标说明
+
+看板和实验结果中的 **Norm-EM、Raw EM、SER、NED、Render、Failure、p50/p95** 的中文定义、公式和例子见 [指标说明](metrics.md)。最简记法：
+
+- **Norm-EM**：格式化后完全对，主指标，越高越好；
+- **Raw EM**：原始字符串完全一致，主要看格式合规；
+- **SER / NED**：部分正确的错误程度，越低越好；
+- **Render / Failure**：输出能否渲染、失败比例，不等于准确率；
+- **p50 / p95**：单卡 batch=1 的推理时延。
 
 ## 2. 用户流程
 
@@ -53,7 +66,26 @@ FastAPI (cv-web, 127.0.0.1:8110)
 6. 预览与编辑使用同样的满宽面板；插入图片上传期间显示“正在上传图片…”和转圈占位。
 7. 导出 `.md`（正文原文）或 `.tex`（Markdown 子集 best-effort）。
 
-### 2.2 多区域公式识别
+### 2.2 实验看板
+
+1. 顶部 **实验看板** 或 `?view=experiments`。
+2. 每 3 秒刷新：计划状态、已完成 run 的指标表/条形图、BTTR 训练 loss/val 曲线。
+3. 实时区显示评测 `predictions.jsonl` 进度、错误数、训练 epoch/step、GPU 显存/利用率、Web 队列。
+4. 看板顶部“指标说明”用中文解释 Norm-EM、Raw EM、SER、NED、Render/Failure、p50/p95；完整定义见 [metrics.md](metrics.md)。
+4. 官方 test 未启动时显示“等待确认”，不展示预置数字。
+
+### 2.3 photo_test 实拍标注
+
+主采集已改为 **490 条 Markdown 清单**（7 名组员各 70 条，按编号命名照片），
+见 [photo_test_490.md](../photo_test_490.md)；平台保留用于单条修补。
+
+1. 顶部 **实拍标注** 或 `?view=annotate`。
+2. 120 条公式按六类排列；填写匿名 `writer_id`，选择拍摄条件并上传一张照片。
+3. 上传后检查预览，点“标记通过”；可替换/删除/需重拍。
+4. 右上角“导出 photo_test”只导出 approved，生成独立 manifest 和 fingerprint；新增照片不改 Phase 1 主 fingerprint。
+5. 详细步骤见 [photo_test 标注说明](../photo_test_annotation.md)。
+
+### 2.4 多区域公式识别
 
 1. 右侧上传 PNG/JPEG/WebP（≤10 MB、≤20 MP）。
 2. 用工具栏 `−` / `+` / `复位` 缩放（50%–400%）；切到“拖动”可放大后移动画布，切到“框选”后拖拽多个矩形。每个矩形是一个公式区域。“全图”生成整图区域，“清空框选”恢复整图模式。
@@ -81,7 +113,16 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | POST | `/notes/{id}/items` | 旧公式条目接口；会追加到正文 |
 | PATCH/DELETE | `/notes/{id}/items/{item_id}` | 旧条目兼容接口 |
 | GET | `/notes/{id}/export?format=md\|tex` | UTF-8 下载 |
-| GET | `/experiments/summary` | 只读真实评分汇总（前端看板未做） |
+| GET | `/experiments/summary` | 只读真实评分汇总（兼容接口） |
+| GET | `/experiments/dashboard` | 计划 + 已完成指标 + 训练曲线 + 计划状态 |
+| GET | `/experiments/live` | 实时评测/训练进度、GPU、队列 |
+| GET | `/photo-test/formulas` | 120 条公式及标注状态 |
+| GET | `/photo-test/stats` | 待上传/已上传/已通过统计 |
+| POST | `/photo-test/formulas/{id}/photo` | 上传/替换一条公式照片 |
+| PATCH | `/photo-test/samples/{id}` | 改 writer/状态/备注/拍摄条件 |
+| DELETE | `/photo-test/samples/{id}` | 删除标注照片 |
+| POST | `/photo-test/export` | 冻结 approved 照片为 photo_test manifest |
+| GET | `/photo-test/manifest` | 下载已冻结 photo_test.jsonl |
 
 错误码：400/413/415/422 校验，404 资源不存在，409 冲突，429 队列满，503 模型未就绪，500 脱敏 `INTERNAL_ERROR`。
 
@@ -125,6 +166,9 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | Web 四模型真实联调 | 1/1 `completed`；BTTR 368.8 ms、BTTR seed7 408.2 ms、Qwen 零样本 1641.8 ms、Qwen LoRA 1774.0 ms；笔记写入 4 条公式 |
 | LoRA 输出示例 | `S=(\sum_{i=1}^{n}\theta_{i}-(n-2)\pi)r^{2}`；该样本零样本原始输出仍带 `$$` 包裹，规范化后相同 |
 | 笔记 CRUD/导出 | 创建/改名/搜索/编辑/删除/md/tex 全部成功 |
+| E1 官方 test（看板/runner） | 9/9 run，3,332 条/模型；合并 Norm-EM：BTTR 28.57%、零样本 52.31%、LoRA 62.15%；E1-AUX seed7 31.45% 仅附录 |
+| 实验看板 | 真实 API 返回 3 个已评分 run、2 个训练 run、7 个计划项；P6 实时进度可见；GPU 0/1 读取正常 |
+| photo_test 标注 | 120 条公式 seed；真实上传/通过/删除 smoke 通过；导出生成独立 manifest/fingerprint 由测试验证 |
 | 部分失败 | 停 VLM worker：bttr ok，qwen `MODEL_UNAVAILABLE`，job `partial_failed` |
 
 截图补充：[四模型列表](../../reports/phase4/web-four-models.png)、[表格弹框](../../reports/phase6/web-table-modal.png)、[上传中占位](../../reports/phase6/web-uploading.png)、[三模型列表](../../reports/phase4/web-three-models-ready.png)、[裁剪缩放/拖动](../../reports/phase4/web-crop-zoom.png)、[缩放后框选](../../reports/phase4/web-crop-zoom-select.png)。
@@ -139,6 +183,8 @@ FastAPI (cv-web, 127.0.0.1:8110)
 - 单用户、本地、无认证；不得公网暴露。
 - 服务器 8000 与默认 8100 当前被其他用户服务占用；本报告示例使用 8110，未终止他人进程。
 - `.tex` 是 Markdown 子集 best-effort；中文需要 XeLaTeX/LuaLaTeX 与 CJK 宏包（如 ctex），`.md` 才是完整正文。
+- 实验看板是文件轮询（3 s），不是进程事件流；训练/评测进程需通过真实 runner 写文件才可见。
+- photo_test 已导入 490 张实拍照片并冻结（7 位成员各 70，2026-12-12）；E2 已完成：M1 16.73%、M2 62.45%、M3 83.67%，seed7 附录 6.33%。
 - 已注册四个模型；`bttr_seed7` 和 LoRA 都是同伴外部产物，不能把它们的报告数字当作
   本仓库受控结果。公平结论需按 Phase 1 划分重训或按冻结协议重跑官方
   test。零样本与 LoRA 的 prompt 现已统一为 P6，但零样本 Phase 3 指标仍是 P4 历史值。

@@ -1,10 +1,15 @@
 import type {
+  ExperimentDashboard,
+  ExperimentLive,
   Health,
   ImageInfo,
   Job,
   ModelInfo,
   NoteDetail,
   NoteSummary,
+  PhotoFormula,
+  PhotoSample,
+  PhotoStats,
 } from './types';
 
 const BASE = '/api/v1';
@@ -100,4 +105,53 @@ export const api = {
     request<{deleted: string}>(`/notes/${noteId}/items/${itemId}`, {method: 'DELETE'}),
   exportUrl: (noteId: string, format: 'md' | 'tex') =>
     `${BASE}/notes/${noteId}/export?format=${format}`,
+  photoFormulas: (status = '', query = '') =>
+    request<{formulas: PhotoFormula[]; stats: PhotoStats}>(
+      `/photo-test/formulas${
+        status || query
+          ? `?${new URLSearchParams({
+              ...(status ? {status} : {}),
+              ...(query ? {q: query} : {}),
+            }).toString()}`
+          : ''
+      }`,
+    ),
+  uploadPhoto: async (
+    formulaId: string,
+    file: File,
+    writerId: string,
+    notes = '',
+    captureMeta: Record<string, string> = {},
+  ): Promise<{formula_id: string; sample: PhotoSample; stats: PhotoStats}> => {
+    const form = new FormData();
+    form.append('file', file);
+    form.append('writer_id', writerId);
+    form.append('notes', notes);
+    form.append('capture_meta', JSON.stringify(captureMeta));
+    return request(`/photo-test/formulas/${formulaId}/photo`, {
+      method: 'POST',
+      body: form,
+      headers: {},
+    });
+  },
+  patchPhotoSample: (
+    sampleId: string,
+    payload: {writer_id?: string; status?: string; notes?: string; capture_meta?: Record<string, string>},
+  ) =>
+    request<{sample: PhotoSample; stats: PhotoStats}>(`/photo-test/samples/${sampleId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+  deletePhotoSample: (sampleId: string) =>
+    request<{deleted: string; stats: PhotoStats}>(`/photo-test/samples/${sampleId}`, {
+      method: 'DELETE',
+    }),
+  exportPhotoTest: (overwrite = false) =>
+    request<{count: number; manifest: string; manifest_sha256: string}>('/photo-test/export', {
+      method: 'POST',
+      body: JSON.stringify({overwrite}),
+    }),
+  experimentsDashboard: () => request<ExperimentDashboard>('/experiments/dashboard'),
+  experimentsLive: () => request<ExperimentLive>('/experiments/live'),
+  photoManifestUrl: () => `${BASE}/photo-test/manifest`,
 };

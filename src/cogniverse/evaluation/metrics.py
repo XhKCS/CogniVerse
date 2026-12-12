@@ -9,7 +9,7 @@ from pathlib import Path
 from statistics import mean
 
 from cogniverse.common.files import json_line
-from cogniverse.common.latex import NORMALIZER_VERSION, analyze_latex
+from cogniverse.common.latex import SCORING_NORMALIZER_VERSION, analyze_latex, canonicalize_tokens
 from cogniverse.common.schemas import Prediction, Sample
 
 KATEX_CLI = Path(__file__).resolve().parents[3] / "scripts/render/check.mjs"
@@ -107,7 +107,7 @@ def score_samples(
         pred = predictions.get(sid)
         raw = pred.raw_output if pred else ""
         analyzed = analyze_latex(raw)
-        gold = analyze_latex(target.latex_target).tokens
+        gold = canonicalize_tokens(analyze_latex(target.latex_target).tokens)
         result = render.get(sid)
         is_renderable = bool(result and result["ok"])
         render_error = result["code"] if result and not result["ok"] else None
@@ -122,8 +122,9 @@ def score_samples(
             errors[error] += 1
         if render_error:
             render_errors[render_error] += 1
-        edit_tokens = analyzed.tokens if status in {"ok", "invalid"} else ()
-        ned_tokens = analyzed.tokens if status == "ok" else ()
+        analyzed_tokens = canonicalize_tokens(analyzed.tokens)
+        edit_tokens = analyzed_tokens if status in {"ok", "invalid"} else ()
+        ned_tokens = analyzed_tokens if status == "ok" else ()
         if pred and pred.latency_ms is not None:
             latencies.append(pred.latency_ms)
         records.append(
@@ -132,7 +133,7 @@ def score_samples(
                 "status": status,
                 "error_code": error,
                 "renderable": is_renderable,
-                "norm_match": status == "ok" and analyzed.tokens == gold,
+                "norm_match": status == "ok" and analyzed_tokens == gold,
                 "raw_match": status == "ok" and raw == target.latex_raw,
                 "strict_output": status == "ok" and analyzed.strict,
                 "symbol_edits": levenshtein(edit_tokens, gold),
@@ -183,7 +184,7 @@ def score_samples(
             ),
             default=None,
         ),
-        "normalizer": NORMALIZER_VERSION,
+        "normalizer": SCORING_NORMALIZER_VERSION,
     }, records
 
 

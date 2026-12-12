@@ -298,6 +298,7 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 - 服务器 8000 被其他用户服务占用，本 demo 使用 8100；未终止他人进程。
 - `.tex` 是 Markdown 子集 best-effort；中文需要 XeLaTeX/LuaLaTeX 与 CJK 宏包（如 ctex），`.md` 才是完整正文。
 - Phase 6 当时只接入两个模型；Phase 4 后 LoRA worker（8013）和同伴 BTTR seed7（8014）已接入，协议不变。四模型同时常驻约需 19–21 GiB 显存。
+- 2026-12-07 追加：顶部三视图（笔记/实验看板/实拍标注）；实验看板读取 `results/runs`、训练日志和 GPU；实拍标注提供 120 条公式、上传/审核/独立 photo_test 导出。FR-09 由部分实现提升为可用页面；仍不提供按时间筛选。
 - 应用 DB 是用户数据，不是实验结果来源；实验指标仍以 `results/runs/*` 为准。
 
 ## 8. 下一阶段入口

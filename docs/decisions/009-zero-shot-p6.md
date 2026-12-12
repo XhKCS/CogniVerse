@@ -29,9 +29,9 @@ Phase 3 的四行 P4 prompt。2026-12-03 用户明确要求：把零样本 VLM �
    Phase 3 协议重跑 val884（尚未执行）。
 2. 16 条配对 smoke 仍保留在 `reports/phase4/prompt_ab/`，其结论是“没有观察到
    P6 优势”；这次切换是用户的产品/一致性选择，不是基于该 smoke 的统计结论。
-3. Web 现在两个 Qwen 模型的 prompt 相同；LoRA 与零样本的剩余差异是 adapter
-   权重和图像预算（LoRA 配置 `image_min_pixels=65536`，零样本配置为 1024；
-   processor 会做自己的下限调整）。因此仍不能把 LoRA 的差异全部归因于权重。
+3. 2026-12-07 已把零样本 `image_min_pixels` 也改为 `65536`，与 LoRA 配置一致；
+   现在两个 Qwen 模型的 prompt 和图像预算相同，剩余差异主要是 adapter 权重。
+   仍不能把 LoRA 的差异全部归因于权重（训练数据/划分不同）。
 4. P6 的官方 test 报告仍是同伴的外部结果，不属于本仓库 Phase 3/4 结果。
 
 ## 验证
@@ -42,6 +42,17 @@ Phase 3 的四行 P4 prompt。2026-12-03 用户明确要求：把零样本 VLM �
   `completed`。该样本零样本原始输出仍带 `$$` 包裹（后端规范化会去掉），
   说明 P6 不是格式保证。证据 `reports/phase4/e2e-p6-zero.json`。
 - 未重跑 val884，因此在报告中必须同时标注“当前配置 P6”和“历史指标 P4”。
+
+## 2026-12-07 追加：P6 + 65536 重跑
+
+- `results/runs/phase5-vlm-zero-p6-val884/`：884/884，Norm-EM **54.52%**（v2 层 A；v1 为 52.83%）、
+  Raw EM 6.56%、SER 9.70%、NED 9.66%、render 99.77%、failure 0.23%、
+  p50 534.3 ms / p95 1683.0 ms。
+- 与 P4 + 1024 的 v2 55.43%（v1 53.28%）不是单变量对照（prompt 和图像预算同时变化）；
+  ADR 008 的 smoke 也没有证明 P6 更优。结论保持“用户要求的一致性切换”，
+  不宣称 P6 带来统计提升。
+- 评分证据：`reports/phase5/vlm-zero-p6-score.log`；run：
+  `results/runs/phase5-vlm-zero-p6-val884/scored/metrics.json`。
 
 ## 备选方案
 

@@ -2,7 +2,7 @@
 
 《深度学习》课程第 8 题。把单张手写数学公式图像转写为可编辑 LaTeX，对比 **BTTR 重新训练**、**Qwen3-VL-4B-Instruct 零样本**和**同一 Qwen3-VL 的 LoRA SFT**。正式实验按 CROHME 2014/2016/2019 与独立纸面实拍分集报告，最终提交技术报告、可操作的网页和 10 分钟汇报材料。
 
-当前完成 **Phase 1 数据与统一评测框架**、**Phase 2 BTTR 专用基线**、**Phase 3 Qwen3-VL 零样本** 和 **Phase 6 本地 Web 工作台**。BTTR 正式 30 epoch run：best epoch 25，内部 val Norm-EM 69.00%（3/120 选模）/ 70.02%（10/200 最终）；Qwen 零样本内部 val 884 条 Norm-EM 53.28%，render 99.89%；Web 工作台已在 A100 上真实联调 BTTR 与零样本。总体设计见 [实验方案](docs/specs/01_实验方案.md) 与 [系统需求](docs/specs/02_系统需求规格说明书.md)。阶段记录：[Phase 0](docs/progress/phase0.md) · [Phase 2](docs/progress/phase2.md) · [Phase 3](docs/progress/phase3.md) · [Phase 6](docs/progress/phase6.md)。
+当前完成 **Phase 1 数据与统一评测框架**、**Phase 2 BTTR 专用基线**、**Phase 3 Qwen3-VL 零样本**、**Phase 4 adapter 整合**、**Phase 6 本地 Web 工作台**，并进入 **Phase 5 统一评测准备**（实验计划已冻结，官方 test 等待确认）。BTTR 正式 30 epoch run：best epoch 25，内部 val Norm-EM 69.00%（3/120 选模）/ 70.02%（10/200 最终）；Qwen 零样本内部 val 884 条 Norm-EM 55.43%（v2 层 A，v1 为 53.28%），render 99.89%；Web 工作台已在 A100 上真实联调 BTTR 与零样本。总体设计见 [实验方案](docs/specs/01_实验方案.md) 与 [系统需求](docs/specs/02_系统需求规格说明书.md)。阶段记录：[Phase 0](docs/progress/phase0.md) · [Phase 2](docs/progress/phase2.md) · [Phase 3](docs/progress/phase3.md) · [Phase 6](docs/progress/phase6.md)。
 
 ## Phase 2 BTTR 基线
 
@@ -43,11 +43,11 @@ MPLCONFIGDIR="$PWD/.cache/matplotlib" PYTHONPATH=src envs/cv-eval/.venv/bin/pyth
 
 单卡映射：micro-batch ≤8、梯度累积 4，有效 batch 约 30.5，接近上游 4×8；FP32。内部 val 每 2 epoch 评估，选模解码 `beam=3, max_len=120`，选定 checkpoint 后再用冻结推理 `beam=10, max_len=200` 复评。`best-*.ckpt` 由 val Norm-EM 选出，`last.ckpt` 用于 epoch 级恢复，`final.ckpt` 保存进程结束时的精确状态。
 
-正式基线的真实内部 val 指标、时延和样例见 [BTTR 正式结果示例](docs/report/bttr_formal_results_example.md)；过拟合检查点的链路验证见 [BTTR 过拟合结果示例](docs/report/bttr_results_example.md)（明确标注为过拟合状态，不是正式基线）。三个官方测试集与 `photo_test` 尚未运行，后续阶段再做冻结评测。
+正式基线的真实内部 val 指标、时延和样例见 [BTTR 正式结果示例](docs/report/bttr_formal_results_example.md)；过拟合检查点的链路验证见 [BTTR 过拟合结果示例](docs/report/bttr_results_example.md)（明确标注为过拟合状态，不是正式基线）。官方测试集的 E1 冻结评测结果见 Phase 5；photo_test 已于 2026-12-12 完成 E2 实拍评测（M1 16.73%、M2 62.45%、M3 83.67%，seed7 附录 6.33%）。
 
 ## Phase 3 Qwen3-VL 零样本
 
-固定 base revision `ebb281ec70b05090aa6165b016eac8ec08e71b17`、`do_sample=false`、`max_new_tokens=256`、图像预算和 BF16/SDPA。**内部 val 884/884 的 Norm-EM 53.28%（471/884）、render 99.89%、p50 491 ms 是旧四行 P4 prompt 的历史结果**；2026-12-03 按用户要求已把零样本 prompt 切换为 P6（与 LoRA 相同），未重跑 val884，见 [ADR 009](docs/decisions/009-zero-shot-p6.md)。16 条错误分析见 [零样本结果](docs/report/vlm_zero_results.md)。配置：[vlm_zero.yaml](configs/vlm_zero.yaml) · 共享契约：[vlm_shared.yaml](configs/vlm_shared.yaml)。官方 test 与 `photo_test` 仍为 `NOT_RUN`。
+固定 base revision `ebb281ec70b05090aa6165b016eac8ec08e71b17`、`do_sample=false`、`max_new_tokens=256`、图像预算和 BF16/SDPA。**内部 val 884/884 的 Norm-EM 55.43%（v2 层 A；v1 为 53.28%）是 P4 + 1024 的 v2 重评分结果**；2026-12-03 已切换 P6，2026-12-07 又对齐到 `image_min_pixels=65536` 并重跑 `phase5-vlm-zero-p6-val884`：Norm-EM 54.52%、Raw EM 6.56%、render 99.77%、p50 534 ms（P6 + 65536，不能当作 P4 的单变量对照）。见 [ADR 009](docs/decisions/009-zero-shot-p6.md)。16 条错误分析见 [零样本结果](docs/report/vlm_zero_results.md)。配置：[vlm_zero.yaml](configs/vlm_zero.yaml) · 共享契约：[vlm_shared.yaml](configs/vlm_shared.yaml)。官方 test 的 E1 冻结结果见 Phase 5（M2 合并 52.31%）；photo_test E2 已完成（M2 62.45%、M3 83.67%、M1 16.73%）。
 
 ## Phase 4 LoRA adapter 整合
 
@@ -82,6 +82,22 @@ scripts/stop_demo.sh
 
 服务器 `8000` 与原 `8100` 已被其他用户服务占用，因此本项目默认使用 `8110`，没有
 终止他人进程。四个模型同时常驻约需 19–21 GiB 显存。完整启动、排障和端口转发说明见 [Runbook](docs/runbook.md)；架构见 [ADR 005](docs/decisions/005-web-app-architecture.md) 与 [ADR 006](docs/decisions/006-markdown-notes-and-cropping.md)；真实截图与联调结果见 [Web 报告](docs/report/web_app.md)。多区域截图：[web-multicrop.png](reports/phase6/web-multicrop.png)；Markdown 截图：[web-markdown.png](reports/phase6/web-markdown.png)；图片/表格/代码高亮截图：[web-content.png](reports/phase6/web-content.png)。
+
+## Phase 5 统一评测准备
+
+- 实验计划 [results/experiment_plan.json](results/experiment_plan.json) 状态 `E1_COMPLETE`；官方 test 9/9 完成（3,332 条/模型，无缺失）：BTTR 28.57%、Qwen 零样本 52.31%、同伴 LoRA 62.15%（v2 层 A 合并 Norm-EM）。
+- P6 零样本已重跑 `results/runs/phase5-vlm-zero-p6-val884/`；`image_min_pixels=65536` 与 LoRA adapter 对齐。
+- M3 直接使用同伴 LoRA adapter，不再自己训练；E4 25% 数据效率实验因此 `BLOCKED`。
+- **490 条主公式清单** [docs/photo_test_490.md](docs/photo_test_490.md) / [PDF](docs/photo_test_490.pdf)（7 名组员各 70 条，编号 1–490，每条用 `$$...$$` 渲染）；照片按编号命名后由 [import_photo_test_490.py](scripts/import_photo_test_490.py) 批量导入。Web “实拍标注”保留为 120 条单条修补工具；操作见 [photo_test 标注说明](docs/photo_test_annotation.md)。2026-12-12 已导入 490 张照片并完成 E2 实拍评测；结果见 [E2 结果分析](docs/report/e2_photo_test_results.md)。
+- **E2 photo_test 实拍主实验已完成**：490 条、7 人 ×70；M1 BTTR 16.73%、M2 零样本 62.45%、M3 LoRA 83.67%（`latex-v2-strict` Norm-EM）。M1 使用 `configs/bttr_photo.yaml`（`binarize: always`），VLM 保持 RGB、不二值化；seed7 为 E2-AUX 附录（6.33%，同伴预处理对大图未缩放，33.06% failure，不进入主表）。报告：[E2 结果分析](docs/report/e2_photo_test_results.md)。
+- 指标中文定义见 [metrics.md](docs/report/metrics.md)：Norm-EM 为主，Raw EM 看格式，SER/NED 看部分正确，Render/Failure 看合法性，p50/p95 看成本。
+- 层 A `latex-v2-strict` 已实施并重跑全部评分（v1 备份 `scored-v1/`）；严格等价性见 [latex-equivalence.md](docs/report/latex-equivalence.md)。
+- **新增 210 条 test-only 公式清单**：[photo_test_testonly_210.md](docs/photo_test_testonly_210.md) / [PDF](docs/photo_test_testonly_210.pdf)。来自官方 test、排除 adapter/本仓库训练池、单行且 BTTR 词表内，7 人 ×30；仅用于补充测试，不替换当前 490 条 photo_test。
+- hard-case 评估（未训练）：[hard_case_evaluation_plan.md](docs/report/hard_case_evaluation_plan.md)。adapter 已覆盖 92.5% hard-case，仅 85 条未见过，不建议直接增量训练。
+- 实验看板读取 `results/runs`、训练日志和 `nvidia-smi`，显示已完成指标、训练曲线、实时评测/训练进度和 GPU；见 [Phase 5 进度](docs/progress/phase5.md)。
+- E1 结果汇总在 [results/summary/main_results.json](results/summary/main_results.json) 与 `main_results.csv`；配对 bootstrap 见 `results/summary/bootstrap.json`。E1 脚本 [scripts/run_phase5_e1.sh](scripts/run_phase5_e1.sh) 仍需 `CONFIRM=E1`。
+- E1-AUX（seed7 附录对照）合并 31.45%，只进附录，不替换 M1；见 [experiment_findings.md](docs/report/experiment_findings.md)。
+- E1 失败归因：[failure_analysis.md](docs/report/failure_analysis.md)。重灾区是 integral_sum、subscript、nested、长公式、上下标附着和近形符号；当前官方 v2（层 A）M2 52.31%；层 B 额外诊断 58.16%；v1 下曾有 34 个别名失败。不能用官方 test 反向调 prompt。
 
 ## Phase 1 数据与评测
 

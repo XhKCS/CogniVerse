@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 
 NORMALIZER_VERSION = "latex-v1"
+SCORING_NORMALIZER_VERSION = "latex-v2-strict"
 PARTS = re.compile(r"\\[a-zA-Z]+|\\[\s\S]|\s+|[\s\S]", re.UNICODE)
 CONTROL_WORD = re.compile(r"\\[a-zA-Z]+\Z")
 ASCII_LETTER = re.compile(r"[a-zA-Z]")
@@ -18,6 +19,22 @@ TEXT_MACROS = {
     r"\mbox",
 }
 ALIASES = {r"\dfrac": r"\frac"}
+
+# Layer-A scoring aliases: commands that LaTeX defines as equivalent.  Do not
+# add \ldots/\cdots (different commands/glyphs) or brace/layout changes here.
+STRICT_SCORING_ALIASES = {
+    r"\to": r"\rightarrow",
+    r"\le": r"\leq",
+    r"\ge": r"\geq",
+    r"\ne": r"\neq",
+    r"\lt": "<",
+    r"\gt": ">",
+}
+
+
+def canonicalize_tokens(tokens: tuple[str, ...]) -> tuple[str, ...]:
+    """Apply only the strict layer-A command aliases for scoring."""
+    return tuple(STRICT_SCORING_ALIASES.get(token, token) for token in tokens)
 FENCE = re.compile(
     r"```(?:latex|tex|math)?[ \t]*\r?\n([\s\S]+?)\r?\n```", re.IGNORECASE
 )

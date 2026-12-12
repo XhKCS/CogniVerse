@@ -8,7 +8,7 @@
 - 5,841 个样本可连接到显式 writer 注释。writer ID 按原子语料 namespace 伪名化，未知为 null。无显式 writer 的记录按样本分组。任何同一源 ID、同 canonical PNG SHA 或等尺寸等内容像素 SHA 的内部训练图片先并入相同分组。对跨官方训练和测试的精确冲突保留测试并排除训练图，跨官方测试冲突保留并记账。
 - seed 42，按 5 token 的长度区间分层，按组中位数确定区间，大组优先安排。区间取整余量使用单例组校正。最终 7,951 train、884 val，无已知 writer/分组跨界。train25 由 train 按长度分层抽取 1,988 条，保持原 `sample_id` 和 `split=train`。
 - 以 32×32 L 灰度图的 8×8 DCT 系数构造 64-bit pHash，按 Hamming ≤4 标记跨主划分候选。4 对 train/val 经逐对视觉复核均为独立书写，具体依据见 [复核决定](../configs/crohme_near_review.json)。`prepare --review 路径 --data-root 新目录` 支持录入 `distinct` 或 `duplicate` 后重建。对于确认重复，保留官方测试或内部 val，记录其余受影响样本的排除决定。
-- `photo_dev` 和 `photo_test` 为零记录占位，采集与双人复核见 [纸面照片协议](data/photo_protocol.md)。
+- `photo_dev` 当前为零记录占位；`photo_test` 已于 2026-12-12 导入 490 条（7 人 ×70，`photo_test_0001`…`photo_test_0490`），manifest 为 `data/manifests/photo_test.jsonl`，冻结指纹为 `data/photo_test/fingerprint.json`。主采集使用 490 条清单 `data/photo_test/formulas_490.json`（单行公式），按编号收图后用 `scripts/import_photo_test_490.py` 生成上述产物；Web 标注平台的 120 条目录 `data/photo_test/formulas.json` 保留为单条修补。两者都不修改 CROHME 主 fingerprint。流程见 [490 条清单](photo_test_490.md)、[photo_test 标注说明](photo_test_annotation.md) 与 [纸面照片协议](data/photo_protocol.md)。多行/矩阵只作为单独诊断附录。
 
 ## Manifest 和 SFT
 

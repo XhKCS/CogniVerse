@@ -20,10 +20,10 @@
 | 应用数据 | `data/app/`（SQLite + 用户上传 PNG；`notes.content_md` 保存 Markdown 正文） |
 
 > 2026-12-07 快照：四模型 demo 正在 `127.0.0.1:8110` 运行，BTTR 我方/同伴、Qwen 零样本/
-> LoRA 四个 worker 均 `ready`；GPU 0 被根用户 vLLM 和本 demo 共同占用。端口 8100 仍是
-> 根用户 vLLM，不要重复启动本 demo，也不要终止他人进程。四模型单样本 E2E 已通过，见
-> `reports/phase4/e2e-four-models.json`。若当前 demo 已在运行，不要重复执行
-> `start_demo.sh`；直接按第 3 节转发 8110 即可。
+> LoRA 四个 worker 均 `ready`；GPU 0 归本 demo，GPU 1 是他人 vLLM，不要触碰。
+> 端口 8100 仍是他人服务，不要重复启动本 demo，也不要终止他人进程。四模型单样本 E2E
+> 已通过，见 `reports/phase4/e2e-four-models.json`。新增实验看板与实拍标注页；若当前
+> demo 已在运行，不要重复执行 `start_demo.sh`，直接按第 3 节转发 8110 即可。
 
 当前接入 **BTTR（我方 Phase 2）**、**BTTR（同伴 seed7 重训）**、**Qwen3-VL-4B-Instruct 零样本** 与 **Qwen3-VL-4B LoRA** 四个模型。LoRA adapter 来自组内同伴的 Phase 4 交付包；它使用 P6 prompt，且训练
 划分与本仓库不同，只用于演示，不能把同伴的官方 test 数字当作本仓库 Phase 4 结果。
@@ -177,11 +177,47 @@ ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 8110:127.0.0.1:8110
 - BTTR 在 Web 端会对照片类非二值图自动做背景归一化 + Otsu 二值化后再识别；
   canonical CROHME 二值图不受影响。二值化能改善对比度，但真实照片仍可能因
   手写风格/域偏移识别失败；照片场景优先用 Qwen 零样本或 LoRA。
-- **零样本与 LoRA 现在都使用 P6**（`cv_bundle/prompts/chosen_prompt.txt`）。
-  Phase 3 的 val884 53.28% 是旧四行 P4 的历史结果，未用 P6 重跑；LoRA 的数字
-  仍只用于演示，不能替代本仓库 Phase 4 评测。
+- **零样本与 LoRA 现在都使用 P6**（`cv_bundle/prompts/chosen_prompt.txt`），并且
+  `image_min_pixels=65536` 已对齐。Phase 3 的 v2 重评分为 55.43%（v1 历史 53.28%），P6 v2 为 54.52%
+  结果；2026-12-07 的 P6 重跑结果见 `results/runs/phase5-vlm-zero-p6-val884/`。
+  M3 LoRA 是同伴 adapter，不能替代本仓库 Phase 4 val 指标。
 - 四个模型同时识别时，界面会依次串行请求四个 worker；总耗时约等于四者之和。
 - Markdown 预览不渲染外部图片标签；如需保留图片链接，写成普通链接文本。
+
+### 4.3 实验看板
+
+顶部 **实验看板**，或直接打开：
+
+```text
+http://127.0.0.1:8110/?view=experiments
+```
+
+- 每 3 秒刷新；显示 `results/runs/**/scored/metrics.json` 的已完成结果（Norm-EM、Raw EM、SER、NED、p50、n）；
+- 主结果条形图、BTTR 训练 loss/validation 曲线；
+- 实时监控：评测 run 的 `predictions.jsonl` 行数/总数、错误数、状态；训练 epoch/step/loss；GPU 显存/利用率；Web 队列；
+- 实验计划 E1–E7 状态；官方 test 未启动时显示“等待确认”。
+- 看板只读文件，不读 app DB 作为实验结果来源。
+
+### 4.4 photo_test 实拍标注
+
+**主流程（490 条批量）**：把 [photo_test_490.md](photo_test_490.md) 发给 7 名组员，
+每人 70 条，按编号命名 `1.png` … `490.png`，收齐 zip 后在服务器执行：
+
+```bash
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/import_photo_test_490.py \
+  --zip member1.zip --zip member2.zip --zip member3.zip --zip member4.zip \
+  --zip member5.zip --zip member6.zip --zip member7.zip
+```
+
+脚本校验 1–490 每号恰好一张图，生成 `data/manifests/photo_test.jsonl`、独立
+fingerprint 和 `data/processed/images/photo_test/`。之后 `CONFIRM=E2 scripts/run_phase5_e2.sh`。
+
+**补充工具（单条替换）**：顶部 **实拍标注**，或 `http://127.0.0.1:8110/?view=annotate`：
+
+- 预置 120 条公式，适合个别照片重拍/替换；
+- 填写匿名 `writer_id`，上传后点“标记通过”；
+- 右上角“导出 photo_test”只导出 approved，生成独立 fingerprint；
+- 详细说明见 [photo_test_annotation.md](photo_test_annotation.md)。
 
 ## 5. 停止应用
 

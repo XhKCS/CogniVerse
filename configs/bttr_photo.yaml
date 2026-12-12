@@ -1,0 +1,23 @@
+# Photo-only BTTR profile for the frozen E2 photo_test evaluation.
+#
+# Every photo_test image is a real photo, so binarization is applied to all 490
+# images, including high-contrast photos that configs/bttr_web.yaml's `auto`
+# mode would treat as already binary.  This keeps one uniform BTTR photo path:
+# illumination normalization -> Otsu -> black background / bright ink ->
+# max_width=450.  The Web profile stays `auto` so canonical CROHME inputs keep
+# their exact legacy path.  E1 M1 continues to use configs/bttr.yaml.
+schema: bttr-photo-v1
+
+model:
+  d_model: 256
+  growth_rate: 24
+  num_layers: 16
+  nhead: 8
+  num_decoder_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+  beam_size: 10
+  max_len: 200
+  alpha: 1.0
+  binarize: always
+  max_width: 450

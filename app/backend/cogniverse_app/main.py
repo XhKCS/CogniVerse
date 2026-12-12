@@ -9,20 +9,28 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import quote
 
-from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from cogniverse.common.latex import analyze_latex
 
-from . import repository
+from . import experiments, photo_test, repository
 from .config import Settings, load_settings
 from .db import init_db
 from .export import export_markdown, export_tex
 from .jobs import JobManager
 from .render import check_renderable
-from .schemas import NoteCreate, NoteItemCreate, NoteItemPatch, NoteUpdate, RecognitionRequest
+from .schemas import (
+    NoteCreate,
+    NoteItemCreate,
+    NoteItemPatch,
+    NoteUpdate,
+    PhotoExportRequest,
+    PhotoSampleUpdate,
+    RecognitionRequest,
+)
 from .storage import ImageRejected, decode_upload, safe_image_path, store_image
 from .workers import WorkerPool
 
@@ -55,6 +63,10 @@ def create_app(
         settings.storage_dir.mkdir(parents=True, exist_ok=True)
         settings.image_dir.mkdir(parents=True, exist_ok=True)
         init_db(settings.db_path)
+        try:
+            photo_test.seed_formulas(settings.db_path, settings.photo_formulas_path)
+        except Exception:  # noqa: BLE001 - keep notes/recognition usable if the catalogue is bad
+            LOGGER.exception("Could not seed photo_test formulas")
         queued = repository.recover_jobs(settings.db_path)
         if start_dispatcher:
             manager.start(queued)
@@ -175,8 +187,8 @@ def create_app(
         if record is None:
             raise HTTPException(status_code=404, detail="图片不存在")
         refs = repository.image_references(settings.db_path, image_id)
-        if refs["jobs"] or refs["note_items"] or refs["notes"]:
-            raise HTTPException(status_code=409, detail="图片已被识别任务或笔记引用，不能删除")
+        if refs["jobs"] or refs["note_items"] or refs["notes"] or refs["photo_samples"]:
+            raise HTTPException(status_code=409, detail="图片已被识别任务、笔记或实拍标注引用，不能删除")
         repository.delete_image(settings.db_path, image_id)
         try:
             safe_image_path(settings.image_dir, record["storage_key"]).unlink()
@@ -305,6 +317,142 @@ def create_app(
             headers={"Content-Disposition": f"attachment; filename={quote(filename)}"},
         )
 
+    # -- photo-test annotation ---------------------------------------
+    @app.get("/api/v1/photo-test/formulas")
+    def photo_test_formulas(
+        status: str | None = Query(default=None, pattern="^(pending|uploaded|approved|rejected)$"),
+        q: str | None = Query(default=None, max_length=120),
+    ):
+        return {
+            "formulas": photo_test.list_formulas(
+                settings.db_path, status=status, query=q
+            ),
+            "stats": photo_test.stats(settings.db_path),
+        }
+
+    @app.get("/api/v1/photo-test/stats")
+    def photo_test_stats():
+        return photo_test.stats(settings.db_path)
+
+    @app.post("/api/v1/photo-test/formulas/{formula_id}/photo", status_code=201)
+    async def upload_photo_test_sample(
+        formula_id: str,
+        file: UploadFile = File(...),
+        writer_id: str = Form(...),
+        notes: str = Form(default=""),
+        capture_meta: str = Form(default="{}"),
+    ):
+        writer = writer_id.strip()
+        if not writer or len(writer) > 64 or any(ord(char) < 32 for char in writer):
+            raise HTTPException(status_code=422, detail="writer_id 必须为 1–64 个可见字符")
+        if len(notes) > 2000:
+            raise HTTPException(status_code=422, detail="备注过长")
+        try:
+            meta = json.loads(capture_meta)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail="capture_meta 不是合法 JSON") from exc
+        if not isinstance(meta, dict) or len(json.dumps(meta)) > 4000:
+            raise HTTPException(status_code=422, detail="capture_meta 必须是小对象")
+        if photo_test.get_formula(settings.db_path, formula_id) is None:
+            raise HTTPException(status_code=404, detail="公式不存在")
+        data = await file.read(settings.upload_max_bytes + 1)
+        await file.close()
+        try:
+            image = decode_upload(
+                data,
+                max_bytes=settings.upload_max_bytes,
+                max_pixels=settings.image_max_pixels,
+            )
+            stored = store_image(image, settings.image_dir)
+        except ImageRejected as exc:
+            status_code = 413 if exc.code == "FILE_TOO_LARGE" else 415 if exc.code == "UNSUPPORTED_FORMAT" else 422
+            raise HTTPException(status_code=status_code, detail=exc.message) from exc
+        repository.insert_image(
+            settings.db_path,
+            image_id=stored.image_id,
+            storage_key=stored.storage_key,
+            sha256=stored.sha256,
+            mime=stored.mime,
+            width=stored.width,
+            height=stored.height,
+        )
+        sample, old_image_id = photo_test.upsert_sample(
+            settings.db_path,
+            formula_id=formula_id,
+            image_id=stored.image_id,
+            writer_id=writer,
+            notes=notes,
+            capture_meta=meta,
+        )
+        _delete_unreferenced_image(settings, old_image_id)
+        return {
+            "formula_id": formula_id,
+            "sample": sample,
+            "image": _public_image(
+                repository.get_image(settings.db_path, stored.image_id) or {}
+            ),
+            "stats": photo_test.stats(settings.db_path),
+        }
+
+    @app.patch("/api/v1/photo-test/samples/{sample_id}")
+    def patch_photo_test_sample(sample_id: str, body: PhotoSampleUpdate):
+        sample = photo_test.update_sample(
+            settings.db_path,
+            sample_id,
+            writer_id=body.writer_id,
+            status=body.status,
+            notes=body.notes,
+            capture_meta=body.capture_meta,
+        )
+        if sample is None:
+            raise HTTPException(status_code=404, detail="标注不存在")
+        return {"sample": sample, "stats": photo_test.stats(settings.db_path)}
+
+    @app.delete("/api/v1/photo-test/samples/{sample_id}")
+    def delete_photo_test_sample(sample_id: str):
+        image_id = photo_test.delete_sample(settings.db_path, sample_id)
+        if image_id is None:
+            raise HTTPException(status_code=404, detail="标注不存在")
+        _delete_unreferenced_image(settings, image_id)
+        return {"deleted": sample_id, "stats": photo_test.stats(settings.db_path)}
+
+    @app.post("/api/v1/photo-test/export")
+    def export_photo_test(body: PhotoExportRequest):
+        try:
+            result = photo_test.export_manifest(
+                settings.db_path,
+                image_dir=settings.image_dir,
+                data_root=settings.data_root,
+                overwrite=body.overwrite,
+            )
+        except FileExistsError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=f"图片文件缺失：{exc}") from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return result
+
+    @app.get("/api/v1/photo-test/manifest")
+    def download_photo_test_manifest():
+        path = settings.data_root / "manifests" / "photo_test.jsonl"
+        if not path.is_file() or not path.stat().st_size:
+            raise HTTPException(status_code=404, detail="photo_test 清单尚未导出")
+        return FileResponse(
+            path,
+            media_type="application/x-ndjson; charset=utf-8",
+            filename="photo_test.jsonl",
+        )
+
+    # -- experiment dashboard and live monitor -----------------------
+    @app.get("/api/v1/experiments/dashboard")
+    def experiments_dashboard():
+        return experiments.dashboard(settings)
+
+    @app.get("/api/v1/experiments/live")
+    def experiments_live():
+        return experiments.live_monitor(settings)
+
     # -- read-only experiment summary ---------------------------------
     @app.get("/api/v1/experiments/summary")
     def experiments_summary():
@@ -328,6 +476,22 @@ def create_app(
         raise HTTPException(status_code=503, detail="前端尚未构建，请先运行 scripts/build_web.sh")
 
     return app
+
+
+def _delete_unreferenced_image(settings: Settings, image_id: str | None) -> None:
+    if not image_id:
+        return
+    record = repository.get_image(settings.db_path, image_id)
+    if record is None:
+        return
+    refs = repository.image_references(settings.db_path, image_id)
+    if refs["jobs"] or refs["note_items"] or refs["notes"] or refs["photo_samples"]:
+        return
+    repository.delete_image(settings.db_path, image_id)
+    try:
+        safe_image_path(settings.image_dir, record["storage_key"]).unlink()
+    except FileNotFoundError:
+        pass
 
 
 def _public_image(record: dict) -> dict:

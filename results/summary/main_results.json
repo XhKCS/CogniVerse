@@ -1,0 +1,439 @@
+{
+  "generated_at": "2026-12-10T02:41:41.308825+00:00",
+  "scope": "phase5 E1 official test only",
+  "runs": [
+    {
+      "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+      "failure_codes": {
+        "RENDER_SYNTAX": 8,
+        "UNBALANCED_BRACES": 50
+      },
+      "failure_rate": 0.058823529411764705,
+      "latency_samples": 986,
+      "missing_predictions": 0,
+      "model_id": "bttr",
+      "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+      "ned": 0.24264749818490167,
+      "norm_em": 0.332657200811359,
+      "normalizer": "latex-v2-strict",
+      "p50_ms": 212.43288461118937,
+      "p95_ms": 417.5813142210245,
+      "peak_allocated_mib": 120.40234375,
+      "peak_reserved_mib": 494.0,
+      "predictions_present": 986,
+      "predictions_sha256": "85eef78f24a5dcbafdc38d48fd791ff3957464f8d86dc9c94df296285e2ba69a",
+      "purpose": "frozen_eval",
+      "raw_em": 0.332657200811359,
+      "render_errors": {
+        "RENDER_SYNTAX": 8
+      },
+      "render_rate": 0.9411764705882353,
+      "renderer": {
+        "katex": "0.19.1",
+        "node": "v22.22.1",
+        "options": {
+          "displayMode": true,
+          "maxExpand": 1000,
+          "maxSize": 20,
+          "strict": "error",
+          "throwOnError": true,
+          "trust": false
+        }
+      },
+      "run_id": "phase5-e1-bttr-test2014",
+      "samples": 986,
+      "ser": 0.2604894005158206,
+      "split": "test2014",
+      "strict_output_rate": 0.9411764705882353,
+      "source": "results/runs/phase5-e1-bttr-test2014"
+    },
+    {
+      "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+      "failure_codes": {
+        "RENDER_SYNTAX": 8,
+        "UNBALANCED_BRACES": 70
+      },
+      "failure_rate": 0.06800348735832606,
+      "latency_samples": 1147,
+      "missing_predictions": 0,
+      "model_id": "bttr",
+      "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+      "ned": 0.26183064895619784,
+      "norm_em": 0.28945074106364427,
+      "normalizer": "latex-v2-strict",
+      "p50_ms": 241.1418203264475,
+      "p95_ms": 498.9467984065414,
+      "peak_allocated_mib": 80.00390625,
+      "peak_reserved_mib": 214.0,
+      "predictions_present": 1147,
+      "predictions_sha256": "1e213fa71c4f9521612bc4bdad763e264ec973393620bd9011b8add1b4c41533",
+      "purpose": "frozen_eval",
+      "raw_em": 0.28945074106364427,
+      "render_errors": {
+        "RENDER_SYNTAX": 8
+      },
+      "render_rate": 0.9319965126416739,
+      "renderer": {
+        "katex": "0.19.1",
+        "node": "v22.22.1",
+        "options": {
+          "displayMode": true,
+          "maxExpand": 1000,
+          "maxSize": 20,
+          "strict": "error",
+          "throwOnError": true,
+          "trust": false
+        }
+      },
+      "run_id": "phase5-e1-bttr-test2016",
+      "samples": 1147,
+      "ser": 0.26800571062866146,
+      "split": "test2016",
+      "strict_output_rate": 0.9319965126416739,
+      "source": "results/runs/phase5-e1-bttr-test2016"
+    },
+    {
+      "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+      "failure_codes": {
+        "RENDER_SYNTAX": 7,
+        "UNBALANCED_BRACES": 92
+      },
+      "failure_rate": 0.08256880733944955,
+      "latency_samples": 1199,
+      "missing_predictions": 0,
+      "model_id": "bttr",
+      "model_revision": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
+      "ned": 0.2895027667062634,
+      "norm_em": 0.24353628023352794,
+      "normalizer": "latex-v2-strict",
+      "p50_ms": 307.8818265348673,
+      "p95_ms": 612.2665934264659,
+      "peak_allocated_mib": 85.87890625,
+      "peak_reserved_mib": 234.0,
+      "predictions_present": 1199,
+      "predictions_sha256": "d01879a6cde71a6a7f44da19033f4def45404a2a3e20784aeacd42f6bc7a66a9",
+      "purpose": "frozen_eval",
+      "raw_em": 0.24353628023352794,
+      "render_errors": {
+        "RENDER_SYNTAX": 7
+      },
+      "render_rate": 0.9174311926605505,
+      "renderer": {
+        "katex": "0.19.1",
+        "node": "v22.22.1",
+        "options": {
+          "displayMode": true,
+          "maxExpand": 1000,
+          "maxSize": 20,
+          "strict": "error",
+          "throwOnError": true,
+          "trust": false
+        }
+      },
+      "run_id": "phase5-e1-bttr-test2019",
+      "samples": 1199,
+      "ser": 0.28117981733792485,
+      "split": "test2019",
+      "strict_output_rate": 0.9174311926605505,
+      "source": "results/runs/phase5-e1-bttr-test2019"
+    },
+    {
+      "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+      "failure_codes": {
+        "TRUNCATED": 1
+      },
+      "failure_rate": 0.0010141987829614604,
+      "latency_samples": 986,
+      "missing_predictions": 0,
+      "model_id": "qwen3vl_lora",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4",
+      "ned": 0.0781083846067438,
+      "norm_em": 0.665314401622718,
+      "normalizer": "latex-v2-strict",
+      "p50_ms": 882.6576815918088,
+      "p95_ms": 2334.383169654757,
+      "peak_allocated_mib": 8705.39111328125,
+      "peak_reserved_mib": 8806.0,
+      "predictions_present": 986,
+      "predictions_sha256": "1edb17ba8c585eb9c15bde31723ac104a2803fb7bb8fb488acc1cbea0d26654e",
+      "purpose": "frozen_eval",
+      "raw_em": 0.002028397565922921,
+      "render_errors": {},
+      "render_rate": 0.9989858012170385,
+      "renderer": {
+        "katex": "0.19.1",
+        "node": "v22.22.1",
+        "options": {
+          "displayMode": true,
+          "maxExpand": 1000,
+          "maxSize": 20,
+          "strict": "error",
+          "throwOnError": true,
+          "trust": false
+        }
+      },
+      "run_id": "phase5-e1-qwen3vl_lora-test2014",
+      "samples": 986,
+      "ser": 0.0959929546455306,
+      "split": "test2014",
+      "strict_output_rate": 0.9989858012170385,
+      "source": "results/runs/phase5-e1-qwen3vl_lora-test2014"
+    },
+    {
+      "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+      "failure_codes": {
+        "UNBALANCED_BRACES": 1
+      },
+      "failure_rate": 0.0008718395815170009,
+      "latency_samples": 1147,
+      "missing_predictions": 0,
+      "model_id": "qwen3vl_lora",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4",
+      "ned": 0.08282189807664066,
+      "norm_em": 0.5980819529206626,
+      "normalizer": "latex-v2-strict",
+      "p50_ms": 1172.0238011330366,
+      "p95_ms": 3090.4921298846616,
+      "peak_allocated_mib": 8685.6787109375,
+      "peak_reserved_mib": 8794.0,
+      "predictions_present": 1147,
+      "predictions_sha256": "111b81445f0f7ea97ad1ebfcf8fd8e6c2664a40de6be725159b87acd6044a81b",
+      "purpose": "frozen_eval",
+      "raw_em": 0,
+      "render_errors": {
+        "UNSUPPORTED_MACRO": 1
+      },
+      "render_rate": 0.998256320836966,
+      "renderer": {
+        "katex": "0.19.1",
+        "node": "v22.22.1",
+        "options": {
+          "displayMode": true,
+          "maxExpand": 1000,
+          "maxSize": 20,
+          "strict": "error",
+          "throwOnError": true,
+          "trust": false
+        }
+      },
+      "run_id": "phase5-e1-qwen3vl_lora-test2016",
+      "samples": 1147,
+      "ser": 0.08157337665534387,
+      "split": "test2016",
+      "strict_output_rate": 0.999128160418483,
+      "source": "results/runs/phase5-e1-qwen3vl_lora-test2016"
+    },
+    {
+      "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+      "failure_codes": {
+        "UNBALANCED_BRACES": 1
+      },
+      "failure_rate": 0.0008340283569641367,
+      "latency_samples": 1199,
+      "missing_predictions": 0,
+      "model_id": "qwen3vl_lora",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17+cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4",
+      "ned": 0.07966491941834547,
+      "norm_em": 0.6080066722268557,
+      "normalizer": "latex-v2-strict",
+      "p50_ms": 1184.3866053968668,
+      "p95_ms": 2917.711545713246,
+      "peak_allocated_mib": 8696.9345703125,
+      "peak_reserved_mib": 8806.0,
+      "predictions_present": 1199,
+      "predictions_sha256": "1c28d955b395756a44ce092007c787b72bc72475d0b4a53bb8534d070c730571",
+      "purpose": "frozen_eval",
+      "raw_em": 0.0016680567139282735,
+      "render_errors": {},
+      "render_rate": 0.9991659716430359,
+      "renderer": {
+        "katex": "0.19.1",
+        "node": "v22.22.1",
+        "options": {
+          "displayMode": true,
+          "maxExpand": 1000,
+          "maxSize": 20,
+          "strict": "error",
+          "throwOnError": true,
+          "trust": false
+        }
+      },
+      "run_id": "phase5-e1-qwen3vl_lora-test2019",
+      "samples": 1199,
+      "ser": 0.08494285571692368,
+      "split": "test2019",
+      "strict_output_rate": 0.9991659716430359,
+      "source": "results/runs/phase5-e1-qwen3vl_lora-test2019"
+    },
+    {
+      "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+      "failure_codes": {
+        "INVALID_FORMAT": 1,
+        "RENDER_SYNTAX": 1,
+        "TRUNCATED": 1
+      },
+      "failure_rate": 0.0030425963488843813,
+      "latency_samples": 986,
+      "missing_predictions": 0,
+      "model_id": "qwen3vl_zero",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "ned": 0.10675222677456607,
+      "norm_em": 0.563894523326572,
+      "normalizer": "latex-v2-strict",
+      "p50_ms": 524.8858332633972,
+      "p95_ms": 1566.1790021695197,
+      "peak_allocated_mib": 8584.71533203125,
+      "peak_reserved_mib": 8666.0,
+      "predictions_present": 986,
+      "predictions_sha256": "820052280541ddcd2ba389acedc303e77a35db9c7871aed80bc8e4126c3203c7",
+      "purpose": "frozen_eval",
+      "raw_em": 0.05070993914807302,
+      "render_errors": {
+        "RENDER_SYNTAX": 1,
+        "UNSUPPORTED_MACRO": 1
+      },
+      "render_rate": 0.9959432048681541,
+      "renderer": {
+        "katex": "0.19.1",
+        "node": "v22.22.1",
+        "options": {
+          "displayMode": true,
+          "maxExpand": 1000,
+          "maxSize": 20,
+          "strict": "error",
+          "throwOnError": true,
+          "trust": false
+        }
+      },
+      "run_id": "phase5-e1-qwen3vl_zero-test2014",
+      "samples": 986,
+      "ser": 0.11272567151034786,
+      "split": "test2014",
+      "strict_output_rate": 0.563894523326572,
+      "source": "results/runs/phase5-e1-qwen3vl_zero-test2014"
+    },
+    {
+      "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+      "failure_codes": {
+        "INVALID_FORMAT": 5
+      },
+      "failure_rate": 0.004359197907585004,
+      "latency_samples": 1147,
+      "missing_predictions": 0,
+      "model_id": "qwen3vl_zero",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "ned": 0.1183860724059996,
+      "norm_em": 0.5013077593722755,
+      "normalizer": "latex-v2-strict",
+      "p50_ms": 672.3223887383938,
+      "p95_ms": 2022.8206343948843,
+      "peak_allocated_mib": 8541.6201171875,
+      "peak_reserved_mib": 8606.0,
+      "predictions_present": 1147,
+      "predictions_sha256": "b72a12551235e2ee3691a96a3935230c7374f406dbdb2571a4a5bede5dc53e1b",
+      "purpose": "frozen_eval",
+      "raw_em": 0.04795117698343505,
+      "render_errors": {},
+      "render_rate": 0.995640802092415,
+      "renderer": {
+        "katex": "0.19.1",
+        "node": "v22.22.1",
+        "options": {
+          "displayMode": true,
+          "maxExpand": 1000,
+          "maxSize": 20,
+          "strict": "error",
+          "throwOnError": true,
+          "trust": false
+        }
+      },
+      "run_id": "phase5-e1-qwen3vl_zero-test2016",
+      "samples": 1147,
+      "ser": 0.11893861074188943,
+      "split": "test2016",
+      "strict_output_rate": 0.5789014821272885,
+      "source": "results/runs/phase5-e1-qwen3vl_zero-test2016"
+    },
+    {
+      "dataset_sha256": "d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae",
+      "failure_codes": {
+        "INVALID_FORMAT": 3,
+        "TRUNCATED": 1
+      },
+      "failure_rate": 0.003336113427856547,
+      "latency_samples": 1199,
+      "missing_predictions": 0,
+      "model_id": "qwen3vl_zero",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "ned": 0.11078727289389974,
+      "norm_em": 0.5104253544620517,
+      "normalizer": "latex-v2-strict",
+      "p50_ms": 677.56194062531,
+      "p95_ms": 1965.4818408191193,
+      "peak_allocated_mib": 8550.3818359375,
+      "peak_reserved_mib": 8604.0,
+      "predictions_present": 1199,
+      "predictions_sha256": "410eb2c5eafce5ad016a35a125dee015fe1b9e042e40a3e7f9bb7e50b5ed7b10",
+      "purpose": "frozen_eval",
+      "raw_em": 0.05254378648874062,
+      "render_errors": {
+        "RENDER_SYNTAX": 1
+      },
+      "render_rate": 0.9966638865721434,
+      "renderer": {
+        "katex": "0.19.1",
+        "node": "v22.22.1",
+        "options": {
+          "displayMode": true,
+          "maxExpand": 1000,
+          "maxSize": 20,
+          "strict": "error",
+          "throwOnError": true,
+          "trust": false
+        }
+      },
+      "run_id": "phase5-e1-qwen3vl_zero-test2019",
+      "samples": 1199,
+      "ser": 0.12611668413435145,
+      "split": "test2019",
+      "strict_output_rate": 0.5804837364470392,
+      "source": "results/runs/phase5-e1-qwen3vl_zero-test2019"
+    }
+  ],
+  "pooled": [
+    {
+      "model_id": "bttr",
+      "samples": 3332,
+      "splits": 3,
+      "norm_em": 0.2857142857142857,
+      "raw_em": 0.2857142857142857,
+      "ser": 0.27052211884389127,
+      "ned": 0.2661116461116092,
+      "render_rate": 0.9294717887154862,
+      "failure_rate": 0.07052821128451381
+    },
+    {
+      "model_id": "qwen3vl_zero",
+      "samples": 3332,
+      "splits": 3,
+      "norm_em": 0.523109243697479,
+      "raw_em": 0.05042016806722689,
+      "ser": 0.11968307410181199,
+      "ned": 0.11220902186350225,
+      "render_rate": 0.9960984393757503,
+      "failure_rate": 0.003601440576230492
+    },
+    {
+      "model_id": "qwen3vl_lora",
+      "samples": 3332,
+      "splits": 3,
+      "norm_em": 0.6215486194477791,
+      "raw_em": 0.0012004801920768306,
+      "ser": 0.08705288124512728,
+      "ned": 0.0802910632349197,
+      "render_rate": 0.9987995198079231,
+      "failure_rate": 0.000900360144057623
+    }
+  ],
+  "missing": []
+}

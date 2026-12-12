@@ -99,3 +99,138 @@ export interface Health {
   queue_active: number;
   models: Record<string, {status: string; busy: boolean}>;
 }
+
+export type PhotoStatus = 'pending' | 'uploaded' | 'approved' | 'rejected';
+
+export interface PhotoFormula {
+  id: string;
+  seq: number;
+  latex_raw: string;
+  latex_target: string;
+  category: string;
+  tags: string[];
+  notes: string;
+  status: PhotoStatus;
+  sample_id: string | null;
+  image_id: string | null;
+  writer_id: string | null;
+  capture_meta: Record<string, string>;
+  sample_updated_at: string | null;
+}
+
+export interface PhotoStats {
+  total: number;
+  pending: number;
+  uploaded: number;
+  approved: number;
+  rejected: number;
+  ready_to_export: number;
+  categories: {category: string; n: number; approved: number}[];
+}
+
+export interface PhotoSample {
+  id: string;
+  formula_id: string;
+  image_id: string;
+  writer_id: string;
+  status: PhotoStatus;
+  notes: string;
+  capture_meta: Record<string, string>;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExperimentRun {
+  run_id: string;
+  model_id: string;
+  split: string;
+  purpose: string;
+  norm_em?: number | null;
+  raw_em?: number | null;
+  ser?: number | null;
+  ned?: number | null;
+  failure_rate?: number | null;
+  render_rate?: number | null;
+  p50_ms?: number | null;
+  p95_ms?: number | null;
+  samples?: number | null;
+  source?: string;
+  updated_at?: string | null;
+  [key: string]: unknown;
+}
+
+export interface TrainingRun {
+  run_id: string;
+  model: string;
+  status: string;
+  completed: boolean;
+  epoch: number | null;
+  step: number | null;
+  max_epochs: number | null;
+  progress: number | null;
+  train_loss: number | null;
+  val_norm_em: number | null;
+  val_exp_rate: number | null;
+  best_metric: number | null;
+  best_epoch: number | null;
+  curve: {epoch?: number; step?: number; train_loss?: number; val_norm_em?: number; val_ExpRate?: number}[];
+  updated_at: string | null;
+  source: string;
+}
+
+export interface PlanExperiment {
+  id: string;
+  title: string;
+  priority: string;
+  status: string;
+  expected: number;
+  completed: number;
+  running: number;
+  runs: string[];
+  note?: string | null;
+}
+
+export interface ExperimentDashboard {
+  generated_at: string;
+  plan: Record<string, unknown> | null;
+  runs: ExperimentRun[];
+  training: TrainingRun[];
+  plan_status: PlanExperiment[];
+  counts: {runs: number; training: number};
+  data: Record<string, number | null>;
+}
+
+export interface LiveEvaluation {
+  run_id: string;
+  model_id: string;
+  split: string;
+  purpose: string;
+  status: string;
+  done: number;
+  expected: number;
+  progress: number;
+  errors: number;
+  p50_ms: number | null;
+  started_at: string | null;
+  updated_at: string | null;
+  source: string;
+}
+
+export interface GpuInfo {
+  index: number;
+  name: string;
+  total_mib: number;
+  used_mib: number;
+  free_mib: number;
+  util_pct: number;
+}
+
+export interface ExperimentLive {
+  generated_at: string;
+  gpu: GpuInfo[];
+  evaluations: LiveEvaluation[];
+  training: TrainingRun[];
+  queue_active: number;
+  active_evaluations: number;
+  active_training: number;
+}

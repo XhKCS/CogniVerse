@@ -5,7 +5,15 @@
 > **2026-12-03 配置变更**：按用户要求，`configs/vlm_zero.yaml` 与
 > `configs/vlm_shared.yaml` 的 prompt 已从四行 P4 切换为 P6，与同伴 LoRA
 > adapter 相同。本文件记录的 val884 Norm-EM 53.28%、配置 hash 和错误分析
-> 都是 **P4 历史结果**，未用 P6 重跑；不能把当前配置当作这些数字的复现配置。
+> 都是 **P4 历史结果**（`image_min_pixels=1024`）。
+>
+> **2026-12-07 P6 重跑**：`image_min_pixels` 对齐为 65536 后重跑
+> `results/runs/phase5-vlm-zero-p6-val884`：884/884。
+> **2026-12-10 层 A 重评分（latex-v2-strict）**：P6 Norm-EM **54.52%**、
+> Raw EM 6.56%、SER 9.45%、NED 9.47%、render 99.77%、failure 0.23%
+> （1 TRUNCATED / 1 INVALID_FORMAT），p50 534.3 ms / p95 1683.0 ms。
+> P4 的 v2 重评分为 **55.43%**；v1 评分保留在 `scored-v1/`。
+> 由于 prompt 和图像预算同时变化，不能把它当作 P4 的单变量对照。
 > 决策见 [ADR 009](../decisions/009-zero-shot-p6.md)。
 
 ## 目标与边界
@@ -25,7 +33,7 @@
 | BF16 + SDPA 推理 | PASS | `run_meta` 记录 dtype/attention |
 | 固定 prompt / 生成配置 | PASS | `configs/vlm_zero.yaml`；prompt 与 shared 配置一致 |
 | 内部 val 批量推理 | PASS | 884/884，退出码 0，无缺失 |
-| 统一评分 | PASS | `latex-v1`，Node 22.22.1 + KaTeX 0.19.1 |
+| 统一评分 | PASS | `latex-v2-strict`（层 A），Node 22.22.1 + KaTeX 0.19.1；v1 备份 `scored-v1/` |
 | 原始输出/截断/失败记录 | PASS | 884 条 `predictions.jsonl`；0 截断；1 条 `INVALID_FORMAT` |
 | prompt echo 检查 | PASS | 0 条输出复述 prompt |
 | 10–20 条真实错误分析 | PASS | 16 条，`reports/phase3/vlm_zero_error_analysis.json` |
@@ -41,7 +49,7 @@
 | 命令 | 退出码 | 结果 |
 | --- | ---: | --- |
 | `runner run --model qwen3vl_zero --split val --purpose frozen_eval` | 0 | 884/884 预测；初始加载 5.77 s；`reports/phase3/vlm-zero-val884.log` |
-| `runner score --run results/runs/phase3-vlm-zero-val884` | 0 | Norm-EM 53.28%；`.../scored/metrics.json` |
+| `runner score --run results/runs/phase3-vlm-zero-val884` | 0 | v2 Norm-EM 55.43%；`.../scored/metrics.json` |
 | `scripts/analyze_vlm_errors.py` | 0 | 413 条失败，16 条样例；`reports/phase3/vlm_zero_error_analysis.json` |
 | `scripts/plot_vlm_examples.py` | 0 | `reports/phase3/vlm_zero_examples.png` |
 | `CV_NODE=…/node v22.22.1 pytest`（项目测试） | 0 | 当时 `43 passed, 2 skipped`；web 测试在 cv-eval 无 FastAPI 时跳过 |
@@ -51,9 +59,9 @@
 | 项目 | 值 |
 | --- | ---: |
 | 内部 val 样本 | 884 |
-| Norm-EM | 53.28%（471） |
+| Norm-EM | 55.43%（v2 层 A） |
 | Raw EM | 5.32% |
-| SER / NED | 7.93% / 9.40% |
+| SER / NED | 7.69% / 9.22% |
 | Render rate | 99.89% |
 | Failure rate | 0.11%（1 条 `INVALID_FORMAT`） |
 | Strict output | 46.49% |

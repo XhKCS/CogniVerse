@@ -69,10 +69,28 @@ def read_fingerprint(root: Path) -> dict:
     return recorded
 
 
+def read_photo_test_fingerprint(root: Path) -> dict:
+    """Photo-test annotations use their own freeze, not the CROHME fingerprint."""
+    recorded = json.loads((root / "photo_test" / "fingerprint.json").read_text())
+    payload = {key: value for key, value in recorded.items() if key != "sha256"}
+    if (
+        sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        != recorded["sha256"]
+    ):
+        raise ValueError("Invalid photo_test fingerprint")
+    manifest = root / "manifests" / "photo_test.jsonl"
+    if sha256_file(manifest) != recorded["manifest_sha256"]:
+        raise ValueError("photo_test manifest differs from its freeze")
+    return recorded | {"manifests": {"photo_test": recorded["manifest_sha256"]}}
+
+
 def frozen_manifest(root: Path, split: str) -> tuple[dict, Path, list[Sample]]:
     if split not in (*SPLITS, "train25"):
         raise ValueError(f"Unknown split: {split}")
-    fingerprint = read_fingerprint(root)
+    if split == "photo_test":
+        fingerprint = read_photo_test_fingerprint(root)
+    else:
+        fingerprint = read_fingerprint(root)
     path = root / "manifests" / f"{split}.jsonl"
     if sha256_file(path) != fingerprint["manifests"][split]:
         raise ValueError(f"Manifest differs from the freeze: {split}")

@@ -63,3 +63,26 @@ class NoteItemCreate(BaseModel):
 class NoteItemPatch(BaseModel):
     edited_latex: str | None = Field(default=None, min_length=1, max_length=8192)
     sort_order: int | None = Field(default=None, ge=0, le=1_000_000)
+
+
+class PhotoSampleUpdate(BaseModel):
+    writer_id: str | None = Field(default=None, min_length=1, max_length=64)
+    status: Literal["uploaded", "approved", "rejected"] | None = None
+    notes: str | None = Field(default=None, max_length=2000)
+    capture_meta: dict | None = None
+
+    @field_validator("writer_id")
+    @classmethod
+    def clean_writer(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = value.strip()
+        if not value:
+            raise ValueError("writer_id 不能为空")
+        if any(ord(char) < 32 for char in value):
+            raise ValueError("writer_id 含非法字符")
+        return value
+
+
+class PhotoExportRequest(BaseModel):
+    overwrite: bool = False

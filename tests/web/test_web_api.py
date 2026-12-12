@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import time
 from pathlib import Path
 
@@ -362,3 +363,129 @@ def test_note_image_reference_blocks_image_delete(tmp_path):
         client.patch(f"/api/v1/notes/{note['id']}", json={"content_md": "已删除图片引用"})
         allowed = client.delete(f"/api/v1/images/{image['image_id']}")
         assert allowed.status_code == 200
+
+
+def test_photo_test_annotation_upload_approve_and_export(tmp_path):
+    project = tmp_path / "project"
+    (project / "data" / "manifests").mkdir(parents=True)
+    formulas = tmp_path / "formulas.json"
+    formulas.write_text(
+        json.dumps(
+            {
+                "formulas": [
+                    {"latex": "x^{2}+1", "category": "多项式"},
+                    {"latex": "\\frac{a}{b}", "category": "分式"},
+                ]
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    settings = build_settings(
+        tmp_path,
+        project_root=project,
+        photo_formulas_path=formulas,
+    )
+    with TestClient(create_app(settings, workers=FakePool())) as client:
+        catalogue = client.get("/api/v1/photo-test/formulas").json()
+        assert [row["id"] for row in catalogue["formulas"]] == ["pt-001", "pt-002"]
+        assert catalogue["stats"]["pending"] == 2
+
+        response = client.post(
+            "/api/v1/photo-test/formulas/pt-001/photo",
+            files={"file": ("photo.png", png_bytes(), "image/png")},
+            data={
+                "writer_id": "writer-test",
+                "notes": "first attempt",
+                "capture_meta": json.dumps({"lighting": "均匀"}),
+            },
+        )
+        assert response.status_code == 201, response.text
+        sample = response.json()["sample"]
+        assert sample["status"] == "uploaded"
+        assert response.json()["stats"]["uploaded"] == 1
+
+        patched = client.patch(
+            f"/api/v1/photo-test/samples/{sample['id']}",
+            json={"status": "approved", "notes": "ok"},
+        )
+        assert patched.status_code == 200
+        assert patched.json()["sample"]["status"] == "approved"
+
+        exported = client.post("/api/v1/photo-test/export", json={"overwrite": False})
+        assert exported.status_code == 200, exported.text
+        assert exported.json()["count"] == 1
+        assert (project / "data" / "manifests" / "photo_test.jsonl").is_file()
+        assert (project / "data" / "photo_test" / "fingerprint.json").is_file()
+
+        from cogniverse.data.manifest import frozen_manifest
+
+        fingerprint, manifest, rows = frozen_manifest(project / "data", "photo_test")
+        assert fingerprint["count"] == 1
+        assert manifest.name == "photo_test.jsonl"
+        assert rows[0].sample_id == "photo_test_0001"
+        assert rows[0].latex_target == "x^{2}+1"
+        assert rows[0].writer_id == "writer-test"
+
+        again = client.post("/api/v1/photo-test/export", json={"overwrite": False})
+        assert again.status_code == 409
+        replaced = client.post(
+            "/api/v1/photo-test/formulas/pt-002/photo",
+            files={"file": ("photo2.png", png_bytes(90, 50), "image/png")},
+            data={"writer_id": "writer-test", "notes": "", "capture_meta": "{}"},
+        )
+        assert replaced.status_code == 201
+
+
+def test_experiment_dashboard_reads_real_metrics(tmp_path):
+    project = tmp_path / "project"
+    run = project / "results" / "runs" / "phase5-e1-bttr-test2014"
+    run.mkdir(parents=True)
+    (run / "scored").mkdir()
+    (run / "scored" / "metrics.json").write_text(
+        json.dumps(
+            {
+                "run_id": "phase5-e1-bttr-test2014",
+                "model_id": "bttr",
+                "split": "test2014",
+                "purpose": "frozen_eval",
+                "norm_em": 0.5,
+                "raw_em": 0.25,
+                "ser": 0.1,
+                "ned": 0.2,
+                "failure_rate": 0.0,
+                "render_rate": 1.0,
+                "p50_ms": 12.0,
+                "p95_ms": 20.0,
+                "samples": 4,
+            }
+        ),
+        encoding="utf-8",
+    )
+    (run / "run_meta.json").write_text(
+        json.dumps(
+            {
+                "plan": {
+                    "run_id": "phase5-e1-bttr-test2014",
+                    "model_id": "bttr",
+                    "split": "test2014",
+                    "purpose": "frozen_eval",
+                    "sample_ids": ["a", "b", "c", "d"],
+                },
+                "started_at": "2026-12-07T00:00:00+00:00",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (run / "predictions.jsonl").write_text(
+        "\n".join(json.dumps({"status": "ok", "latency_ms": 10}) for _ in range(2)) + "\n",
+        encoding="utf-8",
+    )
+    settings = build_settings(tmp_path, project_root=project)
+    with TestClient(create_app(settings, workers=FakePool())) as client:
+        dashboard = client.get("/api/v1/experiments/dashboard").json()
+        assert dashboard["counts"]["runs"] == 1
+        assert dashboard["runs"][0]["norm_em"] == 0.5
+        live = client.get("/api/v1/experiments/live").json()
+        assert live["evaluations"][0]["done"] == 2
+        assert live["evaluations"][0]["expected"] == 4
