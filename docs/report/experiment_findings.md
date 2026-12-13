@@ -1,6 +1,6 @@
-# Phase 5 实验发现（E1 官方 test）
+# Phase 5 实验发现（E1/E2/E3/E5）
 
-日期 2026-12-08（2026-12-12 更新 photo_test 状态）。范围：M1/M2/M3 在 CROHME test2014/2016/2019 的完整冻结评测。所有数字来自 `results/runs/phase5-e1-*/scored/metrics.json`；没有使用论文数值、mock 或同伴报告数字替代本仓库运行。E2 `photo_test` 已完成 490 条实拍评测（主表 M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%）；E5 合成退化已完成（test2019 200 条 × 7 条件，见 `docs/report/e5_degradation_results.md`）；E3 人工复核尚未完成。
+日期 2026-12-08（2026-12-13 更新 E1 官方 SymLG、E2/E3/E5 状态）。范围：M1/M2/M3 在 CROHME test2014/2016/2019 的完整冻结评测。Norm-EM 数字来自 `results/runs/phase5-e1-*/scored/metrics.json`；官方 SymLG 数字来自 `results/summary/structural_exp_rate.json`（gold-LaTeX 口径）；没有使用论文数值、mock 或同伴报告数字替代本仓库运行。E2 `photo_test` 已完成 490 条实拍评测（主表 M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%）；E5 合成退化已完成（test2019 200 条 × 7 条件，见 `docs/report/e5_degradation_results.md`）；E3 自动分组与 reviewer1 单人复核 104/104 已完成（`e3_failure_review.md`），第二 reviewer/双人仲裁待补。
 
 ## 0. 指标速查
 
@@ -15,8 +15,9 @@
 | **Render rate** | KaTeX 可渲染的非空预测比例 | 越高越好 | 不是准确率 |
 | **Failure rate** | status 非 `ok` 的比例（invalid/timeout/error/TRUNCATED） | 越低越好 | 失败不从分母删除 |
 | **p50 / p95** | 单样本推理时延的中位数 / 95 分位 | 越低越好 | 单卡 batch=1，不含 Web 网络 |
+| **SymLG ExpRate** | 官方符号标签图（符号节点 + 空间关系边）与 gold 完全一致的比例 | 越高越好 | 官方 `tex2symlg` + LgEval；gold-LaTeX 口径，见 [官方 SymLG 结构 ExpRate](structural_exp_rate.md) |
 
-一句话：**主表看 Norm-EM；Raw EM 看格式；SER/NED 看部分正确；Render/Failure 看输出合法性；p50/p95 看成本。**
+一句话：**主表看 Norm-EM；Raw EM 看格式；SER/NED 看部分正确；Render/Failure 看输出合法性；p50/p95 看成本；SymLG ExpRate 单独作为官方结构口径。**
 
 ## 1. 协议
 
@@ -50,6 +51,23 @@
 
 三个 split 的排序一致：M3 > M2 > M1。
 
+官方 SymLG 结构 ExpRate（gold-LaTeX 口径；完整方法和覆盖率见
+[官方 SymLG 结构 ExpRate](structural_exp_rate.md)）：
+
+| 模型 | test2014 | test2016 | test2019 | 合并 |
+| --- | ---: | ---: | ---: | ---: |
+| M1 BTTR | 33.27% | 29.61% | 25.15% | **29.09%** |
+| M2 Qwen 零样本 | 64.60% | 58.25% | 59.31% | **60.52%** |
+| M3 Qwen LoRA | 66.73% | 61.92% | 63.16% | **63.79%** |
+
+官方 SymLG 与 Norm-EM 是两个口径：SymLG 比较符号图，能接受部分花括号/空格差异。
+在本数据中，9 个 model/split 的“仅 Norm-EM”均为 0，即所有 Norm-EM 正确的样本
+也都 SymLG 正确；官方率高于 Norm-EM 的部分全部是“写法不同但符号图相同”的样本。
+M2 合并 60.52% 比 Norm-EM 52.31% 高 8.21 pp，主要来自 Qwen 的 `q_t` vs `q_{t}`、
+`$...$`、`\left...\right`、`\ ` 等格式写法；M3 高 1.64 pp、M1 高 0.52 pp。
+不能把这些差值解释为符号识别能力提升。test2016/test2019 各有 2 条 gold caption
+无法转换，官方分母为 1,145/1,197。
+
 ## 3. 效率与失败
 
 | 模型 | Raw EM | SER | NED | Render | Failure | p50 | p95 |
@@ -80,8 +98,10 @@
    用本仓库 val 选出的。val 只用于描述当前 P6 零样本；主表以官方 test 为准。
 4. **单 seed、单次评测。** bootstrap CI 只反映样本抽样不确定性，不覆盖训练 seed
    方差；不宣称统计上的 SOTA 或普遍优越。
-5. **结构指标未完成。** 官方 SymLG 全量转换/覆盖率尚未运行；本报告只报告项目
-   Norm-EM。若后续无法完成，最终报告明确标 `NOT_RUN` 及原因。
+5. **官方结构指标已补 E1。** 使用缓存中的官方 `tex2symlg` + LgEval 对冻结预测
+   做了全量 SymLG 评测；gold 是官方 caption LaTeX（BTTR 数据包没有 InkML/LG），
+   因此口径为 gold-LaTeX SymLG，不是 InkML 派生真值图。E2/E5 仍只报告 Norm-EM。
+   结果见 [官方 SymLG 结构 ExpRate](structural_exp_rate.md)。
 6. **photo_test 已完成评测。** 490 张实拍照片已冻结；主表 M1 16.73%、M2 62.45%、M3 83.67%，seed7 附录 6.33%。详见下节与 [E2 结果报告](e2_photo_test_results.md)；不能用同伴 4 张调试图替代。
 
 ## 4.1 E1-AUX：seed7 附录对照
@@ -181,3 +201,50 @@ superscript 35、subscript 18、plain 53），每条形变 6 个退化条件 + c
   M3 仅 2 条 failure。
 - 不能把 E5 外推到真实照片/任意退化；M1 使用 E1 的 legacy 反色，重亮度下降包含
   预处理因素。完整报告：[e5_degradation_results.md](e5_degradation_results.md)。
+
+## E3：结构/长度分组与失败复核（2026-12-13）
+
+E3 复用 E1/E2 冻结预测，不重新推理。结构按 gold 多标签；长度主表用 train
+7,951 条的 tertile（短 ≤8、中 9–19、长 ≥20），旧绝对分组保留在 CSV。
+完整表、图和复核包见 [e3_failure_review.md](e3_failure_review.md)。
+
+**E1（3,332 条/模型）**：
+
+| 结构 | N | M1 BTTR | M2 零样本 | M3 LoRA |
+| --- | ---: | ---: | ---: | ---: |
+| integral_sum | 369 | 15.72% | 30.08% | 46.61% |
+| subscript | 960 | 17.50% | 35.21% | 48.23% |
+| nested | 571 | 14.89% | 39.40% | 50.61% |
+| plain | 888 | 37.05% | 69.59% | 73.76% |
+
+| 长度 | N | M1 BTTR | M2 零样本 | M3 LoRA |
+| --- | ---: | ---: | ---: | ---: |
+| short（≤8） | 1,001 | 46.05% | 63.44% | 69.03% |
+| medium（9–19） | 1,224 | 31.86% | 55.80% | 65.52% |
+| long（≥20） | 1,107 | 9.12% | 38.39% | 52.21% |
+
+**E2（490 条/模型）**：M3 在 7 个 writer 上为 75.7%–95.7%，M2 为 45.7%–74.3%，
+M1 为 4.3%–28.6%；integral_sum 的 M3/M2/M1 为 71.43%/42.86%/11.69%。
+E1 中两个 VLM 都错、M1 对的样本只有 96 条，两个 VLM 都错共 1,055 条；M1 的局部
+优势不足以改变总体排序。
+
+自动错误分类覆盖全部 6,361 条错误（E1 5,230、E2 1,131），多标签统计
+substitution/missing/extra/structure/invalid。固定 seed 20261213 抽取 104 条：
+E1 30、E2 40（含 seed7）、跨模型 20、E2 正确 QA 14；104 不是 104 条错误。
+
+reviewer1 已完成 **104/104 单人复核**。70 条错误样本的人工标签（多标签）：
+
+| 模型 | N | substitution | structure | extra | missing | invalid | other |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 BTTR | 20 | 17 | 14 | 11 | 10 | 4 | 0 |
+| M2 零样本 | 20 | 13 | 4 | 5 | 8 | 0 | 1 |
+| M3 LoRA | 20 | 18 | 4 | 3 | 3 | 0 | 0 |
+| AUX seed7 | 10 | 10 | 8 | 8 | 1 | 6 | 0 |
+| **合计** | **70** | **58** | **30** | **27** | **22** | **10** | **1** |
+
+自动/人工完全一致 55/70（78.6%）；特殊标记：上下标 27 candidate/2 confirmed，
+分母范围 11 candidate/2 confirmed；没有“擅自化简/纠正”confirmed。5 条 M2 样本
+被人工判为仅花括号/布局差异（`e3-0045/0050/0096/0099/0101`），提示严格 Norm-EM
+对 M2 有格式低估，但 5/70 是抽样描述。E2 的 54 条抽样图像均未见 data issue。
+
+**复核状态**：`human_single_reviewer_completed`，reviewer1 104/104，`two_person_reviewed=false`，第二 reviewer `pending`；未做 Cohen's kappa。E3 自动分组与单人复核完成，但不能写成“双人人工复核完成”。

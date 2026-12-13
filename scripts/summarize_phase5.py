@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "results" / "runs"
 OUT = ROOT / "results" / "summary"
+OFFICIAL = OUT / "structural_exp_rate.json"
 MODELS = ("bttr", "qwen3vl_zero", "qwen3vl_lora")
 SPLITS = ("test2014", "test2016", "test2019")
 FIELDS = (
@@ -31,17 +32,42 @@ FIELDS = (
     "p50_ms",
     "p95_ms",
     "samples",
+    "official_exp_rate",
+    "structure_rate",
+    "official_total",
+    "gold_coverage",
+    "pred_symlg_coverage",
     "source",
 )
 
 
+def load_official() -> dict[tuple[str, str], dict]:
+    """Read the separate official SymLG result file, if it exists."""
+    try:
+        payload = json.loads(OFFICIAL.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {
+        (row.get("model"), row.get("split")): row
+        for row in payload.get("results", [])
+        if row.get("model") and row.get("split")
+    }
+
+
 def load() -> list[dict]:
+    official = load_official()
     rows = []
     for path in sorted(RUNS.glob("phase5-e1-*/scored/metrics.json")):
         data = json.loads(path.read_text())
+        extra = official.get((data.get("model_id"), data.get("split")), {})
         rows.append(
             {
                 **data,
+                "official_exp_rate": extra.get("official_exp_rate"),
+                "structure_rate": extra.get("structure_rate"),
+                "official_total": extra.get("official_total"),
+                "gold_coverage": extra.get("gold_coverage"),
+                "pred_symlg_coverage": extra.get("pred_symlg_coverage"),
                 "source": path.parent.parent.relative_to(ROOT).as_posix(),
             }
         )
@@ -65,6 +91,20 @@ def pooled(rows: list[dict]) -> list[dict]:
                 float(row.get(key) or 0) * int(row.get("samples") or 0)
                 for row in model_rows
             ) / total
+        official_rows = [
+            row for row in model_rows if isinstance(row.get("official_exp_rate"), (int, float))
+        ]
+        official_total = sum(int(row.get("official_total") or 0) for row in official_rows)
+        if official_total:
+            entry["official_exp_rate"] = sum(
+                float(row["official_exp_rate"]) * int(row.get("official_total") or 0)
+                for row in official_rows
+            ) / official_total
+            entry["structure_rate"] = sum(
+                float(row.get("structure_rate") or 0) * int(row.get("official_total") or 0)
+                for row in official_rows
+            ) / official_total
+            entry["official_total"] = official_total
         result.append(entry)
     return result
 

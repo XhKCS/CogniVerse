@@ -2,6 +2,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {api, ApiError} from './api';
 import {cropToFile, fullImageRect, type CropRect} from './crop';
 import CropSelector from './components/CropSelector';
+import E3Review from './components/E3Review';
 import ExperimentDashboard from './components/ExperimentDashboard';
 import MarkdownView from './components/MarkdownView';
 import PhotoTestAnnotator from './components/PhotoTestAnnotator';
@@ -18,7 +19,7 @@ import type {
 
 type Toast = {kind: 'ok' | 'err'; text: string} | null;
 type ViewMode = 'split' | 'edit' | 'preview';
-type AppView = 'workspace' | 'experiments' | 'annotate';
+type AppView = 'workspace' | 'experiments' | 'e3' | 'annotate';
 
 interface RegionRun {
   id: string;
@@ -73,7 +74,7 @@ function formatDate(value: string): string {
 
 function initialView(): AppView {
   const value = new URLSearchParams(window.location.search).get('view');
-  return value === 'experiments' || value === 'annotate' ? value : 'workspace';
+  return value === 'experiments' || value === 'e3' || value === 'annotate' ? value : 'workspace';
 }
 
 function App() {
@@ -685,6 +686,9 @@ function App() {
           <button type="button" className={appView === 'experiments' ? 'active' : ''} onClick={() => changeView('experiments')}>
             实验看板
           </button>
+          <button type="button" className={appView === 'e3' ? 'active' : ''} onClick={() => changeView('e3')}>
+            E3 复核
+          </button>
           <button type="button" className={appView === 'annotate' ? 'active' : ''} onClick={() => changeView('annotate')}>
             实拍标注
           </button>
@@ -1140,6 +1144,7 @@ function App() {
       )}
 
       {appView === 'experiments' && <ExperimentDashboard />}
+      {appView === 'e3' && <E3Review />}
       {appView === 'annotate' && <PhotoTestAnnotator />}
 
       <footer className="footer">

@@ -289,6 +289,16 @@ export interface ExperimentRunDetail {
     purpose: string;
     model_revision: string | null;
     metrics: Record<string, unknown>;
+    official?: {
+      official_exp_rate: number;
+      structure_rate: number;
+      official_correct: number;
+      official_total: number;
+      gold_coverage: number;
+      pred_symlg_coverage: number;
+      n_pred_conversion_failed: number;
+      n_invalid_predictions: number;
+    } | null;
     source: string;
     updated_at: string | null;
   };
@@ -320,5 +330,99 @@ export interface ExperimentRunDetail {
     tag: string | null;
     writer: string | null;
     q: string | null;
+  };
+}
+
+export interface E3GroupMetric {
+  corpus: string;
+  split: string;
+  model: string;
+  group_type: string;
+  group: string;
+  n: number;
+  norm_em: number;
+  raw_em: number;
+  ser: number;
+  ned: number;
+  render_rate: number;
+  failure_rate: number;
+}
+
+export interface E3SavedReview {
+  reviewer: string;
+  error_types: string[];
+  simplification_or_correction: string;
+  script_attachment: string;
+  denominator_scope: string;
+  data_issue: string;
+  notes: string;
+  review_status: string;
+  updated_at?: string | null;
+}
+
+export interface E3ReviewCase {
+  review_id: string;
+  subset: string;
+  model: string;
+  corpus: string;
+  split: string;
+  sample_id: string;
+  writer_id: string;
+  category: string;
+  tags: string[];
+  target_tokens: number;
+  gold: string;
+  gold_raw: string;
+  pred: string;
+  pred_raw: string;
+  m1_pred: string;
+  m1_raw: string;
+  m2_pred: string;
+  m2_raw: string;
+  m3_pred: string;
+  m3_raw: string;
+  bucket: string;
+  auto_types: string[];
+  image_url: string;
+  saved_review: E3SavedReview;
+}
+
+export interface E3ReviewList {
+  reviewer: string;
+  total_all: number;
+  filtered: number;
+  reviewed_in_filter: number;
+  offset: number;
+  limit: number;
+  subset: string | null;
+  status: string | null;
+  query: string | null;
+  rows: E3ReviewCase[];
+  subsets: Record<string, number>;
+}
+
+export interface E3Summary {
+  summary: {
+    review_mode: string;
+    human_reviewed: boolean;
+    two_person_reviewed?: boolean;
+    reviewer2?: string;
+    n: number;
+    counts: Record<string, number>;
+    reviewer: string;
+    progress: {total: number; reviewed: number; pending: number};
+    subsets: Record<string, number>;
+    saved_reviews: number;
+    figures: Record<string, string>;
+    data_issue_counts?: Record<string, number>;
+  };
+  analysis: {
+    seed: number;
+    train_length_thresholds: {n: number; t1: number; t2: number};
+    groups: E3GroupMetric[];
+    error_cases: number;
+    review_sample: number;
+    review_counts: Record<string, number>;
+    review_mode: string;
   };
 }

@@ -131,13 +131,14 @@
       "peak_allocated_mib",
       "params"
     ],
-    "structural_exp_rate": "NOT_RUN; document unavailable coverage if conversion cannot be completed",
+    "structural_exp_rate": "COMPLETED for E1: official LgEval SymLG on frozen predictions; gold-LaTeX protocol; results/summary/structural_exp_rate.json; docs/report/structural_exp_rate.md",
     "bootstrap": {
       "method": "paired bootstrap percentile",
       "confidence": 0.95,
       "resamples": 2000,
       "unit": "sample_id; cluster by writer_id for photo_test"
-    }
+    },
+    "structural_exp_rate_results": "results/summary/structural_exp_rate.json"
   },
   "preflight_runs": [
     {
@@ -264,8 +265,8 @@
     {
       "id": "E4",
       "priority": "P1",
-      "title": "LoRA 25% vs 100% 数据效率",
-      "status": "BLOCKED",
+      "title": "E4 exploratory: LoRA 25% + M3 reference",
+      "status": "SMOKE_PASSED_EXPLORATORY",
       "models": [
         "M3"
       ],
@@ -275,7 +276,7 @@
         "test2019"
       ],
       "runs": [],
-      "note": "User decision 2026-12-07: no in-repo LoRA training; use teammate adapter. E4 cannot be run without a 25% adapter."
+      "note": "User decision 2026-12-13: exploratory 25% arm only + existing external M3 as reference; no 100% arm. 25% P6 smoke passed 2026-12-13; formal 25% training and test runs are not started."
     },
     {
       "id": "E5",
@@ -353,7 +354,7 @@
     "findings": "docs/report/experiment_findings.md",
     "dashboard": "/api/v1/experiments/dashboard and /api/v1/experiments/live"
   },
-  "plan_sha256": "0de1ca40c31a580182f97a7a453a606fbaf5d89f9a848a0b51e3a4865a61c8b0",
+  "plan_sha256": "def2cb2efde9f442e36a796818288bfc4c5a40844b073ce7a6230fe3fdc1c223",
   "e5": {
     "source_split": "test2019",
     "n_sources": 200,

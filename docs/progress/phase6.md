@@ -324,4 +324,21 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 
 - E2 LoRA run：490 样本、80 错误、12 个 bad case；tag/writer 汇总与图片 endpoint 正常；
 - E1 LoRA test2019：1,199 样本，按 `nested` 过滤 106 条，分页正常；
-- Web API 测试 12 passed；前端 build/test 通过。
+- Web API 测试 13 passed；前端 3 passed + build 通过。
+
+## 10. 2026-12-13 E3 复核工作台
+
+新增顶部 **E3 复核** 页（`?view=e3`）：
+
+- 展示 E3 汇总状态、当前 reviewer 的 `已复核/104` 进度、E1/E2 结构/长度/writer 表和 5 张 E3 图；
+- 104 条固定 seed 复核样本按子集（E1/E2 错误、E1 跨模型、E2 正确 QA）、状态（未复核/已复核）和搜索筛选；
+- 逐例显示原图、Gold、当前模型输出、M1/M2/M3 并排渲染；Raw 默认折叠；
+- 表单支持 error types、擅自化简/纠正、上下标附着、分母/根式范围、E2 data issue、备注；
+- “保存草稿”/“保存并下一例”/“只保存为已复核”；保存后停在未复核筛选时队列会刷新；
+- 右上角导出当前 reviewer 的合并 CSV；
+- 复核结果写 `data/app/cogniverse.sqlite3` 的 `e3_reviews` 表（reviewer, review_id 唯一），不覆盖 `reports/phase5/e3_manual_review.csv`；
+- 页面显示 reviewer1 单人复核已完成 104/104；第二 reviewer 可换 reviewer 名称复用同一表单；未声称双人复核完成。
+
+API：`/e3/summary`、`/e3/reviews`、`/e3/reviews/{id}/image`、`PATCH /e3/reviews/{id}`、`/e3/export`、`/e3/figure/{name}`。
+
+验证：104 样本、5 表、5 图加载；图片/PATCH/导出/未复核筛选刷新通过；console 0；前端 build 通过。

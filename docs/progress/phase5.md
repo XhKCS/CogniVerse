@@ -1,6 +1,6 @@
 # Phase 5｜统一评测、实验看板与 photo_test 标注准备
 
-日期 2026-12-07 至 2026-12-13。范围：冻结 Phase 5 实验计划；按用户决定用同伴 LoRA adapter 作为 M3；重跑 P6 零样本；准备 490 条批量实拍公式和 Web 标注平台；实现 Web 实验看板；用户确认后完成 E1 官方 test。2026-12-12 已导入 490 张实拍照片并完成 E2（M1/M2/M3 主表 + seed7 E2-AUX 附录）；E3 未运行；E5 合成退化已完成（200 条 × 7 条件，21/21 run）。
+日期 2026-12-07 至 2026-12-13。范围：冻结 Phase 5 实验计划；按用户决定用同伴 LoRA adapter 作为 M3；重跑 P6 零样本；准备 490 条批量实拍公式和 Web 标注平台；实现 Web 实验看板；用户确认后完成 E1 官方 test。2026-12-12 已导入 490 张实拍照片并完成 E2（M1/M2/M3 主表 + seed7 E2-AUX 附录）；E3 自动分组+reviewer1 单人复核 104/104 完成（双人待补）；E5 合成退化已完成（200 条 × 7 条件，21/21 run）。
 
 ## 1. 用户决定与范围
 
@@ -23,7 +23,7 @@ M3 的公平性边界不变：adapter 训练用 8,194/441 随机划分，本仓�
 - `requires_user_confirmation`: `true`
 - M1/M2/M3 的 checkpoint/config/SHA、数据 fingerprint、prompt、decode、指标版本；
 - E1–E7 的 P0/P1/P2 与状态；
-- E4 `BLOCKED`：没有本仓库 25% LoRA adapter；
+- E4 初始 `BLOCKED`：没有本仓库 25% LoRA adapter；§17 已更新为探索性 25% smoke 通过、正式未跑；
 - E2 已完成：490 张照片，M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%；
 - 预检 run：`phase5-vlm-zero-p6-val884`。
 
@@ -205,7 +205,7 @@ E1 全部 9 个 run 完成，3,332 条/模型，无缺失；raw predictions、ru
 - M1 render 92.95%、failure 7.05%，明显差于两个 Qwen 模型；BTTR 的失败包含
   不可渲染/截断输出。
 - M3 是同伴 adapter，不是本仓库训练；官方 test 未参与其训练，因此 E1 可用，
-  但本仓库 val884 不可用，E4 `BLOCKED`。不能把 M3 的 62.15% 说成本仓库训练的
+  但本仓库 val884 不可用，E4 初始 `BLOCKED`；§17 已补探索性 25% smoke。不能把 M3 的 62.15% 说成本仓库训练的
   LoRA 结果，只能说是“同一 base + 同伴 adapter”的评测结果。
 - **不能把 E1 的 62.15% 与 P6 val 的 54.52% 直接比较**：split 不同；test 上 M3
   也不是用本仓库 val 选出的。
@@ -276,17 +276,17 @@ E1 完成后计划状态更新为 `E1_COMPLETE`，`official_test_started=true`�
 
 - **E1-AUX 已完成**：seed7 合并 31.45%，只进附录，不替换 M1。
 - **E2 已完成**：490 张照片（7 位成员各 70）；主表 M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%，详见 [E2 报告](../report/e2_photo_test_results.md)。
-- **E3 未运行、E5 已完成**：结构/长度分组和失败案例人工复核尚未做；E5 200×7 已完成并写入报告。
-- **E4 `BLOCKED`**：没有本仓库 LoRA 训练；不使用 25% adapter。
-- **结构 ExpRate**：官方 SymLG 全量映射未做；报告中明确 `NOT_RUN` 或覆盖率不足。
+- **E3 自动分组+reviewer1 单人复核完成、E5 已完成**：E3 第二 reviewer/双人仲裁待补；E5 200×7 已完成并写入报告。
+- **E4 探索性 smoke 通过、正式未跑**：25% adapter smoke 已通过（§17）；没有 100% 受控臂，正式 25% 训练仍需确认。
+- **结构 ExpRate**：E1 已补官方 SymLG 全量评测（冻结预测；gold-LaTeX 口径，见 §16）；E2/E5 仍只报告 Norm-EM，不能把 E1 的 SymLG 结果外推到它们。
 - **M3 provenance**：同伴 adapter、训练划分不同；报告必须披露。
 - **单 seed**：主表不夸大统计显著性；bootstrap 只覆盖样本抽样。
-- **看板**：文件轮询 3 s；E5 的 21 个 run 已可查看条件图；E3 仍待人工复核。
+- **看板**：文件轮询 3 s；E5 的 21 个 run 已可查看条件图；E3 reviewer1 已单人复核 104/104，双人复核待补。
 
 ## 10. 下一步
 
 1. 完成 E1-AUX 并记录附录表；
-2. 运行 E3 结构/长度分组与失败案例抽样；
+2. E3 结构/长度分组与固定 seed 抽样已完成；补第二 reviewer/双人仲裁；
 3. E5 合成退化已完成（见 §14；P1）；
 4. 490 张照片已导入 photo_test（2026-12-12），确认后运行 E2；
 5. 生成 `results/summary`、`docs/report/experiment_findings.md`；
@@ -486,3 +486,144 @@ source-condition pairs）。21 个 run 全部有 `predictions.jsonl`、`run_meta
 M1 的 blur-heavy 与 illumination-heavy 配对 Δ 分别为 −22.0 pp（[−28.0,−16.5]）
 和 −19.0 pp（[−25.0,−13.5]）；M2/M3 全部条件 95% CI 含 0。详细结构/失败分析见
 `docs/report/e5_degradation_results.md`。
+
+## 15. 2026-12-13 E3 结构/长度分组与失败复核（自动完成；reviewer1 单人 104/104）
+
+E3 复用 E1/E2 冻结预测，不重新推理、不修改指标。结构按 gold 多标签
+（fraction/root/superscript/subscript/integral_sum/nested/plain；matrix N=0）；
+长度主表用 train 7,951 条的 tertile（短 ≤8、中 9–19、长 ≥20），旧绝对分组保留 CSV。
+E1 合并 test14/16/19；E2 按 writer/category/tag/length 分组。
+
+```bash
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e3.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/plot_e3.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/check_e3.py
+```
+
+产物：
+
+```text
+results/summary/e3_group_metrics.json / .csv   408 group rows
+results/summary/e3_error_auto.csv             6,361 errors (E1 5,230 + E2 1,131)
+results/summary/e3_review_summary.json
+reports/phase5/e3_manual_review.csv           104 sampled cases
+reports/phase5/e3_manual_review_web.csv       reviewer1 104/104 export
+results/summary/e3_review_results.json         human single-review stats
+reports/phase5/e3_review_packet.html
+reports/phase5/e3_review_decisions.json
+reports/phase5/e3_e1_structure.png / e3_e1_length.png
+reports/phase5/e3_e2_structure.png / e3_e2_length.png
+reports/phase5/e3_error_types.png / e3_cross_model.png
+reports/phase5/e3_e2_error_sheet.png / e3_e2_qa_sheet.png
+docs/report/e3_failure_review.md
+```
+
+结果摘要：E1 的 integral_sum/subscript/nested 最低；长公式（≥20）M1/M2/M3 为
+9.12%/38.39%/52.21%。E2 的 M3 writer 范围 75.7%–95.7%，M2 45.7%–74.3%，
+M1 4.3%–28.6%。E1 中两个 VLM 都错、M1 对仅 96 条，两个 VLM 都错 1,055 条。
+
+复核：固定 seed **20261213** 抽 104 条（E1 错误 30、E2 错误 40 含 seed7、
+跨模型 20、E2 正确 QA 14）。reviewer1 已完成 **104/104**。70 条错误样本人工标签：
+substitution 58、structure 30、extra 27、missing 22、invalid 10、other 1；自动/人工
+完全一致 55/70。上下标 27 candidate/2 confirmed，分母范围 11 candidate/2 confirmed，
+无“擅自化简/纠正”confirmed。5 条 M2 样本被人工判为仅花括号/布局差异
+（`e3-0045/0050/0096/0099/0101`），但 5/70 只是抽样描述。E2 的 54 条抽样图像
+均未见 data issue。当前 `human_single_reviewer_completed`、`human_reviewed=true`
+（reviewer1）、`two_person_reviewed=false`、第二 reviewer `pending`；未做 Cohen's kappa。
+自动分组 PASS，单人复核完成，仍不能标“双人完成”。
+
+Web 复核入口：`?view=e3`（顶部“E3 复核”）。页面展示 E3 分析表/图，并对 104 条抽样提供
+图片、Gold、M1/M2/M3、自动标签、error type/特殊标记/data issue/notes 表单；保存写入
+`data/app/cogniverse.sqlite3` 的 `e3_reviews` 表，不覆盖原始 CSV。右上角可导出当前
+reviewer 的合并 CSV；第二 reviewer 换 reviewer 名称即可复用同一表单。
+
+## 16. 2026-12-13 E1 官方 SymLG 结构 ExpRate（冻结预测，不重新推理）
+
+目标：补上 E1 的官方结构指标。使用缓存中的官方 `convert2symLG/tex2symlg` 和
+LgEval `evaluate`，把 gold caption LaTeX 与冻结预测 LaTeX 转成符号标签图；gold 与
+预测都按共享 tokenizer 重排为“token 间一个空格”，避免 `6 4 6`/`646` 的节点切分
+差异。预测使用 `raw_output`，不使用会合并相邻符号的 `latex_pred`。
+
+```bash
+.cache/phase1/official/.venv/bin/python scripts/evaluate_structural_exp_rate.py --jobs 8
+.cache/phase1/official/.venv/bin/python scripts/check_structural_exp_rate.py
+PYTHONPATH=src .cache/phase1/official/.venv/bin/python scripts/summarize_phase5.py
+```
+
+首跑发现官方 `update_nodeTags.py` 对 `mml2lg.pl` 写出的非 UTF-8 字节会整 shard
+崩溃（Qwen test2016 丢 226 个文件）。在 worker converter 副本中把读取/写入改为
+`encoding='utf-8', errors='replace'` 后重跑，Qwen test2016 覆盖 1,142/1,142；该补丁
+只影响非法字节，不改变图比较逻辑。脚本已内置该补丁。
+
+产物：
+
+```text
+results/summary/structural_exp_rate.json
+results/summary/structural_exp_rate.csv
+results/summary/structural_exp_rate_samples.csv
+results/summary/structural_exp_rate_conversion_failures.csv
+reports/phase5/structural_exp_rate.md
+reports/phase5/structural_exp_rate.log
+scripts/evaluate_structural_exp_rate.py
+scripts/check_structural_exp_rate.py
+docs/report/structural_exp_rate.md
+```
+
+口径：`ExpRate = LgEval FILES / Structure + Classes (*Final)`；`Structure` 行单独作为
+仅结构率。gold 是官方 caption LaTeX（BTTR 数据包无 test InkML/LG），因此这是
+gold-LaTeX SymLG 协议；test2016/test2019 各有 2 条 gold caption 无法转换，官方分母
+为 1,145/1,197。E2/E5 仍只报告 Norm-EM。
+
+| 模型 | test2014 | test2016 | test2019 | 合并 |
+| --- | ---: | ---: | ---: | ---: |
+| M1 BTTR | 33.27% | 29.61% | 25.15% | **29.09%** |
+| M2 Qwen 零样本 | 64.60% | 58.25% | 59.31% | **60.52%** |
+| M3 Qwen LoRA | 66.73% | 61.92% | 63.16% | **63.79%** |
+
+仅结构率（忽略符号类别）：
+
+| 模型 | test2014 | test2016 | test2019 | 合并 |
+| --- | ---: | ---: | ---: | ---: |
+| M1 BTTR | 51.42% | 47.07% | 43.19% | **46.97%** |
+| M2 Qwen 零样本 | 82.96% | 80.96% | 82.79% | **82.21%** |
+| M3 Qwen LoRA | 83.87% | 85.15% | 82.54% | **83.83%** |
+
+`check_structural_exp_rate.py` PASS：9 个 model/split、9,996 条逐样本行、253 条
+无效/转换失败记录。9 个 model/split 的“仅 Norm-EM”均为 0，即所有 Norm-EM 正确
+样本也都 SymLG 正确；官方率比 Norm-EM 高出的部分全部来自 `q_t`/`q_{t}`、`$...$`、
+`\left...\right`、`\ ` 等格式等价写法。M1/M2/M3 合并官方率分别比 Norm-EM 高
+0.52/8.21/1.64 pp；不能把这解释为符号识别提升。
+
+## 17. 2026-12-13 E4-0 准备（探索：新训 25% + M3 参考）
+
+用户确认 E4 先做**探索性单臂**：只新训 25% adapter，现有外部 M3 作为参考线；
+不训练 100% 臂，不把 M3 当作受控 100% 对照。E4 正式结论仍需标注“探索性”。
+
+已完成 E4-0 与 GPU smoke：
+
+- 新建 `data/sft_e4/`，按当前共享 P6 prompt 导出 `crohme_train25`（1,988）与
+  `crohme_val`（884），不覆盖原 `data/sft/`（原 SFT 是旧 P4 prompt，不能直接用于 E4）。
+- 审计 PASS：train25 是 train 的逐字段嵌套子集；train25/val 分组不重叠；与三个
+  官方 test 无 ID 重叠；2,872 张图 SHA256 全部匹配；P6 prompt 共享。证据
+  `data/sft_e4/audit.json`（SHA `cb4616fe…`）。
+- 新增脚本：
+  - `scripts/build_e4_sft.py`（P6 SFT 导出 + 审计）
+  - `scripts/train_vlm_lora_e4.py`（smoke/formal 双模式；formal 需 `E4_FORMAL_CONFIRM=YES`）
+  - `scripts/check_e4_preflight.py`（数据/环境/GPU 0 预检）
+  - `scripts/check_e4_smoke.py`（smoke 产物检查）
+  - `scripts/run_e4_smoke.sh`（`CONFIRM=E4_SMOKE`；GPU 忙时拒绝启动）
+  - `scripts/wait_e4_smoke.sh`（等待 GPU 0 满足 `util<=20%` 且 `free>=24000 MiB`）
+- CPU collator 检查 PASS：2 条样本、`input_ids/labels=(2,315)`、assistant-only
+  label 73 tokens；见 `reports/phase5/e4_collator_check.json`。
+- Preflight PASS；GPU 0 长时间被其他用户 vLLM 占用，后台 waiter 在 20:25 捕获
+  短暂空闲窗口并完成 smoke（util≤20%、free≥24 GB 才启动）。日志
+  `reports/phase5/e4_wait.log`、`reports/phase5/e4_smoke.log`。
+- **smoke PASS**：32 样本 × 10 step，可训参数 33.03M/504 张量，loss 有限
+  （均值 0.185，末步 0.286），训练 8.7 s，峰值 reserved 11,888 MiB；adapter
+  保存到 `checkpoints/qwen3vl_lora/e4-25-smoke/`。单样本生成
+  `(x^{3}-x^{2}-x)(2x-7)` 与 gold 完全一致；`check_e4_smoke.py` PASS。
+- 第一次 smoke 曾因 `e4_meta.json` 的相对路径序列化 bug 失败，训练本身已完成；
+  已修复为 `output.resolve()` + `is_relative_to`，重跑后通过。
+- 未启动正式训练；未修改现有 M3 adapter、E1/E2/E5 结果或 E3 复核数据。
+
+E4 仍不是完成状态；smoke 只是训练链路验证，正式 25% 训练仍需用户再次确认。

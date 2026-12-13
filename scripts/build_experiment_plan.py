@@ -239,12 +239,16 @@ def main() -> None:
         {
             "id": "E4",
             "priority": "P1",
-            "title": "LoRA 25% vs 100% 数据效率",
-            "status": "BLOCKED",
+            "title": "E4 exploratory: LoRA 25% + M3 reference",
+            "status": "SMOKE_PASSED_EXPLORATORY",
             "models": ["M3"],
             "splits": ["test2014", "test2016", "test2019"],
             "runs": [],
-            "note": "User decision 2026-12-07: no in-repo LoRA training; use teammate adapter. E4 cannot be run without a 25% adapter.",
+            "note": (
+                "User decision 2026-12-13: exploratory 25% arm only + existing "
+                "external M3 as reference; no 100% arm. 25% P6 smoke passed "
+                "2026-12-13; formal 25% training and test runs are not started."
+            ),
         },
         {
             "id": "E5",
@@ -324,7 +328,11 @@ def main() -> None:
                 "peak_allocated_mib",
                 "params",
             ],
-            "structural_exp_rate": "NOT_RUN; document unavailable coverage if conversion cannot be completed",
+            "structural_exp_rate": (
+                "COMPLETED for E1: official LgEval SymLG on frozen predictions; "
+                "gold-LaTeX protocol; results/summary/structural_exp_rate.json; "
+                "docs/report/structural_exp_rate.md"
+            ),
             "bootstrap": {
                 "method": "paired bootstrap percentile",
                 "confidence": 0.95,

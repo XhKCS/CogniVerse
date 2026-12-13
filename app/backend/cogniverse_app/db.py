@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS images (
@@ -93,6 +93,20 @@ CREATE TABLE IF NOT EXISTS photo_samples (
 );
 CREATE INDEX IF NOT EXISTS idx_photo_samples_status ON photo_samples(status);
 CREATE INDEX IF NOT EXISTS idx_photo_formulas_seq ON photo_formulas(seq);
+CREATE TABLE IF NOT EXISTS e3_reviews (
+    review_id TEXT NOT NULL,
+    reviewer TEXT NOT NULL,
+    error_types_json TEXT NOT NULL DEFAULT '[]',
+    simplification_or_correction TEXT NOT NULL DEFAULT 'not_observed',
+    script_attachment TEXT NOT NULL DEFAULT 'not_observed',
+    denominator_scope TEXT NOT NULL DEFAULT 'not_observed',
+    data_issue TEXT NOT NULL DEFAULT '',
+    notes TEXT NOT NULL DEFAULT '',
+    review_status TEXT NOT NULL DEFAULT 'pending',
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY(review_id, reviewer)
+);
+CREATE INDEX IF NOT EXISTS idx_e3_reviews_reviewer ON e3_reviews(reviewer);
 """
 
 

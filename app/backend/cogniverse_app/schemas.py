@@ -86,3 +86,22 @@ class PhotoSampleUpdate(BaseModel):
 
 class PhotoExportRequest(BaseModel):
     overwrite: bool = False
+
+
+class E3ReviewUpdate(BaseModel):
+    reviewer: str = Field(default="reviewer1", min_length=1, max_length=64)
+    error_types: list[str] = Field(default_factory=list, max_length=6)
+    simplification_or_correction: Literal["not_observed", "candidate", "confirmed", "unsure"] = "not_observed"
+    script_attachment: Literal["not_observed", "candidate", "confirmed", "unsure"] = "not_observed"
+    denominator_scope: Literal["not_observed", "candidate", "confirmed", "unsure"] = "not_observed"
+    data_issue: Literal["", "none", "photo_mismatch", "label_error", "unreadable", "unsure"] = ""
+    notes: str = Field(default="", max_length=4000)
+    review_status: Literal["pending", "reviewed"] = "reviewed"
+
+    @field_validator("reviewer")
+    @classmethod
+    def clean_reviewer(cls, value: str) -> str:
+        value = value.strip()
+        if not value or any(ord(char) < 32 for char in value):
+            raise ValueError("复核人名称必须为 1–64 个可见字符")
+        return value

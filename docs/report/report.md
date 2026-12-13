@@ -2,20 +2,22 @@
 
 > 课程：深度学习基础课程大作业  
 > 选题：CogniVerse — 手写公式照片整理成可编辑笔记  
-> 小组：待填  
-> 成员与分工：待填  
-> 版本：Markdown 初稿 v1.1（2026-12-13，补充 E5）  
+> 小组：第2组  
+> 成员：曹晓晗、刘聪、吕东南、马云霄、樊宇彤、谢秉书、黄子琰 
+> 版本：Markdown 初稿 v1.3（2026-12-13，补充 E3 人工复核/E5）
 > 说明：本文件是技术报告的 Markdown 源稿；Word/PDF 版待后续排版生成。报告中的 `TBD`、`NOT_RUN`、`BLOCKED` 均表示尚未获得真实结果，不是预期值。
 
 ## 摘要
 
 CogniVerse 面向学生、教师和助教的手写数学公式录入场景：用户上传单张公式图像，系统输出可编辑、可渲染的 LaTeX，并允许在本地 Markdown 笔记中校对、插入和导出。项目完成三条技术路线：重新训练的 BTTR 专用模型、Qwen3-VL-4B-Instruct 零样本、以及同一 Qwen3-VL 基座的 LoRA SFT adapter；三条路线在统一的 CROHME test2014/2016/2019 和独立纸面实拍集上使用同一套 manifest、预测格式和评分器。
 
-在冻结协议下，官方 test 3,332 条的规范化精确匹配（Norm-EM）为：BTTR **28.57%**、Qwen 零样本 **52.31%**、LoRA **62.15%**；配对 bootstrap 显示 LoRA 相对零样本 +9.84 pp（95% CI [8.40, 11.44]）。在 490 张受控纸面实拍上，三者为 **16.73% / 62.45% / 83.67%**；但该实拍集的 490 条公式全部取自训练公式分布，且 **459/490** 的标签出现在同伴 adapter 训练 manifest 中，因此 83.67% 不能当作“未见公式泛化”的干净结论。项目另外生成了 210 条来自官方 test、排除 adapter 与本仓库训练池的 test-only 公式清单；照片与结果尚待补充。
+在冻结协议下，官方 test 3,332 条的规范化精确匹配（Norm-EM）为：BTTR **28.57%**、Qwen 零样本 **52.31%**、LoRA **62.15%**；配对 bootstrap 显示 LoRA 相对零样本 +9.84 pp（95% CI [8.40, 11.44]）。官方 SymLG 结构 ExpRate（gold-LaTeX 口径，结构 + 符号类别）为 **29.09% / 60.52% / 63.79%**；所有 Norm-EM 正确样本也都 SymLG 正确，官方率更高来自写法不同但符号图相同的格式项，不是符号识别提升。在 490 张受控纸面实拍上，三者为 **16.73% / 62.45% / 83.67%**；但该实拍集的 490 条公式全部取自训练公式分布，且 **459/490** 的标签出现在同伴 adapter 训练 manifest 中，因此 83.67% 不能当作“未见公式泛化”的干净结论。项目另外生成了 210 条来自官方 test、排除 adapter 与本仓库训练池的 test-only 公式清单；照片与结果尚待补充。
 
 在 200 条结构分层 test2019 子集上完成 E5 合成退化（clean + 轻/重模糊、轻/重旋转、轻/重亮度-阴影，三模型各 200 条 × 7 条件）：BTTR 重模糊从 25.5% 跌到 **3.5%**、重亮度/阴影跌到 **6.5%**，但旋转和轻退化基本不变；Qwen 零样本在全条件为 **53.0%–57.0%**、LoRA 为 **64.0%–68.0%**，所有配对 CI 含 0。该结果说明专用模型对“笔画被抹平/背景变灰”高度敏感，而通用 VLM 路线更稳健；E5 是重复测量，不是新的独立测试集。
 
-项目还实现了本地 Web 工作台：FastAPI + SQLite + React/TypeScript/Vite + KaTeX，支持真实四模型（BTTR、BTTR seed7 附录、Qwen 零样本、Qwen LoRA）同图对比、多区域裁剪/缩放、Markdown 笔记、公式/图片/表格/代码块插入、编辑与导出、实验看板和实拍标注；服务仅绑定 localhost，通过 SSH 端口转发使用。报告同时明确规范化 EM 与官方结构 ExpRate 的区别、预训练污染不确定性、外部 adapter 的训练划分差异、真实照片范围，以及尚未完成的 E2-B、E3 人工复核、E4 和结构指标；E5 合成退化已按 200×7 协议完成。
+E3 对 E1/E2 冻结预测做了结构/长度分组：E1 中 integral_sum、subscript、nested 最低，长公式（≥20 token）M1/M2/M3 为 9.12%/38.39%/52.21%；E2 中 M3 在 7 位 writer 上为 75.7%–95.7%。固定 seed 抽取 104 条，reviewer1 已完成 **104/104 单人复核**；70 条错误样本的人工标签以 substitution 58、structure 30、extra 27 为主，自动标签完全一致 55/70；5 条 M2 零样本样本被人工判为仅花括号/布局差异。第二 reviewer 与双人仲裁仍待补，E3 因此不声称“双人人工复核完成”。
+
+项目还实现了本地 Web 工作台：FastAPI + SQLite + React/TypeScript/Vite + KaTeX，支持真实四模型（BTTR、BTTR seed7 附录、Qwen 零样本、Qwen LoRA）同图对比、多区域裁剪/缩放、Markdown 笔记、公式/图片/表格/代码块插入、编辑与导出、实验看板和实拍标注；服务仅绑定 localhost，通过 SSH 端口转发使用。报告同时明确规范化 EM 与官方结构 ExpRate 的区别、预训练污染不确定性、外部 adapter 的训练划分差异和真实照片范围；E1 已补官方 SymLG 结构 ExpRate（gold-LaTeX 口径），E2-B 与 E4 正式实验仍未完成（E4 仅完成探索性 25% smoke）；E3 自动分组与 reviewer1 单人复核已完成，双人复核待补；E5 合成退化已按 200×7 协议完成。
 
 **关键词：** 手写数学表达式识别；LaTeX；BTTR；Qwen3-VL；LoRA；CROHME；真实照片评测；Web 应用
 
@@ -60,7 +62,7 @@ CogniVerse 面向学生、教师和助教的手写数学公式录入场景：用
 | --- | --- | --- |
 | RQ1 | 专用 BTTR 与通用 VLM 的效果和成本差异？ | E1 官方 test；E2 实拍；时延/显存 |
 | RQ2 | 同一 Qwen3-VL 的 LoRA 是否优于零样本？ | E1、E2 配对比较与 bootstrap |
-| RQ3 | 微调收益与数据规模/复杂度关系？ | E4 `BLOCKED`；hard-case 仅做计划，未训练 |
+| RQ3 | 微调收益与数据规模/复杂度关系？ | E4 探索性 25% smoke PASS；正式 25% 未跑，无受控 25 vs 100；hard-case 仅计划 |
 | RQ4 | 真实照片和图像退化下是否稳健？ | E2 490 张实拍；E5 200 条 × 7 个合成退化条件 |
 
 ### 1.4 与课程交付物的对应
@@ -73,7 +75,7 @@ CogniVerse 面向学生、教师和助教的手写数学公式录入场景：用
 | 现有产品调研 | 第 2 节（Mathpix、MyScript、OneNote 等） | 完成（官方文档核查，未实测精度） |
 | 传统深度学习路线 | 第 5.1 节 BTTR；第 7 节结果 | 完成真实训练与评测 |
 | VLM/LLM/Agent 路线 | 第 5.2–5.3 节零样本与 LoRA；未使用 Agent | 完成 VLM 两条路线 |
-| 效果评测 | 第 6–9 节；E1/E2/E5 | 完成主实验和 E5；E2-B/E3/E4 未完成或部分完成 |
+| 效果评测 | 第 6–9 节；E1/E2/E3/E5 | 完成主实验、E5 和 E3 单人复核；E2-B/E3 双人/E4 正式实验未完成（E4 smoke 已过） |
 | PPT + 10 分钟汇报 | 待制作 | `NOT_RUN`（本报告不冒充已生成） |
 | APP/网页 | 第 10 节；本地 Web 工作台 | 完成真实模型联调 |
 
@@ -266,8 +268,8 @@ M3 是组内同伴交付的 adapter，本项目没有自己重新训练；本仓
 | E2 | M1/M2/M3 490 条真实照片 | 完成 |
 | E2-AUX | seed7 490 条照片附录 | 完成（6.33%） |
 | E2-B | 210 条训练公式不相交照片 | 公式清单完成；照片/结果 `NOT_RUN` |
-| E3 | 结构/长度分组与失败案例 | 部分完成（E1/E2 分组已做；人工复核待补） |
-| E4 | LoRA 25% 数据效率 | `BLOCKED`（没有本仓库 25% adapter） |
+| E3 | 结构/长度分组与失败案例 | 自动分组+reviewer1 单人复核 104/104 完成；双人复核待补 |
+| E4 | 探索性 25% LoRA + M3 参考 | 25% smoke PASS；正式训练/评测未启动 |
 | E5 | 合成退化鲁棒性 | 完成（200×7，见 §8.1） |
 
 E1/E2 配置在启动前冻结；没有根据 test 结果调 prompt、阈值、预处理或 decode。失败样本保留在分母中并计错，不筛除、不修补。
@@ -282,9 +284,10 @@ E1/E2 配置在启动前冻结；没有根据 test 结果调 prompt、阈值、�
 | **NED** | 逐样本编辑距离 / 较长序列长度，再平均 | 每样本等权，越低越好 |
 | **Render rate** | KaTeX 0.19.1 可渲染的非空预测比例 | 输出合法性，不是准确率 |
 | **Failure rate** | status 非 `ok`（invalid/timeout/error/TRUNCATED）的比例 | 失败计错 |
+| **SymLG ExpRate** | 官方 SymLG 符号图（节点 + 空间关系边）与 gold 完全一致的比例 | 官方结构口径；单独报告，不与 Norm-EM 混表 |
 | **p50/p95** | 单卡 batch=1 推理时延的中位数/95 分位 | 成本，不含 Web 网络 |
 
-Raw EM 不能跨 split 直接比较：CROHME gold `latex_raw` 是空格分隔 token，模型输出通常是紧凑 LaTeX，因此 E1 的 Qwen/BTTR Raw EM 会被格式压低；E2 的 gold 是 canonical 紧凑串，Raw EM 与 Norm-EM 更接近。报告主表以 Norm-EM 为准。
+Raw EM 不能跨 split 直接比较：CROHME gold `latex_raw` 是空格分隔 token，模型输出通常是紧凑 LaTeX，因此 E1 的 Qwen/BTTR Raw EM 会被格式压低；E2 的 gold 是 canonical 紧凑串，Raw EM 与 Norm-EM 更接近。报告主表以 Norm-EM 为准；官方 SymLG ExpRate 作为独立第二口径单列。
 
 ### 6.3 规范化层 A 与层 B
 
@@ -293,13 +296,23 @@ Raw EM 不能跨 split 直接比较：CROHME gold `latex_raw` 是空格分隔 to
 
 当前全部评分已按层 A 重跑，v1 旧评分保留在 `scored-v1/`。
 
-### 6.4 官方结构 ExpRate 状态
+### 6.4 官方 SymLG 结构 ExpRate
 
-本项目报告的是**词法规范化精确匹配 Norm-EM**，不是 CROHME 官方 SymLG 结构 ExpRate。官方结构指标需要 `crohmelib/lgeval/tex2symlg` 的对象图转换、版本和覆盖率核验；本仓库尚未完成全量转换，因此：
+本项目的主表指标是**词法规范化精确匹配 Norm-EM**；它不等于 CROHME 官方的符号标签图（SymLG）结构 ExpRate。为了补上后者，本阶段使用缓存中的官方工具链，对 E1 的**冻结预测**重新做了一次纯评测，不重新推理：
 
-> **官方结构 ExpRate：`NOT_RUN`。** 本报告不把它写成已完成，也不把 Norm-EM 与论文中的官方 ExpRate 直接对比。
+1. 官方 `convert2symLG/tex2symlg` 把 gold LaTeX 与预测 LaTeX 转成 SymLG；
+2. 官方 LgEval `evaluate` 比较预测 SymLG 与 gold SymLG；
+3. 取 LgEval `FILES / Structure + Classes (*Final)` 作为**官方 SymLG ExpRate**，`FILES / Structure` 单独作为**仅结构率**（忽略符号类别）。
 
-课程选题要求的“规范化后完全正确率、符号编辑距离、渲染成功率”已由 Norm-EM、SER/NED、render 覆盖；官方结构指标仍是后续工作。
+关键口径与限制：
+
+- **gold 来源**：BTTR 数据包只有 CROHME 的 `caption.txt`，没有测试 InkML/LG。因此 gold SymLG 由官方 caption LaTeX 经官方转换器生成；这是 CROHME 2019 Task 2 的 **gold-LaTeX SymLG 协议**，不是从 InkML 独立重建真值图。若要求 InkML 派生真值图，需要额外的官方 test InkML/LG 归档。
+- **token 保持**：gold 和预测都按共享 tokenizer 重排为“token 间一个空格”，使 `6 4 6` 保持 3 个符号节点，避免 Pandoc 把紧凑的 `646` 当成一个节点；该步骤只插入分隔符，不改变符号或结构。预测使用模型的 `raw_output`，不使用会合并相邻符号的 `latex_pred`。
+- **失败策略**：`status != ok` 或 `tex2symlg` 无法生成 SymLG 的预测计错；LgEval 对缺失输出文件同样计错。gold 转换失败会单独报告并从官方分母排除。
+- **覆盖率**：test2014 gold 986/986；test2016 1,145/1,147；test2019 1,197/1,199。极少数官方 caption 本身无法被 `tex2symlg` 解析，具体 ID 见 [官方 SymLG 结果](structural_exp_rate.md)。
+- **不可混表**：官方 ExpRate 比 Norm-EM 更接近“结构正确”的定义，二者可以并列，但不能互相替代；也不能把本表的 gold-LaTeX 口径直接写成“CROHME 排行榜复现”。
+
+逐 split 结果、转换失败清单和复现命令见 [官方 SymLG 结构 ExpRate](structural_exp_rate.md)。
 
 ### 6.5 统计
 
@@ -324,6 +337,32 @@ Raw EM 不能跨 split 直接比较：CROHME gold `latex_raw` 是空格分隔 to
 | M3 − M2 | +9.84 pp | [8.40, 11.44] |
 
 三个 split 的排序一致：**M3 > M2 > M1**。
+
+官方 SymLG 结构 ExpRate（gold-LaTeX 口径；官方分母 test2014 N=986、test2016 N=1,145、test2019 N=1,197）：
+
+| 模型 | test2014 | test2016 | test2019 | 合并 |
+| --- | ---: | ---: | ---: | ---: |
+| M1 BTTR | 33.27% | 29.61% | 25.15% | **29.09%** |
+| M2 Qwen 零样本 | 64.60% | 58.25% | 59.31% | **60.52%** |
+| M3 Qwen LoRA | 66.73% | 61.92% | 63.16% | **63.79%** |
+
+仅结构率（LgEval `Structure`，忽略符号类别）：
+
+| 模型 | test2014 | test2016 | test2019 | 合并 |
+| --- | ---: | ---: | ---: | ---: |
+| M1 BTTR | 51.42% | 47.07% | 43.19% | **46.97%** |
+| M2 Qwen 零样本 | 82.96% | 80.96% | 82.79% | **82.21%** |
+| M3 Qwen LoRA | 83.87% | 85.15% | 82.54% | **83.83%** |
+
+官方 SymLG 是独立的第二口径：它比较符号图结构，不是层 A 的词法匹配。三个模型的
+官方率都高于 Norm-EM（M1 +0.52 pp、M2 +8.21 pp、M3 +1.64 pp，合并值），
+但逐样本检查显示 **所有 Norm-EM 正确的样本也都 SymLG 正确**（9 个 model/split
+的“仅 Norm-EM”均为 0）；差值全部来自“写法不同但符号图相同”的格式项，例如
+`q_t`/`q_{t}`、`$...$`、`\left...\right`、`\ `。因此官方率更适合衡量结构，
+Norm-EM 更适合衡量严格词法复现；二者并列，不能互相替代。完整方法、覆盖率、
+转换失败和逐样本差异见 [官方 SymLG 结构 ExpRate](structural_exp_rate.md)。
+test2016/test2019 各有 2 条 gold caption 无法被 `tex2symlg` 解析，官方分母为
+1,145/1,197；不能把本表写成 CROHME 排行榜复现。
 
 ### 7.2 效率、格式与失败（E1）
 
@@ -408,7 +447,7 @@ E5 检查同一批官方 test 公式在模糊、旋转和亮度/阴影退化下�
 | rotate-light / heavy | 旋转 U(−5°,+5°) / U(−12°,+12°)，白色填充，`expand=True` 不裁断 |
 | illum-light / heavy | gamma 0.85 / 0.65，加随机方向阴影，深度 0.12 / 0.30 |
 
-M1 使用与 E1 相同的 `configs/bttr.yaml`（legacy 灰度反转，`binarize: false`），以保持“只改图像”的单变量；M2/M3 的 prompt、图像预算和 decode 与 E1 相同。E5 只报告 `latex-v2-strict` Norm-EM，官方结构 ExpRate 仍未运行。
+M1 使用与 E1 相同的 `configs/bttr.yaml`（legacy 灰度反转，`binarize: false`），以保持“只改图像”的单变量；M2/M3 的 prompt、图像预算和 decode 与 E1 相同。E5 只报告 `latex-v2-strict` Norm-EM；E1 的官方 SymLG 结果已补，但不把 E1 的 SymLG 结果外推到 E5。
 
 E5 的完整结果（含配对 CI、结构分组和失败码）见 [E5 结果报告](e5_degradation_results.md)。主表：
 
@@ -445,11 +484,11 @@ E5 的完整结果（含配对 CI、结构分组和失败码）见 [E5 结果报
 | 零样本 P4 vs P6 | P4 v2 55.43%；P6+65536 54.52%；prompt 与图像预算同时变化 | 非单变量消融，不能归因 |
 | E1-AUX seed7 | 31.45%，test2016/2019 高于 M1；E2-AUX 6.33% | 附录，不替换 M1 |
 | hard-case 增量 LoRA | 3,453 hard train；3,368 已在 adapter train，仅 85 未见；adapter 已 3 epoch/val441 76.9% | 仅计划，**未训练**；不建议盲目增量 |
-| E4 25% 数据效率 | 没有本仓库自己的 25% adapter | `BLOCKED` |
+| E4 25% 数据效率 | 探索性 25% smoke 已通过；正式 25% 训练未启动 | 未完成；无 100% 对照 |
 | E5 合成退化 | 200 条 test2019 × 7 条件；见 §8.1 | 完成 |
 | E2-B 210 条 | 公式清单完成，照片/评测未开始 | `NOT_RUN` |
 
-**结论：** 目前可报告的是 E1/E2 主实验、E1/E2-AUX、E5 合成退化和预处理/格式诊断；E4 仍 `BLOCKED`，E2-B 照片未采，官方结构 ExpRate 仍未复现。
+**结论：** 目前可报告的是 E1/E2 主实验、E1/E2-AUX、E3 单人复核、E5 合成退化、官方 SymLG 结构 ExpRate（E1）和预处理/格式诊断；E4 正式实验仍未启动（仅 25% smoke 通过），E2-B 照片未采，E3 第二 reviewer 未做。
 
 ## 9. 失败分析
 
@@ -484,6 +523,8 @@ gold: x_{k}xx_{k}+...   pred: x_{k}x_{2_{k}}+...     （上下标归属）
 
 **图注：** E1 真实预测错误示例。上排左/中为 M1 BTTR 的不平衡括号/长公式退化；上排右与下排左为 M2 零样本的嵌套分式/上下标错误；下排中/右为 M3 LoRA 的下标归属与上下标混淆。每个卡片显示原测试图、Gold、预测、status、编辑距离和结构标签；样本 ID 分别为 `crohme_test2014_18_em_12`、`18_em_2`、`20_em_27`、`18_em_2`、`18_em_0`、`18_em_22`。这些都是从冻结 predictions 中直接取出的真实错误，不是手工构造。
 
+官方 SymLG 交叉检查补充了一个重要事实：9 个 model/split 中“仅 Norm-EM 正确”的样本数都是 0，即所有词法精确匹配的样本也都结构正确；官方率高于 Norm-EM 的部分全部是 `q_t`/`q_{t}`、`$...$`、`\left...\right` 等格式等价写法，不是真实错误被改对。详见 [官方 SymLG 结构 ExpRate](structural_exp_rate.md)。
+
 ### 9.2 E2 真实照片
 
 - **M1 BTTR**：16.73%，74 条 invalid，72 条 `UNBALANCED_BRACES`；大量输出退化为重复 `i/f/∞` 模式，说明二值化只解决输入极性/对比度，没有解决手写/拍摄域偏移。
@@ -502,6 +543,41 @@ gold: x_{k}xx_{k}+...   pred: x_{k}x_{2_{k}}+...     （上下标归属）
 3. **近形符号**：X/x、C/c、P/p、n/m、α/a、9/q，是剩余单 token 错误的主体。
 4. **域/尺度**：BTTR 对纸面照片和输入尺度极敏感；seed7 的伙伴预处理未覆盖宽高比 2–3 的大图，失败率随宽度上升。
 5. **测试集污染/难度**：E2 公式全部来自训练分布，M3 的 83.67% 有标签熟悉度偏差；不能把它当作未见公式泛化。
+
+### 9.4 E3 结构/长度分组与复核
+
+E3 使用 E1/E2 的冻结预测，不重新推理。结构按 gold 多标签（fraction、root、superscript、subscript、integral_sum、nested、plain）分组；长度主表改用 **train 7,951 条的 tertile**：短 ≤8、中 9–19、长 ≥20，旧绝对分组保留在 CSV。完整表、图和复核包见 [E3 报告](e3_failure_review.md)。
+
+| E1 结构 | N | M1 | M2 | M3 |
+| --- | ---: | ---: | ---: | ---: |
+| integral_sum | 369 | 15.72% | 30.08% | 46.61% |
+| subscript | 960 | 17.50% | 35.21% | 48.23% |
+| nested | 571 | 14.89% | 39.40% | 50.61% |
+| plain | 888 | 37.05% | 69.59% | 73.76% |
+
+| E1 长度 | N | M1 | M2 | M3 |
+| --- | ---: | ---: | ---: | ---: |
+| short（≤8） | 1,001 | 46.05% | 63.44% | 69.03% |
+| medium（9–19） | 1,224 | 31.86% | 55.80% | 65.52% |
+| long（≥20） | 1,107 | 9.12% | 38.39% | 52.21% |
+
+E2 的结构结论同向：M3 在 7 个 writer 上为 **75.7%–95.7%**，M2 为 **45.7%–74.3%**，M1 为 **4.3%–28.6%**；integral_sum M3 71.43%、M2 42.86%、M1 11.69%。E1 中两个 VLM 都错、M1 对的样本只有 **96** 条，而两个 VLM 都错共 **1,055** 条；M1 的局部优势不足以改变总体排序。
+
+E3 的自动错误分类覆盖全部 6,361 条错误（E1 5,230、E2 1,131），多标签统计 substitution/missing/extra/structure/invalid。固定 seed 20261213 抽取 **104 条**复核样本：E1 错误 30、E2 错误 40（含 seed7）、跨模型对照 20、E2 正确样本 QA 14。**104 不是 104 条错误**：跨模型样本有些模型正确，QA 样本三模型都正确。
+
+**reviewer1 已完成单人复核 104/104。** 70 条单模型错误样本的人工标签（多标签）：
+
+| 模型 | N | substitution | structure | extra | missing | invalid | other |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 BTTR | 20 | 17 | 14 | 11 | 10 | 4 | 0 |
+| M2 零样本 | 20 | 13 | 4 | 5 | 8 | 0 | 1 |
+| M3 LoRA | 20 | 18 | 4 | 3 | 3 | 0 | 0 |
+| AUX seed7 | 10 | 10 | 8 | 8 | 1 | 6 | 0 |
+| **合计** | **70** | **58** | **30** | **27** | **22** | **10** | **1** |
+
+自动标签与人工标签完全集合一致 **55/70（78.6%）**。人工标记上下标附着 27 candidate/2 confirmed、分母范围 11 candidate/2 confirmed；70 条错误样本没有“擅自化简/纠正”confirmed。**5 条 M2 零样本样本的备注明确认为只是花括号/布局差异、不能算错**（`e3-0045/0050/0096/0099/0101`），说明严格 Norm-EM 对 M2 有格式低估；但 5/70 是抽样描述，不是全量伪失败率。
+
+E2 的 14 条正确 QA 和 40 条错误样本图像均与 gold 一致，人工检查 **54/54 未见 data issue**；但这只是抽样。当前复核状态是 **`human_single_reviewer_completed`：reviewer1 104/104，`two_person_reviewed=false`，第二 reviewer 仍是 `pending`**；尚未做双人独立标注和 Cohen's kappa。因此 E3 自动分组 PASS，单人复核完成，但不能写成“双人人工复核完成”。
 
 ## 10. 系统实现：Web 工作台
 
@@ -541,6 +617,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 - **实验看板**：真实 run 指标表/条形图、计划状态、实时评测/训练进度、GPU、Web 队列；指标中文说明；缺结果显示未完成。
 - **实验详情（2026-12-12 新增）**：点击任意已完成 run 的“详情”，可切换同 split 的其他模型 run，查看逐例原测试图、Gold、模型原始输出/规范化预测、status、编辑距离和结构标签；支持“仅看错误”、按结构标签/writer 筛选、搜索 sample ID；Gold 与预测同时显示渲染公式和 Raw 原文（`latex_raw` / `raw_output`）；Raw 默认折叠，点击展开，便于观察空格、外层 `$`、花括号和别名差异。并可查看按编辑距离排序的典型 bad case 和按标签/writer 汇总的重灾区。
 - **实拍标注**：120 条单条修补平台；主采集使用 490 条 Markdown/PDF 清单，按编号收图。
+- **E3 复核（2026-12-13 新增）**：顶部 **E3 复核** 或 `?view=e3`；展示 E1/E2 结构、train-tertile 长度、E2 writer 表和 E3 图；固定 seed 104 条样本按子集/状态/搜索筛选，逐例显示原图、Gold、M1/M2/M3 的渲染与折叠 Raw（Gold 用 `latex_raw`，模型用 `raw_output`）；可勾选错误类型、特殊标记、E2 数据问题并保存草稿/已复核；支持导出当前 reviewer 的 CSV。复核状态写入独立 `e3_reviews` 表，不覆盖原始 CSV；页面显示单人复核完成（reviewer1 104/104），第二 reviewer 可用另一个 reviewer 名称复用同一表单。
 
 ![Markdown 渲染](../../reports/phase6/web-markdown.png)
 
@@ -564,7 +641,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | Markdown | 表格、代码、引用、图片、行内/块公式渲染；`<script>` 不执行 |
 | 裁剪/缩放 | 50%–400%；150% + 拖动后归一化框选误差 <1e-6 |
 | 部分失败 | 停 VLM worker：BTTR ok，Qwen `MODEL_UNAVAILABLE`，job `partial_failed` |
-| 测试 | 全量 Python 59 passed / 2 skipped；Web API 11 passed |
+| 测试 | 全量 Python 64 passed / 2 skipped；Web API 13 passed；前端 3 passed |
 
 ### 10.5 应用限制
 
@@ -584,10 +661,11 @@ FastAPI (cv-web, 127.0.0.1:8110)
 4. **真实照片与 CROHME 图像存在明显域差异**：E2 上 VLM 分数上升、BTTR 下降；BTTR 二值化是必要预处理但不足以解决照片问题。
 5. **工程交付可用**：四真实模型 Web、Markdown 笔记、多区域裁剪、实验看板、实拍标注和导出均已在真实服务上验证。
 6. **合成退化下，BTTR 对重模糊（clean 25.5% → 3.5%）和重亮度/阴影（→6.5%）最脆弱；旋转与轻退化净变化接近 0**；Qwen 零样本在全部 6 个退化条件下均未显著下降（53.0%–57.0%，clean 54.0%；所有配对 CI 含 0）；LoRA 在全部退化下也稳定（64.0–68.0% vs clean 65.5%，所有配对 CI 含 0），完整结果见 §8.1。E5 的配对下降、结构差异和失败码见 §8.1，不能把该结论外推到真实照片或任意退化。
+7. **E3 的人工复核确认了“格式伪失败”与“真实结构错误”并存**：70 条错误样本中 substitution 58、structure 30；自动/人工完全一致 55/70；5 条 M2 样本被人工判为仅花括号/布局差异，支持层 B 的诊断方向。E3 仍是 reviewer1 单人 104/104，第二 reviewer 未做，不能写成双人复核完成。
 
 ### 11.2 不能声称的内容
 
-- **不能**把 Norm-EM 当作 CROHME 官方结构 ExpRate；后者 `NOT_RUN`。
+- **不能**把 Norm-EM 当作 CROHME 官方结构 ExpRate；官方 SymLG 已单独报告（gold-LaTeX 口径），二者不能混表或互相替代。
 - **不能**把 E2 的 83.67% 当作未见公式/任意真实场景的泛化；490 条公式与 adapter train 高度重叠，E2-B 210 条尚未采集。
 - **不能**把 M3 说成本仓库自己训练的 Phase 4 结果；adapter 是同伴外部产物，训练划分不同，val884 被污染。
 - **不能**把 BTTR 的 30 epoch 课程复现说成论文 300 epoch 四卡训练的精确复现。
@@ -601,15 +679,15 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | --- | --- |
 | 数据 | 训练/测试为 CROHME/BTTR 离线图；真实照片仅 490 条受控单行公式；无矩阵/多行；E2 公式与训练重叠 |
 | 模型 | M3 外部 adapter；单 seed；BTTR 30 epoch；零样本/LoRA 仅 4B；未做多模型规模/视觉模块消融 |
-| 指标 | 官方结构 ExpRate 未跑；Raw EM 跨 split 不可比；层 B 只是诊断 |
-| 实验 | E4 `BLOCKED`、E2-B 照片未采、E3 人工复核未完成；E5 仅 test2019 200 条合成退化 |
+| 指标 | 官方 SymLG 已补 E1（gold-LaTeX 口径，非 InkML 真值图）；E2/E5 只报 Norm-EM；Raw EM 跨 split 不可比；层 B 只是诊断 |
+| 实验 | E4 正式实验未启动（25% smoke 通过）、E2-B 照片未采、E3 双人复核待补；E5 仅 test2019 200 条合成退化 |
 | 工程 | 单用户本地 Web；无认证；无 90° 旋转；运行中任务不可取消；共享 GPU 时延波动 |
 | 调研 | 产品功能按官方文档核查，未在统一协议下实测准确率/离线行为 |
 
 ### 11.4 展望
 
 1. **E2-B**：采集 210 条训练公式不相交照片，冻结独立 manifest，再跑四模型；这是对“未见公式”最直接的补充。
-2. **官方结构 ExpRate**：完成 SymLG/对象图转换与覆盖率核验，单独报告，不与 Norm-EM 混表。
+2. **官方结构 ExpRate**：E1 已完成官方 SymLG 全量转换与 LgEval 评测，单独报告、不与 Norm-EM 混表；后续若需要，可把同一套脚本扩展到 E2/E5，但必须重新核验 corpus 的 gold 来源和覆盖率。
 3. **E5 扩展**：当前只做 test2019 200 条的模糊/旋转/亮度-阴影；后续可加透视、压缩噪声和真实照片退化，但仍不用于 photo_test 调参。
 4. **hard-case 增量 LoRA**：只在 val/hard_dev 上选择，使用 train 中长/嵌套/上下标密集样本；adapter 已覆盖 92.5% hard-case，需谨慎评估。
 5. **格式/近形符号优化**：约束解码、结构校验、大小写/希腊字母后处理；必须先在 val 上选方案，再到新的冻结集验证。
@@ -623,10 +701,12 @@ CogniVerse 完成了从数据冻结、BTTR 重训、Qwen3-VL 零样本、同伴 
 - **CROHME 官方 test（3,332 条）**：BTTR 28.57%、零样本 52.31%、LoRA 62.15%；
 - **490 条受控实拍**：BTTR 16.73%、零样本 62.45%、LoRA 83.67%；seed7 附录 6.33%；
 - **E5 合成退化（200 条 test2019 × 7 条件）**：BTTR clean 25.5%，重模糊跌到 3.5%、重亮度/阴影跌到 6.5%；旋转和轻退化净变化接近 0；Qwen 零样本在全条件稳定（53–57%），LoRA 在全条件稳定（64–68% vs clean 65.5%）；详见 §8.1；
+- **官方 SymLG 结构 ExpRate（E1，gold-LaTeX 口径）**：M1/M2/M3 合并 **29.09% / 60.52% / 63.79%**；仅结构率 **46.97% / 82.21% / 83.83%**。所有 Norm-EM 正确样本也都 SymLG 正确；官方率更高来自格式等价写法，不是符号识别提升；
+- **E3 结构/长度复核**：E1 长公式 M1/M2/M3 为 9.12%/38.39%/52.21%；reviewer1 完成 104/104 单人复核，70 条错误样本自动/人工完全一致 55/70，5 条 M2 样本被判为仅花括号/布局差异；第二 reviewer 待补；
 - **工程**：四模型 Web、Markdown 笔记、多区域裁剪、实验看板和导出均可用；
-- **边界**：M3 是外部 adapter，E2 公式与训练重叠；官方结构 ExpRate、E2-B、E4 尚未完成，E5 只覆盖 test2019 200 条合成退化。
+- **边界**：M3 是外部 adapter，E2 公式与训练重叠；E1 官方 SymLG 已补（gold-LaTeX 口径），E2-B、E4 正式实验尚未完成（E4 smoke 已过），E5 只覆盖 test2019 200 条合成退化。
 
-因此，本项目可以支持“在本课程冻结协议下，通用 VLM + LoRA 在手写公式转写和受控真实照片上优于专用 BTTR；BTTR 在 CROHME 域内更轻量但精度更低”的结论，但不能支持“已达到 SOTA”“可处理任意真实场景/矩阵/整页”的结论。后续应优先完成 E2-B 照片、官方结构指标、E3 人工复核和 Phase 7 的 PPT/Word/讲稿交付。
+因此，本项目可以支持“在本课程冻结协议下，通用 VLM + LoRA 在手写公式转写和受控真实照片上优于专用 BTTR；BTTR 在 CROHME 域内更轻量但精度更低”的结论，但不能支持“已达到 SOTA”“可处理任意真实场景/矩阵/整页”的结论。后续应优先完成 E2-B 照片、E3 双人复核和 Phase 7 的 PPT/Word/讲稿交付；官方结构指标（E1）已补。
 
 ## 参考文献
 
@@ -714,6 +794,11 @@ PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/build_e5_degradation.py --n
 CONFIRM=E5 scripts/run_phase5_e5.sh
 PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e5_degradation.py
 PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/plot_e5_degradation.py
+
+# E3 结构/长度分组 + 固定 seed 复核样本（不重新推理）
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e3.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/plot_e3.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/check_e3.py
 ```
 
 ### A.5 210 条 test-only 清单
@@ -748,8 +833,22 @@ results/runs/phase5-e2-*/                 E2 主实验与 seed7 附录
 results/runs/phase5-e5-*/                 E5 三模型 × 七条件
 results/summary/main_results.json         E1 汇总
 results/summary/bootstrap.json            E1 配对 bootstrap
+results/summary/structural_exp_rate.json  E1 官方 SymLG 结构 ExpRate
+results/summary/structural_exp_rate.csv   官方 SymLG 逐 split 表
+scripts/evaluate_structural_exp_rate.py   官方 SymLG 复现脚本
+docs/report/structural_exp_rate.md        官方 SymLG 完整分析
 results/summary/e2_photo_test_results.json E2 汇总
 results/summary/e5_degradation_results.json E5 配对汇总
+results/summary/e3_group_metrics.json     E3 分组指标
+results/summary/e3_review_results.json    E3 人工复核汇总
+reports/phase5/e3_manual_review_web.csv   E3 reviewer1 复核导出
+reports/phase5/e3_e1_structure.png        E3 E1 结构
+reports/phase5/e3_e1_length.png           E3 E1 长度
+reports/phase5/e3_error_types.png         E3 自动错误类型
+reports/phase5/e3_cross_model.png         E3 跨模型
+reports/phase5/e3_manual_review.csv       E3 固定 seed 复核表
+reports/phase5/e3_review_packet.html      E3 复核包
+docs/report/e3_failure_review.md          E3 完整分析
 reports/phase5/e5_degradation.png         E5 鲁棒性曲线
 reports/phase5/e5_structure_drop.png      E5 结构脆弱性
 reports/phase5/e5_examples.png            E5 定性示例
@@ -778,19 +877,19 @@ docs/photo_test_testonly_210.md           210 条清单
 | 官方 test | test2014/2016/2019 | `results/summary/main_results.json` | PASS |
 | 真实照片 | 490 条 photo_test | `results/summary/e2_photo_test_results.json` | PASS（受控集；非公式不相交） |
 | 训练公式不相交照片 | 210 条清单 | `data/photo_test/testonly_210/formulas.json` | 清单 PASS；照片/评测 `NOT_RUN` |
-| 结构/长度分组 | E1/E2 分组 | `docs/report/failure_analysis.md`、E2 报告 | PARTIAL（人工复核待补） |
-| 官方结构 ExpRate | SymLG 全量转换 | — | `NOT_RUN` |
-| E4 25% 数据效率 | 无本仓库 adapter | — | `BLOCKED` |
+| 结构/长度分组 | E1/E2 分组 + 固定 seed 抽样 | `docs/report/e3_failure_review.md`、`results/summary/e3_group_metrics.csv` | PASS（自动分组+单人复核 104/104；双人待补） |
+| 官方结构 ExpRate | 官方 SymLG 全量转换 + LgEval（E1 冻结预测） | `results/summary/structural_exp_rate.json`、`docs/report/structural_exp_rate.md` | PASS（E1；gold-LaTeX 口径） |
+| E4 25% 数据效率 | 探索性 25% smoke 通过；无 100% 对照 | `checkpoints/qwen3vl_lora/e4-25-smoke` | 未完成（正式训练未启动） |
 | E5 合成退化 | test2019 200 条 × 7 条件；三模型完成 | `results/runs/phase5-e5-*`、`docs/report/e5_degradation_results.md` | PASS |
 | Web/APP | 四模型工作台 | `docs/report/web_app.md`、截图 | PASS（单用户/本地） |
-| 单测/构建 | 64 passed/2 skipped；Web API 12 passed；前端 build/test | 本报告 A.7 | PASS |
+| 单测/构建 | 64 passed/2 skipped；Web API 13 passed；前端 3 passed + build | 本报告 A.7 | PASS |
 | PPT + 10 分钟汇报 + 讲稿 | 未生成 | — | `NOT_RUN` |
 | Word/PDF 版报告 | 未生成 | — | `NOT_RUN` |
 
 **最优先待办：**
 
 1. 采集 210 条 test-only 照片，冻结独立 manifest，完成 E2-B；
-2. 完成 E3 人工复核（LoRA 80 条、零样本 184 条、BTTR 408 条、seed7 459 条）；
-3. 若时间允许，跑官方结构 ExpRate；E4 保持 `BLOCKED`；E5 已完成（§8.1）；
+2. 补 E3 第二 reviewer 与 20 条跨模型/14 条 QA/10% 抽检仲裁（当前 reviewer1 104/104 单人已完成）；
+3. E1 官方结构 ExpRate 已完成（gold-LaTeX 口径）；E4 仅保留探索性 25% smoke，正式训练待确认；E3 单人 104/104 与 E5 已完成；
 4. 生成 Word/PDF 报告、10 分钟 PPT、逐页讲稿、QA 和最终验收清单；
-5. 在最终报告中继续披露 M3 provenance、E2 标签重叠、预训练污染和官方结构指标缺失。
+5. 在最终报告中继续披露 M3 provenance、E2 标签重叠、预训练污染，以及官方指标仅覆盖 E1、且为 gold-LaTeX 口径这一边界。

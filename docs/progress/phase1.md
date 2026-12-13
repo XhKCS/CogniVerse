@@ -76,7 +76,7 @@ done
 
 - 官方工具链小夹具 `PASS / 0`。从 RIT 归档的 `evaluationTools/convert2symLG.zip` 运行 `bash tex2symlg <texdir> <lgdir>`，生成 4 个符号和 3 条关系的 SymLG。使用 LgEval `c94f6dd2d965bb8faabf0680d1a4fde7761d76cc` 与 `msg_debug` `dbadd74ef1f6c06129e0361be03d47a7ceab7c43` 执行 `bash "$LgEvalDir/bin/evaluate" pred gold`，输出 `same.lg=Correct` 与 `changed.lg=Incorrect`。 [转换日志](../../reports/phase1/official-conversion.log) · [评估日志](../../reports/phase1/official-structural.log)
 - 服务器起初缺 Pandoc 和 Perl XML::LibXML。通过 `apt-get download --print-uris` 定位 Ubuntu 包，下载后用 `dpkg-deb -x` 解包在项目缓存中，补本地 cmark 库和 Pandoc templates。另用专用 uv venv 安装 LgEval 依赖、容量很小的 converter 额外依赖和官方 `msg_debug` checkout。使用进程级 `PATH`、`LD_LIBRARY_PATH`、`PERL5LIB`。初次 evaluator 导入缺 `msg_debug`，退出 1，已补齐复跑。 [初次错误日志](../../reports/phase1/official-structural-partial.log) · [LgEval 官方项目](https://gitlab.com/dprl/lgeval)
-- 正式 CROHME 结构 ExpRate 仍为 `NOT_RUN`。需要逐年验证官方真值图与 BTTR 图像 ID 的映射、转换失败策略和完整覆盖率。项目 Norm-EM 只比较规范化公式 token，正式报告中分别注明口径。
+- Phase 1 时正式 CROHME 结构 ExpRate 为 `NOT_RUN`；Phase 5 已补 E1 全量结果（gold-LaTeX 口径，见 [phase5 §16](phase5.md)）。当时待办是逐年验证官方真值图与 BTTR 图像 ID 的映射、转换失败策略和完整覆盖率；项目 Norm-EM 只比较规范化公式 token，正式报告中分别注明口径。
 
 ## Phase 2 入口与剩余事项
 

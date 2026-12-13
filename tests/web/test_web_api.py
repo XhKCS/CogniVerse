@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import io
 import json
 import time
@@ -579,3 +580,77 @@ def test_experiment_run_detail_lists_samples_bad_cases_and_images(tmp_path):
 
         missing = client.get("/api/v1/experiments/runs/not-a-run")
         assert missing.status_code == 404
+
+
+def test_e3_summary_review_image_save_and_export(tmp_path):
+    project = tmp_path / "project"
+    (project / "data/manifests").mkdir(parents=True)
+    (project / "reports/phase5").mkdir(parents=True)
+    (project / "results/summary").mkdir(parents=True)
+    Image.new("RGB", (80, 40), "white").save(project / "data/e3-case.png")
+    (project / "data/manifests/test2019.jsonl").write_text(
+        json.dumps({"sample_id": "e3_sample", "image_path": "e3-case.png", "split": "test2019", "latex_raw": "x ^ { 2 }"}) + "\n",
+        encoding="utf-8",
+    )
+    fields = [
+        "review_id", "subset", "model", "corpus", "split", "sample_id", "writer_id", "category",
+        "tags", "target_tokens", "gold", "pred", "m1_pred", "m2_pred", "m3_pred",
+        "auto_types", "auto_script", "auto_denominator", "auto_simplification",
+        "review_mode", "reviewer1", "reviewer2", "review_status",
+        "review_error_types", "review_simplification_or_correction",
+        "review_script_attachment", "review_denominator_scope", "data_issue", "notes",
+    ]
+    with (project / "reports/phase5/e3_manual_review.csv").open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=fields)
+        writer.writeheader()
+        writer.writerow({
+            "review_id": "e3-0001", "subset": "e1_error_sample", "model": "bttr", "corpus": "E1",
+            "split": "test2019", "sample_id": "e3_sample", "writer_id": "", "category": "",
+            "tags": "subscript", "target_tokens": "4", "gold": "x^{2}", "pred": "x^{3}",
+            "m1_pred": "x^{3}", "m2_pred": "x^{2}", "m3_pred": "x^{2}",
+            "auto_types": "substitution", "auto_script": "0", "auto_denominator": "0",
+            "auto_simplification": "0", "review_mode": "assistant_single_provisional",
+            "reviewer1": "assistant", "reviewer2": "", "review_status": "provisional",
+            "review_error_types": "substitution", "review_simplification_or_correction": "not_observed",
+            "review_script_attachment": "not_observed", "review_denominator_scope": "not_observed",
+            "data_issue": "", "notes": "",
+        })
+    (project / "results/summary/e3_group_metrics.json").write_text(
+        json.dumps({"seed": 20261213, "train_length_thresholds": {"n": 1, "t1": 8, "t2": 19}, "groups": []}),
+        encoding="utf-8",
+    )
+    (project / "results/summary/e3_review_summary.json").write_text(
+        json.dumps({"review_mode": "assistant_single_provisional", "human_reviewed": False, "n": 1}),
+        encoding="utf-8",
+    )
+    settings = build_settings(tmp_path, project_root=project)
+    with TestClient(create_app(settings, workers=FakePool(), start_dispatcher=False)) as client:
+        summary = client.get("/api/v1/e3/summary?reviewer=reviewer1")
+        assert summary.status_code == 200, summary.text
+        assert summary.json()["summary"]["progress"]["total"] == 1
+        listing = client.get("/api/v1/e3/reviews?reviewer=reviewer1")
+        assert listing.status_code == 200, listing.text
+        row = listing.json()["rows"][0]
+        assert row["review_id"] == "e3-0001"
+        assert row["saved_review"]["review_status"] == "pending"
+        assert row["gold_raw"] == "x ^ { 2 }"
+        image = client.get(row["image_url"])
+        assert image.status_code == 200
+        assert image.headers["content-type"].startswith("image/png")
+        saved = client.patch(
+            "/api/v1/e3/reviews/e3-0001",
+            json={
+                "reviewer": "reviewer1", "error_types": ["substitution", "structure"],
+                "simplification_or_correction": "not_observed", "script_attachment": "confirmed",
+                "denominator_scope": "not_observed", "data_issue": "", "notes": "checked",
+                "review_status": "reviewed",
+            },
+        )
+        assert saved.status_code == 200, saved.text
+        assert saved.json()["saved_review"]["script_attachment"] == "confirmed"
+        reviewed = client.get("/api/v1/e3/reviews?reviewer=reviewer1&status=reviewed")
+        assert reviewed.json()["filtered"] == 1
+        export = client.get("/api/v1/e3/export?reviewer=reviewer1")
+        assert export.status_code == 200
+        assert "saved_review_status" in export.text
+        assert ",reviewed," in export.text

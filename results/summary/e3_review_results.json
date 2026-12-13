@@ -1,0 +1,122 @@
+{
+  "source": "reports/phase5/e3_manual_review_web.csv",
+  "reviewer": "reviewer1",
+  "review_mode": "human_single_reviewer_completed",
+  "human_reviewed": true,
+  "two_person_reviewed": false,
+  "reviewer2": "pending",
+  "n": 104,
+  "reviewed": 104,
+  "subsets": {
+    "e1_cross_model": 20,
+    "e1_error_sample": 30,
+    "e2_correct_qa": 14,
+    "e2_error_sample": 40
+  },
+  "models": {
+    "cross_model": 20,
+    "bttr": 20,
+    "qwen3vl_lora": 20,
+    "qwen3vl_zero": 20,
+    "data_qa": 14,
+    "bttr_seed7": 10
+  },
+  "error_sample_n": 70,
+  "error_types_manual": {
+    "extra": 27,
+    "missing": 22,
+    "structure": 30,
+    "substitution": 58,
+    "invalid_truncated": 10,
+    "other": 1
+  },
+  "error_types_auto": {
+    "extra": 27,
+    "missing": 27,
+    "structure": 36,
+    "substitution": 57,
+    "invalid_truncated": 10
+  },
+  "auto_manual_exact_agreement": {
+    "same": 55,
+    "total": 70,
+    "rate": 0.7857142857142857
+  },
+  "by_model_error_types": {
+    "bttr": {
+      "extra": 11,
+      "missing": 10,
+      "structure": 14,
+      "substitution": 17,
+      "invalid_truncated": 4
+    },
+    "bttr_seed7": {
+      "structure": 8,
+      "substitution": 10,
+      "extra": 8,
+      "invalid_truncated": 6,
+      "missing": 1
+    },
+    "qwen3vl_lora": {
+      "substitution": 18,
+      "extra": 3,
+      "missing": 3,
+      "structure": 4
+    },
+    "qwen3vl_zero": {
+      "extra": 5,
+      "substitution": 13,
+      "other": 1,
+      "missing": 8,
+      "structure": 4
+    }
+  },
+  "special_flags_error_sample": {
+    "simplification_or_correction": {
+      "not_observed": 70
+    },
+    "script_attachment": {
+      "candidate": 27,
+      "not_observed": 41,
+      "confirmed": 2
+    },
+    "denominator_scope": {
+      "not_observed": 57,
+      "candidate": 11,
+      "confirmed": 2
+    }
+  },
+  "data_issue": {
+    "": 50,
+    "none": 54
+  },
+  "data_issue_none_checked": 54,
+  "notes_nonempty": 17,
+  "format_only_notes": {
+    "n": 5,
+    "review_ids": [
+      "e3-0045",
+      "e3-0050",
+      "e3-0096",
+      "e3-0099",
+      "e3-0101"
+    ],
+    "notes": [
+      "与标准答案相比仅仅是缺少花括号，其实不能算作错误",
+      "只是多写了布局，其实不能算作错误",
+      "只是漏掉花括号，不能算错",
+      "只是漏掉花括号，严格来说不能算错",
+      "只是漏掉花括号，严格来说不能算错"
+    ]
+  },
+  "cross_model_notes": 6,
+  "reviewed_at_max": "2026-12-13T06:42:07.866747+00:00",
+  "error_types": [
+    "substitution",
+    "missing",
+    "extra",
+    "structure",
+    "invalid_truncated",
+    "other"
+  ]
+}

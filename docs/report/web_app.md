@@ -75,7 +75,20 @@ FastAPI (cv-web, 127.0.0.1:8110)
 4. 官方 test 未启动时显示“等待确认”，不展示预置数字。
 5. **实验详情（2026-12-12 新增）**：点击任一已完成 run 的“详情”，可切换同 split 的其他模型 run；逐例显示原测试图片、Gold、模型原始输出、规范化预测、status、编辑距离和结构标签；支持仅看错误、按结构/writer 筛选、搜索 sample；Gold 与预测**同时**显示渲染公式和 Raw 原文，Raw 默认折叠、点击展开，便于看出空格、外层 `$`、花括号和别名等渲染后不明显的差异；并展示按标签/writer 汇总的重灾区和按编辑距离排序的典型 bad case。详情 URL 支持 `?view=experiments&run=<run_id>` 直接打开。 E5 的 21 个 run 也能在详情中查看：后端按 run 的 `data_root` 解析对应退化条件的 manifest，因此显示的是该条件的原图，而不是 canonical 原图。
 
-### 2.3 photo_test 实拍标注
+### 2.3 E3 结构/长度复核
+
+1. 顶部 **E3 复核** 或 `?view=e3`。
+2. 顶部显示 E3 状态：自动分组完成、reviewer1 单人复核 104/104、第二 reviewer 待补；显示当前 reviewer 的 `已复核/总数` 进度。
+3. “分析结果”直接展示 E1/E2 的结构、train-tertile 长度、E2 writer 表，以及 5 张 E3 图（E1/E2 结构/长度、自动错误类型、跨模型）。
+4. 复核工作台：左侧列出固定 seed 的 104 条样本，默认“全部”，可切“未复核/已复核”；可按子集（E1/E2 错误、E1 跨模型、E2 正确 QA）和 sample/gold/pred 搜索。
+5. 中间显示原始图、Gold、当前模型输出，以及 M1/M2/M3 并排渲染；**Gold 与每个模型输出都同时显示渲染公式和 Raw**；Gold Raw 来自 manifest `latex_raw`，模型 Raw 来自 `predictions.jsonl` 的 `raw_output`；两者默认折叠、点击展开。
+6. 表单可勾选 substitution/missing/extra/structure/invalid/other；选择“擅自化简/纠正”“上下标附着”“分母/根式范围”；E2 还可标 data issue（照片/编号、标签、不可读）。
+7. “保存并下一例”标为已复核；“保存草稿”允许先跳过；右上角“导出复核 CSV”导出当前 reviewer 的合并结果，供第二 reviewer 复用。
+8. 复核结果写入 `data/app/cogniverse.sqlite3` 的 `e3_reviews` 表，不覆盖原始 `e3_manual_review.csv`；页面显示 reviewer1 单人复核 104/104 已完成，第二 reviewer/双人复核仍待补。
+
+![E3 复核工作台](../../reports/phase6/e3-review-top.png)
+
+### 2.4 photo_test 实拍标注
 
 主采集已改为 **490 条 Markdown 清单**（7 名组员各 70 条，按编号命名照片），
 见 [photo_test_490.md](../photo_test_490.md)；平台保留用于单条修补。
@@ -86,7 +99,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 4. 右上角“导出 photo_test”只导出 approved，生成独立 manifest 和 fingerprint；新增照片不改 Phase 1 主 fingerprint。
 5. 详细步骤见 [photo_test 标注说明](../photo_test_annotation.md)。
 
-### 2.4 多区域公式识别
+### 2.5 多区域公式识别
 
 1. 右侧上传 PNG/JPEG/WebP（≤10 MB、≤20 MP）。
 2. 用工具栏 `−` / `+` / `复位` 缩放（50%–400%）；切到“拖动”可放大后移动画布，切到“框选”后拖拽多个矩形。每个矩形是一个公式区域。“全图”生成整图区域，“清空框选”恢复整图模式。
@@ -119,6 +132,12 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | GET | `/experiments/live` | 实时评测/训练进度、GPU、队列 |
 | GET | `/experiments/runs/{run_id}` | 单 run 详情：指标、逐例 Gold/预测、tag/writer 重灾区、bad case；支持 `errors_only/tag/writer/q/offset/limit` |
 | GET | `/experiments/runs/{run_id}/samples/{sample_id}/image` | 该 run 对应 manifest 的只读原测试图 |
+| GET | `/e3/summary?reviewer=...` | E3 分组指标、复核进度、图 URL |
+| GET | `/e3/reviews?reviewer=...&subset=&status=&q=&offset=&limit=` | 104 条固定 seed 复核样本及当前 reviewer 状态 |
+| GET | `/e3/reviews/{review_id}/image` | 复核样本原图（E1 官方 test / E2 实拍） |
+| PATCH | `/e3/reviews/{review_id}` | 保存 error types、特殊标记、data issue、notes、review_status |
+| GET | `/e3/export?reviewer=...` | 导出该 reviewer 的合并复核 CSV |
+| GET | `/e3/figure/{name}` | 白名单 E3 分析图 |
 | GET | `/photo-test/formulas` | 120 条公式及标注状态 |
 | GET | `/photo-test/stats` | 待上传/已上传/已通过统计 |
 | POST | `/photo-test/formulas/{id}/photo` | 上传/替换一条公式照片 |
@@ -172,10 +191,11 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | E1 官方 test（看板/runner） | 9/9 run，3,332 条/模型；合并 Norm-EM：BTTR 28.57%、零样本 52.31%、LoRA 62.15%；E1-AUX seed7 31.45% 仅附录 |
 | 实验看板 | 真实 API 返回全部已评分 run、训练 run、计划项；E1/E2 后 20 个 run；GPU 0/1 读取正常 |
 | 实验详情 | 真实 E2 LoRA run：490 样本、80 错误、12 个 bad case；tag/writer 汇总、图片 endpoint、筛选/分页通过；E1 1,199 样本按 nested 筛选 106 条通过 |
+| E3 复核工作台 | 104 条样本、5 张分析表、5 张图加载；reviewer1 已完成 104/104；图片 endpoint、PATCH 保存、导出 CSV、筛选刷新通过；console 0 |
 | photo_test 标注 | 120 条公式 seed；真实上传/通过/删除 smoke 通过；导出生成独立 manifest/fingerprint 由测试验证 |
 | 部分失败 | 停 VLM worker：bttr ok，qwen `MODEL_UNAVAILABLE`，job `partial_failed` |
 
-截图补充：[四模型列表](../../reports/phase4/web-four-models.png)、[表格弹框](../../reports/phase6/web-table-modal.png)、[上传中占位](../../reports/phase6/web-uploading.png)、[三模型列表](../../reports/phase4/web-three-models-ready.png)、[裁剪缩放/拖动](../../reports/phase4/web-crop-zoom.png)、[缩放后框选](../../reports/phase4/web-crop-zoom-select.png)。
+截图补充：[E3 复核](../../reports/phase6/e3-review-top.png)、[四模型列表](../../reports/phase4/web-four-models.png)、[表格弹框](../../reports/phase6/web-table-modal.png)、[上传中占位](../../reports/phase6/web-uploading.png)、[三模型列表](../../reports/phase4/web-three-models-ready.png)、[裁剪缩放/拖动](../../reports/phase4/web-crop-zoom.png)、[缩放后框选](../../reports/phase4/web-crop-zoom-select.png)。
 
 细节与文件路径见 [Phase 6 进度](../progress/phase6.md)。
 

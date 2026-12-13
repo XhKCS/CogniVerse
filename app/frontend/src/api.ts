@@ -1,6 +1,9 @@
 import type {
   ExperimentDashboard,
   ExperimentLive,
+  E3ReviewCase,
+  E3ReviewList,
+  E3Summary,
   ExperimentRunDetail,
   Health,
   ImageInfo,
@@ -152,6 +155,39 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({overwrite}),
     }),
+  e3Summary: (reviewer = 'reviewer1') =>
+    request<E3Summary>(`/e3/summary?reviewer=${encodeURIComponent(reviewer)}`),
+  e3Reviews: (
+    params: {reviewer?: string; subset?: string; status?: string; q?: string; offset?: number; limit?: number} = {},
+  ) => {
+    const query = new URLSearchParams();
+    query.set('reviewer', params.reviewer ?? 'reviewer1');
+    if (params.subset) query.set('subset', params.subset);
+    if (params.status) query.set('status', params.status);
+    if (params.q) query.set('q', params.q);
+    if (params.offset) query.set('offset', String(params.offset));
+    if (params.limit) query.set('limit', String(params.limit));
+    return request<E3ReviewList>(`/e3/reviews?${query.toString()}`);
+  },
+  e3SaveReview: (
+    reviewId: string,
+    payload: {
+      reviewer: string;
+      error_types: string[];
+      simplification_or_correction: string;
+      script_attachment: string;
+      denominator_scope: string;
+      data_issue: string;
+      notes: string;
+      review_status: string;
+    },
+  ) => request<E3ReviewCase>(`/e3/reviews/${encodeURIComponent(reviewId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  }),
+  e3ImageUrl: (reviewId: string) => `${BASE}/e3/reviews/${encodeURIComponent(reviewId)}/image`,
+  e3FigureUrl: (name: string) => `${BASE}/e3/figure/${encodeURIComponent(name)}`,
+  e3ExportUrl: (reviewer = 'reviewer1') => `${BASE}/e3/export?reviewer=${encodeURIComponent(reviewer)}`,
   experimentsDashboard: () => request<ExperimentDashboard>('/experiments/dashboard'),
   experimentsLive: () => request<ExperimentLive>('/experiments/live'),
   experimentRun: (

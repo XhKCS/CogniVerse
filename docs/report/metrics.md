@@ -39,7 +39,7 @@ Norm-EM = 规范化后完全相同的样本数 / 全部样本数
 ```
 
 **越高越好，100% 表示全对。** 它是本项目主表指标；失败、超时、无法解析都算错。
-注意：Norm-EM 是**词法规范化精确匹配**，不是官方 CROHME 结构 ExpRate（SymLG 树/关系）。
+注意：Norm-EM 是**词法规范化精确匹配**，不是官方 CROHME 结构 ExpRate（SymLG 树/关系）。E1 的官方 SymLG 结果另见 [官方 SymLG 结构 ExpRate](structural_exp_rate.md)，两者不能混表。
 
 ## 3. Raw EM（Raw Exact Match，原始精确匹配）
 
@@ -145,14 +145,50 @@ M3 63.27%、BTTR 29.05%。
 [LaTeX 等价性审计](latex-equivalence.md)，失败案例见
 [E1 失败分析](failure_analysis.md)。
 
-## 10. 报告里怎么用
+## 10. 官方 SymLG 结构 ExpRate
+
+**一句话：把公式转成“符号节点 + 空间关系边”的符号标签图（SymLG），
+只有整棵符号图和 gold 完全一致才算该式正确。**
+
+它不是词法 token 比较，而是结构比较：
+
+- 每个符号（数字、字母、运算符、`\frac`、`\sqrt` 等）是一个对象节点；
+- `Right`、`Sup`、`Sub`、`Above`、`Below`、`Inside` 等是对象关系边；
+- `Structure` 只看节点/关系位置，忽略符号类别；
+- `Structure + Classes`（LgEval 的 `*Final` 行）同时要求位置和符号类别正确，
+  即本报告所说的 **官方 SymLG ExpRate**。
+
+本项目使用缓存中的官方工具链：
+
+1. CROHME 2019 `convert2symLG/tex2symlg` 把 gold 与预测 LaTeX 转为 SymLG；
+2. LgEval `evaluate` 比较预测目录与 gold 目录；
+3. 取 `FILES / Structure + Classes (*Final)` 作为 ExpRate，`FILES / Structure`
+   单独作为“仅结构”率。
+
+口径细节：
+
+- gold 是官方 caption LaTeX；BTTR 数据包没有测试 InkML/LG，因此这是
+  **gold-LaTeX SymLG 协议**，不是从 InkML 独立重建真值图；
+- gold 和预测都按共享 tokenizer 重排为“token 间一个空格”，使 `6 4 6` 保持
+  3 个符号节点，避免 Pandoc 把紧凑的 `646` 当成一个节点；该步骤只插入分隔符，
+  不改变符号或结构；
+- 预测使用 `raw_output`，不使用会合并相邻符号的 `latex_pred`；
+- `status != ok` 或 `tex2symlg` 无法生成 SymLG 的预测计错；LgEval 对缺失输出
+  文件同样计错；gold 转换失败会单独报告覆盖率。
+
+结果、逐 split 表、转换失败清单和复现命令见
+[官方 SymLG 结构 ExpRate](structural_exp_rate.md)。
+
+## 11. 报告里怎么用
 
 - 主表：**Norm-EM**；
 - 格式/包装问题：看 **Raw EM** 与 `strict_output_rate`；
 - 部分正确程度：看 **SER / NED**；
 - 输出合法性：看 **Render rate / Failure rate**；
 - 成本：看 **p50 / p95** 和显存；
-- 官方结构指标：单独列 **SymLG ExpRate**（本仓库尚未全量运行，标 `NOT_RUN`）。
+- 官方结构指标：单独列 **SymLG ExpRate**，并注明 gold-LaTeX 口径；
+  不要把它和 Norm-EM 混成同一列。
 
 不能把 Raw EM、Render rate 或 SER 单独当作“准确率”宣传；也不能把不同 split
-（val / test2014 / photo_test）的数字直接混在一起。
+（val / test2014 / photo_test）的数字直接混在一起；SymLG ExpRate 与 Norm-EM
+可以并列报告，但不能互相替代。

@@ -1,0 +1,38 @@
+{
+  "auto_types": {
+    "extra": 27,
+    "invalid_truncated": 10,
+    "missing": 27,
+    "structure": 36,
+    "substitution": 57
+  },
+  "counts": {
+    "e1_cross_model": 20,
+    "e1_error_sample": 30,
+    "e2_correct_qa": 14,
+    "e2_error_sample": 40
+  },
+  "data_issue_counts": {
+    "": 50,
+    "none": 54
+  },
+  "data_issue_pending": 0,
+  "human_reviewed": true,
+  "models": {
+    "bttr": 20,
+    "bttr_seed7": 10,
+    "cross_model": 20,
+    "data_qa": 14,
+    "qwen3vl_lora": 20,
+    "qwen3vl_zero": 20
+  },
+  "n": 104,
+  "review_mode": "human_single_reviewer_completed",
+  "reviewer2": "pending",
+  "two_person_reviewed": false,
+  "reviewer1": "reviewer1",
+  "review_status": "single_review_completed",
+  "reviewed": 104,
+  "completed_at": "2026-12-13T06:42:07.866747+00:00",
+  "review_export": "reports/phase5/e3_manual_review_web.csv"
+}

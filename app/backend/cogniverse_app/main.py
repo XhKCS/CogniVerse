@@ -16,13 +16,14 @@ from fastapi.staticfiles import StaticFiles
 
 from cogniverse.common.latex import analyze_latex
 
-from . import experiments, photo_test, repository
+from . import e3_review, experiments, photo_test, repository
 from .config import Settings, load_settings
 from .db import init_db
 from .export import export_markdown, export_tex
 from .jobs import JobManager
 from .render import check_renderable
 from .schemas import (
+    E3ReviewUpdate,
     NoteCreate,
     NoteItemCreate,
     NoteItemPatch,
@@ -443,6 +444,73 @@ def create_app(
             media_type="application/x-ndjson; charset=utf-8",
             filename="photo_test.jsonl",
         )
+
+    # -- E3 review ----------------------------------------------------
+    @app.get("/api/v1/e3/summary")
+    def e3_summary(reviewer: str = Query(default="reviewer1", min_length=1, max_length=64)):
+        try:
+            return e3_review.summary(settings, reviewer)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.get("/api/v1/e3/reviews")
+    def e3_reviews(
+        reviewer: str = Query(default="reviewer1", min_length=1, max_length=64),
+        subset: str | None = Query(default=None, max_length=64),
+        status: str | None = Query(default=None, pattern="^(pending|reviewed)$"),
+        q: str | None = Query(default=None, max_length=200),
+        offset: int = Query(default=0, ge=0),
+        limit: int = Query(default=20, ge=1, le=100),
+    ):
+        try:
+            return e3_review.list_reviews(settings, reviewer=reviewer, subset=subset, status=status, query=q, offset=offset, limit=limit)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.get("/api/v1/e3/reviews/{review_id}/image")
+    def e3_review_image(review_id: str):
+        try:
+            path = e3_review.image_for(settings, review_id)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        return FileResponse(path, media_type="image/png", headers={"Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff"})
+
+    @app.patch("/api/v1/e3/reviews/{review_id}")
+    def e3_save_review(review_id: str, body: E3ReviewUpdate):
+        try:
+            return e3_review.save_review(
+                settings, review_id, reviewer=body.reviewer, error_types=body.error_types,
+                simplification_or_correction=body.simplification_or_correction,
+                script_attachment=body.script_attachment, denominator_scope=body.denominator_scope,
+                data_issue=body.data_issue, notes=body.notes, review_status=body.review_status,
+            )
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.get("/api/v1/e3/export")
+    def e3_export(reviewer: str = Query(default="reviewer1", min_length=1, max_length=64)):
+        try:
+            path, content = e3_review.export_csv(settings, reviewer)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return Response(content, media_type="text/csv; charset=utf-8", headers={"Content-Disposition": f"attachment; filename={quote(path.name)}"})
+
+    @app.get("/api/v1/e3/figure/{name}")
+    def e3_figure(name: str):
+        try:
+            path = e3_review.figure_path(settings, name)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        media = "image/svg+xml" if path.suffix == ".svg" else "image/png"
+        return FileResponse(path, media_type=media, headers={"Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff"})
 
     # -- experiment dashboard and live monitor -----------------------
     @app.get("/api/v1/experiments/dashboard")

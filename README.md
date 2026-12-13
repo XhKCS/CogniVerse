@@ -2,7 +2,7 @@
 
 《深度学习》课程第 8 题。把单张手写数学公式图像转写为可编辑 LaTeX，对比 **BTTR 重新训练**、**Qwen3-VL-4B-Instruct 零样本**和**同一 Qwen3-VL 的 LoRA SFT**。正式实验按 CROHME 2014/2016/2019 与独立纸面实拍分集报告，最终提交技术报告、可操作的网页和 10 分钟汇报材料。
 
-当前完成 **Phase 1 数据与统一评测框架**、**Phase 2 BTTR 专用基线**、**Phase 3 Qwen3-VL 零样本**、**Phase 4 adapter 整合**、**Phase 5 E1/E2/E5 评测** 和 **Phase 6 本地 Web 工作台**。官方 test 9/9 完成（M1 28.57%、M2 52.31%、M3 62.15%）；490 条实拍 E2 完成（16.73% / 62.45% / 83.67%）；E5 合成退化完成（200 条 test2019 × 7 条件）：BTTR 重模糊 3.5%、重亮度/阴影 6.5%，旋转基本不变；Qwen 零样本 53–57%、LoRA 64–68%，所有配对 CI 含 0。详见 [E5 报告](docs/report/e5_degradation_results.md)。BTTR 正式 30 epoch run：best epoch 25，内部 val Norm-EM 69.00%（3/120 选模）/ 70.02%（10/200 最终）；Qwen 零样本内部 val 884 条 Norm-EM 55.43%（v2 层 A，v1 为 53.28%），render 99.89%；Web 工作台已在 A100 上真实联调 BTTR 与零样本。总体设计见 [实验方案](docs/specs/01_实验方案.md) 与 [系统需求](docs/specs/02_系统需求规格说明书.md)。阶段记录：[Phase 0](docs/progress/phase0.md) · [Phase 2](docs/progress/phase2.md) · [Phase 3](docs/progress/phase3.md) · [Phase 5](docs/progress/phase5.md) · [Phase 6](docs/progress/phase6.md) · [Phase 7](docs/progress/phase7.md)。
+当前完成 **Phase 1 数据与统一评测框架**、**Phase 2 BTTR 专用基线**、**Phase 3 Qwen3-VL 零样本**、**Phase 4 adapter 整合**、**Phase 5 E1/E2/E3/E5 评测** 和 **Phase 6 本地 Web 工作台**。官方 test 9/9 完成（M1 28.57%、M2 52.31%、M3 62.15%）；E1 官方 SymLG 结构 ExpRate 也已补（gold-LaTeX 口径：M1 29.09%、M2 60.52%、M3 63.79%；仅结构 46.97% / 82.21% / 83.83%）；490 条实拍 E2 完成（16.73% / 62.45% / 83.67%）；E5 合成退化完成（200 条 test2019 × 7 条件）：BTTR 重模糊 3.5%、重亮度/阴影 6.5%，旋转基本不变；Qwen 零样本 53–57%、LoRA 64–68%，所有配对 CI 含 0。详见 [E5 报告](docs/report/e5_degradation_results.md)。BTTR 正式 30 epoch run：best epoch 25，内部 val Norm-EM 69.00%（3/120 选模）/ 70.02%（10/200 最终）；Qwen 零样本内部 val 884 条 Norm-EM 55.43%（v2 层 A，v1 为 53.28%），render 99.89%；Web 工作台已在 A100 上真实联调 BTTR 与零样本。总体设计见 [实验方案](docs/specs/01_实验方案.md) 与 [系统需求](docs/specs/02_系统需求规格说明书.md)。阶段记录：[Phase 0](docs/progress/phase0.md) · [Phase 2](docs/progress/phase2.md) · [Phase 3](docs/progress/phase3.md) · [Phase 5](docs/progress/phase5.md) · [Phase 6](docs/progress/phase6.md) · [Phase 7](docs/progress/phase7.md)。
 
 ## Phase 2 BTTR 基线
 
@@ -92,8 +92,14 @@ scripts/stop_demo.sh
 ## Phase 5 统一评测准备
 
 - 实验计划 [results/experiment_plan.json](results/experiment_plan.json) 状态 `E1_COMPLETE`；官方 test 9/9 完成（3,332 条/模型，无缺失）：BTTR 28.57%、Qwen 零样本 52.31%、同伴 LoRA 62.15%（v2 层 A 合并 Norm-EM）。
+- **E1 官方 SymLG 结构 ExpRate 已完成**（冻结预测，不重新推理；gold-LaTeX 口径）：M1/M2/M3 合并 **29.09% / 60.52% / 63.79%**，仅结构率 **46.97% / 82.21% / 83.83%**。所有 Norm-EM 正确样本也都 SymLG 正确；官方率更高来自 `q_t`/`q_{t}`、`$...$`、`\left...\right` 等格式等价写法，不是符号识别提升。test2016/test2019 各有 2 条 gold caption 无法转换，官方分母 1,145/1,197；详见 [官方 SymLG 分析](docs/report/structural_exp_rate.md) 与 [自动证据表](reports/phase5/structural_exp_rate.md)。复现：
+  ```bash
+  .cache/phase1/official/.venv/bin/python scripts/evaluate_structural_exp_rate.py --jobs 8
+  .cache/phase1/official/.venv/bin/python scripts/check_structural_exp_rate.py
+  PYTHONPATH=src .cache/phase1/official/.venv/bin/python scripts/summarize_phase5.py
+  ```
 - P6 零样本已重跑 `results/runs/phase5-vlm-zero-p6-val884/`；`image_min_pixels=65536` 与 LoRA adapter 对齐。
-- M3 直接使用同伴 LoRA adapter，不再自己训练；E4 25% 数据效率实验因此 `BLOCKED`。
+- M3 直接使用同伴 LoRA adapter，不再自己训练；E4 采用探索性单臂（新训 25% + M3 参考），25% P6 smoke 已通过，正式 25% 训练尚未启动（见 [Phase 5 §17](docs/progress/phase5.md)）。
 - **490 条主公式清单** [docs/photo_test_490.md](docs/photo_test_490.md) / [PDF](docs/photo_test_490.pdf)（7 名组员各 70 条，编号 1–490，每条用 `$$...$$` 渲染）；照片按编号命名后由 [import_photo_test_490.py](scripts/import_photo_test_490.py) 批量导入。Web “实拍标注”保留为 120 条单条修补工具；操作见 [photo_test 标注说明](docs/photo_test_annotation.md)。2026-12-12 已导入 490 张照片并完成 E2 实拍评测；结果见 [E2 结果分析](docs/report/e2_photo_test_results.md)。
 - **E2 photo_test 实拍主实验已完成**：490 条、7 人 ×70；M1 BTTR 16.73%、M2 零样本 62.45%、M3 LoRA 83.67%（`latex-v2-strict` Norm-EM）。M1 使用 `configs/bttr_photo.yaml`（`binarize: always`），VLM 保持 RGB、不二值化；seed7 为 E2-AUX 附录（6.33%，同伴预处理对大图未缩放，33.06% failure，不进入主表）。报告：[E2 结果分析](docs/report/e2_photo_test_results.md)。
 - 指标中文定义见 [metrics.md](docs/report/metrics.md)：Norm-EM 为主，Raw EM 看格式，SER/NED 看部分正确，Render/Failure 看合法性，p50/p95 看成本。
@@ -104,6 +110,7 @@ scripts/stop_demo.sh
 - E1 结果汇总在 [results/summary/main_results.json](results/summary/main_results.json) 与 `main_results.csv`；配对 bootstrap 见 `results/summary/bootstrap.json`。E1 脚本 [scripts/run_phase5_e1.sh](scripts/run_phase5_e1.sh) 仍需 `CONFIRM=E1`。
 - E1-AUX（seed7 附录对照）合并 31.45%，只进附录，不替换 M1；见 [experiment_findings.md](docs/report/experiment_findings.md)。
 - **E5 合成退化已完成**：test2019 结构分层 200 条 × 7 条件（clean、轻/重模糊、轻/重旋转、轻/重亮度-阴影），三模型各 200 条；重复测量配对分析，详见 [E5 报告](docs/report/e5_degradation_results.md) 与主报告 §8.1。变换先在 val 校准并冻结，未用 test 调参。
+- **E3 结构/长度分组与复核已完成（reviewer1 单人 104/104）**：E1/E2 冻结预测，按 gold 多标签和 train tertile（≤8/9–19/≥20）分组；E1 长公式 M1/M2/M3 为 9.12%/38.39%/52.21%，E2 M3 writer 75.7–95.7%。固定 seed 20261213 抽取 104 条错误/跨模型/正确 QA 复核，reviewer1 已完成 104/104；70 条错误样本自动/人工完全一致 55/70，5 条 M2 样本被判为仅花括号/布局差异；E2 抽样 54/54 未见数据问题。第二 reviewer/双人仲裁待补。Web 复核入口：`?view=e3`（顶部“E3 复核”）；详见 [E3 报告](docs/report/e3_failure_review.md) 与主报告 §9.4。
 - E5 复现命令：
   ```bash
   PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/calibrate_e5_degradation.py

@@ -96,6 +96,19 @@ def _gpu_rows() -> list[dict]:
     return rows
 
 
+def _official_result(root: Path, model_id: str | None, split: str | None) -> dict | None:
+    """Return the separate official SymLG row for a run, when available."""
+    if not model_id or not split:
+        return None
+    payload = _read_json(root / "results" / "summary" / "structural_exp_rate.json")
+    if not payload:
+        return None
+    for row in payload.get("results", []):
+        if row.get("model") == model_id and row.get("split") == split:
+            return row
+    return None
+
+
 def _metrics_runs(root: Path) -> list[dict]:
     runs = []
     for path in sorted((root / "results" / "runs").rglob("scored/metrics.json")):
@@ -537,15 +550,17 @@ def run_detail(
                 }
             )
     available_runs.sort(key=lambda item: item.get("run_id") or "")
+    model_id = plan.get("model_id") or metrics.get("model_id")
 
     return {
         "run": {
             "run_id": run_id,
-            "model_id": plan.get("model_id") or metrics.get("model_id"),
+            "model_id": model_id,
             "split": split,
             "purpose": plan.get("purpose"),
             "model_revision": plan.get("model_revision") or metrics.get("model_revision"),
             "metrics": metrics,
+            "official": _official_result(root, model_id, split),
             "source": run_dir.relative_to(root).as_posix(),
             "updated_at": _mtime(run_dir / "scored" / "metrics.json"),
         },

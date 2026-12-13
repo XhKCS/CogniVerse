@@ -548,6 +548,14 @@ function RunDetailPanel({
 
           <div className="run-metric-strip">
             <span className="badge info">Norm-EM {percent(metrics.norm_em)}</span>
+            {detail.run.official && (
+              <span
+                className="badge info"
+                title={`官方 SymLG（gold-LaTeX 口径）：${detail.run.official.official_correct}/${detail.run.official.official_total}；仅结构 ${percent(detail.run.official.structure_rate)}`}
+              >
+                SymLG {percent(detail.run.official.official_exp_rate)}
+              </span>
+            )}
             <span className="badge info">Raw EM {percent(metrics.raw_em)}</span>
             <span className="badge info">SER {percent(metrics.ser)}</span>
             <span className="badge info">NED {percent(metrics.ned)}</span>
