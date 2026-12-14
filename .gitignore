@@ -18,9 +18,10 @@ __pycache__/
 *.safetensors
 *.ckpt
 *.pt
+*.docx
 
 # LLaMA-Factory prints a raw supervised example in its full local log.
 /reports/phase0/qwen_lora.log
-reports/**/*.png
+# reports/**/*.png
 reports/**/*.log
 reports/**/*.json

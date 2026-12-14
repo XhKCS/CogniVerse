@@ -87,7 +87,7 @@ scripts/stop_demo.sh
 
 ## Phase 7 技术报告
 
-完整技术报告 Markdown 初稿：[docs/report/report.md](docs/report/report.md)。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：Word/PDF、PPT、逐页讲稿、QA 和最终验收仍待制作；E2-B 210 条 test-only 照片已完成导入与三模型评测（M1 17.62%、M2 60.00%、M3 73.33%）。
+完整技术报告：[Markdown](docs/report/report.md) · [Word](docs/report/CogniVerse_技术报告.docx) · [PDF](docs/report/CogniVerse_技术报告.pdf)。报告已整合 E1/E2/E2-B/E3/E5、官方 SymLG 和 Web 工作台内容，不再依赖其他 Markdown 文档。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：PPT、逐页讲稿、QA 和最终验收仍待制作；E2-B 210 条 test-only 照片已完成导入与三模型评测（M1 17.62%、M2 60.00%、M3 73.33%）。
 
 ## Phase 5 统一评测准备
 
