@@ -1,6 +1,6 @@
 # Phase 5｜统一评测、实验看板与 photo_test 标注准备
 
-日期 2026-12-07 至 2026-12-13。范围：冻结 Phase 5 实验计划；按用户决定用同伴 LoRA adapter 作为 M3；重跑 P6 零样本；准备 490 条批量实拍公式和 Web 标注平台；实现 Web 实验看板；用户确认后完成 E1 官方 test。2026-12-12 已导入 490 张实拍照片并完成 E2（M1/M2/M3 主表 + seed7 E2-AUX 附录）；E3 自动分组+reviewer1 单人复核 104/104 完成（双人待补）；E5 合成退化已完成（200 条 × 7 条件，21/21 run）。
+日期 2026-12-07 至 2026-12-14。范围：冻结 Phase 5 实验计划；按用户决定用同伴 LoRA adapter 作为 M3；重跑 P6 零样本；准备 490 条批量实拍公式和 Web 标注平台；实现 Web 实验看板；用户确认后完成 E1 官方 test。2026-12-12 已导入 490 张实拍照片并完成 E2（M1/M2/M3 主表 + seed7 E2-AUX 附录）；E3 自动分组+reviewer1 单人复核 104/104 完成（双人待补）；E5 合成退化已完成（200 条 × 7 条件，21/21 run）；2026-12-14 E2-B 210 条训练公式不相交实拍完成（M1 17.62%、M2 60.00%、M3 73.33%）。
 
 ## 1. 用户决定与范围
 
@@ -627,3 +627,104 @@ gold-LaTeX SymLG 协议；test2016/test2019 各有 2 条 gold caption 无法转�
 - 未启动正式训练；未修改现有 M3 adapter、E1/E2/E5 结果或 E3 复核数据。
 
 E4 仍不是完成状态；smoke 只是训练链路验证，正式 25% 训练仍需用户再次确认。
+
+## 18. 2026-12-14 E2-B：210 条 test-only 实拍导入
+
+用户将 7 个新增压缩包放入
+`data/photo_test/testonly_210/testonly_210_photo_zips/`，照片按公式编号命名
+（1–210，PNG/JPG 混合）。本阶段只导入这批补充测试数据，不修改原 490 条
+`photo_test` 的 manifest、fingerprint 或图片。
+
+导入采用**独立 data root**，逻辑 split 仍为 `photo_test`，因此复用现有
+runner/scorer/dashboard 契约，同时不触碰原 490 条冻结产物：
+
+```text
+data/photo_test/testonly_210/data_root/
+  manifests/photo_test.jsonl             210 行
+  photo_test/fingerprint.json
+  processed/images/photo_test/           210 个 canonical PNG
+```
+
+导入命令：
+
+```bash
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/import_photo_test_210.py
+```
+
+审计 PASS（[photo_test_210_import.json](../../reports/phase5/photo_test_210_import.json)）：
+
+- 210/210 编号各一张，无缺失/多余；7 位成员各 30 张；
+- 210 张图均可解码并保存为 canonical PNG；EXIF 方向已校正，透明通道铺白底；
+- 210 张图内容无重复，且与原 490 条无图片内容重复；
+- 210 个公式唯一；与原 490 条、adapter train/val/dev、本仓库 train/val 的
+  标签重叠均为 **0**；
+- manifest SHA-256 `ea48768c0edd10e0294bd5f7c7e3f913e739b7ae098004fe8550506bcacd05c4`；
+  isolated fingerprint SHA-256 `8baea0404bd0b69e7bbd29d8e1bbfa23d8d526989b3d624348fec355ef9fceda`；
+- 原 490 条 manifest SHA-256 仍为 `84861f98…f5f1d8`，未改动。
+
+人工视觉抽检：6 张 7×5 contact sheet 覆盖全部 210 张；未发现空白/不可读图片。
+发现 1 条疑似“照片写法与冻结 gold 不一致”：
+`photo_test_210_0112` gold 为 `\lim_{\gamma\to\infty}w=0`，照片下标更像 `r`；
+按测试冻结原则**不修改**图片、标签或样本，也不据此后处理/调参。记录见
+[photo_test_210_visual_qa.json](../../reports/phase5/photo_test_210_visual_qa.json)。
+
+新增脚本：
+
+```text
+scripts/import_photo_test_210.py       导入 + 独立 fingerprint + 审计
+scripts/run_phase5_e2b.sh             CONFIRM=E2B；仅 GPU 0；已有 scored 跳过
+scripts/wait_phase5_e2b.sh            GPU 0 空闲窗口等待器（util<=20%、free>=24GB）
+scripts/analyze_e2b_photo_test.py     汇总/分组/bootstrap/错误表
+scripts/check_e2b_photo_test.py       210×3 完整性与冻结输入检查
+```
+
+模型评测命令（GPU 0 空闲窗口；只跑 M1/M2/M3，不跑 seed7）：
+
+```bash
+CONFIRM=E2B scripts/run_phase5_e2b.sh
+# 或等待空闲窗口：
+MAX_WAIT_MIN=720 scripts/wait_phase5_e2b.sh
+```
+
+2026-12-14 11:31 用户明确授权：**允许共用 GPU 0 串行运行 E2-B，每次只跑一个
+模型，不终止或修改其他用户的 vLLM 进程**。GPU 0 的 vLLM 已连续运行约 3 天
+（100% util、约 24–33 GB free）；E2-B 按 M1 → M2 → M3 串行执行，实际命令为
+`CONFIRM=E2B GPU_ID=0 MIN_FREE_MIB=24000 MAX_UTIL=100 scripts/run_phase5_e2b.sh`。
+没有终止、暂停或修改其他用户的进程。
+
+评测结果（`latex-v2-strict` Norm-EM）：
+
+| 模型 | Norm-EM | Raw EM | SER | NED | Render | Failure | p50 ms | p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 BTTR | **17.62%** | 0.00% | 47.13% | 42.95% | 84.76% | 15.24% | 2,626.5 | 4,602.1 |
+| M2 Qwen 零样本 | **60.00%** | 9.52% | 8.37% | 8.47% | 100.00% | 0.00% | 982.4 | 1,767.7 |
+| M3 Qwen LoRA | **73.33%** | 73.33% | 5.24% | 5.94% | 100.00% | 0.00% | 1,351.4 | 2,339.8 |
+
+writer-cluster 配对 bootstrap：M2−M1 +42.38 pp [34.29,51.43]；M3−M1
++55.71 pp [48.10,63.81]；M3−M2 +13.33 pp [10.00,16.19]。E2-B 与 E2 490 的
+差异为 M1 +0.89 pp、M2 −2.45 pp、M3 **−10.34 pp**：M3 在训练公式不相交的
+210 条上仍明显优于 M2，但 E2 的 83.67% 确实包含公式熟悉度带来的乐观偏差。
+完整分析见 [E2-B 报告](../../docs/report/e2b_photo_test_210_results.md)。
+
+评测与分析命令：
+
+```bash
+CONFIRM=E2B GPU_ID=0 MIN_FREE_MIB=24000 MAX_UTIL=100 scripts/run_phase5_e2b.sh
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e2b_photo_test.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/check_e2b_photo_test.py
+```
+
+产物：
+
+```text
+results/runs/phase5-e2b-{bttr,qwen3vl_zero,qwen3vl_lora}-photo_test_210/
+results/summary/e2b_photo_test_210_results.json / .csv
+reports/phase5/e2b_error_cases.csv
+reports/phase5/e2b_completeness.json
+reports/phase5/e2b_analysis.log
+reports/phase5/e2b_completeness.log
+docs/report/e2b_photo_test_210_results.md
+```
+
+`check_e2b_photo_test.py` PASS：3 个 run ×210 条预测/样本指标，data_root 和
+manifest SHA 与冻结输入一致；E2-B 未用于训练、选模或调参。

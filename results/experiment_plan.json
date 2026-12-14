@@ -1,14 +1,15 @@
 {
   "schema": "cogniverse-experiment-plan-v1",
-  "created_at": "2026-12-10T02:47:15.006806+00:00",
+  "created_at": "2026-12-14T03:55:19.879005+00:00",
   "phase": 5,
-  "status": "E1_E2_E5_COMPLETE",
+  "status": "E1_E2_E2B_E5_COMPLETE",
   "official_test_started": true,
   "requires_user_confirmation": true,
   "decisions": {
     "m3": "Use the teammate cv_bundle LoRA adapter as the in-project M3; do not train another LoRA.",
     "m2": "Rerun P6 zero-shot once with image_min_pixels=65536 to match the adapter image budget.",
     "photo_test": "490 numbered photos imported 2026-12-12; E2 is READY but still requires explicit user confirmation before running.",
+    "e2b": "210 test-only photos imported 2026-12-14 into an isolated data root; logical split photo_test; original 490-item freeze untouched.",
     "bttr_seed7": "Auxiliary appendix model only; not in the main table."
   },
   "models": {
@@ -20,6 +21,8 @@
       "checkpoint_sha256": "ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d",
       "config": "configs/bttr.yaml",
       "config_sha256": "114810c19fa1bdd3eeae828a445a60ef2044a8042254cc72099f7cf469b98b78",
+      "photo_test_config": "configs/bttr_photo.yaml",
+      "photo_test_config_sha256": "750a516a817502a7a74f79eedb0e740cf534e05fc17fcb173a8dadc9909e0572",
       "decode": {
         "beam_size": 10,
         "max_len": 200,
@@ -27,9 +30,7 @@
       },
       "selection": "internal val884 Norm-EM, beam3/120; final decode beam10/200",
       "reported_internal_val_norm_em": 0.700226,
-      "official_test": "NOT_RUN",
-      "photo_test_config": "configs/bttr_photo.yaml",
-      "photo_test_config_sha256": "750a516a817502a7a74f79eedb0e740cf534e05fc17fcb173a8dadc9909e0572"
+      "official_test": "NOT_RUN"
     },
     "M2": {
       "model_id": "qwen3vl_zero",
@@ -75,12 +76,12 @@
       "checkpoint_sha256": "1d5a08be73ba37fedc362e0d59df85abbeecefbc52b7c051ff1a6a7e1a493f03",
       "config": "configs/bttr_seed7.yaml",
       "config_sha256": "703d4cfdc2080de71a79424f85c0160709dd00de405d6028e0f2776efc042128",
+      "photo_test_config": "configs/bttr_seed7.yaml",
+      "photo_test_config_sha256": "703d4cfdc2080de71a79424f85c0160709dd00de405d6028e0f2776efc042128",
       "training_split": "train 8194 / val 441 (random image-level split)",
       "reported_internal_val_exp_rate": 0.5669,
       "official_test": "EXTERNAL_ONLY (0.3327/0.3182/0.2961)",
-      "comparability": "not M1; not mixed into the main table",
-      "photo_test_config": "configs/bttr_seed7.yaml",
-      "photo_test_config_sha256": "703d4cfdc2080de71a79424f85c0160709dd00de405d6028e0f2776efc042128"
+      "comparability": "not M1; not mixed into the main table"
     }
   },
   "data": {
@@ -108,9 +109,20 @@
       "annotation_platform_catalogue": "data/photo_test/formulas.json",
       "annotation_platform_count": 120,
       "manifest_count": 490,
+      "manifest_sha256": "84861f986a879c91dc6ada2b0960f948acdd852c4d1aa3f2deb89df816f5f1d8",
       "fingerprint": "e5230a4f0c8dfaf75f8d0adb72e985cef754c40694bc373c6b3eeb1d3a662fd5",
-      "note": "490 numbered photos imported 2026-12-12 (7 members x 70; PNG/JPG normalized to canonical PNG). E2 is ready and awaits explicit CONFIRM=E2.",
-      "manifest_sha256": "84861f986a879c91dc6ada2b0960f948acdd852c4d1aa3f2deb89df816f5f1d8"
+      "note": "Main collection: 490 numbered formula prompts, 7 members x 70; import zips by number. Web annotation remains a single-photo repair tool. 490 photos imported; E2 is ready and awaits explicit CONFIRM=E2."
+    },
+    "photo_test_210": {
+      "status": "COMPLETED",
+      "formula_catalogue": "data/photo_test/testonly_210/formulas.json",
+      "formula_catalogue_sha256": "ca952d902bd68189abd24febb39512c75d8cae60cc43eaaa19cc19ec6c4968eb",
+      "formula_count": 210,
+      "manifest": "data/photo_test/testonly_210/data_root/manifests/photo_test.jsonl",
+      "manifest_count": 210,
+      "fingerprint": "219d5e9e5a77867b74717885ffb29c4480066ecfc1b6404e52540eab9201b3f8",
+      "data_root": "data/photo_test/testonly_210/data_root",
+      "note": "210 test-only photos (7 members x 30; official-test labels, training-disjoint). Isolated data root; the original 490-item photo_test manifest and fingerprint are unchanged."
     }
   },
   "metrics": {
@@ -242,6 +254,26 @@
       "note": "Appendix only; seed7 uses configs/bttr_seed7.yaml with the partner preprocessing (edge polarity, single-line height 100, global Otsu). Never inserted into the M1/M2/M3 photo_test main table."
     },
     {
+      "id": "E2-B",
+      "priority": "P1",
+      "title": "210 条训练公式不相交补充实拍",
+      "status": "COMPLETED",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "splits": [
+        "photo_test"
+      ],
+      "runs": [
+        "phase5-e2b-bttr-photo_test_210",
+        "phase5-e2b-qwen3vl_zero-photo_test_210",
+        "phase5-e2b-qwen3vl_lora-photo_test_210"
+      ],
+      "note": "210 test-only photos (7 members x 30) in an isolated data root; formulas are disjoint from adapter train/val/dev and repository train/val. Frozen configs; no tuning on this set. Results are reported separately from the 490-item E2."
+    },
+    {
       "id": "E3",
       "priority": "P0",
       "title": "结构/长度分组与失败案例",
@@ -354,7 +386,6 @@
     "findings": "docs/report/experiment_findings.md",
     "dashboard": "/api/v1/experiments/dashboard and /api/v1/experiments/live"
   },
-  "plan_sha256": "def2cb2efde9f442e36a796818288bfc4c5a40844b073ce7a6230fe3fdc1c223",
   "e5": {
     "source_split": "test2019",
     "n_sources": 200,
@@ -399,5 +430,6 @@
     "results": "results/summary/e5_degradation_results.json",
     "report": "docs/report/e5_degradation_results.md",
     "completed_at": "2026-12-13T00:38:00+08:00"
-  }
+  },
+  "plan_sha256": "23d87938210b88582049a6481af3a311f641d01f99389f1e2a39af6268f1f2ac"
 }

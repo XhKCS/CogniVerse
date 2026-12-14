@@ -43,7 +43,7 @@ MPLCONFIGDIR="$PWD/.cache/matplotlib" PYTHONPATH=src envs/cv-eval/.venv/bin/pyth
 
 单卡映射：micro-batch ≤8、梯度累积 4，有效 batch 约 30.5，接近上游 4×8；FP32。内部 val 每 2 epoch 评估，选模解码 `beam=3, max_len=120`，选定 checkpoint 后再用冻结推理 `beam=10, max_len=200` 复评。`best-*.ckpt` 由 val Norm-EM 选出，`last.ckpt` 用于 epoch 级恢复，`final.ckpt` 保存进程结束时的精确状态。
 
-正式基线的真实内部 val 指标、时延和样例见 [BTTR 正式结果示例](docs/report/bttr_formal_results_example.md)；过拟合检查点的链路验证见 [BTTR 过拟合结果示例](docs/report/bttr_results_example.md)（明确标注为过拟合状态，不是正式基线）。官方测试集的 E1 冻结评测结果见 Phase 5；photo_test 已于 2026-12-12 完成 E2 实拍评测（M1 16.73%、M2 62.45%、M3 83.67%，seed7 附录 6.33%）。
+正式基线的真实内部 val 指标、时延和样例见 [BTTR 正式结果示例](docs/report/bttr_formal_results_example.md)；过拟合检查点的链路验证见 [BTTR 过拟合结果示例](docs/report/bttr_results_example.md)（明确标注为过拟合状态，不是正式基线）。官方测试集的 E1 冻结评测结果见 Phase 5；photo_test 已于 2026-12-12 完成 E2 实拍评测（M1 16.73%、M2 62.45%、M3 83.67%，seed7 附录 6.33%）；E2-B 210 条训练公式不相交实拍于 2026-12-14 完成（M1 17.62%、M2 60.00%、M3 73.33%）。
 
 ## Phase 3 Qwen3-VL 零样本
 
@@ -87,7 +87,7 @@ scripts/stop_demo.sh
 
 ## Phase 7 技术报告
 
-完整技术报告 Markdown 初稿：[docs/report/report.md](docs/report/report.md)。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：Word/PDF、PPT、逐页讲稿、QA 和最终验收仍待制作；210 条 test-only 公式清单已生成，照片与 E2-B 结果 `NOT_RUN`。
+完整技术报告 Markdown 初稿：[docs/report/report.md](docs/report/report.md)。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：Word/PDF、PPT、逐页讲稿、QA 和最终验收仍待制作；E2-B 210 条 test-only 照片已完成导入与三模型评测（M1 17.62%、M2 60.00%、M3 73.33%）。
 
 ## Phase 5 统一评测准备
 
@@ -104,7 +104,7 @@ scripts/stop_demo.sh
 - **E2 photo_test 实拍主实验已完成**：490 条、7 人 ×70；M1 BTTR 16.73%、M2 零样本 62.45%、M3 LoRA 83.67%（`latex-v2-strict` Norm-EM）。M1 使用 `configs/bttr_photo.yaml`（`binarize: always`），VLM 保持 RGB、不二值化；seed7 为 E2-AUX 附录（6.33%，同伴预处理对大图未缩放，33.06% failure，不进入主表）。报告：[E2 结果分析](docs/report/e2_photo_test_results.md)。
 - 指标中文定义见 [metrics.md](docs/report/metrics.md)：Norm-EM 为主，Raw EM 看格式，SER/NED 看部分正确，Render/Failure 看合法性，p50/p95 看成本。
 - 层 A `latex-v2-strict` 已实施并重跑全部评分（v1 备份 `scored-v1/`）；严格等价性见 [latex-equivalence.md](docs/report/latex-equivalence.md)。
-- **新增 210 条 test-only 公式清单**：[photo_test_testonly_210.md](docs/photo_test_testonly_210.md) / [PDF](docs/photo_test_testonly_210.pdf)。来自官方 test、排除 adapter/本仓库训练池、单行且 BTTR 词表内，7 人 ×30；仅用于补充测试，不替换当前 490 条 photo_test。
+- **210 条 test-only 实拍补充测试（E2-B）**：[photo_test_testonly_210.md](docs/photo_test_testonly_210.md) / [PDF](docs/photo_test_testonly_210.pdf)。来自官方 test、排除 adapter/本仓库训练池、单行且 BTTR 词表内，7 人 ×30；2026-12-14 已导入 210 张照片到独立 data root，不修改原 490 条 photo_test。审计/视觉 QA 见 [photo_test_210_import.json](reports/phase5/photo_test_210_import.json)；E2-B 已完成：M1 17.62%、M2 60.00%、M3 73.33%；M3 比 E2 490 的 83.67% 低 10.34 pp，但仍比 M2 高 13.33 pp。详见 [E2-B 报告](docs/report/e2b_photo_test_210_results.md)。
 - hard-case 评估（未训练）：[hard_case_evaluation_plan.md](docs/report/hard_case_evaluation_plan.md)。adapter 已覆盖 92.5% hard-case，仅 85 条未见过，不建议直接增量训练。
 - 实验看板读取 `results/runs`、训练日志和 `nvidia-smi`，显示已完成指标、训练曲线、实时评测/训练进度和 GPU；见 [Phase 5 进度](docs/progress/phase5.md)。
 - E1 结果汇总在 [results/summary/main_results.json](results/summary/main_results.json) 与 `main_results.csv`；配对 bootstrap 见 `results/summary/bootstrap.json`。E1 脚本 [scripts/run_phase5_e1.sh](scripts/run_phase5_e1.sh) 仍需 `CONFIRM=E1`。

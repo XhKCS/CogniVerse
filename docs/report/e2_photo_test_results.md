@@ -1,6 +1,6 @@
 # E2：490 条真实手写照片评测结果与分析
 
-日期：2026-12-12。范围：`photo_test` 冻结 manifest（490 条，7 位成员各 70 条）。
+日期：2026-12-12（2026-12-14 补充 E2-B）。范围：`photo_test` 冻结 manifest（490 条，7 位成员各 70 条）；E2-B 210 条补充测试见 §12。
 本报告只分析已落盘的 `predictions.jsonl`、`run_meta.json` 和 `scored/`，不修改预测、
 不修补答案、不在 photo_test 上调参。
 
@@ -368,11 +368,9 @@ test2019 2 个；E2-B 应显式排除这些标签，不能假设“官方 test �
 3. 如果时间不足，**至少保留 31 条 adapter-unseen 的分层分析**，并在报告中
    明确 83.67% 的乐观偏差；这比悄悄把 train 公式集当泛化集更可信。
 
-**2026-12-12 更新**：已生成 **210 条 test-only 公式清单**（7 人 ×30；官方 test
-标签；排除 adapter train/val/dev 与本仓库 train/val；单行、BTTR 词表内；
-210/210 KaTeX 可渲染），见 [photo_test_testonly_210.md](../photo_test_testonly_210.md)
-与 [JSON](../../data/photo_test/testonly_210/formulas.json)。目前只有清单，尚未
-采集照片或运行模型；它是 E2-B 的候选，不替换当前 E2。
+**2026-12-14 更新**：210 条 test-only 照片已导入独立 data root 并完成 E2-B
+三模型评测；M1/M2/M3 Norm-EM 为 **17.62%/60.00%/73.33%**。它不替换当前 E2，
+完整结果见 §12 与 [E2-B 报告](e2b_photo_test_210_results.md)。
 
 ## 9. 当前结论
 
@@ -415,10 +413,9 @@ test2019 2 个；E2-B 应显式排除这些标签，不能假设“官方 test �
 
 ### 建议完成（P1）
 
-4. **E2-B：训练公式不相交的补充实拍集**（时间允许时强烈建议）：
-   从官方 test 并集按单行/BTTR 词表过滤，排除 adapter train/val 与本仓库 train
-   的标签；建议 70–140 条（7 人 ×10–20），B 类根式 shape 只有 74 个，需按可用
-   shape 分配。单独冻结、单独报告，不替换当前 E2，不用于调参。
+4. **E2-B：训练公式不相交的补充实拍集（已完成）**：210 条（7 人 ×30）
+   已导入并完成三模型评测；结果见 §12。后续可扩展更多 writer/公式，或补
+   官方 SymLG 口径；不替换当前 E2，不用于调参。
 5. **E5 合成退化鲁棒性**（预算允许）：在冻结的 val/test 子集上做模糊、噪声、
    低分辨率、透视等退化，比较 M1/M2/M3；只做诊断，不用于 photo_test 调参。
 6. **错误类型专项分析**：大小写/相似字形（x/X、p/P、j/i、α/a、9/q）是否能通过
@@ -450,3 +447,28 @@ reports/phase5/web-dashboard-e2-complete.json
 configs/bttr_photo.yaml
 scripts/analyze_e2_photo_test.py
 ```
+
+## 12. E2-B：210 条训练公式不相交补充实拍（2026-12-14）
+
+E2-B 使用官方 test2014/2016/2019 标签生成的 210 条 test-only 公式，7 人 ×30，
+7 类 ×30；显式排除了 adapter train/val/dev、本仓库 train/val 和原 490 条
+photo_test 的标签。照片导入独立 data root，原 490 条 manifest/fingerprint/图片
+未改动；与训练池标签重叠 **0/210**。三模型串行在共享 GPU 0 上完成，各 210/210。
+
+| 模型 | Norm-EM | Raw EM | SER | NED | Render | Failure |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 BTTR | **17.62%** | 0.00% | 47.13% | 42.95% | 84.76% | 15.24% |
+| M2 Qwen 零样本 | **60.00%** | 9.52% | 8.37% | 8.47% | 100.00% | 0.00% |
+| M3 Qwen LoRA | **73.33%** | 73.33% | 5.24% | 5.94% | 100.00% | 0.00% |
+
+writer-cluster bootstrap：M2−M1 +42.38 pp [34.29,51.43]；M3−M1 +55.71 pp
+[48.10,63.81]；M3−M2 +13.33 pp [10.00,16.19]。
+
+与 E2 490 相比，M1 +0.89 pp、M2 −2.45 pp、M3 **−10.34 pp**。M3 的下降说明
+E2 的 83.67% 有一部分来自公式熟悉度；但 M3 仍显著高于 M2，LoRA 的增益不全是
+“背答案”。完整分组、错误分析与数据边界见
+[E2-B 报告](e2b_photo_test_210_results.md)；证据：
+`results/summary/e2b_photo_test_210_results.json`、
+`reports/phase5/e2b_error_cases.csv`、`reports/phase5/e2b_completeness.json`。
+`photo_test_210_0112` 有 1 条疑似照片/gold 不一致（gold 为 gamma、照片更像 r），
+保留在分母中，不修改、不剔除。

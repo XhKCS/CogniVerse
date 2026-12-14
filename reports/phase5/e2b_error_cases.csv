@@ -1,0 +1,316 @@
+model,sample_id,writer_id,category,tags,token_count,latex_target,latex_pred,raw_output,status,error_code,symbol_edits,target_tokens
+bttr,photo_test_210_0001,member1,分式与分式运算,fraction,19,[ab]=\frac{1}{2}(ab-ba),[ab]=\frac{1}{2}(2t-b2),[ a b ] = \frac { 1 } { 2 } ( 2 t - b 2 ),ok,,3,19
+bttr,photo_test_210_0002,member1,分式与分式运算,fraction,13,c=\frac{b-1}{b+1},\theta=\frac{b\cos f}{b+f},\theta = \frac { b \cos f } { b + f },ok,,4,13
+bttr,photo_test_210_0003,member1,分式与分式运算,fraction,19,\frac{1}{3}n(n-1)(2n-1),\frac{1}{3}\sin(n-1)(2n-1),\frac { 1 } { 3 } \sin ( n - 1 ) ( 2 n - 1 ),ok,,1,19
+bttr,photo_test_210_0004,member1,分式与分式运算,fraction,10,\frac{1}{x}x=1,\frac{f_{0}}g_{\infty}g_{0}=f,\frac { f _ { 0 } } g _ { \infty } g _ { 0 } = f,ok,,14,10
+bttr,photo_test_210_0005,member1,分式与分式运算,fraction|subscript,19,x_{0}=\tan\pi(t-\frac{1}{2}),x_{0}=\sin(t-\frac{1}{2}),x _ { 0 } = \sin ( t - \frac { 1 } { 2 } ),ok,,2,19
+bttr,photo_test_210_0006,member1,根式与幂,root,29,a=3(4+\sqrt{10})\sqrt{10}/(5+14\sqrt{10}),"n=(1+\sqrt{i+i})\sqrt[5+ij,ij}","n = ( 1 + \sqrt { i + i } ) \sqrt [ 5 + i j , i j }",invalid,UNBALANCED_BRACES,19,29
+bttr,photo_test_210_0007,member1,根式与幂,root,28,a=3(\sqrt{10}-4)\sqrt{10}/(5-4\sqrt{10}),i=r_{i}-r_{i}\cdot r_{i}-\sin(F-\pi),i = r _ { i } - r _ { i } \cdot r _ { i } - \sin ( F - \pi ),ok,,23,28
+bttr,photo_test_210_0008,member1,根式与幂,root,7,\sqrt[x]{b},g_{f}^{\infty}f_{g}^{\infty}f_{g},g _ { f } ^ { \infty } f _ { g } ^ { \infty } f _ { g },ok,,21,7
+bttr,photo_test_210_0009,member1,根式与幂,root,8,\beta=\sqrt{2ab},\beta=\int\limits_{0}^{\infty}f_{0}f_{2k},\beta = \int \limits _ { 0 } ^ { \infty } f _ { 0 } f _ { 2 k },ok,,19,8
+bttr,photo_test_210_0010,member1,根式与幂,root,8,\pm\sqrt[x]{b},\lim_{\infty\rightarrow\infty}f_{g}^{\infty}g_{\beta},\lim _ { \infty \rightarrow \infty } f _ { g } ^ { \infty } g _ { \beta },ok,,19,8
+bttr,photo_test_210_0011,member1,上下标与求和/积分,root|integral_sum,10,\int\sqrt{h(b)}db,\int\limits_{0}^{\infty}f_{f}f_{g}f_{g}f_{g}f_{g}f_{g},\int \limits _ { 0 } ^ { \infty } f _ { f } f _ { g } f _ { g } f _ { g } f _ { g } f _ { g },ok,,37,10
+bttr,photo_test_210_0012,member1,上下标与求和/积分,subscript|superscript|integral_sum,13,\lim_{z\rightarrow1}\sum z^{n},\lim_{g\rightarrow\infty}g_{0}^{\infty}f_{\infty}^{8},\lim _ { g \rightarrow \infty } g _ { 0 } ^ { \infty } f _ { \infty } ^ { 8 },ok,,17,13
+bttr,photo_test_210_0013,member1,上下标与求和/积分,superscript|integral_sum,12,\int x^{n}u(x)dx,\int\limits_{0}^{\infty}\int\limits_{0}^{\infty}f^{\infty}\int\limits_{0}\log dx,\int \limits _ { 0 } ^ { \infty } \int \limits _ { 0 } ^ { \infty } f ^ { \infty } \int \limits _ { 0 } \log d x,ok,,28,12
+bttr,photo_test_210_0014,member1,上下标与求和/积分,subscript|integral_sum,30,A=\int dxh(x)\sum_{j}B_{j}(x)b_{j}(x),"A=\int x_{i}\sin(x,y)\}^{2}\sin(x,y)","A = \int x _ { i } \sin ( x , y ) \} ^ { 2 } \sin ( x , y )",ok,,20,30
+bttr,photo_test_210_0015,member1,上标与指数,superscript,6,e^{2x},\lim_{\infty\rightarrow\infty}f_{\infty}^{\infty}f_{\infty}^{\beta},\lim _ { \infty \rightarrow \infty } f _ { \infty } ^ { \infty } f _ { \infty } ^ { \beta },ok,,22,6
+bttr,photo_test_210_0016,member1,上标与指数,superscript,22,z^{a}=x^{a+3}+ix^{a+6},z^{2}=x^{a+3}+ix^{a+b},z ^ { 2 } = x ^ { a + 3 } + i x ^ { a + b },ok,,2,22
+bttr,photo_test_210_0017,member1,上标与指数,superscript,21,x^{2}+x^{3}+x^{5}=a+b,x^{3}+x^{5}+x^{5}=a+b,x ^ { 3 } + x ^ { 5 } + x ^ { 5 } = a + b,ok,,2,21
+bttr,photo_test_210_0018,member1,上标与指数,subscript|superscript,22,\log_{b}(y^{a})=a\log_{b}(y),\log_{b}(\log_{a})=\log_{b}(Y),\log _ { b } ( \log _ { a } ) = \log _ { b } ( Y ),ok,,4,22
+bttr,photo_test_210_0019,member1,下标与基础方程,subscript,13,\lim_{x\rightarrow0}f(x)=0,\lim_{x\rightarrow8}f^{p}f_{p}f=f,\lim _ { x \rightarrow 8 } f ^ { p } f _ { p } f = f,ok,,12,13
+bttr,photo_test_210_0020,member1,下标与基础方程,subscript,22,x(t)=x_{1}(t)+x_{2}(t),x_{1}(t)=x_{1}(t)+x_{2}(t),x _ { 1 } ( t ) = x _ { 1 } ( t ) + x _ { 2 } ( t ),ok,,4,22
+bttr,photo_test_210_0021,member1,下标与基础方程,subscript,19,\sigma_{0}=\lim_{k\rightarrow0}\sigma_{0k},\lim_{k\rightarrow\theta}=\lim_{k\rightarrow\infty}B_{k},\lim _ { k \rightarrow \theta } = \lim _ { k \rightarrow \infty } B _ { k },ok,,7,19
+bttr,photo_test_210_0022,member1,下标与基础方程,subscript,19,C_{xx}=C_{xy}C_{yx},c_{x}=c_{x}e_{x}f_{x},c _ { x } = c _ { x } e _ { x } f _ { x },ok,,10,19
+bttr,photo_test_210_0023,member1,复杂嵌套,fraction|superscript|nested,21,-\frac{(1-z^{2})(1+z)}{8},\theta=\frac{(1-z^{2})(1+z)}{8},\theta = \frac { ( 1 - z ^ { 2 } ) ( 1 + z ) } { 8 },ok,,2,21
+bttr,photo_test_210_0024,member1,复杂嵌套,fraction|superscript|root|nested,21,s=-1-\sqrt{1-\frac{\alpha^{2}}{4}},s=-\sqrt{1-\frac{d^{2}}{4^{2}}},s = - \sqrt { 1 - \frac { d ^ { 2 } } { 4 ^ { 2 } } },ok,,7,21
+bttr,photo_test_210_0025,member1,复杂嵌套,fraction|superscript|nested,35,\cos(\sigma)>1-2(\frac{\sigma}{2})^{2}=1-\frac{\sigma^{2}}{2},\sin^{i-r_{ij}i=1-\frac{j}{2},\sin ^ { i - r _ { i j } i = 1 - \frac { j } { 2 },invalid,UNBALANCED_BRACES,23,35
+bttr,photo_test_210_0026,member1,复杂嵌套,fraction|superscript|root|nested,22,\beta=\frac{1}{2}\sqrt{n^{2}-8n+d},\beta=\frac{1}{2n^{2}-8n+d},\beta = \frac { 1 } { 2 n ^ { 2 } - 8 n + d },ok,,3,22
+bttr,photo_test_210_0027,member1,基础表达式与不等式,plain,6,\log(1+x),\log_{2}f\log_{0}f=\log_{2}f,\log _ { 2 } f \log _ { 0 } f = \log _ { 2 } f,ok,,18,6
+bttr,photo_test_210_0028,member1,基础表达式与不等式,plain,16,\cos(x+y)-\cos x\cos y-\sin x\sin y,"\cdots+\cdots+\cdots+\cdots-i,j,\ldots,j,ij}","\cdots + \cdots + \cdots + \cdots - i , j , \ldots , j , i j }",invalid,UNBALANCED_BRACES,17,16
+bttr,photo_test_210_0029,member1,基础表达式与不等式,plain,26,(a+bi)-(c+di)=(a-c)+(b-d)i,\cdots_{i+i}-i=\cdots+\cdots+\cdots_{i-j},\cdots _ { i + i } - i = \cdots + \cdots + \cdots _ { i - j },ok,,22,26
+bttr,photo_test_210_0030,member1,基础表达式与不等式,plain,6,e=\tan b/c,e=\log_{k}f_{k},e = \log _ { k } f _ { k },ok,,10,6
+bttr,photo_test_210_0031,member2,分式与分式运算,fraction,9,\frac{1}{n+x},\frac{1}{r+X},\frac { 1 } { r + X },ok,,2,9
+bttr,photo_test_210_0032,member2,分式与分式运算,fraction|superscript,13,-\frac{1}{8}c^{3},-\frac{1}{y}c^{3},- \frac { 1 } { y } c ^ { 3 },ok,,1,13
+bttr,photo_test_210_0033,member2,分式与分式运算,fraction|subscript,20,E=E_{E}+\frac{1}{2}E_{C},E=E_{E}+\frac{1}{i}E_{i}E_{i},E = E _ { E } + \frac { 1 } { i } E _ { i } E _ { i },ok,,7,20
+bttr,photo_test_210_0034,member2,分式与分式运算,fraction,30,\frac{(n-1)(n+2)}{n(k+n)}+\frac{2}{nk},\frac{n-1}{n!\cdot(L-2)}\neq\frac{i}{n!},\frac { n - 1 } { n ! \cdot ( L - 2 ) } \neq \frac { i } { n ! },ok,,15,30
+bttr,photo_test_210_0035,member2,根式与幂,superscript|root,15,A^{(1)}=a\cos\sqrt{3t},A^{i}=a\cos\frac{i}{3}i\frac{j}{i}},A ^ { i } = a \cos \frac { i } { 3 } i \frac { j } { i } },invalid,UNBALANCED_BRACES,16,15
+bttr,photo_test_210_0036,member2,根式与幂,root,8,y=\pm\sqrt{-u},j_{ij=F_{k}^{-k},j _ { i j = F _ { k } ^ { - k },invalid,UNBALANCED_BRACES,12,8
+bttr,photo_test_210_0037,member2,根式与幂,fraction|root,18,\beta=2\cos(\frac{\pi}{6})=\sqrt{3},\beta=2\cos(\frac{\pi}{b})=\sqrt{j}^{j},\beta = 2 \cos ( \frac { \pi } { b } ) = \sqrt { j } ^ { j },ok,,6,18
+bttr,photo_test_210_0038,member2,根式与幂,root,11,\sqrt{t}=\sqrt{x-4},\sqrt{t}=\sqrt{x-4}\cdot\frac{i}{x-i},\sqrt { t } = \sqrt { x - 4 } \cdot \frac { i } { x - i },ok,,10,11
+bttr,photo_test_210_0039,member2,根式与幂,root,6,z\rightarrow\sqrt{z},z-3.\sqrt{z},z - 3 . \sqrt { z },ok,,3,6
+bttr,photo_test_210_0040,member2,上下标与求和/积分,fraction|subscript|integral_sum,15,\sum q_{i}=-\frac{1}{4},\sum q_{i=\frac{i}{4},\sum q _ { i = \frac { i } { 4 },invalid,UNBALANCED_BRACES,3,15
+bttr,photo_test_210_0041,member2,上下标与求和/积分,superscript|integral_sum,25,\int a(x)d^{2}x=\int b(x)d^{2}x=0,\int\limits_{a}^{b}f(x)dx=f(x)dx=0,\int \limits _ { a } ^ { b } f ( x ) d x = f ( x ) d x = 0,ok,,17,25
+bttr,photo_test_210_0042,member2,上下标与求和/积分,subscript|superscript|integral_sum,26,f(t)=\sum_{n=1}^{\infty}a_{n}t^{n},f_{i=i}^{i+i}\sum_{i=i}^{i},f _ { i = i } ^ { i + i } \sum _ { i = i } ^ { i },ok,,16,26
+bttr,photo_test_210_0043,member2,上下标与求和/积分,subscript|superscript|integral_sum,23,\sum_{p=1}^{P}c_{p}n^{-2p},\sum_{p=1}^{p}m_{i}^{-p}\cdot\cdots,\sum _ { p = 1 } ^ { p } m _ { i } ^ { - p } \cdot \cdots,ok,,7,23
+bttr,photo_test_210_0044,member2,上下标与求和/积分,fraction|subscript|superscript|integral_sum,18,\sum_{i=1}^{\infty}\frac{1}{2},i=\sum_{i=1}^{\infty}\frac{i}{i}i_{i}}\cdot i_{i}}\cdot i_{i},i = \sum _ { i = 1 } ^ { \infty } \frac { i } { i } i _ { i } } \cdot i _ { i } } \cdot i _ { i },invalid,UNBALANCED_BRACES,23,18
+bttr,photo_test_210_0045,member2,上标与指数,superscript,13,\tan^{2}(\alpha)g^{P},\tan^{i}(x)g^{j})g^{j},\tan ^ { i } ( x ) g ^ { j } ) g ^ { j },ok,,9,13
+bttr,photo_test_210_0046,member2,上标与指数,subscript|superscript,32,y^{4}=(x-b_{1})^{3}(x-b_{2})^{3},\frac{i_{i}j_{i}^{i_{i}\cdot j_{i}i=j_{i}^{i_{i}j_{i}j_{i}-j_{i}j_{i}^{j},\frac { i _ { i } j _ { i } ^ { i _ { i } \cdot j _ { i } i = j _ { i } ^ { i _ { i } j _ { i } j _ { i } - j _ { i } j _ { i } ^ { j },invalid,UNBALANCED_BRACES,48,32
+bttr,photo_test_210_0047,member2,上标与指数,subscript|superscript,18,G_{b}=gG_{a}g^{-1},\sin j=\sin^{-1}\cdot\sin g^{-i},\sin j = \sin ^ { - 1 } \cdot \sin g ^ { - i },ok,,13,18
+bttr,photo_test_210_0048,member2,上标与指数,subscript|superscript,25,v^{2}=v_{x}^{2}+v_{y}^{2},v^{2}=v_{k}^{2}+k_{j}^{i},v ^ { 2 } = v _ { k } ^ { 2 } + k _ { j } ^ { i },ok,,4,25
+bttr,photo_test_210_0049,member2,下标与基础方程,subscript,24,p_{10}<p_{7}+p_{8}+p_{9},\beta_{0}<\beta_{1}+f_{2}^{j}+f_{k},\beta _ { 0 } < \beta _ { 1 } + f _ { 2 } ^ { j } + f _ { k },ok,,12,24
+bttr,photo_test_210_0050,member2,下标与基础方程,subscript,11,n_{N}=N_{N},"n_{i}=f_{i,j}","n _ { i } = f _ { i , j }",ok,,5,11
+bttr,photo_test_210_0051,member2,下标与基础方程,subscript,25,n_{abc}=n_{a}+n_{b}+n_{c},r_{at}=r_{a}+r_{b}+r_{c},r _ { a t } = r _ { a } + r _ { b } + r _ { c },ok,,6,25
+bttr,photo_test_210_0052,member2,下标与基础方程,subscript,18,dx_{6}dx_{7}dx_{8},\lim_{x\rightarrow b}f_{x}f_{x}f_{x},\lim _ { x \rightarrow b } f _ { x } f _ { x } f _ { x },ok,,14,18
+bttr,photo_test_210_0053,member2,复杂嵌套,superscript|root|nested,25,\sqrt{c^{2}}=\sqrt{810000+562500},\sqrt{C^{2}=\sqrt{80+50+50},\sqrt { C ^ { 2 } = \sqrt { 8 0 + 5 0 + 5 0 },invalid,UNBALANCED_BRACES,9,25
+bttr,photo_test_210_0055,member2,复杂嵌套,fraction|superscript|nested,26,\frac{x^{2}}{9}-\frac{y^{2}}{49}=1,\frac{x^{2}}{x^{2}-\frac{y^{2}}}{4q}=1,\frac { x ^ { 2 } } { x ^ { 2 } - \frac { y ^ { 2 } } } { 4 q } = 1,ok,,6,26
+bttr,photo_test_210_0057,member2,基础表达式与不等式,plain,6,u=\tan(z),f=\tan(z),f = \tan ( z ),ok,,1,6
+bttr,photo_test_210_0059,member2,基础表达式与不等式,plain,10,x+(y\div7)=7b,x+\log\frac{1}{2}f(\frac{1}{2})=76,x + \log \frac { 1 } { 2 } f ( \frac { 1 } { 2 } ) = 7 6,ok,,17,10
+bttr,photo_test_210_0060,member2,基础表达式与不等式,plain,13,\sin(\pi\alpha)=\sin(\pi\beta)=0,\sin(\pi a)=\lim_{i\rightarrow\infty}i_{i}j_{i-i}j_{i}j_{i},\sin ( \pi a ) = \lim _ { i \rightarrow \infty } i _ { i } j _ { i - i } j _ { i } j _ { i },ok,,30,13
+bttr,photo_test_210_0061,member3,分式与分式运算,fraction,16,\frac{8m(m+1)}{m+31},\frac{\sin(m+1)}{m+31},\frac { \sin ( m + 1 ) } { m + 3 1 },ok,,2,16
+bttr,photo_test_210_0062,member3,分式与分式运算,fraction,21,\frac{1}{g}(g-B)\frac{1}{g+B},\frac{1}{g-f(g-b)=\frac{1}{g+B},\frac { 1 } { g - f ( g - b ) = \frac { 1 } { g + B },invalid,UNBALANCED_BRACES,4,21
+bttr,photo_test_210_0064,member3,分式与分式运算,fraction,18,\frac{1}{6}(n-1)n(n+1),\frac{1}{b}(n-1)\sin(n+1),\frac { 1 } { b } ( n - 1 ) \sin ( n + 1 ),ok,,2,18
+bttr,photo_test_210_0065,member3,根式与幂,root,9,\sqrt{a}+\sqrt{b},\sqrt{a+\sqrt{b},\sqrt { a + \sqrt { b },invalid,UNBALANCED_BRACES,1,9
+bttr,photo_test_210_0066,member3,根式与幂,root,10,n=-1+\sqrt{15},r=-1+\sqrt{\pi},r = - 1 + \sqrt { \pi },ok,,3,10
+bttr,photo_test_210_0068,member3,根式与幂,root,15,\sqrt{a}\times\sqrt{b}=\sqrt{ab},\sqrt{a\times\sqrt{b}=\sqrt{ab},\sqrt { a \times \sqrt { b } = \sqrt { a b },invalid,UNBALANCED_BRACES,1,15
+bttr,photo_test_210_0069,member3,上下标与求和/积分,fraction|subscript|superscript|integral_sum,22,\frac{1}{2}\int_{1}^{5}\cos(u)du,\frac{1}{2}\int_{1}^{5}\sin(x)du,\frac { 1 } { 2 } \int _ { 1 } ^ { 5 } \sin ( x ) d u,ok,,2,22
+bttr,photo_test_210_0070,member3,上下标与求和/积分,subscript|superscript|integral_sum,26,x^{2}=\sum_{a=1}^{3}x_{a}^{2},x^{2}=\sum_{a=1}^{2}x^{2},x ^ { 2 } = \sum _ { a = 1 } ^ { 2 } x ^ { 2 },ok,,5,26
+bttr,photo_test_210_0071,member3,上下标与求和/积分,subscript|superscript|integral_sum,31,\sum_{a}A^{i}_{aa}=\sum_{a}A^{ia}_{a},\sum_{a}^{n}=F_{a}^{n}A_{n}^{n},\sum _ { a } ^ { n } = F _ { a } ^ { n } A _ { n } ^ { n },ok,,14,31
+bttr,photo_test_210_0072,member3,上下标与求和/积分,subscript|integral_sum,15,A=\sum_{x}m_{x}(x),A=\sum_{X}m_{X}(X),A = \sum _ { X } m _ { X } ( X ),ok,,3,15
+bttr,photo_test_210_0073,member3,上下标与求和/积分,subscript|superscript|root|integral_sum,21,V_{n-1}=\int d^{n-1}x\sqrt{h},V_{n-1}=\int_{n-1}\times\sqrt{k},V _ { n - 1 } = \int _ { n - 1 } \times \sqrt { k },ok,,4,21
+bttr,photo_test_210_0074,member3,上标与指数,superscript,19,x^{n+1}+y^{2}+z^{2},x^{n+1}+x^{2}+y^{2}+z^{2},x ^ { n + 1 } + x ^ { 2 } + y ^ { 2 } + z ^ { 2 },ok,,6,19
+bttr,photo_test_210_0075,member3,上标与指数,subscript|superscript,29,w^{2}=(w_{1})^{2}+(w_{2})^{2},w^{2}=(w_{1})^{3}+(w_{2})^{2},w ^ { 2 } = ( w _ { 1 } ) ^ { 3 } + ( w _ { 2 } ) ^ { 2 },ok,,1,29
+bttr,photo_test_210_0076,member3,上标与指数,superscript,23,1+y+y^{2}+y^{3}+y^{4}=0,1+j^{i}+j^{i}+j^{j}=i,1 + j ^ { i } + j ^ { i } + j ^ { j } = i,ok,,9,23
+bttr,photo_test_210_0077,member3,上标与指数,subscript|superscript,30,1-c_{1}x+c_{2}x^{2}-c_{3}x^{3},1-ix^{2}+ix^{2}-ix^{j},1 - i x ^ { 2 } + i x ^ { 2 } - i x ^ { j },ok,,16,30
+bttr,photo_test_210_0078,member3,上标与指数,superscript,9,n^{3}-n+3,r^{3}-r^{2}-r+3,r ^ { 3 } - r ^ { 2 } - r + 3,ok,,8,9
+bttr,photo_test_210_0079,member3,下标与基础方程,subscript,6,\pm\theta_{0},\pm\theta_{0}\pm\theta_{0},\pm \theta _ { 0 } \pm \theta _ { 0 },ok,,6,6
+bttr,photo_test_210_0080,member3,下标与基础方程,subscript,18,-(x-x_{0})=x_{0}-x,-(x-x_{0})=x_{0}-x_{0}-x,- ( x - x _ { 0 } ) = x _ { 0 } - x _ { 0 } - x,ok,,6,18
+bttr,photo_test_210_0082,member3,下标与基础方程,subscript,35,2n_{4}+(n_{2}+n_{4}-1)=3n_{4}+n_{2},\sin_{i+1}-r_{i+\ldots+i_{i}=i_{i+1}+i_{i},\sin _ { i + 1 } - r _ { i + \ldots + i _ { i } = i _ { i + 1 } + i _ { i },invalid,UNBALANCED_BRACES,23,35
+bttr,photo_test_210_0083,member3,复杂嵌套,fraction|superscript|root|nested,33,|u|<\frac{1}{a}\tan(\frac{a}{\sqrt{1+a^{2}}}\frac\pi2),1.1=\frac{1}{i+n}-\frac{n}{i+1}}=\frac{\pi}{i+1},1 . 1 = \frac { 1 } { i + n } - \frac { n } { i + 1 } } = \frac { \pi } { i + 1 },invalid,UNBALANCED_BRACES,23,33
+bttr,photo_test_210_0084,member3,复杂嵌套,fraction|root|nested,24,\frac{d}{d\theta}\sqrt{\theta}=\frac{1}{2\sqrt{\theta}},\frac{d}{d\theta}=\frac{1}{\sqrt{\theta},\frac { d } { d \theta } = \frac { 1 } { \sqrt { \theta },invalid,UNBALANCED_BRACES,6,24
+bttr,photo_test_210_0085,member3,复杂嵌套,fraction|superscript|root|nested,24,a=\frac{x^{1}+ix^{2}}{\sqrt{2\theta}},a=\frac{x^{1}+ix^{2}+ix^{2}}{\sqrt{2\theta},a = \frac { x ^ { 1 } + i x ^ { 2 } + i x ^ { 2 } } { \sqrt { 2 \theta },invalid,UNBALANCED_BRACES,8,24
+bttr,photo_test_210_0086,member3,复杂嵌套,fraction|subscript|nested,33,\frac{1}{2}+\frac{1}{n_{2}}+\frac{1}{n_{3}}>1,\frac{1}{2}+\frac{1}{n_{2}}+\frac{1}{n_{3}+1},\frac { 1 } { 2 } + \frac { 1 } { n _ { 2 } } + \frac { 1 } { n _ { 3 } + 1 },ok,,3,33
+bttr,photo_test_210_0087,member3,基础表达式与不等式,plain,6,E=\tan{\alpha},E=\tan\alpha,E = \tan \alpha,ok,,2,6
+bttr,photo_test_210_0091,member4,分式与分式运算,fraction,13,\frac{b(u)}{a(u)},\frac{h+1}{a(u)},\frac { h + 1 } { a ( u ) },ok,,4,13
+bttr,photo_test_210_0092,member4,分式与分式运算,fraction,25,\frac{n-1}{2(k+n-2)}+\frac{1}{2k},\frac{n-1}{x+2}+\frac{1}{3x-2}+\frac{1}{2k},\frac { n - 1 } { x + 2 } + \frac { 1 } { 3 x - 2 } + \frac { 1 } { 2 k },ok,,12,25
+bttr,photo_test_210_0093,member4,分式与分式运算,fraction|subscript,26,-bj_{21}=bj_{1}+b+\frac{1}{2b},-b_{z}=b_{1}+\frac{1}{z_{2}+\frac{1}{z},- b _ { z } = b _ { 1 } + \frac { 1 } { z _ { 2 } + \frac { 1 } { z },invalid,UNBALANCED_BRACES,16,26
+bttr,photo_test_210_0095,member4,根式与幂,root,8,\sqrt{y}\log{y},\sqrt{y}(\sqrt{x^{2}/y^{2}),\sqrt { y } ( \sqrt { x ^ { 2 } / y ^ { 2 } ),invalid,UNBALANCED_BRACES,12,8
+bttr,photo_test_210_0097,member4,根式与幂,root,14,F(X)=\sqrt[3]{1+X},F(x)=\sqrt{1+x},F ( x ) = \sqrt { 1 + x },ok,,5,14
+bttr,photo_test_210_0098,member4,根式与幂,root,26,(\sqrt{3}-\sqrt{2})<2c<(\sqrt{3}+\sqrt{2}),(\sqrt{3}-\sqrt{2})<(\sqrt{3}+\sqrt{2}),( \sqrt { 3 } - \sqrt { 2 } ) < ( \sqrt { 3 } + \sqrt { 2 } ),ok,,3,26
+bttr,photo_test_210_0099,member4,上下标与求和/积分,subscript|superscript|integral_sum,33,\sum_{k=1}^{n}a_{k}+\sum_{k=1}^{n}b_{k},\sum_{k=1}^{n}a_{k}+\sum_{k=1}^{n}k_{k}\pi k,\sum _ { k = 1 } ^ { n } a _ { k } + \sum _ { k = 1 } ^ { n } k _ { k } \pi k,ok,,3,33
+bttr,photo_test_210_0101,member4,上下标与求和/积分,fraction|subscript|integral_sum,28,\frac{1}{2\pi}\int dk_{loop}\int dl_{loop},\frac{1}{2\pi}\int\limits_{0}f_{1}f_{n}f_{1}f_{p},\frac { 1 } { 2 \pi } \int \limits _ { 0 } f _ { 1 } f _ { n } f _ { 1 } f _ { p },ok,,19,28
+bttr,photo_test_210_0102,member4,上下标与求和/积分,integral_sum,9,\int dyf(y)=1,\int\limits_{0}^{\infty}f_{1}f(y)=1,\int \limits _ { 0 } ^ { \infty } f _ { 1 } f ( y ) = 1,ok,,14,9
+bttr,photo_test_210_0103,member4,上标与指数,superscript,8,\cos(X^{m}),(\sin^{r}(X^{r}),( \sin ^ { r } ( X ^ { r } ),ok,,7,8
+bttr,photo_test_210_0104,member4,上标与指数,superscript,27,Y^{1}+Y^{2}+Y^{3}=-t+3Y^{0},y^{1}+y^{2}=-t+3r^{0},y ^ { 1 } + y ^ { 2 } = - t + 3 r ^ { 0 },ok,,9,27
+bttr,photo_test_210_0105,member4,上标与指数,superscript,19,a=-b^{-1}c+b^{-1}ab,a=b^{-1}c+b^{-1}ab,a = b ^ { - 1 } c + b ^ { - 1 } a b,ok,,1,19
+bttr,photo_test_210_0106,member4,上标与指数,superscript,19,2n+n(n-2)+2=n^{2}+2,2n+n(n-2)+2=r^{2}+2,2 n + n ( n - 2 ) + 2 = r ^ { 2 } + 2,ok,,1,19
+bttr,photo_test_210_0107,member4,上标与指数,subscript|superscript,11,\sin k_{n}x^{5},\sin k_{m}x^{5},\sin k _ { m } x ^ { 5 },ok,,1,11
+bttr,photo_test_210_0108,member4,下标与基础方程,subscript,6,\log p_{0},1097P_{0},1 0 9 7 P _ { 0 },ok,,5,6
+bttr,photo_test_210_0112,member4,下标与基础方程,subscript,10,\lim_{r\rightarrow\infty}w=0,\lim_{r\rightarrow w}w=0,\lim _ { r \rightarrow w } w = 0,ok,,1,10
+bttr,photo_test_210_0114,member4,复杂嵌套,fraction|superscript|root|nested,34,\frac{{q^{2}\sqrt{\pi}}}{{2g}}\sqrt{\frac{a-1}{{a}}},\frac{9x_{0}}{29}\sqrt{\frac{a-1}{a},\frac { 9 x _ { 0 } } { 2 9 } \sqrt { \frac { a - 1 } { a },invalid,UNBALANCED_BRACES,15,34
+bttr,photo_test_210_0116,member4,复杂嵌套,fraction|superscript|nested,29,(\frac{a}{b})^{n}=\frac{a^{n}}{b^{n}},(\frac{a}{b})^{n}=\frac{a^{n}}{b^{n},( \frac { a } { b } ) ^ { n } = \frac { a ^ { n } } { b ^ { n },invalid,UNBALANCED_BRACES,1,29
+bttr,photo_test_210_0117,member4,基础表达式与不等式,plain,9,3\times2+8+r-4,3x2+8+r-4,3 x 2 + 8 + r - 4,ok,,1,9
+bttr,photo_test_210_0118,member4,基础表达式与不等式,plain,10,\sin(\theta)+i\cos(\theta),\sin(8/18)+i\sin(\theta)+i\sin B),\sin ( 8 / 1 8 ) + i \sin ( \theta ) + i \sin B ),ok,,10,10
+bttr,photo_test_210_0120,member4,基础表达式与不等式,plain,13,(x\times x\times x)\times(x\times x),(x\times x\times x)\times(x\times x)\times(x\times x),( x \times x \times x ) \times ( x \times x ) \times ( x \times x ),ok,,6,13
+bttr,photo_test_210_0122,member5,分式与分式运算,fraction,12,\sin(\frac{2\pi k}{p}),\sin\int\frac{2\pi k}{P}f,\sin \int \frac { 2 \pi k } { P } f,ok,,3,12
+bttr,photo_test_210_0123,member5,分式与分式运算,fraction,11,a+\frac{1}{2}\geq0,af\leq\frac{1}{2}\leq0,a f \leq \frac { 1 } { 2 } \leq 0,ok,,3,11
+bttr,photo_test_210_0124,member5,分式与分式运算,fraction|subscript,29,c_{1}=t-1+3\times\frac{1}{2}=t+\frac{1}{2},c=t-1+\frac{1}{2}=t+\frac{1}{2},c = t - 1 + \frac { 1 } { 2 } = t + \frac { 1 } { 2 },ok,,6,29
+bttr,photo_test_210_0127,member5,根式与幂,root,12,2c=\sqrt{6}-\sqrt{3},2c=\sqrt{t}-\sqrt{3},2 c = \sqrt { t } - \sqrt { 3 },ok,,1,12
+bttr,photo_test_210_0128,member5,根式与幂,root,8,\sqrt{ir(x)},\int\limits_{0}^{\infty}f_{0}f_{f\times f},\int \limits _ { 0 } ^ { \infty } f _ { 0 } f _ { f \times f },ok,,20,8
+bttr,photo_test_210_0129,member5,上下标与求和/积分,subscript|integral_sum,12,\int p_{i}dx_{i},\int\limits_{0}^{\infty}f_{b}f_{j}x_{i},\int \limits _ { 0 } ^ { \infty } f _ { b } f _ { j } x _ { i },ok,,16,12
+bttr,photo_test_210_0130,member5,上下标与求和/积分,subscript|superscript|integral_sum,20,X(t)=\sum_{n}t^{n}X_{n},x(t)=\sum_{n}t^{n}x_{n},x ( t ) = \sum _ { n } t ^ { n } x _ { n },ok,,2,20
+bttr,photo_test_210_0131,member5,上下标与求和/积分,superscript|integral_sum,14,z=\int dya^{-1}(y),z=f_{0}^{-1}(y),z = f _ { 0 } ^ { - 1 } ( y ),ok,,5,14
+bttr,photo_test_210_0132,member5,上下标与求和/积分,superscript|integral_sum,20,\sum I=\sum I^{(1)}+\sum I^{(2)},\sum I=\sum I^{(t)}+\sum I^{ij},\sum I = \sum I ^ { ( t ) } + \sum I ^ { i j },ok,,4,20
+bttr,photo_test_210_0133,member5,上标与指数,superscript,9,(\sin x)^{-1},f^{c}f_{b}f_{c}f_{c}f_{c}^{-1},f ^ { c } f _ { b } f _ { c } f _ { c } f _ { c } ^ { - 1 },ok,,25,9
+bttr,photo_test_210_0135,member5,上标与指数,subscript|superscript,17,t_{\theta}^{-1}=t_{-\theta},f^{f}\beta=f-f,f ^ { f } \beta = f - f,ok,,13,17
+bttr,photo_test_210_0136,member5,上标与指数,superscript,25,a^{1}a^{2}a^{3}a^{4}a^{5},x^{2}a^{2}a^{3}a^{5},x ^ { 2 } a ^ { 2 } a ^ { 3 } a ^ { 5 },ok,,7,25
+bttr,photo_test_210_0137,member5,下标与基础方程,subscript,21,\log_{a}xy=\log_{a}x+\log_{a}y,\log_{2}y=\sin x^{3}+\log_{4}1,\log _ { 2 } y = \sin x ^ { 3 } + \log _ { 4 } 1,ok,,9,21
+bttr,photo_test_210_0138,member5,下标与基础方程,subscript,35,B_{3}-2B_{6}+B_{13}+B_{17}-B_{19}=0,\beta_{3}-2\beta_{6}+\beta_{1}-\beta_{4}=0,\beta _ { 3 } - 2 \beta _ { 6 } + \beta _ { 1 } - \beta _ { 4 } = 0,ok,,14,35
+bttr,photo_test_210_0139,member5,下标与基础方程,subscript,10,y_{1}(x)\log x,"y_{1}(x,y,x)\cos x","y _ { 1 } ( x , y , x ) \cos x",ok,,5,10
+bttr,photo_test_210_0140,member5,下标与基础方程,subscript,13,|y_{2}-y_{1}|,f_{2}f_{2}f_{2}-\log_{2}f,f _ { 2 } f _ { 2 } f _ { 2 } - \log _ { 2 } f,ok,,14,13
+bttr,photo_test_210_0141,member5,下标与基础方程,subscript,9,y=x_{0}-x,f=x_{0}-x_{2},f = x _ { 0 } - x _ { 2 },ok,,5,9
+bttr,photo_test_210_0142,member5,复杂嵌套,subscript|superscript|nested,30,(-1)^{w_{6}+w_{7}+w_{8}+w_{9}},(-1)^{6}+v_{6}+v_{2}+v_{9},( - 1 ) ^ { 6 } + v _ { 6 } + v _ { 2 } + v _ { 9 },ok,,9,30
+bttr,photo_test_210_0143,member5,复杂嵌套,fraction|superscript|root|nested,16,e^{\pm\frac{1}{\sqrt{2}}x},f_{\infty}^{\infty}\frac{1}{\sqrt{2}}x^{2}},f _ { \infty } ^ { \infty } \frac { 1 } { \sqrt { 2 } } x ^ { 2 } },invalid,UNBALANCED_BRACES,11,16
+bttr,photo_test_210_0144,member5,复杂嵌套,subscript|nested,22,\lim F_{x_{n}}(a)=F_{x}(a),\sin F_{n}(a)=F_{x}(a),\sin F _ { n } ( a ) = F _ { x } ( a ),ok,,5,22
+bttr,photo_test_210_0145,member5,复杂嵌套,fraction|subscript|nested,35,f_{d}=\frac{A_{max}-A}{A_{max}-A_{min}},f_{a}=\frac{f_{n}-f_{n}-f_{m_{n}},f _ { a } = \frac { f _ { n } - f _ { n } - f _ { m _ { n } },invalid,UNBALANCED_BRACES,15,35
+bttr,photo_test_210_0146,member5,复杂嵌套,fraction|subscript|nested,33,\frac{n_{1}}{\sin\theta_{1}}=\frac{n_{2}}{\sin\theta_{2}},\frac{r_{1}}{\sin\theta_{1}=\frac{r_{2}}{\sin\theta_{2}},\frac { r _ { 1 } } { \sin \theta _ { 1 } = \frac { r _ { 2 } } { \sin \theta _ { 2 } },invalid,UNBALANCED_BRACES,3,33
+bttr,photo_test_210_0147,member5,基础表达式与不等式,plain,6,\cos{\alpha}=1,\cos\theta=\frac{1}{2}f_{0}=\frac{1}{2},\cos \theta = \frac { 1 } { 2 } f _ { 0 } = \frac { 1 } { 2 },ok,,18,6
+bttr,photo_test_210_0148,member5,基础表达式与不等式,plain,6,\sin(a+b),\sin\int\limits_{0}^{\infty}f(x+f),\sin \int \limits _ { 0 } ^ { \infty } f ( x + f ),ok,,13,6
+bttr,photo_test_210_0150,member5,基础表达式与不等式,plain,14,(\tan x-3)(\tan x+1)=0,(\tan x-3)(t-3)(tx+1)=0,( \tan x - 3 ) ( t - 3 ) ( t x + 1 ) = 0,ok,,6,14
+bttr,photo_test_210_0152,member6,分式与分式运算,fraction,10,\frac{1}{2}\cos2\alpha,\frac{f}{2}\cos\cos2\alpha,\frac { f } { 2 } \cos \cos 2 \alpha,ok,,2,10
+bttr,photo_test_210_0153,member6,分式与分式运算,fraction,25,\frac{d+2e+f}{2}-\frac{a+2b+c}{2},\frac{d+2e+f}{2}-\frac{1+2b+c}{2},\frac { d + 2 e + f } { 2 } - \frac { 1 + 2 b + c } { 2 },ok,,1,25
+bttr,photo_test_210_0154,member6,分式与分式运算,fraction,24,\frac{((j))((j)+1)}{2}+(j+1),\frac{((j))}{2}+(j+1),\frac { ( ( j ) ) } { 2 } + ( j + 1 ),ok,,7,24
+bttr,photo_test_210_0155,member6,根式与幂,root,7,+\sqrt{p-1},dq\int\limits_{0}^{\infty}f_{g-f},d q \int \limits _ { 0 } ^ { \infty } f _ { g - f },ok,,16,7
+bttr,photo_test_210_0156,member6,根式与幂,root,24,a=3(4+\sqrt{10})/(5+14\sqrt{10}),r=2\cdot(1+\sqrt{r})/(5+1)/(5+1}),r = 2 \cdot ( 1 + \sqrt { r } ) / ( 5 + 1 ) / ( 5 + 1 } ),invalid,UNBALANCED_BRACES,12,24
+bttr,photo_test_210_0157,member6,根式与幂,fraction|superscript|root,24,\frac{3}{4}(1\pm4\sqrt{3}c+4c^{2}),\frac{3}{4}(1\pm4\sqrt{2}+4c+4c^{2}),\frac { 3 } { 4 } ( 1 \pm 4 \sqrt { 2 } + 4 c + 4 c ^ { 2 } ),ok,,3,24
+bttr,photo_test_210_0158,member6,根式与幂,root,8,x+2+\sqrt{3},x_{y}+2+\sqrt{z},x _ { y } + 2 + \sqrt { z },ok,,5,8
+bttr,photo_test_210_0159,member6,上下标与求和/积分,integral_sum,6,\int-\cos\phi d\phi,f=e^{f}f_{0}f_{f}f_{f}f,f = e ^ { f } f _ { 0 } f _ { f } f _ { f } f,ok,,23,6
+bttr,photo_test_210_0160,member6,上下标与求和/积分,superscript|integral_sum,16,\int d^{4}x(1+a^{4}),\int\limits_{0}^{\infty}f_{0}f^{2}f+a^{4}f,\int \limits _ { 0 } ^ { \infty } f _ { 0 } f ^ { 2 } f + a ^ { 4 } f,ok,,18,16
+bttr,photo_test_210_0161,member6,上下标与求和/积分,subscript|integral_sum,18,E_{tot}=\sum_{n}E_{n},E_{t}t=\sum_{m}^{\infty}E_{n},E _ { t } t = \sum _ { m } ^ { \infty } E _ { n },ok,,7,18
+bttr,photo_test_210_0162,member6,上下标与求和/积分,fraction|superscript|integral_sum,15,\int u^{8}\frac{du}{12},\int\limits_{0}^{f}f_{0}\frac{f_{2}}{f_{1}}d_{2},\int \limits _ { 0 } ^ { f } f _ { 0 } \frac { f _ { 2 } } { f _ { 1 } } d _ { 2 },ok,,24,15
+bttr,photo_test_210_0163,member6,上标与指数,superscript,22,(xy)^{-1}=y^{-1}x^{-1},(xy^{-p}=g^{-p}g^{-p},( x y ^ { - p } = g ^ { - p } g ^ { - p },ok,,6,22
+bttr,photo_test_210_0164,member6,上标与指数,subscript|superscript,23,2^{2}b_{2}+2b_{1}+b_{0},2^{2}b_{2}+2b_{0}+2b_{1}+b_{0},2 ^ { 2 } b _ { 2 } + 2 b _ { 0 } + 2 b _ { 1 } + b _ { 0 },ok,,7,23
+bttr,photo_test_210_0165,member6,上标与指数,superscript,25,2(\sin\gamma S^{3})^{2}=1-\cos2\gamma S^{3},2\sin^{i}=1-\sin^{2}\cdot\sin^{2},2 \sin ^ { i } = 1 - \sin ^ { 2 } \cdot \sin ^ { 2 },ok,,16,25
+bttr,photo_test_210_0166,member6,上标与指数,superscript,9,4x^{3}-3x,f_{p}x^{2}-2x^{2}-3x,f _ { p } x ^ { 2 } - 2 x ^ { 2 } - 3 x,ok,,13,9
+bttr,photo_test_210_0167,member6,下标与基础方程,subscript,21,|c|=|c_{1}|+|c_{2}|=0,f(c)=f(c_{1})+f(c_{2})=0,f ( c ) = f ( c _ { 1 } ) + f ( c _ { 2 } ) = 0,ok,,9,21
+bttr,photo_test_210_0168,member6,下标与基础方程,subscript,28,X_{9}(X_{2}X_{7}-X_{3}X_{6}),X_{9}(X_{2}\times X_{3}-X_{6}),X _ { 9 } ( X _ { 2 } \times X _ { 3 } - X _ { 6 } ),ok,,7,28
+bttr,photo_test_210_0170,member6,下标与基础方程,subscript,15,\lim_{t\rightarrow\infty}|\gamma(t)|=\infty,\lim_{t\rightarrow\infty}\int\gamma(t)=\infty,\lim _ { t \rightarrow \infty } \int \gamma ( t ) = \infty,ok,,2,15
+bttr,photo_test_210_0171,member6,复杂嵌套,subscript|root|nested,13,a-b\sqrt{P_{exc}},a-f_{b}\int\limits_{0}^{\infty}f_{e},a - f _ { b } \int \limits _ { 0 } ^ { \infty } f _ { e },ok,,15,13
+bttr,photo_test_210_0172,member6,复杂嵌套,fraction|root|nested,12,(\frac{\pi}{\sqrt{2}}),f^{\infty}\frac{\sqrt{b}}{\sqrt{2}}f,f ^ { \infty } \frac { \sqrt { b } } { \sqrt { 2 } } f,ok,,10,12
+bttr,photo_test_210_0173,member6,复杂嵌套,superscript|nested,27,\alpha^{i}-1^{\alpha^{k}}-1^{\alpha^{k}}-1,\alpha^{i}-f^{k}-\alpha^{k}-1,\alpha ^ { i } - f ^ { k } - \alpha ^ { k } - 1,ok,,9,27
+bttr,photo_test_210_0174,member6,复杂嵌套,fraction|superscript|nested,19,(\frac{p2^{-p}}{1+p}+1),\lim_{f\rightarrow\infty}\frac{p}{f^{p}\beta=\log f,\lim _ { f \rightarrow \infty } \frac { p } { f ^ { p } \beta = \log f,invalid,UNBALANCED_BRACES,16,19
+bttr,photo_test_210_0175,member6,复杂嵌套,fraction|subscript|root|nested,25,\frac{x_{1}}{\sqrt{\gamma}}+i\sqrt{\gamma}x_{2},\frac{x_{0}}{f_{p}}\frac{x_{p}}}{f_{p}}}=f_{0}^{\infty}f_{k},\frac { x _ { 0 } } { f _ { p } } \frac { x _ { p } } } { f _ { p } } } = f _ { 0 } ^ { \infty } f _ { k },invalid,UNBALANCED_BRACES,31,25
+bttr,photo_test_210_0176,member6,基础表达式与不等式,plain,9,ax+by+c=0,aX+bg+c=0,a X + b g + c = 0,ok,,2,9
+bttr,photo_test_210_0177,member6,基础表达式与不等式,plain,6,(\log y)/y,"\log_{0}f(g,f_{0}f","\log _ { 0 } f ( g , f _ { 0 } f",ok,,14,6
+bttr,photo_test_210_0178,member6,基础表达式与不等式,plain,6,x+x(a),\gamma_{b}\neq\gamma_{0}f_{0}f(af),\gamma _ { b } \neq \gamma _ { 0 } f _ { 0 } f ( a f ),ok,,18,6
+bttr,photo_test_210_0179,member6,基础表达式与不等式,plain,6,x=\cos(q),\gamma=rf(f_{0}/f_{1}),\gamma = r f ( f _ { 0 } / f _ { 1 } ),ok,,14,6
+bttr,photo_test_210_0180,member6,基础表达式与不等式,plain,9,h\geq3\times2+1=7,h\geq2\times2+f=7,h \geq 2 \times 2 + f = 7,ok,,2,9
+bttr,photo_test_210_0186,member7,根式与幂,root,14,z=\sqrt{3}(\sqrt{2}+i),z=\sqrt{3}(2+i),z = \sqrt { 3 } ( 2 + i ),ok,,3,14
+bttr,photo_test_210_0187,member7,根式与幂,root,12,2c>\sqrt{6}-\sqrt{3},2<\sqrt{b-\sqrt{3},2 < \sqrt { b - \sqrt { 3 },invalid,UNBALANCED_BRACES,4,12
+bttr,photo_test_210_0189,member7,根式与幂,root,9,y=\sqrt{2}c\sin\theta,y=\sqrt{2}\cos\sin\theta,y = \sqrt { 2 } \cos \sin \theta,ok,,1,9
+bttr,photo_test_210_0191,member7,上下标与求和/积分,integral_sum,6,\int dz\int dw,f_{z}\int_{z}dw,f _ { z } \int _ { z } d w,ok,,8,6
+bttr,photo_test_210_0192,member7,上下标与求和/积分,subscript|superscript|integral_sum,14,\sum_{a}x_{a}^{2},\sum_{a}^{2}x_{a}^{2},\sum _ { a } ^ { 2 } x _ { a } ^ { 2 },ok,,4,14
+bttr,photo_test_210_0194,member7,上标与指数,superscript,27,xz=e^{u}+e^{v}+e^{-t-u+v}+1,xz=e^{u}+e^{-t}+1,x z = e ^ { u } + e ^ { - t } + 1,ok,,10,27
+bttr,photo_test_210_0195,member7,上标与指数,superscript,23,(x-2)[(x^{2}-x)+(5x-5)],(x-2)/(x^{2}-x)+(5x-5)),( x - 2 ) / ( x ^ { 2 } - x ) + ( 5 x - 5 ) ),ok,,2,23
+bttr,photo_test_210_0197,member7,上标与指数,superscript,24,-abx-b^{2}y+a^{2}y+abz=0,-r_{i}-r_{i}+r_{i}-r_{i}+r_{i}^{2}=1,- r _ { i } - r _ { i } + r _ { i } - r _ { i } + r _ { i } ^ { 2 } = 1,ok,,28,24
+bttr,photo_test_210_0198,member7,下标与基础方程,subscript,21,\tan(2a)=(f_{xy}/f_{xx}),"\tan(x,y)=(f_{x}/y)+f_{x}(x)","\tan ( x , y ) = ( f _ { x } / y ) + f _ { x } ( x )",ok,,10,21
+bttr,photo_test_210_0199,member7,下标与基础方程,subscript,15,q_{eq}=1-p_{eq},q_{q}=1-f_{e_{q},q _ { q } = 1 - f _ { e _ { q },invalid,UNBALANCED_BRACES,4,15
+bttr,photo_test_210_0201,member7,下标与基础方程,subscript,27,-a_{p-1}+2a_{p}-a_{p+1}+X=0,-i_{i+1}-i_{i+1}-i_{i+1}+i=i,- i _ { i + 1 } - i _ { i + 1 } - i _ { i + 1 } + i = i,ok,,13,27
+bttr,photo_test_210_0202,member7,复杂嵌套,fraction|subscript|nested,25,\lim\frac{|a_{n+1}x|}{|a_{n}|}<1,\lim_{n\rightarrow\infty}\frac{a_{n+1}}{f_{n}}<1,\lim _ { n \rightarrow \infty } \frac { a _ { n + 1 } } { f _ { n } } < 1,ok,,12,25
+bttr,photo_test_210_0203,member7,复杂嵌套,fraction|subscript|nested,22,y=2x-\frac{c_{i}+c_{j}}{2},y=2x-\frac{x_{2}+c_{3}}}{2},y = 2 x - \frac { x _ { 2 } + c _ { 3 } } } { 2 },invalid,UNBALANCED_BRACES,4,22
+bttr,photo_test_210_0204,member7,复杂嵌套,fraction|subscript|superscript|integral_sum|nested,34,\lim_{n\rightarrow\infty}\frac{8}{n^{3}}\sum_{i=1}^{n}i^{2},\lim_{n\rightarrow\infty}\frac{8}{n^{3}}\sum_{i=1}^{2},\lim _ { n \rightarrow \infty } \frac { 8 } { n ^ { 3 } } \sum _ { i = 1 } ^ { 2 },ok,,5,34
+bttr,photo_test_210_0205,member7,复杂嵌套,fraction|subscript|superscript|integral_sum|nested,32,\frac{1}{e^{x}-1}=\sum_{n=1}^{\infty}e^{-nx},\frac{1}{e^{x-1}=\sum_{n=1}^{-n}e^{-n},\frac { 1 } { e ^ { x - 1 } = \sum _ { n = 1 } ^ { - n } e ^ { - n },invalid,UNBALANCED_BRACES,4,32
+bttr,photo_test_210_0206,member7,基础表达式与不等式,plain,6,\beta=\cos{b},\beta=c\cos b,\beta = c \cos b,ok,,3,6
+bttr,photo_test_210_0207,member7,基础表达式与不等式,plain,7,61\leq x\leq69,6.1\leq X\leq89,6 . 1 \leq X \leq 8 9,ok,,3,7
+bttr,photo_test_210_0208,member7,基础表达式与不等式,plain,30,\cos(nx)=2\cos(x)\cos[(n-1)x]-\cos[(n-2)x],\cdots\cdot\cdots\cdot i\cdot i\cdot i}!\cdot\cdots\cdot i\cdot!\cdot\cdots\cdot i\cdot i\cdot\cdots\cdot\cdots\cdot i\cdot!\cdot\cdots\cdot i\cdot\cdot\cdots\cdot\cdots\cdot i\cdot\cdots\cdot\cdots\cdot ij!,\cdots \cdot \cdots \cdot i \cdot i \cdot i } ! \cdot \cdots \cdot i \cdot ! \cdot \cdots \cdot i \cdot i \cdot \cdots \cdot \cdots \cdot i \cdot ! \cdot \cdots \cdot i \cdot \cdot \cdots \cdot \cdots \cdot i \cdot \cdots \cdot \cdots \cdot i j !,invalid,UNBALANCED_BRACES,50,30
+qwen3vl_zero,photo_test_210_0004,member1,分式与分式运算,fraction,10,\frac{1}{x}x=1,\frac{1}{x}=1,$\frac{1}{x} = 1$,ok,,1,10
+qwen3vl_zero,photo_test_210_0008,member1,根式与幂,root,7,\sqrt[x]{b},\sqrt{6},\sqrt{6},ok,,4,7
+qwen3vl_zero,photo_test_210_0010,member1,根式与幂,root,8,\pm\sqrt[x]{b},\pm\sqrt{6},$\pm\sqrt{6}$,ok,,4,8
+qwen3vl_zero,photo_test_210_0011,member1,上下标与求和/积分,root|integral_sum,10,\int\sqrt{h(b)}db,"\int\sqrt{h(b)}\,db","$\int \sqrt{h(b)}\,db$",ok,,1,10
+qwen3vl_zero,photo_test_210_0012,member1,上下标与求和/积分,subscript|superscript|integral_sum,13,\lim_{z\rightarrow1}\sum z^{n},\lim_{z\to1}\sum z^n,$\lim_{z\to1}\sum z^n$,ok,,2,13
+qwen3vl_zero,photo_test_210_0013,member1,上下标与求和/积分,superscript|integral_sum,12,\int x^{n}u(x)dx,"\int x^{n}u(x)\,dx","$\int x^{n} u(x) \, dx$",ok,,1,12
+qwen3vl_zero,photo_test_210_0014,member1,上下标与求和/积分,subscript|integral_sum,30,A=\int dxh(x)\sum_{j}B_{j}(x)b_{j}(x),"A=\int dx\,h(x)\sum_{j}B_{j}(x)b_{j}(x)","$$A = \int d x \, h ( x ) \sum _ { j } B _ { j } ( x ) b _ { j } ( x )$$",ok,,1,30
+qwen3vl_zero,photo_test_210_0020,member1,下标与基础方程,subscript,22,x(t)=x_{1}(t)+x_{2}(t),\chi(t)=\chi_{1}(t)+\chi_{2}(t),$$\chi ( t ) = \chi _ { 1 } ( t ) + \chi _ { 2 } ( t )$$,ok,,3,22
+qwen3vl_zero,photo_test_210_0021,member1,下标与基础方程,subscript,19,\sigma_{0}=\lim_{k\rightarrow0}\sigma_{0k},\delta_{0}=\lim_{k\to0}\delta_{0k},$$ \delta _ { 0 } = \lim _ { k \to 0 } \delta _ { 0 k } $$,ok,,2,19
+qwen3vl_zero,photo_test_210_0024,member1,复杂嵌套,fraction|superscript|root|nested,21,s=-1-\sqrt{1-\frac{\alpha^{2}}{4}},S=-1-\sqrt{1-\frac{x^{2}}{4}},$$ S = - 1 - \sqrt { 1 - \frac { x ^ { 2 } } { 4 } }$$,ok,,2,21
+qwen3vl_zero,photo_test_210_0025,member1,复杂嵌套,fraction|superscript|nested,35,\cos(\sigma)>1-2(\frac{\sigma}{2})^{2}=1-\frac{\sigma^{2}}{2},\cos(\theta)>1-2\left(\frac{\theta}{2}\right)^2=1-\frac{\theta^2}{2},\cos(\theta) > 1 - 2\left(\frac{\theta}{2}\right)^2 = 1 - \frac{\theta^2}{2},ok,,9,35
+qwen3vl_zero,photo_test_210_0033,member2,分式与分式运算,fraction|subscript,20,E=E_{E}+\frac{1}{2}E_{C},E=E_{\mathrm{e}}+\frac{1}{2}E_{\mathrm{c}},$$E = E _ { \mathrm { e } } + \frac { 1 } { 2 } E _ { \mathrm { c } }$$,ok,,8,20
+qwen3vl_zero,photo_test_210_0034,member2,分式与分式运算,fraction,30,\frac{(n-1)(n+2)}{n(k+n)}+\frac{2}{nk},\frac{(n-1)(n-2)}{n(k+n)}+\frac{2}{nk},$\frac{(n-1)(n-2)}{n(k+n)} + \frac{2}{nk}$,ok,,1,30
+qwen3vl_zero,photo_test_210_0035,member2,根式与幂,superscript|root,15,A^{(1)}=a\cos\sqrt{3t},A^{(1)}=a\cos\sqrt{3}t,$$A ^ { ( 1 ) } = a \cos \sqrt { 3 } t$$,ok,,2,15
+qwen3vl_zero,photo_test_210_0036,member2,根式与幂,root,8,y=\pm\sqrt{-u},y=\pm\sqrt{m},y = \pm \sqrt{m},ok,,2,8
+qwen3vl_zero,photo_test_210_0038,member2,根式与幂,root,11,\sqrt{t}=\sqrt{x-4},\sqrt{x}=\sqrt{x-4},$\sqrt{x} = \sqrt{x - 4}$,ok,,1,11
+qwen3vl_zero,photo_test_210_0041,member2,上下标与求和/积分,superscript|integral_sum,25,\int a(x)d^{2}x=\int b(x)d^{2}x=0,"\int a(x)\,d^{2}x=\int b(x)\,d^{2}x=0","$$\int a ( x ) \, d ^ { 2 } x = \int b ( x ) \, d ^ { 2 } x = 0$$",ok,,2,25
+qwen3vl_zero,photo_test_210_0044,member2,上下标与求和/积分,fraction|subscript|superscript|integral_sum,18,\sum_{i=1}^{\infty}\frac{1}{2},\sum_{i=1}^{40}\frac{1}{2}\cdot19\cdot100,$$\sum_{i=1}^{40} \frac{1}{2} \cdot 19 \cdot 100$$,ok,,9,18
+qwen3vl_zero,photo_test_210_0045,member2,上标与指数,superscript,13,\tan^{2}(\alpha)g^{P},\tan^{2}(\alpha)g^{p},\tan^{2}(\alpha)g^{p},ok,,1,13
+qwen3vl_zero,photo_test_210_0046,member2,上标与指数,subscript|superscript,32,y^{4}=(x-b_{1})^{3}(x-b_{2})^{3},\frac{\sqrt{7}}{\sqrt{7}}y^{4}=(x-b_{1})^{3}(x-b_{2})^{3},$$\frac { \sqrt { 7 } } { \sqrt { 7 } } y ^ { 4 } = ( x - b _ { 1 } ) ^ { 3 } ( x - b _ { 2 } ) ^ { 3 }$$,ok,,13,32
+qwen3vl_zero,photo_test_210_0047,member2,上标与指数,subscript|superscript,18,G_{b}=gG_{a}g^{-1},G_{b}=gG_{a}g^{-1}+,$$ G _ { b } = g G _ { a } g ^ { - 1 } +$$,ok,,1,18
+qwen3vl_zero,photo_test_210_0049,member2,下标与基础方程,subscript,24,p_{10}<p_{7}+p_{8}+p_{9},P_{10}<P_{7}+P_{8}+P_{4},$$P _ { 1 0 } < P _ { 7 } + P _ { 8 } + P _ { 4 }$$,ok,,5,24
+qwen3vl_zero,photo_test_210_0050,member2,下标与基础方程,subscript,11,n_{N}=N_{N},n_{n}=N_{N},$$n _ { n } = N _ { N }$$,ok,,1,11
+qwen3vl_zero,photo_test_210_0051,member2,下标与基础方程,subscript,25,n_{abc}=n_{a}+n_{b}+n_{c},n_{abc}=n_a+n_b+n_c,$n_{abc} = n_a + n_b + n_c$,ok,,6,25
+qwen3vl_zero,photo_test_210_0052,member2,下标与基础方程,subscript,18,dx_{6}dx_{7}dx_{8},"dx_6\,dx_7\,dx_8","dx_6\,dx_7\,dx_8",ok,,6,18
+qwen3vl_zero,photo_test_210_0056,member2,复杂嵌套,subscript|root|nested,8,\sqrt{B_{\infty}},\sqrt{1300},$\sqrt{1300}$,ok,,5,8
+qwen3vl_zero,photo_test_210_0057,member2,基础表达式与不等式,plain,6,u=\tan(z),u=\tan(\tau),u = \tan(\tau),ok,,1,6
+qwen3vl_zero,photo_test_210_0059,member2,基础表达式与不等式,plain,10,x+(y\div7)=7b,x+(y\div7)=76,x + (y \div 7) = 76,ok,,1,10
+qwen3vl_zero,photo_test_210_0060,member2,基础表达式与不等式,plain,13,\sin(\pi\alpha)=\sin(\pi\beta)=0,\sin(\pi\alpha)=\sin(\pi\beta)\Rightarrow,\sin(\pi\alpha)=\sin(\pi\beta)\Rightarrow,ok,,2,13
+qwen3vl_zero,photo_test_210_0063,member3,分式与分式运算,fraction,12,s=\tan(\frac{\theta}{2}),S=\tan\left(\frac{\theta}{2}\right),S = \tan\left(\frac{\theta}{2}\right),ok,,3,12
+qwen3vl_zero,photo_test_210_0071,member3,上下标与求和/积分,subscript|superscript|integral_sum,31,\sum_{a}A^{i}_{aa}=\sum_{a}A^{ia}_{a},\sum_{a}\tilde{A}_{aa}=\sum_{a}A_{aa}^{ia},$$\sum _ { a } \tilde { A } _ { a a } = \sum _ { a } A _ { a a } ^ { i a }$$,ok,,7,31
+qwen3vl_zero,photo_test_210_0072,member3,上下标与求和/积分,subscript|integral_sum,15,A=\sum_{x}m_{x}(x),"A=\sum_{x}m_{x}\,|x\rangle","$$A = \sum_{x} m_{x} \, | x \rangle$$",ok,,3,15
+qwen3vl_zero,photo_test_210_0074,member3,上标与指数,superscript,19,x^{n+1}+y^{2}+z^{2},x^{n+1}+y^2+z^2,$x^{n+1} + y^2 + z^2$,ok,,4,19
+qwen3vl_zero,photo_test_210_0079,member3,下标与基础方程,subscript,6,\pm\theta_{0},\pm0.,\pm 0.,ok,,4,6
+qwen3vl_zero,photo_test_210_0081,member3,下标与基础方程,subscript,6,\log_{e}x,\log_ex,$\log_e x$,ok,,2,6
+qwen3vl_zero,photo_test_210_0083,member3,复杂嵌套,fraction|superscript|root|nested,33,|u|<\frac{1}{a}\tan(\frac{a}{\sqrt{1+a^{2}}}\frac\pi2),|u|<\frac{1}{a}\tan\left(\frac{a}{\sqrt{1+a^{2}}}\frac{\pi}{2}\right),$$| u | < \frac { 1 } { a } \tan \left( \frac { a } { \sqrt { 1 + a ^ { 2 } } } \frac { \pi } { 2 } \right)$$,ok,,6,33
+qwen3vl_zero,photo_test_210_0085,member3,复杂嵌套,fraction|superscript|root|nested,24,a=\frac{x^{1}+ix^{2}}{\sqrt{2\theta}},a=\frac{x^{\prime}+ix^{2}}{\sqrt{20}},$$ a = \frac { x ^ { \prime } + i x ^ { 2 } } { \sqrt { 2 0 } }$$,ok,,2,24
+qwen3vl_zero,photo_test_210_0087,member3,基础表达式与不等式,plain,6,E=\tan{\alpha},E=\tan\alpha,E = \tan\alpha,ok,,2,6
+qwen3vl_zero,photo_test_210_0088,member3,基础表达式与不等式,plain,7,(a+b+c),(a+b+c-),(a + b + c-),ok,,1,7
+qwen3vl_zero,photo_test_210_0089,member3,基础表达式与不等式,plain,7,[a]\times[b],\left[a\right]\times\left[b\right],\left[ a \right] \times \left[ b \right],ok,,4,7
+qwen3vl_zero,photo_test_210_0090,member3,基础表达式与不等式,plain,13,-2x+\sin(2x+2)-2,-2x+8\sin(2x+2)-2,-2x + 8\sin(2x + 2) - 2,ok,,1,13
+qwen3vl_zero,photo_test_210_0093,member4,分式与分式运算,fraction|subscript,26,-bj_{21}=bj_{1}+b+\frac{1}{2b},"-b_{d_{21}}=b_{d},+b+\frac{1}{2b}","-b_{d_{21}} = b_{d}, + b + \frac{1}{2b}",ok,,7,26
+qwen3vl_zero,photo_test_210_0095,member4,根式与幂,root,8,\sqrt{y}\log{y},\sqrt{y\log y},\sqrt{y\log y},ok,,2,8
+qwen3vl_zero,photo_test_210_0096,member4,根式与幂,root,9,-j=-\sqrt{-1},-i=-\sqrt{-1},$$- i = - \sqrt { - 1 }$$,ok,,1,9
+qwen3vl_zero,photo_test_210_0097,member4,根式与幂,root,14,F(X)=\sqrt[3]{1+X},F(x)=\sqrt[3]{1+x},F(x) = \sqrt[3]{1+x},ok,,2,14
+qwen3vl_zero,photo_test_210_0101,member4,上下标与求和/积分,fraction|subscript|integral_sum,28,\frac{1}{2\pi}\int dk_{loop}\int dl_{loop},\frac{1}{2\pi}\int dk_{1000}\int dl_{1000},$\frac{1}{2\pi}\int dk_{1000}\int dl_{1000}$,ok,,8,28
+qwen3vl_zero,photo_test_210_0103,member4,上标与指数,superscript,8,\cos(X^{m}),\cos(x^{m}),\cos(x^{m}),ok,,1,8
+qwen3vl_zero,photo_test_210_0104,member4,上标与指数,superscript,27,Y^{1}+Y^{2}+Y^{3}=-t+3Y^{0},Y'+Y^{2}+Y^{3}=-t+3Y^{0},Y'+Y^{2}+Y^{3}=-t+3Y^{0},ok,,4,27
+qwen3vl_zero,photo_test_210_0107,member4,上标与指数,subscript|superscript,11,\sin k_{n}x^{5},\sin knx^{5},\sin k n x^{5},ok,,3,11
+qwen3vl_zero,photo_test_210_0108,member4,下标与基础方程,subscript,6,\log p_{0},10^{9}P_{0},10^{9}P_{0},ok,,7,6
+qwen3vl_zero,photo_test_210_0110,member4,下标与基础方程,subscript,10,\beta_{0}=1000,P_{0}=1000,P_{0} = 1000,ok,,1,10
+qwen3vl_zero,photo_test_210_0114,member4,复杂嵌套,fraction|superscript|root|nested,34,\frac{{q^{2}\sqrt{\pi}}}{{2g}}\sqrt{\frac{a-1}{{a}}},\frac{9^{2}\sqrt{\pi}}{29}\sqrt{\frac{a-1}{a}},$\frac{9^{2}\sqrt{\pi}}{29}\sqrt{\frac{a-1}{a}}$,ok,,8,34
+qwen3vl_zero,photo_test_210_0116,member4,复杂嵌套,fraction|superscript|nested,29,(\frac{a}{b})^{n}=\frac{a^{n}}{b^{n}},\left(\frac{a}{b}\right)^{n}=\frac{a^{n}}{b^{n}},$$\left( \frac { a } { b } \right) ^ { n } = \frac { a ^ { n } } { b ^ { n } }$$,ok,,2,29
+qwen3vl_zero,photo_test_210_0122,member5,分式与分式运算,fraction,12,\sin(\frac{2\pi k}{p}),\sin\left(\frac{2\pi k}{p}\right),\sin\left(\frac{2\pi k}{p}\right),ok,,2,12
+qwen3vl_zero,photo_test_210_0124,member5,分式与分式运算,fraction|subscript,29,c_{1}=t-1+3\times\frac{1}{2}=t+\frac{1}{2},C_{1}=t-1+3\times\frac{1}{2}=t+\frac{1}{2},$C_{1}=t-1+3\times\frac{1}{2}=t+\frac{1}{2}$,ok,,1,29
+qwen3vl_zero,photo_test_210_0128,member5,根式与幂,root,8,\sqrt{ir(x)},\sqrt{\operatorname{ir}(x)},$\sqrt{\operatorname{ir}(x)}$,ok,,3,8
+qwen3vl_zero,photo_test_210_0129,member5,上下标与求和/积分,subscript|integral_sum,12,\int p_{i}dx_{i},"\int pi\,dxi","$\int pi\,dx i$",ok,,6,12
+qwen3vl_zero,photo_test_210_0131,member5,上下标与求和/积分,superscript|integral_sum,14,z=\int dya^{-1}(y),"z=\int dy\,a^{-1}(y)","z = \int dy\, a^{-1}(y)",ok,,1,14
+qwen3vl_zero,photo_test_210_0142,member5,复杂嵌套,subscript|superscript|nested,30,(-1)^{w_{6}+w_{7}+w_{8}+w_{9}},(-1)^{w_6+w_7+w_8+w_9},(-1)^{w_6 + w_7 + w_8 + w_9},ok,,8,30
+qwen3vl_zero,photo_test_210_0144,member5,复杂嵌套,subscript|nested,22,\lim F_{x_{n}}(a)=F_{x}(a),\lim F_{x_n}(a)=F_x(a),\lim F_{x_n}(a) = F_x(a),ok,,4,22
+qwen3vl_zero,photo_test_210_0145,member5,复杂嵌套,fraction|subscript|nested,35,f_{d}=\frac{A_{max}-A}{A_{max}-A_{min}},f_{d}=\frac{A_{\max}-A}{A_{\max}-A_{\min}},$$ f_{d} = \frac{A_{\max} - A}{A_{\max} - A_{\min}} $$,ok,,9,35
+qwen3vl_zero,photo_test_210_0146,member5,复杂嵌套,fraction|subscript|nested,33,\frac{n_{1}}{\sin\theta_{1}}=\frac{n_{2}}{\sin\theta_{2}},\frac{n_1}{\sin\theta_1}=\frac{n_2}{\sin\theta_2},"$$
+\frac{n_1}{\sin\theta_1} = \frac{n_2}{\sin\theta_2}
+$$",ok,,8,33
+qwen3vl_zero,photo_test_210_0147,member5,基础表达式与不等式,plain,6,\cos{\alpha}=1,\cos\alpha=1,$\cos\alpha=1$,ok,,2,6
+qwen3vl_zero,photo_test_210_0154,member6,分式与分式运算,fraction,24,\frac{((j))((j)+1)}{2}+(j+1),\frac{(j)!((j)+1)}{2}+(j+1),$\frac{(j)!( (j)+1)}{2} + (j+1)$,ok,,2,24
+qwen3vl_zero,photo_test_210_0159,member6,上下标与求和/积分,integral_sum,6,\int-\cos\phi d\phi,"\int-\cos\phi\,d\phi","$\int -\cos\phi\,d\phi$",ok,,1,6
+qwen3vl_zero,photo_test_210_0160,member6,上下标与求和/积分,superscript|integral_sum,16,\int d^{4}x(1+a^{4}),"\int d^{4}x\,(1+a^{4})","$$\int d ^ { 4 } x \, ( 1 + a ^ { 4 } )$$",ok,,1,16
+qwen3vl_zero,photo_test_210_0161,member6,上下标与求和/积分,subscript|integral_sum,18,E_{tot}=\sum_{n}E_{n},E_{\mathrm{tot}}=\sum_{n}E_{n},$$E_{\mathrm{tot}} = \sum_{n} E_{n}$$,ok,,3,18
+qwen3vl_zero,photo_test_210_0164,member6,上标与指数,subscript|superscript,23,2^{2}b_{2}+2b_{1}+b_{0},2^{b_2}+2b_1+b_0,2^{b_2} + 2b_1 + b_0,ok,,7,23
+qwen3vl_zero,photo_test_210_0167,member6,下标与基础方程,subscript,21,|c|=|c_{1}|+|c_{2}|=0,|c|=|c_1|+|c_2|=0,|c| = |c_1| + |c_2| = 0,ok,,4,21
+qwen3vl_zero,photo_test_210_0168,member6,下标与基础方程,subscript,28,X_{9}(X_{2}X_{7}-X_{3}X_{6}),x_{9}(x_{2}x_{7}-x_{3}x_{6}),x_{9}(x_{2}x_{7}-x_{3}x_{6}),ok,,5,28
+qwen3vl_zero,photo_test_210_0171,member6,复杂嵌套,subscript|root|nested,13,a-b\sqrt{P_{exc}},a-b\sqrt{Pexc},a - b\sqrt{Pexc},ok,,3,13
+qwen3vl_zero,photo_test_210_0172,member6,复杂嵌套,fraction|root|nested,12,(\frac{\pi}{\sqrt{2}}),\left(\frac{\pi}{2}\right),$\left(\frac{\pi}{2}\right)$,ok,,4,12
+qwen3vl_zero,photo_test_210_0173,member6,复杂嵌套,superscript|nested,27,\alpha^{i}-1^{\alpha^{k}}-1^{\alpha^{k}}-1,\alpha^{i}-\lvert\alpha^{k}-1\lvert\alpha^{k}-1,$\alpha^{i}-\lvert\alpha^{k}-1\lvert\alpha^{k}-1$,ok,,7,27
+qwen3vl_zero,photo_test_210_0174,member6,复杂嵌套,fraction|superscript|nested,19,(\frac{p2^{-p}}{1+p}+1),\left(\frac{p^{2}}{1+p}^{-p}+1\right),$\left(\frac{p^{2}}{1+p}^{-p}+1\right)$,ok,,10,19
+qwen3vl_zero,photo_test_210_0175,member6,复杂嵌套,fraction|subscript|root|nested,25,\frac{x_{1}}{\sqrt{\gamma}}+i\sqrt{\gamma}x_{2},\frac{x_1}{\sqrt{r}}+i\sqrt{r}x_2,$\frac{x_1}{\sqrt{r}} + i\sqrt{r}x_2$,ok,,6,25
+qwen3vl_zero,photo_test_210_0179,member6,基础表达式与不等式,plain,6,x=\cos(q),x=\cos(9),x = \cos(9),ok,,1,6
+qwen3vl_zero,photo_test_210_0182,member7,分式与分式运算,fraction,11,\cos(\frac{c\pi}{2}),\cos\left(\frac{c\pi}{2}\right),$\cos \left(\frac{c\pi}{2}\right)$,ok,,2,11
+qwen3vl_zero,photo_test_210_0189,member7,根式与幂,root,9,y=\sqrt{2}c\sin\theta,y=\sqrt{2}\cos\theta,y = \sqrt{2} \cos \theta,ok,,2,9
+qwen3vl_zero,photo_test_210_0194,member7,上标与指数,superscript,27,xz=e^{u}+e^{v}+e^{-t-u+v}+1,x_{2}=e^{u}+e^{v}+e^{-t-u+v}+1,x_{2}=e^{u}+e^{v}+e^{-t-u+v}+1,ok,,4,27
+qwen3vl_zero,photo_test_210_0200,member7,下标与基础方程,subscript,21,\lim_{t\rightarrow c}a_{1}(t)=a_{1},\lim_{t\to c}a_1(t)=a_1,$$\lim_{t \to c} a_1(t) = a_1$$,ok,,4,21
+qwen3vl_zero,photo_test_210_0202,member7,复杂嵌套,fraction|subscript|nested,25,\lim\frac{|a_{n+1}x|}{|a_{n}|}<1,\lim\frac{|a_{n+1}x|}{|a_n|}<1,$\lim \frac{|a_{n+1}x|}{|a_n|} < 1$,ok,,2,25
+qwen3vl_zero,photo_test_210_0203,member7,复杂嵌套,fraction|subscript|nested,22,y=2x-\frac{c_{i}+c_{j}}{2},y=2x-\frac{C_i+C_j}{2},y = 2x - \frac{C_i + C_j}{2},ok,,6,22
+qwen3vl_zero,photo_test_210_0204,member7,复杂嵌套,fraction|subscript|superscript|integral_sum|nested,34,\lim_{n\rightarrow\infty}\frac{8}{n^{3}}\sum_{i=1}^{n}i^{2},\lim_{n\to\infty}\frac{8}{n^3}\sum_{i=1}^{n}i^{-2},$$\lim_{n \to \infty} \frac{8}{n^3} \sum_{i=1}^{n} i^{-2}$$,ok,,3,34
+qwen3vl_zero,photo_test_210_0206,member7,基础表达式与不等式,plain,6,\beta=\cos{b},\beta=\cos b,$\beta = \cos b$,ok,,2,6
+qwen3vl_lora,photo_test_210_0008,member1,根式与幂,root,7,\sqrt[x]{b},\sqrt{b},\sqrt{b},ok,,3,7
+qwen3vl_lora,photo_test_210_0010,member1,根式与幂,root,8,\pm\sqrt[x]{b},\pm\sqrt{b},\pm\sqrt{b},ok,,3,8
+qwen3vl_lora,photo_test_210_0014,member1,上下标与求和/积分,subscript|integral_sum,30,A=\int dxh(x)\sum_{j}B_{j}(x)b_{j}(x),A=\int dxxh(x)\sum_{j}Bj(x)bj(x),A=\int dxxh(x)\sum_{j}Bj(x)bj(x),ok,,7,30
+qwen3vl_lora,photo_test_210_0021,member1,下标与基础方程,subscript,19,\sigma_{0}=\lim_{k\rightarrow0}\sigma_{0k},\alpha_{0}=\lim_{k\rightarrow0}\alpha_{0k},\alpha_{0}=\lim_{k\rightarrow0}\alpha_{0k},ok,,2,19
+qwen3vl_lora,photo_test_210_0022,member1,下标与基础方程,subscript,19,C_{xx}=C_{xy}C_{yx},c_{xx}=c_{xy}c_{yx},c_{xx}=c_{xy}c_{yx},ok,,3,19
+qwen3vl_lora,photo_test_210_0024,member1,复杂嵌套,fraction|superscript|root|nested,21,s=-1-\sqrt{1-\frac{\alpha^{2}}{4}},s=-1-\sqrt{1-\frac{x^{2}}{4}},s=-1-\sqrt{1-\frac{x^{2}}{4}},ok,,1,21
+qwen3vl_lora,photo_test_210_0025,member1,复杂嵌套,fraction|superscript|nested,35,\cos(\sigma)>1-2(\frac{\sigma}{2})^{2}=1-\frac{\sigma^{2}}{2},\cos(b)>1-2(\frac{b}{2})^{2}=1-\frac{b^{2}}{2},\cos(b)>1-2(\frac{b}{2})^{2}=1-\frac{b^{2}}{2},ok,,3,35
+qwen3vl_lora,photo_test_210_0028,member1,基础表达式与不等式,plain,16,\cos(x+y)-\cos x\cos y-\sin x\sin y,\cos(x+y)=\cos x\cos y-\sin x\sin y,\cos(x+y)=\cos x\cos y-\sin x\sin y,ok,,1,16
+qwen3vl_lora,photo_test_210_0032,member2,分式与分式运算,fraction|superscript,13,-\frac{1}{8}c^{3},-\frac{1}{8}C^{3},-\frac{1}{8}C^{3},ok,,1,13
+qwen3vl_lora,photo_test_210_0033,member2,分式与分式运算,fraction|subscript,20,E=E_{E}+\frac{1}{2}E_{C},E=E_{k}+\frac{1}{2}E_{c},E=E_{k}+\frac{1}{2}E_{c},ok,,2,20
+qwen3vl_lora,photo_test_210_0034,member2,分式与分式运算,fraction,30,\frac{(n-1)(n+2)}{n(k+n)}+\frac{2}{nk},\frac{(n-1)(n-2)}{n(n+1)}+\frac{2}{n(n+1)},\frac{(n-1)(n-2)}{n(n+1)}+\frac{2}{n(n+1)},ok,,8,30
+qwen3vl_lora,photo_test_210_0035,member2,根式与幂,superscript|root,15,A^{(1)}=a\cos\sqrt{3t},A^{(1)}=a\cos\sqrt{\beta}t,A^{(1)}=a\cos\sqrt{\beta}t,ok,,3,15
+qwen3vl_lora,photo_test_210_0036,member2,根式与幂,root,8,y=\pm\sqrt{-u},y=\pm\sqrt{u},y=\pm\sqrt{u},ok,,1,8
+qwen3vl_lora,photo_test_210_0043,member2,上下标与求和/积分,subscript|superscript|integral_sum,23,\sum_{p=1}^{P}c_{p}n^{-2p},\sum_{P=1}^{P}cpn^{-2P}\ldots,\sum_{P=1}^{P}cpn^{-2P}\ldots,ok,,6,23
+qwen3vl_lora,photo_test_210_0044,member2,上下标与求和/积分,fraction|subscript|superscript|integral_sum,18,\sum_{i=1}^{\infty}\frac{1}{2},\sum_{i=1}^{40}\frac{1}{2^{i}}\geq1-0.02,\sum_{i=1}^{40}\frac{1}{2^{i}}\geq1-0.02,ok,,13,18
+qwen3vl_lora,photo_test_210_0045,member2,上标与指数,superscript,13,\tan^{2}(\alpha)g^{P},\tan^{2}(\alpha)g^{p},\tan^{2}(\alpha)g^{p},ok,,1,13
+qwen3vl_lora,photo_test_210_0046,member2,上标与指数,subscript|superscript,32,y^{4}=(x-b_{1})^{3}(x-b_{2})^{3},y^{4}=(x-b_{1})^{3}(x-b_{2})^{\frac{3}{2}},y^{4}=(x-b_{1})^{3}(x-b_{2})^{\frac{3}{2}},ok,,6,32
+qwen3vl_lora,photo_test_210_0047,member2,上标与指数,subscript|superscript,18,G_{b}=gG_{a}g^{-1},Gb=gG_{a}g^{-1}+,Gb=gG_{a}g^{-1}+,ok,,4,18
+qwen3vl_lora,photo_test_210_0049,member2,下标与基础方程,subscript,24,p_{10}<p_{7}+p_{8}+p_{9},p_{10}<p_{7}+p_{8}+p_{4},p_{10}<p_{7}+p_{8}+p_{4},ok,,1,24
+qwen3vl_lora,photo_test_210_0056,member2,复杂嵌套,subscript|root|nested,8,\sqrt{B_{\infty}},\sqrt{B}oo,\sqrt{B}oo,ok,,5,8
+qwen3vl_lora,photo_test_210_0059,member2,基础表达式与不等式,plain,10,x+(y\div7)=7b,x+(y\div7)=76,x+(y\div7)=76,ok,,1,10
+qwen3vl_lora,photo_test_210_0072,member3,上下标与求和/积分,subscript|integral_sum,15,A=\sum_{x}m_{x}(x),A=\sum_{X}mx(lX),A=\sum_{X}mx(lX),ok,,6,15
+qwen3vl_lora,photo_test_210_0073,member3,上下标与求和/积分,subscript|superscript|root|integral_sum,21,V_{n-1}=\int d^{n-1}x\sqrt{h},v_{n-1}=\int d^{n-1}x\sqrt{h},v_{n-1}=\int d^{n-1}x\sqrt{h},ok,,1,21
+qwen3vl_lora,photo_test_210_0079,member3,下标与基础方程,subscript,6,\pm\theta_{0},\pm0,\pm0,ok,,4,6
+qwen3vl_lora,photo_test_210_0080,member3,下标与基础方程,subscript,18,-(x-x_{0})=x_{0}-x,-(X-x_{0})=x_{0}-X,-(X-x_{0})=x_{0}-X,ok,,2,18
+qwen3vl_lora,photo_test_210_0081,member3,下标与基础方程,subscript,6,\log_{e}x,\log_{e}X,\log_{e}X,ok,,1,6
+qwen3vl_lora,photo_test_210_0083,member3,复杂嵌套,fraction|superscript|root|nested,33,|u|<\frac{1}{a}\tan(\frac{a}{\sqrt{1+a^{2}}}\frac\pi2),|u|<\frac{1}{a}\tan(\frac{a}{\sqrt{1+a^{2}}}\frac{\pi}{2}),|u|<\frac{1}{a}\tan(\frac{a}{\sqrt{1+a^{2}}}\frac{\pi}{2}),ok,,4,33
+qwen3vl_lora,photo_test_210_0085,member3,复杂嵌套,fraction|superscript|root|nested,24,a=\frac{x^{1}+ix^{2}}{\sqrt{2\theta}},a=\frac{x^{1}+ix^{2}}{\sqrt{20}},a=\frac{x^{1}+ix^{2}}{\sqrt{20}},ok,,1,24
+qwen3vl_lora,photo_test_210_0087,member3,基础表达式与不等式,plain,6,E=\tan{\alpha},E=mc^{2},E=mc^{2},ok,,4,6
+qwen3vl_lora,photo_test_210_0089,member3,基础表达式与不等式,plain,7,[a]\times[b],t_{aJ}\times t_{bJ},t_{aJ}\times t_{bJ},ok,,10,7
+qwen3vl_lora,photo_test_210_0090,member3,基础表达式与不等式,plain,13,-2x+\sin(2x+2)-2,-2x+8\sin(2x+2)-2,-2x+8\sin(2x+2)-2,ok,,1,13
+qwen3vl_lora,photo_test_210_0095,member4,根式与幂,root,8,\sqrt{y}\log{y},\sqrt{y}\log y,\sqrt{y}\log y,ok,,2,8
+qwen3vl_lora,photo_test_210_0096,member4,根式与幂,root,9,-j=-\sqrt{-1},-i=-\sqrt{-1},-i=-\sqrt{-1},ok,,1,9
+qwen3vl_lora,photo_test_210_0097,member4,根式与幂,root,14,F(X)=\sqrt[3]{1+X},F(x)=\sqrt[3]{1+x},F(x)=\sqrt[3]{1+x},ok,,2,14
+qwen3vl_lora,photo_test_210_0107,member4,上标与指数,subscript|superscript,11,\sin k_{n}x^{5},\sin knx^{5},\sin knx^{5},ok,,3,11
+qwen3vl_lora,photo_test_210_0108,member4,下标与基础方程,subscript,6,\log p_{0},10^{9}P_{o},10^{9}P_{o},ok,,8,6
+qwen3vl_lora,photo_test_210_0109,member4,下标与基础方程,subscript,15,\pi_{0}\pi_{0}\pi_{0},\pi_{L_{0}}\pi_{L_{0}}\pi_{L_{0}},\pi_{L_{0}}\pi_{L_{0}}\pi_{L_{0}},ok,,12,15
+qwen3vl_lora,photo_test_210_0114,member4,复杂嵌套,fraction|superscript|root|nested,34,\frac{{q^{2}\sqrt{\pi}}}{{2g}}\sqrt{\frac{a-1}{{a}}},\frac{9^{2}\sqrt{\pi}}{29}\sqrt{\frac{a-1}{a}},\frac{9^{2}\sqrt{\pi}}{29}\sqrt{\frac{a-1}{a}},ok,,8,34
+qwen3vl_lora,photo_test_210_0120,member4,基础表达式与不等式,plain,13,(x\times x\times x)\times(x\times x),((x\times x\times x)\times(x\times x)),((x\times x\times x)\times(x\times x)),ok,,2,13
+qwen3vl_lora,photo_test_210_0129,member5,上下标与求和/积分,subscript|integral_sum,12,\int p_{i}dx_{i},\int pidx_{i},\int pidx_{i},ok,,3,12
+qwen3vl_lora,photo_test_210_0131,member5,上下标与求和/积分,superscript|integral_sum,14,z=\int dya^{-1}(y),"z=\int dy\,a^{-1}(y)","z=\int dy\,a^{-1}(y)",ok,,1,14
+qwen3vl_lora,photo_test_210_0143,member5,复杂嵌套,fraction|superscript|root|nested,16,e^{\pm\frac{1}{\sqrt{2}}x},e^{\pm\frac{1}{\sqrt{2}}}x,e^{\pm\frac{1}{\sqrt{2}}}x,ok,,2,16
+qwen3vl_lora,photo_test_210_0144,member5,复杂嵌套,subscript|nested,22,\lim F_{x_{n}}(a)=F_{x}(a),\lim F_{X_{n}}(a)=F_{X}(a),\lim F_{X_{n}}(a)=F_{X}(a),ok,,2,22
+qwen3vl_lora,photo_test_210_0147,member5,基础表达式与不等式,plain,6,\cos{\alpha}=1,\cos\alpha=1,\cos\alpha=1,ok,,2,6
+qwen3vl_lora,photo_test_210_0165,member6,上标与指数,superscript,25,2(\sin\gamma S^{3})^{2}=1-\cos2\gamma S^{3},2(\sin rS^{3})^{2}=1-\cos2rS^{3},2(\sin rS^{3})^{2}=1-\cos2rS^{3},ok,,2,25
+qwen3vl_lora,photo_test_210_0167,member6,下标与基础方程,subscript,21,|c|=|c_{1}|+|c_{2}|=0,|C|=|C_{1}|+|C_{2}|=0,|C|=|C_{1}|+|C_{2}|=0,ok,,3,21
+qwen3vl_lora,photo_test_210_0168,member6,下标与基础方程,subscript,28,X_{9}(X_{2}X_{7}-X_{3}X_{6}),X_{9}(X_{2}X_{1}-X_{3}X_{6}),X_{9}(X_{2}X_{1}-X_{3}X_{6}),ok,,1,28
+qwen3vl_lora,photo_test_210_0170,member6,下标与基础方程,subscript,15,\lim_{t\rightarrow\infty}|\gamma(t)|=\infty,\lim_{t\rightarrow\infty}|r(t)|=\infty,\lim_{t\rightarrow\infty}|r(t)|=\infty,ok,,1,15
+qwen3vl_lora,photo_test_210_0171,member6,复杂嵌套,subscript|root|nested,13,a-b\sqrt{P_{exc}},a-b\sqrt{p}exC,a-b\sqrt{p}exC,ok,,6,13
+qwen3vl_lora,photo_test_210_0173,member6,复杂嵌套,superscript|nested,27,\alpha^{i}-1^{\alpha^{k}}-1^{\alpha^{k}}-1,\alpha^{i}-1\alpha^{k}-1\alpha^{k}-1,\alpha^{i}-1\alpha^{k}-1\alpha^{k}-1,ok,,6,27
+qwen3vl_lora,photo_test_210_0174,member6,复杂嵌套,fraction|superscript|nested,19,(\frac{p2^{-p}}{1+p}+1),(\frac{p^{2}}{1+p}+1)^{-p},(\frac{p^{2}}{1+p}+1)^{-p},ok,,8,19
+qwen3vl_lora,photo_test_210_0175,member6,复杂嵌套,fraction|subscript|root|nested,25,\frac{x_{1}}{\sqrt{\gamma}}+i\sqrt{\gamma}x_{2},\frac{x_{1}}{\sqrt{r}}+i\sqrt{r}x_{2},\frac{x_{1}}{\sqrt{r}}+i\sqrt{r}x_{2},ok,,2,25
+qwen3vl_lora,photo_test_210_0177,member6,基础表达式与不等式,plain,6,(\log y)/y,((\log y)/y,((\log y)/y,ok,,1,6
+qwen3vl_lora,photo_test_210_0178,member6,基础表达式与不等式,plain,6,x+x(a),x+X(a),x+X(a),ok,,1,6
+qwen3vl_lora,photo_test_210_0188,member7,根式与幂,root,6,\sqrt{x-4},\sqrt{X-4},\sqrt{X-4},ok,,1,6
+qwen3vl_lora,photo_test_210_0206,member7,基础表达式与不等式,plain,6,\beta=\cos{b},\beta=\cos b,\beta=\cos b,ok,,2,6

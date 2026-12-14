@@ -1,6 +1,6 @@
-# Phase 5 实验发现（E1/E2/E3/E5）
+# Phase 5 实验发现（E1/E2/E2-B/E3/E5）
 
-日期 2026-12-08（2026-12-13 更新 E1 官方 SymLG、E2/E3/E5 状态）。范围：M1/M2/M3 在 CROHME test2014/2016/2019 的完整冻结评测。Norm-EM 数字来自 `results/runs/phase5-e1-*/scored/metrics.json`；官方 SymLG 数字来自 `results/summary/structural_exp_rate.json`（gold-LaTeX 口径）；没有使用论文数值、mock 或同伴报告数字替代本仓库运行。E2 `photo_test` 已完成 490 条实拍评测（主表 M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%）；E5 合成退化已完成（test2019 200 条 × 7 条件，见 `docs/report/e5_degradation_results.md`）；E3 自动分组与 reviewer1 单人复核 104/104 已完成（`e3_failure_review.md`），第二 reviewer/双人仲裁待补。
+日期 2026-12-08（2026-12-14 更新 E1 官方 SymLG、E2/E2-B/E3/E5 状态）。范围：M1/M2/M3 在 CROHME test2014/2016/2019 的完整冻结评测。Norm-EM 数字来自 `results/runs/phase5-e1-*/scored/metrics.json`；官方 SymLG 数字来自 `results/summary/structural_exp_rate.json`（gold-LaTeX 口径）；没有使用论文数值、mock 或同伴报告数字替代本仓库运行。E2 `photo_test` 已完成 490 条实拍评测（主表 M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%）；E2-B 210 条训练公式不相交实拍已完成（M1 17.62%、M2 60.00%、M3 73.33%）；E5 合成退化已完成（test2019 200 条 × 7 条件，见 `docs/report/e5_degradation_results.md`）；E3 自动分组与 reviewer1 单人复核 104/104 已完成（`e3_failure_review.md`），第二 reviewer/双人仲裁待补。
 
 ## 0. 指标速查
 
@@ -172,6 +172,26 @@ M2/M3 使用 RGB 原图、不做二值化。seed7 因会话中断在 295/490 处
 photo_test 的 490 条公式全部取自官方 train（459/490 标签出现在同伴 adapter
 训练 manifest），因此 83.67% 不能当作完全公式无关的泛化结果；E2 也不能替代
 E1 的官方 test 主表。
+
+## E2-B：210 条训练公式不相交实拍（2026-12-14）
+
+E2-B 的 210 条公式来自官方 test2014/2016/2019 标签，排除 adapter train/val/dev、
+本仓库 train/val 和原 490 条 photo_test 的标签；与训练池标签重叠 **0/210**。
+照片 7 人 ×30，导入独立 data root，原 490 条冻结产物不变。三模型串行在共享
+GPU 0 上完成；最终 Norm-EM：
+
+| 模型 | Norm-EM | Raw EM | SER | NED | Render | Failure |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 BTTR | 17.62% | 0.00% | 47.13% | 42.95% | 84.76% | 15.24% |
+| M2 Qwen 零样本 | 60.00% | 9.52% | 8.37% | 8.47% | 100.00% | 0.00% |
+| M3 Qwen LoRA | 73.33% | 73.33% | 5.24% | 5.94% | 100.00% | 0.00% |
+
+writer-cluster bootstrap：M3−M2 +13.33 pp [10.00,16.19]。M3 比 E2 490 的
+83.67% 低 **10.34 pp**，说明 E2 的高分有一部分来自公式熟悉度；但 M3 仍显著
+高于 M2，LoRA 的增益不全是“背答案”。完整数据/分组/错误分析见
+[E2-B 报告](e2b_photo_test_210_results.md)。注意：E2-B 与 E1 共享官方 test
+的公式标签分布，不能声称与 E1 完全独立；且 `photo_test_210_0112` 有 1 条
+疑似照片/gold 不一致，保留不修改。
 
 ## E5：合成退化鲁棒性（2026-12-12/13）
 

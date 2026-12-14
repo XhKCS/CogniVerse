@@ -121,6 +121,11 @@ def main() -> None:
     }
 
     photo_manifest_count = count_lines(DATA / "manifests" / "photo_test.jsonl")
+    e2b_root = DATA / "photo_test/testonly_210/data_root"
+    e2b_manifest = e2b_root / "manifests/photo_test.jsonl"
+    e2b_fingerprint = e2b_root / "photo_test/fingerprint.json"
+    e2b_manifest_count = count_lines(e2b_manifest)
+    e2b_formulas = DATA / "photo_test/testonly_210/formulas.json"
     data = {
         "dataset_fingerprint": fingerprint["sha256"],
         "dataset_fingerprint_file": file_sha(DATA / "dataset_fingerprint.json"),
@@ -140,6 +145,7 @@ def main() -> None:
             "annotation_platform_catalogue": str(photo_platform.relative_to(ROOT)),
             "annotation_platform_count": 120,
             "manifest_count": photo_manifest_count,
+            "manifest_sha256": manifest_hash("photo_test") if (DATA / "manifests" / "photo_test.jsonl").is_file() else None,
             "fingerprint": file_sha(photo_fingerprint),
             "note": (
                 "Main collection: 490 numbered formula prompts, 7 members x 70; import zips by number. "
@@ -149,6 +155,21 @@ def main() -> None:
                     if photo_manifest_count
                     else "E2 stays blocked until the manifest exists."
                 )
+            ),
+        },
+        "photo_test_210": {
+            "status": "READY" if e2b_manifest_count == 210 else "BLOCKED",
+            "formula_catalogue": str(e2b_formulas.relative_to(ROOT)),
+            "formula_catalogue_sha256": file_sha(e2b_formulas),
+            "formula_count": 210,
+            "manifest": str(e2b_manifest.relative_to(ROOT)),
+            "manifest_count": e2b_manifest_count,
+            "fingerprint": file_sha(e2b_fingerprint),
+            "data_root": str(e2b_root.relative_to(ROOT)),
+            "note": (
+                "210 test-only photos (7 members x 30; official-test labels, "
+                "training-disjoint). Isolated data root; the original 490-item "
+                "photo_test manifest and fingerprint are unchanged."
             ),
         },
     }
@@ -171,6 +192,32 @@ def main() -> None:
         for model in ("bttr", "qwen3vl_zero", "qwen3vl_lora")
     ]
     e2_aux_runs = ["phase5-e2-bttr_seed7-photo_test"]
+    e2b_runs = [
+        f"phase5-e2b-{model}-photo_test_210"
+        for model in ("bttr", "qwen3vl_zero", "qwen3vl_lora")
+    ]
+    e2b_done = all(
+        (ROOT / "results/runs" / run_id / "scored/metrics.json").is_file()
+        for run_id in e2b_runs
+    )
+    e5_conditions = (
+        "clean",
+        "blur_light",
+        "blur_heavy",
+        "rotate_light",
+        "rotate_heavy",
+        "illumination_light",
+        "illumination_heavy",
+    )
+    e5_runs = [
+        f"phase5-e5-{model}-{condition}"
+        for model in ("bttr", "qwen3vl_zero", "qwen3vl_lora")
+        for condition in e5_conditions
+    ]
+    e5_done = all(
+        (ROOT / "results/runs" / run_id / "scored/metrics.json").is_file()
+        for run_id in e5_runs
+    )
     experiments = [
         {
             "id": "E1",
@@ -227,6 +274,23 @@ def main() -> None:
             ),
         },
         {
+            "id": "E2-B",
+            "priority": "P1",
+            "title": "210 条训练公式不相交补充实拍",
+            "status": "COMPLETED" if e2b_done else "READY" if e2b_manifest_count == 210 else "BLOCKED",
+            "models": ["M1", "M2", "M3"],
+            "splits": ["photo_test"],
+            "runs": e2b_runs,
+            "note": (
+                "210 test-only photos (7 members x 30) in an isolated data root; "
+                "formulas are disjoint from adapter train/val/dev and repository "
+                "train/val. Frozen configs; no tuning on this set. Results are "
+                "reported separately from the 490-item E2."
+                if e2b_manifest_count == 210
+                else "Blocked until the 210 photos are imported."
+            ),
+        },
+        {
             "id": "E3",
             "priority": "P0",
             "title": "结构/长度分组与失败案例",
@@ -254,11 +318,19 @@ def main() -> None:
             "id": "E5",
             "priority": "P1",
             "title": "合成退化鲁棒性",
-            "status": "PLANNED",
+            "status": "COMPLETED" if e5_done else "PLANNED",
             "models": ["M1", "M2", "M3"],
-            "splits": ["frozen test subset ~200"],
-            "runs": [],
-            "note": "Fixed seed, same degraded images to all models; calibrate on val first.",
+            "splits": ["test2019-e5-200"],
+            "runs": e5_runs,
+            "note": (
+                "200 structure-stratified test2019 sources x 7 conditions; "
+                "val-calibrated frozen transforms; M1 configs/bttr.yaml "
+                "(legacy inversion), M2/M3 E1 decode; repeated measures with "
+                "paired bootstrap. 21 full runs; all 21 scored; "
+                "check_e5_completeness.py passed."
+                if e5_done
+                else "Fixed seed, same degraded images to all models; calibrate on val first."
+            ),
         },
         {
             "id": "E6",
@@ -295,7 +367,15 @@ def main() -> None:
         "schema": "cogniverse-experiment-plan-v1",
         "created_at": datetime.now(UTC).isoformat(),
         "phase": 5,
-        "status": "E1_COMPLETE" if e1_done else "FROZEN_PENDING_TEST_CONFIRMATION",
+        "status": (
+            "E1_E2_E2B_E5_COMPLETE"
+            if e1_done and e2b_done and e5_done
+            else "E1_E2_E5_COMPLETE"
+            if e1_done and e5_done
+            else "E1_COMPLETE"
+            if e1_done
+            else "FROZEN_PENDING_TEST_CONFIRMATION"
+        ),
         "official_test_started": e1_done,
         "requires_user_confirmation": True,
         "decisions": {
@@ -305,6 +385,12 @@ def main() -> None:
                 "490 numbered photos imported 2026-12-12; E2 is READY but still requires explicit user confirmation before running."
                 if photo_manifest_count
                 else "Collect via the Web annotation platform; E2 remains BLOCKED until the export exists."
+            ),
+            "e2b": (
+                "210 test-only photos imported 2026-12-14 into an isolated data root; "
+                "logical split photo_test; original 490-item freeze untouched."
+                if e2b_manifest_count == 210
+                else "E2-B remains blocked until the 210 test-only photos are imported."
             ),
             "bttr_seed7": "Auxiliary appendix model only; not in the main table.",
         },
@@ -339,6 +425,7 @@ def main() -> None:
                 "resamples": 2000,
                 "unit": "sample_id; cluster by writer_id for photo_test",
             },
+            "structural_exp_rate_results": "results/summary/structural_exp_rate.json",
         },
         "preflight_runs": [
             {
@@ -372,7 +459,20 @@ def main() -> None:
             "findings": "docs/report/experiment_findings.md",
             "dashboard": "/api/v1/experiments/dashboard and /api/v1/experiments/live",
         },
+        "e5": {
+            "source_split": "test2019",
+            "n_sources": 200,
+            "conditions": list(e5_conditions),
+            "models": ["bttr", "qwen3vl_zero", "qwen3vl_lora"],
+            "data_root": "data/e5",
+            "run_ids": e5_runs,
+            "results": "results/summary/e5_degradation_results.json",
+            "report": "docs/report/e5_degradation_results.md",
+            "completed_at": "2026-12-13T00:38:00+08:00",
+        },
     }
+    if e2b_done:
+        plan["data"]["photo_test_210"]["status"] = "COMPLETED"
     plan["plan_sha256"] = json_sha(plan)
     output = ROOT / "results" / "experiment_plan.json"
     output.parent.mkdir(parents=True, exist_ok=True)
