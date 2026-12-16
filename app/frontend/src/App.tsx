@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {api, ApiError} from './api';
-import {cropToFile, fullImageRect, type CropRect} from './crop';
+import {cropToFile, fullImageRect, rotateFile90, rotateRect90, type CropRect} from './crop';
 import CropSelector from './components/CropSelector';
 import E3Review from './components/E3Review';
 import ExperimentDashboard from './components/ExperimentDashboard';
@@ -103,6 +103,9 @@ function App() {
 
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
+  const [sourceName, setSourceName] = useState('');
+  const [sourceRotation, setSourceRotation] = useState(0);
+  const [rotating, setRotating] = useState(false);
   const [regions, setRegions] = useState<CropRect[]>([]);
   const [runs, setRuns] = useState<RegionRun[]>([]);
   const [running, setRunning] = useState(false);
@@ -582,11 +585,42 @@ function App() {
     if (sourceUrl) URL.revokeObjectURL(sourceUrl);
     setSourceFile(file);
     setSourceUrl(URL.createObjectURL(file));
+    setSourceName(file.name);
+    setSourceRotation(0);
+    setRotating(false);
     setRegions([]);
     setRuns([]);
     setEditors({});
     setRunning(false);
     notify('ok', '图片已载入；拖拽框选公式区域，或直接识别整图。');
+  };
+
+  const rotateSource = async () => {
+    if (!sourceFile || running || rotating) return;
+    runTokenRef.current += 1;
+    setRotating(true);
+    try {
+      const rotated = await rotateFile90(sourceFile, 1);
+      const nextRotation = (sourceRotation + 1) % 4;
+      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+      setSourceFile(rotated);
+      setSourceUrl(URL.createObjectURL(rotated));
+      setSourceRotation(nextRotation);
+      setRegions((previous) => previous.map((region) => rotateRect90(region, 1)));
+      setRuns([]);
+      setEditors({});
+      setRunning(false);
+      notify(
+        'ok',
+        nextRotation === 0
+          ? '图片已旋转 360°（恢复原方向）；旧识别结果已清空。'
+          : `图片已顺时针旋转 90°（当前 ${nextRotation * 90}°）；旧识别结果已清空。`,
+      );
+    } catch (error) {
+      notify('err', `旋转失败：${errorText(error)}`);
+    } finally {
+      setRotating(false);
+    }
   };
 
   const onFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -996,12 +1030,14 @@ function App() {
           ) : (
             <>
               <div className="formula-source-head">
-                <span className="muted">{sourceFile?.name}</span>
+                <span className="muted" title={sourceName}>
+                  {sourceName}{sourceRotation ? ` · 已旋转 ${sourceRotation * 90}°` : ''}
+                </span>
                 <button
                   type="button"
                   className="button tiny ghost"
                   onClick={() => fileInputRef.current?.click()}
-                  disabled={running}
+                  disabled={running || rotating}
                 >
                   重新选择
                 </button>
@@ -1010,14 +1046,14 @@ function App() {
                 imageUrl={sourceUrl}
                 regions={regions}
                 onChange={setRegions}
-                disabled={running}
+                disabled={running || rotating}
               />
               <div className="actions tight">
                 <button
                   type="button"
                   className="button tiny ghost"
                   onClick={() => setRegions([fullImageRect()])}
-                  disabled={running}
+                  disabled={running || rotating}
                 >
                   全图
                 </button>
@@ -1025,9 +1061,19 @@ function App() {
                   type="button"
                   className="button tiny ghost"
                   onClick={() => setRegions([])}
-                  disabled={running || regions.length === 0}
+                  disabled={running || rotating || regions.length === 0}
                 >
                   清空框选
+                </button>
+                <button
+                  type="button"
+                  className="button tiny ghost"
+                  onClick={() => void rotateSource()}
+                  disabled={running || rotating || !sourceFile}
+                  title="顺时针旋转 90°，可重复点击"
+                  aria-label="顺时针旋转 90 度"
+                >
+                  {rotating ? '旋转中…' : '↻ 旋转 90°'}
                 </button>
                 <span className="muted">{regions.length ? `${regions.length} 个区域` : '未框选，识别整图'}</span>
               </div>
@@ -1089,6 +1135,7 @@ function App() {
           </button>
           <p className="fine-print">
             每个框选区域会单独裁剪、上传并依次识别；某区域失败不影响其他区域。结果只插入你确认的公式。
+            上传后可多次点击“旋转 90°”将图片转正；旋转会同步旋转已框选区域并清空旧识别结果。
           </p>
 
           <div className="region-results">

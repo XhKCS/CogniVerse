@@ -1,0 +1,196 @@
+\chapter{应用系统设计与实现}
+
+\section{设计目标与需求}
+
+CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是把模型、笔记和实验记录整合为一个可以在本地运行的交互式工作台。系统设计遵循三项原则：第一，公式识别必须回到可编辑的 Markdown 笔记，而不是停留在纯文本输出；第二，模型推理、应用状态与实验证据相互隔离，避免 Web 操作污染离线评测结果；第三，服务只绑定本机回环地址，通过 SSH 端口转发访问，不暴露公网。
+
+从用户视角看，核心流程包括：上传公式图片、选择单图或多区域裁剪、选择模型并识别、校对 LaTeX、插入笔记、预览与导出；从研究视角看，系统还需要展示真实实验指标、逐例预测、错误分析和 E3 人工复核记录。系统采用前后端分离结构，后端为 FastAPI + SQLite，前端为 React + TypeScript + Vite，公式渲染使用 KaTeX 0.19.1\cite{katex_docs}。
+
+\section{系统架构}
+
+系统架构分为用户交互层、业务服务层、独立模型服务层和数据/证据层，如图~\ref{fig:system_arch} 所示。四层之间的边界对应真实代码职责：Web 应用数据库只保存用户笔记、任务、上传图片与标注状态；实验看板直接读取 \texttt{results/runs} 下的冻结预测与评分文件；模型 worker 各自运行在独立的环境和端口，不把 PyTorch 依赖引入 Web 后端。
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.82\linewidth}{!}{%
+  \begin{tikzpicture}[
+    font=\small,
+    layer/.style={draw=rulegray, rounded corners=4pt, fill=softgray, minimum width=148mm, inner sep=6pt},
+    svc/.style={draw=mainblue!60, fill=lightblue, rounded corners=3pt, align=center, minimum height=11mm, inner sep=4pt, text width=27mm},
+    worker/.style={draw=accentgreen!80, fill=green!7, rounded corners=3pt, align=center, minimum height=11mm, inner sep=4pt, text width=25mm},
+    data/.style={draw=accentorange!70, fill=orange!7, rounded corners=3pt, align=center, minimum height=11mm, inner sep=4pt, text width=29mm},
+    arr/.style={-{Latex[length=2.2mm]}, draw=muted, thick},
+    darr/.style={{Latex[length=2.2mm]}-{Latex[length=2.2mm]}, draw=muted, thick}
+  ]
+    % Layer 1
+    \node[layer, minimum height=30mm] (ui) at (0,6.8) {};
+    \node[font=\small\bfseries, anchor=north] at ([yshift=-2mm]ui.north) {用户交互层 · React / TypeScript / Vite};
+    \node[svc, anchor=north] (ui1) at ([xshift=-48mm,yshift=-10mm]ui.north) {公式识别\\上传 / 裁剪 / 旋转};
+    \node[svc, anchor=north] (ui2) at ([xshift=0mm,yshift=-10mm]ui.north) {Markdown 笔记\\编辑 / 预览 / 导出};
+    \node[svc, anchor=north] (ui3) at ([xshift=48mm,yshift=-10mm]ui.north) {实验看板\\指标 / 逐例 / E3 复核};
+
+    % Layer 2
+    \node[layer, minimum height=29mm] (api) at (0,3.0) {};
+    \node[font=\small\bfseries, anchor=north] at ([yshift=-2mm]api.north) {业务服务层 · FastAPI（127.0.0.1:8110）};
+    \node[svc, anchor=north] (api1) at ([xshift=-48mm,yshift=-10mm]api.north) {API 路由与静态资源\\上传校验};
+    \node[svc, anchor=north] (api2) at ([xshift=0mm,yshift=-10mm]api.north) {有界串行任务队列\\单飞调度};
+    \node[svc, anchor=north] (api3) at ([xshift=48mm,yshift=-10mm]api.north) {笔记 / 图片持久化\\实验看板只读接口};
+
+    % Layer 3
+    \node[layer, minimum height=31mm, draw=accentgreen!70, fill=green!4] (workers) at (0,-0.5) {};
+    \node[font=\small\bfseries, draw=accentgreen!70, fill=white, rounded corners=1pt, inner sep=2pt, anchor=north] at ([yshift=-1.5mm]workers.north) {独立模型服务层 · 本地 worker（GPU 0）};
+    \node[worker, anchor=north] (w1) at ([xshift=-52mm,yshift=-10mm]workers.north) {BTTR\\127.0.0.1:8011};
+    \node[worker, anchor=north] (w2) at ([xshift=-17mm,yshift=-10mm]workers.north) {BTTR seed7\\127.0.0.1:8014};
+    \node[worker, anchor=north] (w3) at ([xshift=18mm,yshift=-10mm]workers.north) {Qwen 零样本\\127.0.0.1:8012};
+    \node[worker, anchor=north] (w4) at ([xshift=53mm,yshift=-10mm]workers.north) {Qwen LoRA\\127.0.0.1:8013};
+
+    % Layer 4
+    \node[layer, minimum height=30mm] (store) at (0,-4.45) {};
+    \node[font=\small\bfseries, anchor=north] at ([yshift=-2mm]store.north) {数据与证据层（应用状态与实验记录分离）};
+    \node[data, anchor=north] (d1) at ([xshift=-49mm,yshift=-10mm]store.north) {SQLite\\notes / jobs / samples};
+    \node[data, anchor=north] (d2) at ([xshift=-16mm,yshift=-10mm]store.north) {本地图片\\data/app/images};
+    \node[data, anchor=north] (d3) at ([xshift=17mm,yshift=-10mm]store.north) {冻结实验记录\\results/runs, reports};
+    \node[data, anchor=north] (d4) at ([xshift=50mm,yshift=-10mm]store.north) {模型权重与 adapter\\checkpoints, cache};
+
+    % arrows
+    \draw[darr] (ui.south) -- (api.north);
+    \draw[darr] (api.south) -- (workers.north);
+    \draw[arr] (workers.south) -- (store.north);
+  \end{tikzpicture}}
+  \caption{CogniVerse 分层系统架构。应用数据库只保存用户与任务状态，实验看板读取冻结的 run 记录；每个模型 worker 独立运行，避免 Web 后端直接嵌入 PyTorch。}
+  \label{fig:system_arch}
+\end{figure}
+
+\section{核心识别业务流程}
+
+公式识别的核心业务流程如图~\ref{fig:workflow} 所示。用户在前端上传图片后，可以在浏览器端缩放、框选多个矩形区域，或点击“旋转 90°”多次顺时针旋转图像。旋转与框选均在浏览器本地完成：旋转使用 Canvas 重编码当前图片为 PNG，框选坐标按同一方向变换，旋转后清空旧识别结果；下一次识别使用旋转后的图像与区域。识别请求发送到后端后，后端把图像保存到本地并创建 job，通过有界串行队列依次调用模型 worker；每个 worker 在同一时间只处理一个请求，前端可以同时选择多个模型，单个模型失败不影响其他模型返回。
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.82\linewidth}{!}{%
+  \begin{tikzpicture}[
+    font=\small,
+    act/.style={draw=mainblue!70, fill=lightblue, rounded corners=3pt, align=center, minimum width=25mm, minimum height=10mm},
+    db/.style={draw=accentorange!70, fill=orange!7, rounded corners=1pt, align=center, minimum width=27mm, minimum height=10mm},
+    msg/.style={-{Latex[length=2mm]}, draw=muted, thick},
+    ret/.style={-{Latex[length=2mm]}, draw=accentgreen!80, thick, dashed},
+    node distance=0pt
+  ]
+    \node[act] (browser) at (0,0) {浏览器\\React / TypeScript};
+    \node[act] (api) at (44mm,0) {FastAPI\\API/队列};
+    \node[db] (sql) at (88mm,0) {SQLite\\上传图片/任务};
+    \node[act] (worker) at (132mm,0) {模型 worker\\独立进程};
+    \foreach \n/\x in {browser/0,api/44,sql/88,worker/132}
+      \draw[dashed, color=rulegray] (\n.south) -- ++(0,-78mm);
+    \draw[msg] ([yshift=-9mm]browser.south) -- ([yshift=-9mm]api.south)
+      node[midway, below, font=\scriptsize, align=center] {上传图片/框选区域/旋转后 PNG};
+    \draw[msg] ([yshift=-17mm]api.south) -- ([yshift=-17mm]sql.south)
+      node[midway, below, font=\scriptsize] {保存图片与 job，入队};
+    \draw[msg] ([yshift=-26mm]api.south) -- ([yshift=-26mm]worker.south)
+      node[midway, below, font=\scriptsize] {单飞调用对应模型};
+    \draw[msg] ([yshift=-35mm]worker.south) -- ([yshift=-35mm]api.south)
+      node[midway, below, font=\scriptsize] {返回 LaTeX / 状态 / 时延};
+    \draw[msg] ([yshift=-44mm]api.south) -- ([yshift=-44mm]sql.south)
+      node[midway, below, font=\scriptsize] {写入 job 结果};
+    \draw[ret] ([yshift=-53mm]sql.south) -- ([yshift=-53mm]api.south);
+    \draw[ret] ([yshift=-62mm]api.south) -- ([yshift=-62mm]browser.south)
+      node[midway, below, font=\scriptsize] {返回各模型结果，前端渲染并插入笔记};
+    \draw[dashed, color=accentorange!70] ([xshift=-8mm,yshift=-70mm]browser.south) rectangle ([xshift=8mm,yshift=-75mm]browser.south);
+    \node[font=\scriptsize, anchor=north] at ([yshift=-75mm]browser.south) {本地旋转/裁剪};
+  \end{tikzpicture}}
+  \caption{公式识别核心业务流程。裁剪与 90° 旋转在浏览器端完成；后端通过有界串行队列把请求依次发送给独立模型 worker，并将结果写回 job 后返回前端。}
+  \label{fig:workflow}
+\end{figure}
+
+\section{功能设计与界面}
+
+\subsection{多模型识别与多区域裁剪}
+
+图~\ref{fig:web_workbench} 展示了工作台主界面：左侧为笔记列表，中间为 Markdown 编辑与预览，右侧为公式识别区域。上传图片后，用户可以在图片上拖动框选多个区域，每个区域独立裁剪、上传并识别；识别结果卡片显示模型名称、revision 短哈希、时延、渲染公式、可编辑 LaTeX 和折叠的原始输出。模型列表由后端配置动态返回，支持 BTTR 基线、BTTR seed7 辅助模型、Qwen 零样本与 Qwen LoRA 四种真实模型。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{web_workbench.png}
+  \caption{Web 工作台主界面：左侧笔记列表、中间 Markdown 编辑/预览、右侧公式识别与多模型结果。}
+  \label{fig:web_workbench}
+\end{figure}
+
+图~\ref{fig:web_multicrop} 展示了三个区域的框选与批量识别。每个区域可以单独删除，识别完成后结果按区域分组展示；用户可以把任一结果复制或插入笔记当前光标位置。图片缩放范围为 50\%--400\%，缩放后拖动/框选的归一化误差小于 \(10^{-6}\)。图片旋转功能允许连续点击“旋转 90°”多次顺时针旋转，四角像素与框选矩形同步变换，4 次旋转恢复原方向；旋转会清空旧识别结果，避免过期预测被误插入。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{web_multicrop.png}
+  \caption{多区域裁剪与多模型对比：图中框选三个公式区域，分别由四个模型识别，结果按区域分组展示。}
+  \label{fig:web_multicrop}
+\end{figure}
+
+\subsection{Markdown 笔记与内容插入}
+
+笔记模块支持标题、列表、表格、引用、图片、行内公式、公式块和代码块，编辑、分栏与预览三种模式；预览使用 marked + DOMPurify 处理 Markdown，KaTeX \texttt{trust=false} 渲染公式，代码高亮使用 highlight.js，覆盖 Java、Python、C、C++、JavaScript、TypeScript、JSON、bash 等常用语言。“插入”菜单提供公式块、上传图片识别公式、图片、表格和代码块；识别结果按最后光标或选区插入。笔记支持自动保存、Ctrl+S、切换前保存，以及 Markdown/LaTeX 导出。图~\ref{fig:web_markdown} 展示了公式、表格、引用与代码块的预览效果。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{web_markdown.png}
+  \caption{Markdown 笔记编辑与预览：展示标题、列表、表格、引用、代码块与行内/块公式的渲染。}
+  \label{fig:web_markdown}
+\end{figure}
+
+\subsection{实验看板与 E3 复核}
+
+实验看板读取 \texttt{results/runs} 下的冻结 run、实验计划、训练日志和 GPU 状态，显示已完成评测、当前活跃任务、计划状态、模型指标中文说明和逐例详情；实验记录与应用 SQLite 数据库分离，看板不会写入或修改离线结果。图~\ref{fig:web_dashboard} 为真实运行中的看板截图（截取看板内容区）。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{web_dashboard.png}
+  \caption{实验看板：展示实验计划状态、已完成评测、指标说明、计划卡片与实时监控。}
+  \label{fig:web_dashboard}
+\end{figure}
+
+E3 复核页面展示 E1/E2 的结构、长度与错误类型图，并支持按子集、状态与搜索筛选 104 条样本；逐例显示原图、Gold 与 M1/M2/M3 的渲染及折叠 Raw，可勾选错误类型、特殊标记与 E2 数据问题并保存草稿/已复核状态，最后导出当前 reviewer 的 CSV。图~\ref{fig:web_e3} 展示了复核工作台。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{web_e3_review.png}
+  \caption{E3 复核工作台：顶部为分组统计图，下方为样本列表与逐例对比，支持错误类型勾选和复核状态保存。}
+  \label{fig:web_e3}
+\end{figure}
+
+\section{工程实现与安全边界}
+
+系统在工程上采用以下约束：
+
+\begin{itemize}
+  \item \textbf{本地运行。} 服务只绑定 \texttt{127.0.0.1:8110}，用户通过 SSH 端口转发访问；默认无认证、单用户，不暴露公网。四个模型 worker 分别监听本机端口，由启动脚本管理，Web 后端不安装 PyTorch。
+  \item \textbf{输入与文件安全。} 上传文件限制大小与像素数，图片解码后重新编码为 PNG 并使用随机 UUID 文件名；路径由数据库 storage key 决定，不使用用户输入直接拼接路径；SQL 使用参数化查询、外键和 WAL。
+  \item \textbf{前端安全。} Markdown 经 marked + DOMPurify 处理；KaTeX 使用 \texttt{trust=false} 拒绝不安全宏；外部图片标签被移除，避免第三方请求；错误响应不返回内部路径或 traceback。
+  \item \textbf{数据隔离。} 用户编辑与模型预测分离，实验预测独立写入 JSONL；看板只读实验目录；不把应用数据库作为主实验来源。
+\end{itemize}
+
+\section{测试与验证}
+
+系统在真实 A100 环境下进行了多模型联调、多区域裁剪、笔记 CRUD、Markdown 渲染、部分失败、图片旋转和自动化测试。表~\ref{tab:web_tests} 汇总了主要验证结果。表中的 Web 单样本时延是端到端 API 时延，包含队列等待、图像上传、worker 推理与结果回写，不能与离线 runner 的单样本推理时延直接比较。
+
+\begin{table}[htbp]
+  \centering
+  \caption{Web 工作台主要联调与自动化测试结果}
+  \label{tab:web_tests}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    测试项 & 结果 \\
+    \midrule
+    四模型 UI/真实推理 & 四个模型标签均出现，worker ready；单次请求全部返回 \\
+    多区域裁剪 & 3/3 区域完成，四种模型均返回；结果按区域分组并可插入笔记 \\
+    图片旋转 & 160\(\times\)100 测试图连续 5 次 90° 旋转：尺寸 160\(\times\)100 \(\leftrightarrow\) 100\(\times\)160，四角像素与框选坐标同步变换；第 5 次旋转后的整图上传尺寸为 100\(\times\)160，console 错误 0 \\
+    笔记与导出 & 创建、改名、搜索、编辑、删除、Markdown/LaTeX 导出均通过 \\
+    Markdown 渲染 & 表格、代码、引用、图片、行内/块公式渲染正常；\texttt{<script>} 不执行 \\
+    裁剪缩放 & 50\%--400\% 缩放；150\% 加拖动后归一化框选误差小于 \(10^{-6}\) \\
+    部分失败 & 停 VLM worker 后 BTTR 正常返回，Qwen 返回 \texttt{MODEL\_UNAVAILABLE}，job 状态为 \texttt{partial\_failed} \\
+    自动化测试 & Python 测试 64 passed / 2 skipped；Web API 13 passed；前端 3 passed；前端类型检查与构建通过 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{应用限制}
+
+系统当前定位为单用户本地工作台，存在以下限制：服务无认证、不支持多用户并发和公网部署；运行中的 GPU 任务不可取消，后台任务超时后仍需等待模型锁；Markdown 预览不加载外部图片，\texttt{.tex} 导出是 Markdown 子集的尽力而为转换，中文需要 XeLaTeX/LuaLaTeX 与 CJK 字体支持；识别范围是单公式，不是整页自动 OCR，主流程不支持矩阵和多行公式；模型 worker 需要 GPU 常驻，在共享服务器上不终止其他用户进程。

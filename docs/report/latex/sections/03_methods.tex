@@ -1,0 +1,251 @@
+\chapter{深度学习方法与技术路线}
+
+\section{总体路线与符号约定}
+
+本文比较三条技术路线：从随机初始化训练的 BTTR 专用模型（M1）、在同一 Qwen3-VL-4B-Instruct 基座上直接推理的零样本模型（M2），以及在同一基座上加载 LoRA adapter 的微调模型（M3）。三者共享测试样本、评分器与失败处理规则，但训练方式与模型规模不同，因此 M1 与 M2/M3 的比较属于实际技术路线的系统级比较；M2 与 M3 共享基座 revision、processor、提示词、图像像素预算和 greedy 解码设置，构成同一基座微调前后的受控比较。
+
+设输入图像为 \(x\)，目标 LaTeX token 序列为 \(y=(y_1,\ldots,y_T)\)。模型学习条件分布 \(p_\theta(y\mid x)\)，评分器则将模型输出归一化为 token 序列后与 gold 比较。后文的 \(L\) 表示目标序列长度，\(d_{\text{model}}\) 表示模型隐藏维度，\(\mathcal{V}\) 表示词表。
+
+\section{M1：BTTR 专用模型}
+
+\subsection{总体结构与 DenseNet 编码器}
+
+BTTR 的上游实现\cite{bttr_code}采用 DenseNet-B 编码器与 3 层 Transformer Decoder。DenseNet 的核心思想是将每一层的输出与后续所有层在通道维拼接，从而加强特征与梯度传播\cite{huang2017densely}。若第 \(l\) 层的输入为前 \(l\) 层特征的拼接，则
+\begin{equation}
+  x_l = H_l([x_0;x_1;\ldots;x_{l-1}]),
+\end{equation}
+其中 \(H_l\) 表示批归一化、ReLU 与卷积的组合。本文使用的配置为 growth rate \(k=24\)、3 个 dense block、每个 block 16 层 bottleneck、block 内 dropout 0.2；入口为 \(7\times7\) 卷积（步长 2）、批归一化、ReLU 和 \(2\times2\) 最大池化，过渡层采用 \(1\times1\) 卷积与 \(2\times2\) 平均池化将通道数减半。3 个 block 后输出通道数为 \(48+3\times16\times24=684\)，再经 \(1\times1\) 卷积投影到 256 维并做 LayerNorm，得到图像特征序列 \(F\in\mathbb{R}^{H_f\times W_f\times d_{\text{model}}}\)。编码器保留特征图 mask，并在卷积、池化与过渡层中同步下采样，保证注意力计算能屏蔽 padding 区域。
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    font=\small,
+    box/.style={draw=mainblue!70, fill=lightblue, rounded corners=2pt, align=center, minimum height=10mm, inner sep=4pt},
+    op/.style={draw=rulegray, fill=softgray, rounded corners=2pt, align=center, minimum height=10mm, inner sep=4pt},
+    loss/.style={draw=accentorange!70, fill=orange!8, rounded corners=2pt, align=center, minimum height=10mm, inner sep=4pt},
+    arr/.style={-{Latex[length=2.2mm]}, draw=muted, thick},
+    darr/.style={-{Latex[length=2.2mm]}, draw=accentorange!85, thick}
+  ]
+    % Top row: encoder and image features
+    \node[op, text width=1.45cm] (img) at (0,6.4) {输入图像\\$x$};
+    \node[box, text width=2.55cm] (dense) at (2.65,6.4) {DenseNet-B\\3 blocks $\times$ 16 层\\$k=24$};
+    \node[op, text width=2.0cm] (proj) at (5.55,6.4) {$1\times1$ Conv\\$684\to256$\\LayerNorm};
+    \node[op, text width=2.0cm] (pos) at (8.15,6.4) {二维图像\\位置编码 $+$};
+    \node[box, text width=2.55cm] (feat) at (10.95,6.4) {图像特征序列\\$F\in\mathbb{R}^{H_fW_f\times256}$};
+
+    % Shared decoder container
+    \node[draw=mainblue!35, fill=lightblue!40, rounded corners=4pt, minimum width=12.9cm, minimum height=3.45cm] (dec) at (5.55,3.15) {};
+    \node[font=\small\bfseries, anchor=north] at (5.55,4.70) {共享 Transformer 解码器（3 层，8 头，FFN 1024）};
+
+    \node[op, text width=2.0cm] (emb) at (0.75,3.05) {词嵌入\\$+$ 词位置编码};
+    \node[op, text width=2.0cm] (mask) at (3.05,3.05) {掩码多头\\自注意力};
+    \node[op, text width=2.15cm] (cross) at (5.55,3.05) {多头交叉\\注意力};
+    \node[op, text width=1.9cm] (ffn) at (7.95,3.05) {前馈网络\\FFN 1024};
+    \node[op, text width=1.95cm] (out) at (10.35,3.05) {Linear $+$\\Softmax};
+
+    % Targets and loss
+    \node[loss, font=\scriptsize, text width=5.35cm] (targets) at (2.65,0.55) {双向目标序列（batch 维拼接为 $[2b,\ldots]$）\\ L2R: $\langle\mathrm{SOS}\rangle,y_1,\ldots,y_T,\langle\mathrm{EOS}\rangle$\\ R2L: $\langle\mathrm{EOS}\rangle,y_T,\ldots,y_1,\langle\mathrm{SOS}\rangle$};
+    \node[loss, text width=3.15cm] (loss) at (10.35,0.55) {双向交叉熵损失\\PAD 位置忽略};
+
+    % Arrows
+    \draw[arr] (img) -- (dense);
+    \draw[arr] (dense) -- (proj);
+    \draw[arr] (proj) -- (pos);
+    \draw[arr] (pos) -- (feat);
+    \draw[arr] (emb) -- (mask);
+    \draw[arr] (mask) -- (cross);
+    \draw[arr] (cross) -- (ffn);
+    \draw[arr] (ffn) -- (out);
+    \draw[arr] (feat.south) -- ++(0,-0.85) -| (cross.north);
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (8.15,5.15) {图像特征 $K,V$};
+    \draw[arr] (targets.north) -- (2.65,1.42);
+    \draw[darr] (out.south) -- (loss.north);
+  \end{tikzpicture}}
+  \caption{BTTR 的网络结构与双向训练示意。编码器只编码一次图像，L2R 与 R2L 两条目标序列在 batch 维拼接后共享同一个 Transformer 解码器；图像特征同时作为交叉注意力的键与值。}
+  \label{fig:bttr_arch}
+\end{figure}
+
+\subsection{二维位置编码与解码器}
+
+Transformer 本身不包含位置信息，因此 BTTR 同时使用词位置编码和图像二维位置编码。词位置编码沿用标准正弦/余弦形式\cite{vaswani2017attention}：
+\begin{equation}
+  p^{\mathrm{W}}_{\mathrm{pos},d}[2i]=\sin\!\left(\frac{\mathrm{pos}}{10000^{2i/d}}\right),\qquad
+  p^{\mathrm{W}}_{\mathrm{pos},d}[2i+1]=\cos\!\left(\frac{\mathrm{pos}}{10000^{2i/d}}\right).
+\end{equation}
+对于特征图上位置 \((x,y)\)，先按特征图高度 \(H\) 与宽度 \(W\) 归一化为 \(\bar{x}=x/H,\ \bar{y}=y/W\)，再分别计算 \(d/2\) 维正弦编码并拼接：
+\begin{equation}
+  p^{\mathrm{I}}_{x,y,d}=[\,p^{\mathrm{W}}_{\bar{x},d/2};\ p^{\mathrm{W}}_{\bar{y},d/2}\,].
+\end{equation}
+图像位置编码直接加到展平后的特征上，使解码器在交叉注意力中能够区分不同空间位置。
+
+解码器每层包含掩码多头自注意力、以图像特征为记忆的多头交叉注意力和位置前馈网络。缩放点积注意力定义为
+\begin{equation}
+  \mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V,
+\end{equation}
+多头注意力将 \(h\) 个子空间的结果拼接后线性变换：
+\begin{equation}
+  \mathrm{MultiHead}(Q,K,V)=[\,\mathrm{head}_1;\ldots;\mathrm{head}_h\,]W^{\mathrm{O}}.
+\end{equation}
+自注意力使用上三角掩码保证第 \(t\) 步只能看到前 \(t-1\) 个 token；交叉注意力的查询来自解码器当前状态，键和值来自图像特征，并通过 padding mask 屏蔽无效像素位置。位置前馈网络为
+\begin{equation}
+  \mathrm{FFN}(u)=\max(0,uW_1+b_1)W_2+b_2.
+\end{equation}
+本文的 BTTR 词表包含 110 个公式 token 与 PAD、SOS、EOS 共 113 个符号，模型参数量为 6,375,425。
+
+\subsection{双向训练与交叉熵损失}
+
+对每个目标序列 \(y=(y_1,\ldots,y_T)\)，BTTR 同时构造从左到右（L2R）和从右到左（R2L）两个监督序列：
+\begin{align}
+  \overrightarrow{y}&=(\langle\mathrm{SOS}\rangle,y_1,\ldots,y_T,\langle\mathrm{EOS}\rangle),\\
+  \overleftarrow{y}&=(\langle\mathrm{EOS}\rangle,y_T,\ldots,y_1,\langle\mathrm{SOS}\rangle).
+\end{align}
+编码器只编码一次图像，特征在 batch 维复制为 \([2b,\ldots]\)，与双向目标一起送入共享解码器。模型需要同时最大化
+\begin{equation}
+  p(\overrightarrow{y_j}\mid\overrightarrow{y}_{<j},x,\theta)\quad\text{和}\quad
+  p(\overleftarrow{y_j}\mid\overleftarrow{y}_{<j},x,\theta).
+\end{equation}
+对 batch 中第 \(z\) 个样本与序列位置 \(j\)，损失为
+\begin{equation}
+  \mathcal{L}(\theta)=\frac{1}{2ZL}\sum_{z=1}^{Z}\sum_{j=1}^{L}
+  \left[-\log p_\theta(\overrightarrow{y_j}\mid\overrightarrow{y}_{<j},x^{(z)})
+  -\log p_\theta(\overleftarrow{y_j}\mid\overleftarrow{y}_{<j},x^{(z)})\right],
+\end{equation}
+其中 PAD 位置不参与损失。该设计使一个样本同时提供两个方向的监督信号，编码器参数由两个方向共享；解码器通过双向序列的互补上下文学习括号配对和长距离符号关系。
+
+\subsection{双向 beam search 与交叉评分}
+
+推理阶段，模型对同一图像分别执行 L2R 和 R2L beam search，每个方向保留 \(k=10\) 条完成假设。随后对每个完成假设，用另一方向计算 teacher-forced 交叉熵，并将其负值加入该假设的分数：
+\begin{equation}
+  s_{\mathrm{L2R}}(h) \leftarrow s_{\mathrm{L2R}}(h) - \mathcal{L}_{\mathrm{R2L}}(h)
+\end{equation}
+（R2L 候选同理）。两个方向合并后按长度归一化分数选择最优序列：
+\begin{equation}
+  \hat{y}=\arg\max_{h}\frac{s(h)}{\lvert h\rvert^{\alpha}},\qquad \alpha=1.0,\quad \text{最大长度 }200.
+\end{equation}
+这一交叉评分机制利用了双向解码器的互补性：在某一方向下生成概率高、但在另一方向下语言模型损失大的候选会受到惩罚，从而减少单向解码中的不对称括号和结构漂移。
+
+\section{M2：Qwen3-VL 零样本模型}
+
+\subsection{总体架构}
+
+Qwen3-VL 采用“视觉编码器—视觉语言 Merger—Qwen3 语言模型”的三模块结构\cite{qwen2025qwen3vl}。本文使用的 Qwen3-VL-4B-Instruct\cite{qwen3vl4bcard} 在本地配置中对应如下规模：视觉编码器 24 层、隐藏维度 1024、patch size 16、空间合并倍数 2；语言模型 36 层、隐藏维度 2560、32 个查询头、8 个 KV 头、head dimension 128、FFN 中间维度 9728、词表大小 151936，上下文长度上限为 262144。整个基座约有 4.44B 参数。
+
+视觉编码器基于 SigLIP-2 继续训练，支持动态分辨率输入，并使用二维 RoPE 与按输入尺寸插值的绝对位置编码。视觉特征经过 MLP Merger 后压缩为与语言模型隐藏维度一致的视觉 token：Merger 将视觉编码器输出的 \(2\times2\) 空间特征压缩为一个视觉 token。按 patch size 16 与合并倍数 2 计算，每个视觉 token 对应 \(32\times32\) 像素区域；本文采用的 65,536–262,144 像素预算大致对应 64–256 个视觉 token，具体数量随图像宽高比变化。
+
+\subsection{DeepStack 与多模态位置编码}
+
+为加强视觉—语言对齐，Qwen3-VL 引入 DeepStack 机制：从视觉编码器不同层级提取中间特征，分别经专用 Merger 投影为视觉 token，再通过残差方式注入语言模型的前几层。本文配置中的 DeepStack 层为第 5、11、17 层；这些多层级视觉 token 被投影后加到语言模型前三层的隐藏状态上，使语言模型既能看到高层语义特征，也能利用中低层的细节特征\cite{qwen2025qwen3vl}。
+
+多模态位置编码采用 Interleaved MRoPE。与将隐藏维度划分为时间、水平、垂直三段的原始 MRoPE 相比，Interleaved MRoPE 将 \(t/h/w\) 分量交错分布到频率维度，使各空间—时间轴在低、高频段上的表示更均衡。文本 token 使用序列位置，视觉 token 使用二维空间位置；在单图公式识别中，时间维保持常数，水平与垂直位置帮助模型保持上下标和分式的相对位置关系。
+
+\subsection{自回归生成与零样本协议}
+
+输入由图像 token 与文本提示词拼接而成。语言模型根据此前已生成的 token，在因果掩码下预测下一个 token，直到生成 EOS 或达到最大长度。本文的零样本模型不提供 few-shot 示例、OCR 预处理或规则后处理；输入图像保持 RGB 原图，由 LLaMA-Factory 的 \texttt{qwen3\_vl} regularizer\cite{llamafactory} 按统一长宽比缩放到图像预算范围内。提示词采用固定的五行英文指令，要求模型只输出标准 LaTeX、保留所有符号与结构、不求解、不化简、不纠正、不解释，并与 LoRA 模型使用完全相同的文本：
+
+\begin{lstlisting}[style=reportcode]
+You are an expert in handwritten mathematical formula recognition, outputting only standard LaTeX.
+Transcribe the handwritten mathematical expression in the image into LaTeX.
+Preserve all symbols and mathematical structures exactly as written.
+Do not solve, simplify, correct, or add content.
+Return only the LaTeX expression, without Markdown or explanations.
+\end{lstlisting}
+
+解码采用 greedy 策略（\texttt{do\_sample=false}），最大新生成 256 个 token，BF16 精度与 SDPA 注意力。该设置保证 M2 与 M3 的推理条件一致，差异主要来自 adapter 权重。
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    font=\small,
+    frozen/.style={draw=rulegray, fill=softgray, rounded corners=2pt, align=center, minimum height=10mm, inner sep=5pt},
+    vision/.style={draw=accentgreen!80, fill=green!7, rounded corners=2pt, align=center, minimum height=10mm, inner sep=5pt},
+    lora/.style={draw=accentorange!90, fill=orange!10, rounded corners=2pt, align=center, minimum height=10mm, inner sep=5pt, dashed},
+    outbox/.style={draw=rulegray, fill=white, rounded corners=2pt, align=center, minimum height=10mm, inner sep=5pt},
+    arr/.style={-{Latex[length=2.2mm]}, draw=muted, thick},
+    larr/.style={-{Latex[length=2.2mm]}, draw=accentorange!85, thick}
+  ]
+    \node[vision] (img) {公式图像\\$x$};
+    \node[frozen, right=8mm of img] (vit) {SigLIP-2 视觉编码器\\24 层，动态分辨率\\2D-RoPE};
+    \node[frozen, right=10mm of vit] (merger) {MLP Merger\\$2\times2$ 压缩\\视觉 token};
+    \node[frozen, right=13mm of merger] (llm) {Qwen3 语言模型\\36 层，$d=2560$\\32 查询头 / 8 KV 头};
+    \node[outbox, right=12mm of llm] (out) {LaTeX token\\自回归生成};
+    \node[vision, above=13mm of merger, text width=3.0cm] (deep) {DeepStack\\第 5/11/17 层特征};
+    \node[lora, above=23mm of llm, text width=5.2cm] (lora) {LoRA（$r=16,\ \alpha=32$）\\仅语言模型\\q/k/v/o/gate/up/down};
+    \node[frozen, below=13mm of llm, text width=3.2cm] (prompt) {文本提示词\\P6 五行英文指令};
+
+    \draw[arr] (img) -- (vit);
+    \draw[arr] (vit) -- (merger);
+    \draw[arr] (merger) -- (llm);
+    \draw[arr] (llm) -- (out);
+    \draw[arr] (vit.north) |- (deep.west);
+    \draw[arr] (deep.east) -| ([xshift=-8mm]llm.north);
+    \draw[arr] (prompt.north) -- (llm.south);
+    \draw[larr] (lora.south) -- ([xshift=5mm]llm.north);
+  \end{tikzpicture}}
+  \caption{Qwen3-VL-4B-Instruct 的三模块结构与 LoRA 注入位置。视觉编码器、Merger 与语言模型在 M2/M3 中共享同一 revision；M2 全部冻结，M3 仅在语言模型的投影层上加载低秩适配矩阵。}
+  \label{fig:qwen_arch}
+\end{figure}
+
+\section{M3：Qwen3-VL LoRA 微调模型}
+
+\subsection{LoRA 的低秩更新}
+
+LoRA 假设大模型在领域适配时的权重更新可以用低秩矩阵近似\cite{hu2022lora}。对预训练权重 \(W_0\in\mathbb{R}^{d\times k}\)，LoRA 引入两个可训练矩阵 \(B\in\mathbb{R}^{d\times r}\) 与 \(A\in\mathbb{R}^{r\times k}\)，其中 \(r\ll\min(d,k)\)，并冻结 \(W_0\)。前向计算变为
+\begin{equation}
+  h = W_0 x + \Delta W x = W_0 x + \frac{\alpha}{r} BA x.
+\end{equation}
+初始化时 \(A\) 取高斯随机矩阵，\(B\) 取零矩阵，因此训练开始时 \(\Delta W=0\)，模型输出与基座一致。缩放系数 \(\alpha/r\) 用于调节低秩更新的幅度；dropout 作用于低秩分支，以降低小数据过拟合风险。
+
+在本文的配置中，\(r=16\)、\(\alpha=32\)、dropout 为 0.05，目标模块限定为语言模型的 q/k/v/o/gate/up/down 投影，视觉编码器与 Merger 全部冻结。对于 36 层、隐藏维度 2560、32 个查询头（head dimension 128）、8 个 KV 头与 FFN 中间维度 9728 的模型，每层 LoRA 参数量为
+\begin{equation}
+  r\left[2(d_{\text{model}}+n_h d_h)+2(d_{\text{model}}+n_{kv}d_h)+3(d_{\text{model}}+d_{ff})\right]
+  =16\times 57{,}344=917{,}504.
+\end{equation}
+36 层合计 33,030,144 个可训练参数，对应 504 个 LoRA 张量，约占 4.44B 基座参数的 0.74\%。
+
+\subsection{训练样本构造与 SFT 损失}
+
+LoRA 微调使用 CROHME 官方训练集 8,835 条样本，按图像级随机划分（seed 42）得到 8,194 条训练、441 条验证与 200 条提示词开发样本。每条样本由公式图像、P6 提示词与目标 LaTeX 序列组成；目标序列使用 CROHME 的空格分隔 token 风格。由于视觉语言模型在输入中会插入图像占位 token 与提示词 token，本文采用只在 assistant 答案段计算损失的监督微调方式：将图像占位符、提示词与填充位置均置为 \(-100\)，仅对答案 token 计算交叉熵：
+\begin{equation}
+  \mathcal{L}_{\mathrm{SFT}}(\theta)
+  =-\sum_{i=1}^{N}\sum_{t=1}^{T_i}\mathbb{1}\!\left[y_{i,t}\ne -100\right]
+  \log p_\theta\!\left(y_{i,t}\mid y_{i,<t},x_i,\text{prompt}_i\right).
+\end{equation}
+训练使用自写的视觉 SFT collator，对图像—文本样本进行两次 processor 调用以对齐图像占位长度，避免提示词和图像前缀参与损失。
+
+\subsection{训练设置与选模}
+
+微调采用 AdamW 优化器，学习率 \(1\times10^{-4}\)，余弦调度，warmup 比例 3\%，有效 batch 32（batch size 8、梯度累积 4），最大序列长度 512，BF16 精度、梯度检查点与 SDPA 注意力。训练共 3 个 epoch、771 个优化步，在单卡 A10 24GB 上运行，训练耗时 4,503 s（约 75 分钟；同伴报告含验证约 79 分钟）。表~\ref{tab:lora_select} 给出了同伴报告中按 epoch 汇总的验证结果。按预先确定的验证 ExpRate 主指标选择 epoch 3 的 adapter；epoch 2 的 eval loss 更低，但 ExpRate 略低，且 epoch 3 的 eval loss 有回升，提示存在轻微过拟合迹象。完整步级训练损失日志未随 adapter 归档，因此本文仅报告可核对的 epoch 级选模指标。
+
+\begin{table}[htbp]
+  \centering
+  \caption{LoRA 微调的 epoch 级验证汇总（val441）}
+  \label{tab:lora_select}
+  \small
+  \begin{tabular}{cccc}
+    \toprule
+    Epoch & val ExpRate & 编辑距离 & eval loss \\
+    \midrule
+    1 & 73.5\% & 0.60 & 0.0943 \\
+    2 & 76.4\% & 0.55 & 0.0898 \\
+    3 & \textbf{76.9\%} & 0.59 & 0.1027 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+需要特别说明 M3 的训练划分与本仓库内部划分不同：同伴使用 8,194/441/200 的随机图像级划分，而本仓库按 writer/group 不相交原则划分 7,951/884。统计显示，本仓库 val884 中 827 条位于同伴训练池、39 条位于同伴验证集、18 条位于提示词开发集，全部 884 条均出现在同伴训练/验证/开发池中。因此本文不使用本仓库 val884 评价 M3，而使用官方 test、490 条实拍与 210 条训练公式不相交实拍。该差异不改变同一测试集上的比较，但影响对“本仓库训练模型”的表述：M3 是组内成员独立训练、由本仓库统一接入和评测的外部 adapter。
+
+\section{三种方法的综合比较与路线选择}
+
+表~\ref{tab:routes} 已从机制、训练方式、数据需求、优缺点与适用场景比较三条路线。将上述原理结合起来，可以看出三者的差异并非简单的“模型大小”差异：
+
+\begin{itemize}
+  \item \textbf{归纳偏置不同。} BTTR 通过固定词表、双向语言建模和交叉评分显式约束 LaTeX 结构，适合输入分布接近训练数据、资源受限的离线场景；Qwen3-VL 依赖大规模多模态预训练获得通用视觉与语言先验，适合跨域图像和自然语言指令场景。
+  \item \textbf{训练成本不同。} M1 从随机初始化训练 30 epoch，约 2 小时 22 分钟；M3 只需在冻结基座上训练 33.03M 参数，约 75 分钟；M2 无需训练。三者的硬件不同（A100 与 A10），因此成本比较应结合硬件、精度与任务类型，不能只比较墙钟时间。
+  \item \textbf{输出行为不同。} BTTR 输出空格分隔的 token 序列，格式与 CROHME caption 接近；零样本 VLM 更倾向输出紧凑 LaTeX、外层 \texttt{\$...\$} 或 \texttt{\textbackslash left/\textbackslash right} 等格式；LoRA 微调使输出向训练数据的规范写法收敛。这一差异会在严格词法指标中形成明显分数差，因此需要同时报告格式诊断与结构指标。
+\end{itemize}
+
+\section{关于未引入 Agent 路线}
+
+课程允许使用 VLM、LLM 或 Agent 方法。本文选择零样本 VLM 与 LoRA 微调两条路线，而没有引入多步 Agent。原因在于任务本身是单图、单公式、端到端转写：引入 OCR、检索或多步复核会新增误差源、调用成本与不可控因素。本文优先保证三条路线的真实可复现、统一评测和可解释比较；将公式检测、结构校验与多步复核作为后续扩展，更符合当前课程周期内的研究目标。

@@ -1,29 +1,31 @@
 # Phase 7｜技术报告、PPT/讲稿与最终验收
 
-日期 2026-12-12 至 2026-12-14。范围：按课程 PDF 三项交付和 Phase 7 提示词，完成技术报告重写与 Word/PDF 生成；PPT、逐页讲稿、QA 和最终验收尚未生成。
+日期 2026-12-12 至 2026-12-15。范围：按课程 PDF 三项交付、Phase 7 提示词与《技术报告V1优化指导提示词》完成技术报告全面优化；2026-12-15 起 PDF 由 LaTeX（XeLaTeX + latexmk）直接排版生成，Word 版暂时不生成；PPT、逐页讲稿、QA 和最终验收尚未生成。
 
 ## 状态总览
 
 | 项目 | 状态 | 产物/证据 |
 | --- | --- | --- |
 | 交付物要求核查 | PASS | 课程 PDF 第 1–6 页；Phase 7 prompt；SRS |
-| 技术报告 Markdown | PASS（自包含） | [docs/report/report.md](../report/report.md) |
+| 技术报告 Markdown | PASS（自包含、已优化） | [docs/report/report.md](../report/report.md) |
 | 摘要/关键词/背景/意义 | PASS | report.md 摘要、§1 |
-| 现有产品调研 | PASS（文档核查） | report.md §2；Mathpix/MyScript/OneNote/HTN |
+| 现有产品调研 | PASS（文档核查） | report.md §2；Mathpix/MyScript/OneNote/HTN，均附来源引用 |
 | 相关工作 | PASS | report.md §2；BTTR/CROHME/Qwen3-VL/Uni-MuMER |
 | 数据与实拍 | PASS（含边界） | report.md §3；CROHME、490 实拍、210 test-only |
-| BTTR 方法/复现 | PASS | report.md §4.1、§5.1 |
-| 零样本/LoRA | PASS（外部 adapter 说明） | report.md §4.2–4.3；§5 |
+| BTTR 方法/复现 | PASS（理论深化+论文对照） | report.md §3.2、§5.1；训练曲线、论文单模型/集成对照与差异分析 |
+| 零样本/LoRA | PASS（理论深化+收益分解） | report.md §3.3–3.4、§5.2；模型架构图、LoRA 正确性转移分析 |
 | 实验协议/指标 | PASS | report.md §3.5、§3.6、§4.4；Norm-EM/官方结构区别 |
 | 官方 SymLG 结构 ExpRate | PASS（E1；gold-LaTeX 口径） | `docs/report/structural_exp_rate.md`；`results/summary/structural_exp_rate.json` |
-| 主结果 | PASS | report.md §5；E1/E2/E2-AUX/E2-B |
+| 主结果 | PASS | report.md §5；E1/E2/E2-AUX/E2-B；含 E1/E2/E2-B 总体图、格式/结构口径图、E5 样例与 CI 图 |
 | 消融/鲁棒性 | PASS（含边界） | report.md §5.4–5.6；E5 200×7 完成；E4 25% smoke 通过、正式未跑；E2-B 210 张完成（M1 17.62%/M2 60.00%/M3 73.33%） |
 | 失败分析 | PASS（自动+人工复核 104/104，按既定单人方案） | report.md §6；E3 104 条人工复核 |
-| 应用架构/界面/功能 | PASS | report.md §7；Web 截图与联调 |
+| 应用架构/界面/功能 | PASS | report.md §6；TikZ 分层架构与业务流程图、真实 Web 截图（含实验看板）与联调 |
 | 局限与展望 | PASS | report.md §8 |
 | 参考文献 | PASS | report.md §参考文献 |
 | 复现附录 | PASS | report.md 附录 A |
-| Word/PDF 版 | PASS | [CogniVerse_技术报告.docx](../report/CogniVerse_技术报告.docx)、[CogniVerse_技术报告.pdf](../report/CogniVerse_技术报告.pdf)；PDF 42 页 |
+| LaTeX 源码 | PASS | [docs/report/latex/](../report/latex/)；main.tex、refs.bib、sections/、figures/、build.sh、README |
+| PDF 版 | PASS（LaTeX 排版） | [CogniVerse_技术报告.pdf](../report/CogniVerse_技术报告.pdf)；58 页 A4；XeLaTeX + latexmk + GB/T 7714 |
+| Word 版 | 暂不生成 | 旧版已归档至 `.cache/report_build/archive_v1/`，避免误交付 |
 | PPT（10 分钟） | NOT_RUN | 待制作 |
 | 逐页讲稿 | NOT_RUN | 待制作 |
 | QA（≥8 问） | NOT_RUN | 待制作 |
@@ -48,6 +50,6 @@
 
 ## 边界
 
-- 本阶段完成报告重写与 Word/PDF 生成，没有重新训练、没有在 photo_test 上调参；
-- 报告已整合 E1/E2/E2-B/E3/E5、官方 SymLG 和 Web 内容，不再依赖其他 Markdown 文档；
+- 本阶段完成报告优化与 LaTeX PDF 生成，没有重新训练、没有在 photo_test 上调参；旧 HTML/Word 版归档于 `.cache/report_build/archive_v1/`；
+- 报告已整合 E1/E2/E2-B/E3/E5、官方 SymLG、真实照片分布对比和 Web 内容，不再依赖其他 Markdown 文档；详细修改与核查见 `docs/report/优化与核查记录.md`；
 - 报告中所有实际数字可追溯到 `results/runs`、`results/summary` 和 `reports/phase*`。

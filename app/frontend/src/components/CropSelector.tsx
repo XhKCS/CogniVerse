@@ -256,7 +256,7 @@ export default function CropSelector({
       </div>
       <p className="crop-hint">
         框选：在图片上拖动可框选多个公式区域；拖动：放大后拖动画布查看细节；
-        不框选时识别整张图。
+        不框选时识别整张图。可使用“↻ 旋转 90°”连续顺时针旋转图片。
       </p>
     </div>
   );

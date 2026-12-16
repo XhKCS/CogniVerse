@@ -1,0 +1,159 @@
+\chapter{数据集、预处理与实验设计}
+
+\section{CROHME 数据与划分}
+
+项目从 BTTR 官方数据包构建统一的 CROHME manifest。原始数据共 12,167 张手写公式图像；其中训练清单 8,835 条，按书写者与样本分组不相交原则划分为内部训练集 7,951 条和内部验证集 884 条；三个官方测试集分别为 test2014 986 条、test2016 1,147 条、test2019 1,199 条。官方测试集完整保留，不参与训练、模型选择、提示词选择、阈值设定或预处理校准。表~\ref{tab:data_splits} 汇总了各划分的用途。
+
+\begin{table}[htbp]
+  \centering
+  \caption{CROHME 数据划分与用途}
+  \label{tab:data_splits}
+  \small
+  \begin{tabular}{lrrl}
+    \toprule
+    数据划分 & 样本数 & 用途 & 备注 \\
+    \midrule
+    内部 train & 7,951 & BTTR 训练 & writer/group 不相交 \\
+    内部 val & 884 & BTTR 选模与零样本预实验 & 所属 writer 数 39 \\
+    test2014 & 986 & 官方评测 & 不参与训练与选模 \\
+    test2016 & 1,147 & 官方评测 & 不参与训练与选模 \\
+    test2019 & 1,199 & 官方评测、E5 源数据 & 不参与训练与选模 \\
+    train25 & 1,988 & E4 探索性验证与后续数据效率实验 & 不参与主实验 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+需要说明的是，BTTR 原论文文本给出的训练样本数为 8,836 条，本地数据包的 train 清单为 8,835 条，相差 1 条。本文以冻结数据包的实际内容为准，不修改原始数据；内部划分时已知 writer 的训练集与验证集分别覆盖 294 与 39 位书写者，对没有 writer 注释的样本按样本分组，避免同一书写者的样本跨划分。CROHME 标签为 LaTeX token 序列，项目将其规范化为统一的 \texttt{latex\_target}，并建立包含 110 个公式 token 与 PAD/SOS/EOS 的词表（共 113 个符号）；训练集与验证集的词表外 token 数均为 0。
+
+\section{真实照片数据}
+
+\subsection{490 条受控实拍集 E2}
+
+2026 年 12 月，项目组按 490 条公式清单采集了 490 张真实手写照片。7 位成员各拍摄 70 张，公式覆盖分式与分式运算、根式与幂、上下标与求和/积分、上标与指数、下标与基础方程、复杂嵌套、基础表达式与不等式 7 个类别，每类 70 条。照片按公式编号命名，导入时统一进行 EXIF 方向校正、RGB 转换与 canonical PNG 保存；不裁剪、不统一缩放、不做全局二值化。图像尺寸从 \(160\times78\) 到 \(2594\times951\)，中位尺寸约为 \(625\times214\)，包含少量长条裁切。
+
+490 条公式全部来自 CROHME 官方训练集，限定为单行、BTTR 词表内公式，且每个公式对应唯一结构 shape。这样设计控制了公式分布，只改变图像域，使 BTTR 不会因词表外符号或多行结构直接失败；代价是公式标签与训练分布高度重叠。标签比对显示，其中 459/490（93.67\%）的标签出现在组内 LoRA adapter 的训练清单中，490/490 都在官方训练池内。因此 E2 衡量的是“训练公式分布内的受控纸面照片识别”，而不是“未见公式泛化”。按标签是否出现在 adapter 训练清单分组时，已见 459 条上 M3 为 83.88\%、M2 为 61.66\%，M3\(-\)M2 为 +22.22\pp；未见 31 条上 M3 为 80.65\%、M2 为 74.19\%，M3\(-\)M2 为 +6.45\pp。31 条子集很小，区间较宽，但该结果提示 E2 的绝对值包含公式熟悉度带来的乐观偏差。
+
+\subsection{210 条训练公式不相交实拍集 E2-B}
+
+为了在两种公式重叠条件下比较真实照片识别，项目从 CROHME 官方 test2014/2016/2019 的标签中抽取了 210 条补充公式。抽取只使用标签，不使用官方测试图像，并显式排除组内 adapter 的 train/val/dev\_prompt、本仓库 train/val 以及 490 条实拍集的标签。公式满足单行、BTTR 词表内、6–35 token、无矩阵/多行结构、无小数/逗号/省略号等约束；按结构 shape 去重，7 位成员各 30 条，7 个类别各 30 条。210 张照片于 2026 年 12 月 14 日导入，图像内容互不重复，且与 490 条实拍集没有重复图像；规范化标签与 adapter 训练清单的精确重叠为 0/210。
+
+E2 与 E2-B 的公式分布与图像尺度并不完全一致，表~\ref{tab:e2_e2b_dist} 给出了可比较的描述统计。E2-B 的平均 token 长度略高、长公式比例略高，图像中位尺寸与面积则较小。因此 E2 与 E2-B 的差异是“公式标签是否重叠 + 公式长度/结构分布 + 拍摄尺度/采集分布”共同作用的结果，不能将二者的差值全部归因于公式熟悉度。
+
+\begin{table}[htbp]
+  \centering
+  \caption{E2 与 E2-B 的公式与图像分布对比}
+  \label{tab:e2_e2b_dist}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm} >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+    \toprule
+    统计项 & E2（n=490） & E2-B（n=210） \\
+    \midrule
+    token 长度均值 / 中位数 & 16.45 / 15.0 & 17.35 / 16.5 \\
+    token 长度范围 & 6–35 & 6–35 \\
+    长度分箱：<10 / 10–14 / 15–19 / 20–29 / 30+ & 109 / 126 / 96 / 118 / 41 & 48 / 45 / 33 / 66 / 18 \\
+    结构标签：fraction / root / superscript / subscript / integral\_sum / nested & 132 / 107 / 211 / 180 / 77 / 70 & 62 / 45 / 72 / 77 / 32 / 30 \\
+    图像宽度中位数 / 高度中位数（px） & 624.5 / 213.5 & 469.0 / 162.5 \\
+    图像面积中位数（px） & 126,473 & 75,243 \\
+    宽高比中位数 & 2.45 & 2.83 \\
+    与 adapter 训练标签重叠 & 459/490（93.67\%） & 0/210（0\%） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+人工检查覆盖全部 210 张 E2-B 照片。其中 \texttt{photo\_test\_210\_0112} 的 gold 为 \(\lim_{\gamma\to\infty}w=0\)，但照片中的下标更像 \(r\)，三个模型也都输出 \(r\)，属于一条疑似照片书写与标签不一致的样本。本文保留该样本、不修改标签；若将其剔除，M1/M2/M3 分别为 17.70\%、60.29\%、73.68\%，排序与主要结论不变。
+
+\section{合成退化数据 E5}
+
+E5 从 test2019 按主结构比例抽取 200 条源公式，每条生成 6 个退化副本，加上 clean 共 7 个条件。选择只使用 gold 的结构标签和 token 长度，不使用任何模型输出；主结构配额为 integral\_sum 23、root 32、fraction 39、superscript 35、subscript 18、plain 53；每个主结构内部再按长度分箱抽样，且每个规范化 \texttt{latex\_target} 最多保留一条。选中集合中带 nested 标签的样本有 32 条；200 条公式的规范化标签与 adapter 训练清单的精确重叠为 0/200。E5 的 clean 结果与 E1 全量 test2019 不可直接混用，因为 E5 子集按结构分层抽取，不是 test2019 的简单随机样本。
+
+退化条件与参数见表~\ref{tab:e5_conditions}。所有随机量由 \texttt{sha256(seed:sample\_id:condition)} 派生，逐样本固定；变换参数先在内部 val 的 6 条公式上做可读性检查并冻结，再用于 test2019 子集。旋转使用白色填充并扩展画布，避免裁断笔画；模糊按图像尺寸缩放标准差；光照条件同时改变 gamma 与方向性阴影深度。
+
+\begin{table}[htbp]
+  \centering
+  \caption{E5 合成退化条件}
+  \label{tab:e5_conditions}
+  \small
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.6cm}}
+    \toprule
+    条件 & 变换类型 & 参数 \\
+    \midrule
+    clean & 原始 canonical PNG & — \\
+    blur-light & 高斯模糊 & base \(\sigma=0.7\)，按图像尺寸缩放 \\
+    blur-heavy & 高斯模糊 & base \(\sigma=1.5\)，按图像尺寸缩放 \\
+    rotate-light & 随机旋转 + 白底扩展 & \(U(-5^\circ,+5^\circ)\)，不裁断 \\
+    rotate-heavy & 随机旋转 + 白底扩展 & \(U(-12^\circ,+12^\circ)\)，不裁断 \\
+    illumination-light & gamma + 方向性阴影 & \(\gamma=0.85\)，阴影深度 0.12 \\
+    illumination-heavy & gamma + 方向性阴影 & \(\gamma=0.65\)，阴影深度 0.30 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{图像预处理}
+
+不同模型保留各自必要的输入归一化。M1 在真实照片 E2/E2-B 上统一采用背景归一化、Otsu 二值化、黑底白字和最大宽度 450 的预处理（\texttt{binarize: always}）；在 E1 官方测试与 E5 上保持 \texttt{binarize: false} 的 legacy 灰度反转路径，用于与冻结的 E1 基线保持单变量。M2 与 M3 保持 RGB 原图，不做全局二值化，由 Qwen3-VL processor 将图像缩放到 65,536–262,144 像素预算并保持长宽比。预处理配置见表~\ref{tab:preprocess}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{各模型与数据集的图像预处理}
+  \label{tab:preprocess}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    模型 & E1 / E5 & E2 / E2-B \\
+    \midrule
+    M1 BTTR & canonical 灰度反转，\texttt{binarize: false}，保持原尺寸 & 背景归一化 \(\to\) Otsu 二值化 \(\to\) 黑底白字 \(\to\) 最大宽度 450，\texttt{binarize: always} \\
+    M2 / M3 & RGB 原图，processor 缩放到 65,536–262,144 像素，保持长宽比，不二值化 & 同左 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+M1 在真实照片上的 \texttt{binarize: always} 是为照片域设定的统一协议：所有照片都走同一条背景归一化、Otsu 和限宽路径，避免高对比照片跳过缩放。该设置没有针对测试结果调参；在内部 val 的 16 张干净图和 16 张照片模拟图上，\texttt{auto} 与 \texttt{always} 的 BTTR exact 均为 9/16，逐样本结果一致。
+
+\section{评价指标}
+
+本文以严格规范化精确匹配（Norm-EM）为主指标，同时报告 Raw EM、SER、NED、Render rate、Failure rate、官方 SymLG 结构 ExpRate、仅结构率和推理时延。所有指标均以同一条 gold 标签为分母，失败样本不从分母删除并计为错误。各指标的定义与解释见表~\ref{tab:metrics}，对应公式如下：
+
+\begin{align}
+  \text{Norm-EM} &= \frac{1}{N}\sum_{i=1}^{N}\mathbb{1}\!\left[\mathrm{norm}(p_i)=\mathrm{norm}(g_i)\right],\\
+  \text{Raw EM} &= \frac{1}{N}\sum_{i=1}^{N}\mathbb{1}\!\left[p_i^{\text{raw}}=g_i^{\text{raw}}\right],\\
+  \text{SER} &= \frac{\sum_{i=1}^{N}d_{\mathrm{Lev}}(p_i,g_i)}{\sum_{i=1}^{N}\lvert g_i\rvert},\\
+  \text{NED} &= \frac{1}{N}\sum_{i=1}^{N}\frac{d_{\mathrm{Lev}}(p_i,g_i)}{\max(\lvert p_i\rvert,\lvert g_i\rvert)}.
+\end{align}
+
+\begin{table}[htbp]
+  \centering
+  \caption{评价指标定义与解释}
+  \label{tab:metrics}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    指标 & 定义 & 解释 \\
+    \midrule
+    Norm-EM & 去掉外层数学定界符、空白与 \texttt{\textbackslash dfrac} 等等价格式并合并严格命令别名后，预测 token 序列与 gold 完全一致的比例 & 主指标；失败样本计入分母并算错 \\
+    Raw EM & 原始输出字符串与 gold 原始字符串逐字符相同 & 反映格式合规性；对空白、外层符号与紧凑写法敏感 \\
+    SER & 全局编辑距离总和除以 gold token 总数 & 部分正确诊断；越低越好，可能超过 100\% \\
+    NED & 逐样本编辑距离除以较长序列长度后取平均 & 每样本等权；越低越好 \\
+    Render rate & KaTeX 0.19.1 可渲染的非空预测比例 & 输出合法性，不是准确率 \\
+    Failure rate & 状态不是 \texttt{ok}（invalid/timeout/error/TRUNCATED）的比例 & 失败样本保留在分母 \\
+    SymLG ExpRate & 官方 SymLG 符号图的节点类别与空间关系均与 gold 一致的比例 & 官方结构口径；gold 来自 caption LaTeX \\
+    仅结构率 & SymLG 比较忽略符号类别，仅比较结构 & 反映结构位置正确性 \\
+    p50 / p95 & 单卡 batch=1 推理时延的中位数与 95 分位 & 包含图像预处理与模型调用，不含 Web 网络时延 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{严格规范化与格式诊断}
+
+主表使用“层 A”严格规范化：只合并 LaTeX 定义等价的命令别名，例如 \texttt{\textbackslash le}\(\leftrightarrow\)\texttt{\textbackslash leq}、\texttt{\textbackslash ge}\(\leftrightarrow\)\texttt{\textbackslash geq}、\texttt{\textbackslash ne}\(\leftrightarrow\)\texttt{\textbackslash neq}、\texttt{\textbackslash to}\(\leftrightarrow\)\texttt{\textbackslash rightarrow}、\texttt{\textbackslash lt}\(\leftrightarrow <\)、\texttt{\textbackslash gt}\(\leftrightarrow >\)。其中 \texttt{\textbackslash le} 表示“小于等于”，严格小于由 \texttt{\textbackslash lt} 表示；层 A 不删除 \texttt{\textbackslash left/\textbackslash right}，也不折叠单 token 花括号，因此仍属于严格的词法匹配。
+
+“层 B”仅用于诊断：在层 A 基础上删除 \texttt{\textbackslash left/\textbackslash right}，并折叠单 token 花括号；\texttt{\textbackslash ldots} 与 \texttt{\textbackslash cdots} 是不同命令和不同字形，层 B 也不合并它们。层 B 的数字不进入主表，只用于估计格式差异造成的伪失败：在 3,332 条 E1 样本上，层 B 在层 A 的基础上额外解释了 M1 16 个、M2 195 个、M3 37 个失败。
+
+\subsection{官方 SymLG 结构指标}
+
+Norm-EM 衡量词法匹配，与 CROHME 官方的结构评价并不等同。为了补充结构口径，本文对 E1 冻结预测进行 SymLG 转换和比较：官方转换器将 gold LaTeX 与预测 LaTeX 转换为符号标签图（SymLG），LgEval 比较预测图与 gold 图的节点类别和空间关系；取 \texttt{FILES / Structure + Classes (*Final)} 作为 SymLG ExpRate，取 \texttt{FILES / Structure} 作为仅结构率。gold 来自 CROHME caption LaTeX，而不是 InkML/LG；这是 gold-LaTeX SymLG 协议。gold 与预测均按共享 tokenizer 重排为“token 间一个空格”，使 \texttt{6 4 6} 保持三个节点，避免紧凑写法被当成一个符号；预测使用 \texttt{raw\_output}，不使用会合并相邻符号的 \texttt{latex\_pred}。test2016/test2019 各有 2 条 gold caption 未能被转换器解析，官方分母分别为 1,145/1,197，合并分母为 3,328。无效预测、转换失败和缺失输出均计错。
+
+\section{统计推断与实验控制}
+
+主比较使用相同 \texttt{sample\_id} 的配对 bootstrap。E1 按样本重采样 2,000 次（seed 42）；E2 按 writer 聚类重采样 2,000 次；E2-B 按 writer 聚类重采样 4,000 次；E5 按 200 条源公式重采样 5,000 次（seed 20261212），而不是将 1,400 条重复测量当作独立样本。E2/E2-B 只有 7 位书写者，因此 writer-cluster 区间比样本级 bootstrap 更保守。置信区间只反映样本抽样不确定性，不覆盖训练随机性；单 seed 结果、CI 包含 0 与“性能等价”不是同一概念。
+
+实验使用三个独立环境和 NVIDIA A100 80GB GPU 0：\texttt{cv-bttr}（Python 3.12、PyTorch 2.8.0+cu128、torchvision 0.23.0、PyTorch Lightning 2.5.5）用于 BTTR 训练；\texttt{cv-vlm}（PyTorch 2.8.0+cu128、Transformers 4.57.6、PEFT 0.18.1、Accelerate 1.11.0、LLaMA-Factory 固定提交）用于 Qwen3-VL 推理与 LoRA 加载；\texttt{cv-web} 与前端 React 19 + TypeScript + Vite + KaTeX 0.19.1 用于本地工作台，Node 版本为 v22.22.1。LoRA 微调由组内成员在 NVIDIA A10 24GB 上完成。详细版本与配置见附录~\ref{app:repro} 和附录~\ref{app:versions}。所有 GPU 任务仅使用服务器指定的 GPU 0，不终止或修改其他用户进程；共享 GPU 上的时延测量可能受并发任务影响。M3 由组内成员在另一环境训练并交付 adapter，本仓库负责加载校验与统一评测；其训练环境与推理环境版本不同，但 PEFT 0.18.1 能正确加载并映射全部 504 个 LoRA 张量。

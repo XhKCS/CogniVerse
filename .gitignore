@@ -25,3 +25,4 @@ __pycache__/
 # reports/**/*.png
 reports/**/*.log
 reports/**/*.json
+reports/e4/E4_25_input_bundle/processed/**

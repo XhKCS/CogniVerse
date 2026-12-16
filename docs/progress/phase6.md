@@ -240,7 +240,7 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 | ID | 状态 | 证据 / 说明 |
 | --- | --- | --- |
 | FR-01 上传预览/重选 | PASS | 上传 API；多格式；截图；损坏 422 |
-| FR-02 裁剪/90°旋转 | **PARTIAL** | 多区域裁剪已实现并真实测试；90° 旋转未实现 |
+| FR-02 裁剪/90°旋转 | **PASS** | 多区域裁剪已实现并真实测试；上传后支持多次顺时针 90° 旋转，框选区域同步变换；浏览器测试 `reports/phase6/web-rotate-result.json` 通过 |
 | FR-03 模型列表/状态 | PASS | `/api/v1/models` 真实 ready/loading/unavailable；截图 |
 | FR-04 单模型识别 | PASS | 两种模型真实 E2E；raw/latex/render/latency/revision |
 | FR-05 对比与部分失败 | PASS | 10/10 对比；真实 VLM 停机的 `partial_failed`；多区域逐模型结果 |
@@ -289,7 +289,7 @@ NODE_PATH="$PWD/.cache/playwright-tools/node_modules" \
 
 ## 7. 风险与未完成
 
-- 90° 旋转未实现；FR-02 标 PARTIAL。
+- 90° 旋转已实现：上传后可多次顺时针旋转，框选区域同步变换，旧识别结果清空；FR-02 标 PASS。
 - 按时间筛选、实验看板前端未完成；FR-08/09 标 PARTIAL。
 - 运行中 GPU 任务不能取消；HTTP 超时后 worker 仍可能收尾，后续请求等待锁。课程单用户演示接受。
 - Markdown 预览不允许外部图片标签，避免浏览器向第三方发起请求；用户仍可在正文保留图片链接文本。

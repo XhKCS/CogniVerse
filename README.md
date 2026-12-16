@@ -65,7 +65,7 @@ prompt，训练划分为 8194/441/200；本仓库 Phase 3 原用四行 P4、7,95
 
 ## Phase 6 本地 Web 工作台
 
-FastAPI + SQLite + React/TS/Vite/KaTeX。当前接入 **BTTR（我方 Phase 2）**、**BTTR（同伴 seed7 重训）**、**Qwen3-VL 零样本** 与 **Qwen3-VL LoRA** 四个模型。应用是一个真正的 Markdown 笔记工作台：正文支持标题、列表、表格、图片、代码（Java/Python/C/C++/JavaScript/TypeScript/JSON/bash 语法高亮）和公式；“插入”可插入公式块、上传图片识别、图片、可选行列的表格和代码块（语言含“默认”自动高亮）。上传图片后可 50%–400% 缩放、拖动/框选切换并框选多个公式区域，每个区域单独裁剪、依次识别，结果可编辑并插入当前笔记。BTTR 在 Web 端对照片类非二值图自动做背景归一化 + Otsu 二值化并限制照片宽度（[bttr_web.yaml](configs/bttr_web.yaml)），离线评测仍保持原预处理；同伴 seed7 模型按包内预处理单独接入（[bttr_seed7.yaml](configs/bttr_seed7.yaml)）。真实照片仍可能因域偏移失败，照片场景优先用 VLM；审计见 [BTTR 照片审计](docs/progress/bttr_photo_audit.md)，整合见 [BTTR seed7](docs/progress/bttr_seed7.md)；同伴模型在样例 001 上的 Web 输出为 `k_{0}1+k_{1}(x-1)+k_{1}(x-1)^{3}=0`。md/tex 导出、复制、自动保存、重启/刷新持久化均已在真实服务上验证。
+FastAPI + SQLite + React/TS/Vite/KaTeX。当前接入 **BTTR（我方 Phase 2）**、**BTTR（同伴 seed7 重训）**、**Qwen3-VL 零样本** 与 **Qwen3-VL LoRA** 四个模型。应用是一个真正的 Markdown 笔记工作台：正文支持标题、列表、表格、图片、代码（Java/Python/C/C++/JavaScript/TypeScript/JSON/bash 语法高亮）和公式；“插入”可插入公式块、上传图片识别、图片、可选行列的表格和代码块（语言含“默认”自动高亮）。上传图片后可 50%–400% 缩放、拖动/框选切换并框选多个公式区域；支持多次顺时针 90° 旋转（框选区域同步变换），每个区域单独裁剪、依次识别，结果可编辑并插入当前笔记。BTTR 在 Web 端对照片类非二值图自动做背景归一化 + Otsu 二值化并限制照片宽度（[bttr_web.yaml](configs/bttr_web.yaml)），离线评测仍保持原预处理；同伴 seed7 模型按包内预处理单独接入（[bttr_seed7.yaml](configs/bttr_seed7.yaml)）。真实照片仍可能因域偏移失败，照片场景优先用 VLM；审计见 [BTTR 照片审计](docs/progress/bttr_photo_audit.md)，整合见 [BTTR seed7](docs/progress/bttr_seed7.md)；同伴模型在样例 001 上的 Web 输出为 `k_{0}1+k_{1}(x-1)+k_{1}(x-1)^{3}=0`。md/tex 导出、复制、自动保存、重启/刷新持久化均已在真实服务上验证。
 
 ```bash
 cd /data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse
@@ -87,7 +87,9 @@ scripts/stop_demo.sh
 
 ## Phase 7 技术报告
 
-完整技术报告：[Markdown](docs/report/report.md) · [Word](docs/report/CogniVerse_技术报告.docx) · [PDF](docs/report/CogniVerse_技术报告.pdf)。报告已整合 E1/E2/E2-B/E3/E5、官方 SymLG 和 Web 工作台内容，不再依赖其他 Markdown 文档。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：PPT、逐页讲稿、QA 和最终验收仍待制作；E2-B 210 条 test-only 照片已完成导入与三模型评测（M1 17.62%、M2 60.00%、M3 73.33%）。
+E4 25% 外部训练指导：[E4_25_training_guide.md](docs/e4/E4_25_training_guide.md)；冻结输入包：[E4_25_input_bundle.zip](reports/e4/E4_25_input_bundle.zip)（含 1,988 条 train25、884 条 val、图片、P6 prompt 与校验清单）。
+
+完整技术报告：[Markdown](docs/report/report.md) · [PDF（LaTeX 排版，58 页）](docs/report/CogniVerse_技术报告.pdf) · [LaTeX 源码与编译说明](docs/report/latex/README.md)。报告已整合 E1/E2/E2-B/E3/E5、官方 SymLG、真实照片分布对比和 Web 工作台内容，不再依赖其他 Markdown 文档；Word 版暂时不生成。优化与核查记录见 [优化与核查记录](docs/report/优化与核查记录.md)。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：PPT、逐页讲稿、QA 和最终验收仍待制作；E2-B 210 条 test-only 照片已完成导入与三模型评测（M1 17.62%、M2 60.00%、M3 73.33%）。
 
 ## Phase 5 统一评测准备
 

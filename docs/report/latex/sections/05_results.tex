@@ -1,0 +1,418 @@
+\chapter{实验结果与分析}
+
+\section{训练结果与 BTTR 复现分析}
+
+\subsection{BTTR 训练过程}
+
+BTTR 在内部训练集 7,951 条上训练 30 epoch，使用 micro-batch 8、梯度累积 4，实测平均有效 batch 为 30.52；每个 epoch 约 1,042 个 micro-batch、261 个优化步，全流程共 7,830 个优化步。优化器沿用上游 Adadelta（学习率 1.0、\(\epsilon=10^{-6}\)、weight decay \(10^{-4}\)），FP32 精度，单卡 A100 80GB，训练墙钟 8,522 s（约 2 小时 22 分），训练峰值显存 allocated 5,979 MiB、reserved 8,940 MiB。图~\ref{fig:bttr_training} 给出了训练/验证损失和内部验证 Norm-EM 曲线。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_bttr_training.pdf}
+  \caption{BTTR 30 epoch 训练曲线。左图为训练与内部验证交叉熵损失，右图为每 2 个 epoch 计算一次的内部验证 Norm-EM（beam 3 / max\_len 120）；epoch 25 取得最优值 69.00\%。}
+  \label{fig:bttr_training}
+\end{figure}
+
+训练损失从 epoch 1 的 0.559 持续下降至 epoch 29 的 0.046，验证损失在 epoch 25 附近达到较低水平后略有波动；内部验证 Norm-EM 在 epoch 25 达到 69.00\%，epoch 27/29 分别为 65.72\%/67.42\%。按预注册的选模协议，选择 epoch 25 的 checkpoint；之后用冻结的 beam 10 / max\_len 200 复评，内部 val 884 的 Norm-EM 为 70.02\%（619/884），SER 6.32\%，NED 8.57\%，render 98.30\%，failure 1.70\%。选模时 beam 3/120 与最终复评 10/200 的差异为 1.02 个百分点，报告以 10/200 为最终值，同时保留 3/120 作为选模口径。
+
+\subsection{与论文结果的对照及原因分析}
+
+BTTR 原论文 Table 2 在无模型集成条件下给出的单模型 ExpRate 为 53.96\%、52.31\%、52.96\%；论文摘要与 Table 1 的 57.91\%、54.49\%、56.88\% 则使用 5 个不同随机种子的模型进行概率平均。本文的 M1 使用本地 30 epoch 单模型，按统一 gold-LaTeX SymLG 协议测得 33.27\%、29.61\%、25.15\%，对应的层 A Norm-EM 为 33.27\%、28.95\%、24.35\%。表~\ref{tab:bttr_paper} 给出了对照。
+
+\begin{table}[htbp]
+  \centering
+  \caption{BTTR 在 CROHME 三个测试集上的结果对照}
+  \label{tab:bttr_paper}
+  \small
+  \begin{tabularx}{\textwidth}{l*{5}{>{\centering\arraybackslash}X}}
+    \toprule
+    测试集 & 论文单模型 & 论文 5 模型集成 & 本文 SymLG ExpRate & 本文 Norm-EM & 单模型差值 \\
+    \midrule
+    CROHME 2014 & 53.96\% & 57.91\% & 33.27\% & 33.27\% & \(-\)20.69\pp \\
+    CROHME 2016 & 52.31\% & 54.49\% & 29.61\% & 28.95\% & \(-\)22.70\pp \\
+    CROHME 2019 & 52.96\% & 56.88\% & 25.15\% & 24.35\% & \(-\)27.81\pp \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+这一差距需要结合训练预算、数据划分、评测协议与实现差异理解，不能归因于单一因素：
+
+\begin{itemize}
+  \item \textbf{训练预算不同。} 原论文与上游仓库默认使用多卡训练，上游 \texttt{config.yaml} 的默认训练轮数为 300 epoch；本文在课程资源约束下采用单卡 30 epoch。训练曲线显示训练损失仍在下降、验证指标在 epoch 25 后波动，说明本文的 30 epoch 预算尚未覆盖上游默认的训练过程。
+  \item \textbf{数据划分与选模不同。} 原论文使用官方 8,836 条训练样本；本文的数据包 train 清单为 8,835 条，并按 writer/group 不相交原则划出 7,951 条训练与 884 条验证，验证集不来自官方测试集。上游代码默认以某一官方测试年份作为验证集，本文改为内部验证集选模，以避免测试泄漏。训练样本减少约 10\%，且选模分布不同。
+  \item \textbf{并行与优化轨迹不同。} 上游使用 4 卡 DDP、每卡 batch 8；本文使用单卡 micro-batch 8 与梯度累积 4。虽然有效 batch 接近（30.52 对约 32），但梯度累积与 DDP 的梯度平均并不严格等价，Adadelta 的 \(\epsilon\) 与 weight decay 使二者优化轨迹存在差异。
+  \item \textbf{评测协议不同。} 论文报告的是 CROHME 官方 SymLG ExpRate（原数据包含 InkML 与官方结构真值）；本文的 SymLG 使用 caption LaTeX 经官方转换器生成的 gold 图，并采用 token 间空格重排。该协议属于 CROHME 2019 Task 2 的 LaTeX 输出转换路径，但与论文使用的真值来源并非完全相同。层 A Norm-EM 比 SymLG 更严格，也放大了部分差距。
+  \item \textbf{预处理与兼容层差异。} 本文的 canonical PNG 为白底黑字，训练/推理时反相为黑底亮笔画，已验证为原 BMP 的精确反相；但新增的 manifest 数据层、单样本超像素保留策略与 Lightning 2 子类仍与上游数据遍历方式不同。当前证据不足以把这些兼容差异量化为独立贡献。
+\end{itemize}
+
+因此，本文把 M1 定位为“在课程数据契约和单卡预算下重新训练的专用基线”，而不是对论文精度的精确复刻。后续若要缩小差距，应在保持数据划分与评测协议不变的前提下延长训练预算、进行多种子实验，并单独研究数据层与验证划分的影响。
+
+\section{E1：CROHME 官方测试集}
+
+\subsection{主结果与置信区间}
+
+E1 在 test2014/2016/2019 上分别运行 M1/M2/M3，共 9 个 run，每个模型 3,332 条。表~\ref{tab:e1_main} 给出层 A Norm-EM 主结果，图~\ref{fig:main_results} 同时给出三模型在 E1、E2、E2-B 上的总体对比。
+
+\begin{table}[htbp]
+  \centering
+  \caption{E1 官方测试集的 Norm-EM 主结果}
+  \label{tab:e1_main}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    模型 & test2014 & test2016 & test2019 & 合并 \\
+    \midrule
+    M1 BTTR & 33.27\% & 28.95\% & 24.35\% & \textbf{28.57\%} \\
+    M2 Qwen 零样本 & 56.39\% & 50.13\% & 51.04\% & \textbf{52.31\%} \\
+    M3 Qwen LoRA & 66.53\% & 59.81\% & 60.80\% & \textbf{62.15\%} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_main_results.pdf}
+  \caption{三模型在 E1、E2 与 E2-B 上的 Norm-EM 对比。E1 为 3,332 条官方测试样本，E2 为 490 条受控实拍，E2-B 为 210 条训练公式不相交实拍。}
+  \label{fig:main_results}
+\end{figure}
+
+三个 split 的排序一致为 M3 \(>\) M2 \(>\) M1。配对 bootstrap 结果见表~\ref{tab:e1_bootstrap}：M2 相对 M1 提高 23.74\pp，M3 相对 M2 提高 9.84\pp，三个测试年份分别提高 10.14、9.68、9.76 个百分点，说明微调收益并非来自某一年份的偶然波动。
+
+\begin{table}[htbp]
+  \centering
+  \caption{E1 合并结果的配对 bootstrap 差值（2,000 次，seed 42）}
+  \label{tab:e1_bootstrap}
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+    对比 & 差值 & 95\% 置信区间 \\
+    \midrule
+    M2 \(-\) M1 & +23.74\pp & [21.94, 25.60] \\
+    M3 \(-\) M1 & +33.58\pp & [31.75, 35.47] \\
+    M3 \(-\) M2 & +9.84\pp & [8.40, 11.44] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{词法、格式与结构口径的比较}
+
+严格词法匹配、格式诊断与官方结构指标回答的是不同问题。表~\ref{tab:protocol_compare} 与图~\ref{fig:protocol_compare} 比较了层 A Norm-EM、层 B 诊断、官方 SymLG ExpRate 与仅结构率。
+
+\begin{table}[htbp]
+  \centering
+  \caption{E1 上不同评价口径的结果（合并 3,332 条；SymLG 分母为 3,328）}
+  \label{tab:protocol_compare}
+  \small
+  \begin{tabularx}{\textwidth}{l*{5}{>{\centering\arraybackslash}X}}
+    \toprule
+    模型 & 层 A Norm-EM & 层 B 诊断 & SymLG ExpRate & 仅结构率 & Render / Failure \\
+    \midrule
+    M1 BTTR & 28.57\% & 29.05\% & 29.09\% & 46.97\% & 92.95\% / 7.05\% \\
+    M2 Qwen 零样本 & 52.31\% & 58.16\% & 60.52\% & 82.21\% & 99.61\% / 0.36\% \\
+    M3 Qwen LoRA & 62.15\% & 63.27\% & 63.79\% & 83.83\% & 99.88\% / 0.09\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_protocol_compare.pdf}
+  \caption{E1 上严格词法匹配、格式宽松诊断与官方 SymLG 结构指标的对比。层 B 仅为诊断，不作为正式结果；SymLG ExpRate 使用 gold-LaTeX 协议。}
+  \label{fig:protocol_compare}
+\end{figure}
+
+从表~\ref{tab:protocol_compare} 可以看到：
+
+\begin{itemize}
+  \item 官方 SymLG ExpRate 高于 Norm-EM 的部分主要来自“写法不同但符号图相同”的格式项，例如 \texttt{q\_t} 与 \texttt{q\_\{t\}}、外层 \texttt{\$...\$}、\texttt{\textbackslash left...\textbackslash right} 和空白控制。对 M2，SymLG 比 Norm-EM 高 8.21\pp；对 M3，差距缩小到 1.64\pp，说明 LoRA 的输出写法更接近 gold。
+  \item 逐样本对照显示，9 个 model/split 组合中“仅 Norm-EM 正确而 SymLG 错误”的样本数均为 0；也就是说，所有层 A 精确匹配的样本也都通过了 SymLG 结构检查。两种指标并非互相替代，而是分别衡量词法复现与结构等价。
+  \item 仅结构率（忽略符号类别）从 M1 的 46.97\% 上升到 M2 的 82.21\% 和 M3 的 83.83\%，说明两种 Qwen 路线在符号位置与空间关系上具有更高的基础结构正确率；M3 相对 M2 的仅结构率提升只有 1.62\pp，表明微调的很大一部分收益集中在符号类别、格式和局部附着，而不仅是“把结构摆对”。
+\end{itemize}
+
+\subsection{微调收益分解与正确性转移}
+
+为区分输出格式遵循、符号识别与结构识别的改善，本文对 M2 与 M3 的冻结预测进行逐样本对照。表~\ref{tab:lora_decomp} 给出了四类指标的变化，图~\ref{fig:lora_transition} 给出了正确性转移和 534 条被 M3 修正样本的差异类型。
+
+\begin{table}[htbp]
+  \centering
+  \caption{M2 与 M3 在 E1 上的指标差异（合并 3,332 条）}
+  \label{tab:lora_decomp}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    指标 & M2 零样本 & M3 LoRA & 差值/变化 \\
+    \midrule
+    层 A Norm-EM & 52.31\% & 62.15\% & +9.84\pp \\
+    层 B 诊断 & 58.16\% & 63.27\% & +5.11\pp \\
+    官方 SymLG ExpRate & 60.52\% & 63.79\% & +3.27\pp \\
+    仅结构率 & 82.21\% & 83.83\% & +1.62\pp \\
+    Raw EM & 5.04\% & 0.12\% & \(-\)4.92\pp \\
+    Render rate & 99.61\% & 99.88\% & +0.27\pp \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_lora_transition.pdf}
+  \caption{M2 到 M3 的逐样本正确性转移与修正样本分解。左图基于 3,332 条 E1 样本的层 A Norm-EM；右图将 M3 修正的 534 条按预测与 gold 的格式/结构特征分类，其中“结构命令多重集”是结构命令集合的粗粒度统计描述，不作为官方错误分类。}
+  \label{fig:lora_transition}
+\end{figure}
+
+具体而言，M2 到 M3 的转移为：两者都正确 1,537 条，M2 错而 M3 对 534 条，M2 对而 M3 错 206 条，两者都错 1,055 条。净增加 328 条对应 Norm-EM 的 +9.84\pp。对 534 条被修正样本分解如下：
+
+\begin{itemize}
+  \item 169 条（31.6\%）属于格式/词法等价差异：其中 129 条在层 B 诊断下已与 gold 一致（如 \texttt{\textbackslash left/\textbackslash right}、单 token 花括号等），40 条在 SymLG 上与 gold 等价但层 B 未覆盖（如空白控制、\texttt{\textbackslash cdot} 等写法差异）。
+  \item 365 条（68.4\%）在 M2 下未通过 SymLG 检查，而在 M3 下严格匹配；其中 297 条的结构命令多重集与 gold 相同，68 条的结构命令多重集发生变化。前者更可能对应符号类别、上下标附着或局部范围错误，后者包含更明显的结构改变；这一划分只是基于冻结输出的粗粒度统计，不替代人工错误归因。
+  \item 206 条被 M3 破坏的样本全部属于非格式错误（无一条仅因格式差异变错），说明微调并非只“改写格式”，也改变了实际内容判断。
+\end{itemize}
+
+官方 SymLG 的逐样本转移（分母 3,328）为：两者都正确 1,749 条，M2 错而 M3 对 374 条，M2 对而 M3 错 265 条，两者都错 940 条。M3 的 SymLG 净增 109 条（+3.27\pp），明显小于严格词法指标的净增 328 条；结合层 B 与格式等价分析可以看出，严格匹配的提升中有相当一部分来自输出格式遵循与规范化写法收敛，而不能全部解释为视觉或结构理解能力提升。另一方面，374 条在官方 SymLG 上被修正，表明微调确实改善了部分结构/符号正确性。
+
+\subsection{效率、格式与失败}
+
+表~\ref{tab:e1_efficiency} 给出了 E1 的格式与效率统计。表中的时延为统一 runner 在 batch=1 下的单样本推理时延，包含图像预处理和模型调用，不含 Web 网络与页面渲染；显存为 runner 记录的每样本峰值 allocated/reserved 的最大区间，不同数据集与不同运行批次可能受预处理和共享 GPU 状态影响。
+
+\begin{table}[htbp]
+  \centering
+  \caption{E1 的格式、失败与时延指标}
+  \label{tab:e1_efficiency}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    模型 & Raw EM & SER & NED & Render & Failure & p50 / p95 (ms) \\
+    \midrule
+    M1 BTTR & 28.57\% & 27.05\% & 26.61\% & 92.95\% & 7.05\% & 212--308 / 418--612 \\
+    M2 零样本 & 5.04\% & 11.97\% & 11.22\% & 99.61\% & 0.36\% & 525--678 / 1,566--2,023 \\
+    M3 LoRA & 0.12\% & 8.71\% & 8.03\% & 99.88\% & 0.09\% & 883--1,184 / 2,334--3,091 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+M1 的 Raw EM 与 Norm-EM 相同，是因为 BTTR 输出保留 token 间空格，与 CROHME caption 的风格接近；M2/M3 的 Raw EM 很低，主要由紧凑 LaTeX 与空格分隔 gold 的格式差异造成，不能据此判断识别能力。M1 的 render 92.95\%、failure 7.05\%，失败主要是不平衡括号和渲染语法错误；M2/M3 的 render 和 failure 接近饱和，其中 M3 的 failure 只有 3/3,332。M3 的 SER/NED 均低于 M2（8.71\% vs 11.97\%，8.03\% vs 11.22\%），表明剩余错误更接近局部 token 差异。
+
+\section{E2：490 条受控实拍}
+
+\subsection{主结果}
+
+E2 的结果见表~\ref{tab:e2_main}。三模型在受控实拍上的排序与 E1 一致：M3 的 Norm-EM 为 83.67\%，M2 为 62.45\%，M1 为 16.73\%。
+
+\begin{table}[htbp]
+  \centering
+  \caption{E2 490 条受控实拍的 Norm-EM 与格式指标}
+  \label{tab:e2_main}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    模型 & Norm-EM & Raw EM & SER & NED & Render & Failure \\
+    \midrule
+    M1 BTTR & 16.73\% & 0.00\% & 48.93\% & 42.81\% & 85.10\% & 15.10\% \\
+    M2 零样本 & 62.45\% & 8.78\% & 6.44\% & 7.03\% & 99.80\% & 0.20\% \\
+    M3 LoRA & \textbf{83.67\%} & 83.67\% & 2.15\% & 2.39\% & 100.00\% & 0.00\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+writer-cluster 配对 bootstrap（2,000 次）显示：M2 \(-\) M1 为 +45.71\pp（95\% CI [36.73, 53.27]），M3 \(-\) M1 为 +66.94\pp（[58.16, 75.11]），M3 \(-\) M2 为 +21.22\pp（[15.51, 27.35]）。在受控实拍上，VLM 相对 BTTR 的优势比 E1 更大，LoRA 相对零样本的优势也扩大。
+
+M3 的 Raw EM 与 Norm-EM 相同、render 100\%、failure 0，说明其输出格式非常稳定；M2 的严格指标被格式压低，格式诊断达到 74.90\%，有 61 条错误仅由 \texttt{\textbackslash left/\textbackslash right}、\texttt{\textbackslash limits}、\texttt{\textbackslash,} 等格式造成。M1 的 74 条 invalid 中有 72 条为 \texttt{UNBALANCED\_BRACES}，说明真实照片上 BTTR 不仅存在符号识别错误，还会出现结构损坏。
+
+按成员和类别分组时，M3 在 7 位成员上的范围为 75.71\%--95.71\%，M2 为 45.71\%--74.29\%，M1 为 4.29\%--28.57\%；M3 最低的公式类别是“上下标与求和/积分”（75.71\%），其次是“根式与幂”（78.57\%），与 E1 的失败热点一致。完整成员、类别、结构标签与长度分组见附录~\ref{app:groups}。
+
+\section{E2-B：210 条训练公式不相交实拍}
+
+\subsection{主结果}
+
+E2-B 的结果见表~\ref{tab:e2b_main}。相比 E2，M1 基本不变（17.62\%），M2 略降（60.00\%），M3 从 83.67\% 降至 73.33\%。
+
+\begin{table}[htbp]
+  \centering
+  \caption{E2-B 210 条训练公式不相交实拍的 Norm-EM 与格式指标}
+  \label{tab:e2b_main}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    模型 & Norm-EM & Raw EM & SER & NED & Render & Failure \\
+    \midrule
+    M1 BTTR & 17.62\% & 0.00\% & 47.13\% & 42.95\% & 84.76\% & 15.24\% \\
+    M2 零样本 & 60.00\% & 9.52\% & 8.37\% & 8.47\% & 100.00\% & 0.00\% \\
+    M3 LoRA & \textbf{73.33\%} & 73.33\% & 5.24\% & 5.94\% & 100.00\% & 0.00\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+writer-cluster 配对 bootstrap（4,000 次）显示：M2 \(-\) M1 为 +42.38\pp（95\% CI [34.29, 51.43]），M3 \(-\) M1 为 +55.71\pp（[48.10, 63.81]），M3 \(-\) M2 为 +13.33\pp（[10.00, 16.19]）。即使在训练公式标签不相交的实拍上，M3 仍显著高于 M2，且三个模型的排序不变（图~\ref{fig:main_results}）。对 M2，E2-B 的格式诊断值为 72.38\%，有 26 条错误仅由格式差异造成；对 M3，格式诊断值为 75.71\%，只有 5 条仅由格式造成；M1 有 173 条错误、32 条 invalid（31 条不平衡括号、1 条渲染语法错误）。
+
+\subsection{与 E2 的对照及公式重叠影响}
+
+\begin{table}[htbp]
+  \centering
+  \caption{E1、E2 与 E2-B 的 Norm-EM 对照}
+  \label{tab:e2b_compare}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    模型 & E1 合并 & E2 490 & E2-B 210 & E2-B \(-\) E2 \\
+    \midrule
+    M1 BTTR & 28.57\% & 16.73\% & 17.62\% & +0.89\pp \\
+    M2 零样本 & 52.31\% & 62.45\% & 60.00\% & \(-\)2.45\pp \\
+    M3 LoRA & 62.15\% & 83.67\% & 73.33\% & \(-\)10.34\pp \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+E2-B 与 E2 的对照表明：E2 上的 M3 高分包含公式重叠带来的乐观偏差；对于 M3，训练公式标签重叠从 93.67\% 降到 0\% 后，Norm-EM 下降 10.34\pp。同时必须注意，这种差异不能全部归因于公式熟悉度。表~\ref{tab:e2_e2b_dist} 显示，E2-B 的 token 长度均值与中位数更高，30+ 长公式比例更高；图像中位尺寸与面积更小，宽高比更高；并且两个集合由不同公式清单分配、在不同采集批次拍摄，公式难度、拍摄质量和书写分布均可能影响结果。更准确的表述是：在公式重叠与非重叠两种条件下，M3 的受控实拍优势从 +21.22\pp 缩小到 +13.33\pp，但 LoRA 增益仍然存在且置信区间不含 0；因此 LoRA 的收益不宜全部解释为“记住训练公式”，而 E2 的绝对值确实高估了非重叠公式上的泛化表现。
+
+此外，“训练公式不相交”只针对本仓库与 adapter 的训练/验证/开发清单而言；Qwen3-VL 的预训练语料规模巨大，缺乏完整公开记录，因此 E2-B 作为训练清单不相交条件下的评测，而非预训练层面的零污染测试。
+
+\section{E5：合成退化鲁棒性}
+
+\subsection{退化样例与绝对性能}
+
+图~\ref{fig:e5_examples} 给出了两条固定 test2019 源公式在 7 个条件上的实际退化图像。两条公式的退化效果清晰可见：重模糊明显抹平细笔画，重光照将背景压暗并引入阴影，重旋转改变笔画方向但保留完整画布。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_e5_examples.png}
+  \caption{E5 固定定性样例。两行分别对应嵌套根式公式 \(\sqrt{x^{2}}\) 与积分/下标公式 \(\int c_{3}\)，列为干净、轻/重模糊、轻/重旋转与轻/重光照条件。}
+  \label{fig:e5_examples}
+\end{figure}
+
+表~\ref{tab:e5_main} 与图~\ref{fig:e5_robustness} 给出了三个模型在 7 个条件下的 Norm-EM。M1 在 clean 上为 25.50\%，在 blur-heavy 下降到 3.50\%，在 illumination-heavy 下降到 6.50\%；M2 全部条件在 53.0\%--57.0\%，M3 全部条件在 64.0\%--68.0\%。M3 在全部 7 个条件上仍是绝对值最高的模型。
+
+\begin{table}[htbp]
+  \centering
+  \caption{E5 合成退化条件下的 Norm-EM（每条件 200 条，括号内为相对 clean 的变化，单位：百分点）}
+  \label{tab:e5_main}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccc}
+    \toprule
+    条件 & M1 BTTR & M2 零样本 & M3 LoRA \\
+    \midrule
+    clean & 25.50\% & 54.00\% & 65.50\% \\
+    blur-light & 21.50\% (\(-4.00\)) & 57.00\% (\(+3.00\)) & 65.00\% (\(-0.50\)) \\
+    blur-heavy & 3.50\% (\(\mathbf{-22.00}\)) & 56.50\% (\(+2.50\)) & 66.00\% (\(+0.50\)) \\
+    rotate-light & 26.00\% (\(+0.50\)) & 55.00\% (\(+1.00\)) & 66.50\% (\(+1.00\)) \\
+    rotate-heavy & 25.00\% (\(-0.50\)) & 54.00\% (\(0.00\)) & 68.00\% (\(+2.50\)) \\
+    illumination-light & 25.00\% (\(-0.50\)) & 55.50\% (\(+1.50\)) & 67.00\% (\(+1.50\)) \\
+    illumination-heavy & 6.50\% (\(\mathbf{-19.00}\)) & 53.00\% (\(-1.00\)) & 64.00\% (\(-1.50\)) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_e5_robustness.pdf}
+  \caption{E5 鲁棒性结果。左图为各条件下的绝对 Norm-EM，右图为相对 clean 的配对差值与 95\% 置信区间（5,000 次按源公式重采样）。}
+  \label{fig:e5_robustness}
+\end{figure}
+
+配对 bootstrap（5,000 次，按源公式重采样）显示：M1 的 blur-heavy 为 \(-22.00\)\pp（95\% CI [\(-28.0,-16.5\)]）、illumination-heavy 为 \(-19.00\)\pp（[\(-25.0,-13.5\)]），区间均不含 0；M1 其余条件的区间包含 0。M2 的所有条件区间包含 0（\(-1.0\) 到 +3.0\pp），M3 的所有条件区间也包含 0（\(-1.5\) 到 +2.5\pp）。CI 包含 0 只表示在该样本量下未观察到稳定的平均变化，不等于证明模型在退化下完全等价。
+
+从“clean 正确、退化后变错”的样本数看，M1 在 51 条 clean 正确样本中，blur-heavy 丢掉 44 条（86.3\%）、illumination-heavy 丢掉 39 条（76.5\%）；M2 在 108 条 clean 正确样本中最多丢掉 11 条（10.2\%，rotate-light/rotate-heavy），同时有 11--13 条被救回；M3 在 131 条 clean 正确样本中最多丢掉 8 条（6.1\%，blur-heavy/illumination-heavy），同时有 5--9 条被救回。M1 的下降主要不是整体分数的小幅波动，而是大量原本正确的样本在重模糊/重光照下被破坏。按主结构统计，M1 在重退化下 subscript、root、fraction 的平均下降最大（分别为 \(-30.6\)、\(-26.6\)、\(-24.4\)\pp），M3 只有 subscript 明显（\(-8.3\)\pp）；完整结构表见附录~\ref{app:groups}。
+
+M1 在 E5 上使用 \texttt{binarize: false} 的 legacy 灰度反转路径，因此其对亮度和阴影的下降同时包含“输入变灰”与模型本身两个因素，不能完全归因于网络对光照不敏感。E5 只覆盖 test2019 的合成退化，不包含透视、纸张纹理、压缩噪声和真实书写变化；它是 200 条源公式的重复测量，不是 1,400 条独立样本。
+
+\section{E3：错误分析与人工复核}
+
+\subsection{E1 的结构与长度分组}
+
+图~\ref{fig:e1_groups} 给出了 E1 按公式结构标签与 token 长度的 Norm-EM。结构标签为多标签，样本可同时属于多个类别；长度按内部训练集 7,951 条的 tertile 划分为短（\(\le 8\)）、中（9--19）、长（\(\ge 20\)）。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_e1_groups.pdf}
+  \caption{E1 官方测试集按结构标签（左）与 token 长度（右）分组的 Norm-EM。结构标签为多标签，括号内为样本数。}
+  \label{fig:e1_groups}
+\end{figure}
+
+重灾区集中在求和/积分、下标、嵌套、长公式和上下标附着。以 M3 为例，integral\_sum 为 46.61\%，subscript 为 48.23\%，nested 为 50.61\%，而 plain 为 73.76\%；长公式（\(\ge 20\) token）为 52.21\%，明显低于短公式的 69.03\%。截断不是主要原因：M2 只有 2/3,332、M3 只有 1 条 \texttt{finish\_reason=length}。
+
+同一 \texttt{sample\_id} 的跨模型对照显示：两个 VLM 都正确 1,537 条，仅 M3 正确 534 条，仅 M2 正确 206 条，两个 VLM 都错误 1,055 条；M1 正确且两个 VLM 都错误的样本有 96 条。BTTR 确实存在少量“VLM 都错、BTTR 对”的样本，但两个 VLM 的共同盲区有 1,055 条，M1 的局部优势不足以改变总体排序。
+
+\subsection{真实照片的错误结构与典型识别案例}
+
+E2 中，M1 的 408 条错误里有 74 条 invalid（其中 72 条为 \texttt{UNBALANCED\_BRACES}）；M2 的 184 条错误中有 61 条严格失败仅由格式造成；M3 的 80 条错误中有 42 条只差 1 个 token，主要混淆为 x\(\leftrightarrow\)X、p\(\leftrightarrow\)P、j\(\leftrightarrow\)i、\(\alpha\to a\)、9\(\leftrightarrow\)q、I\(\to\)1。E2-B 中，M1 有 173 条错误、32 条 invalid，错误中位编辑距离 7；M2 有 84 条错误，26 条仅由格式造成，错误中位编辑距离 3；M3 有 56 条错误，18 条只差 1 个 token，错误中位编辑距离 2，残余错误仍以近形符号和大小写替换为主（如 \(\alpha\to x\)、c\(\leftrightarrow\)C、\(\gamma\to r\)、\(\sigma\to b/\alpha\)）。
+
+图~\ref{fig:cases} 展示了四个来自冻结 E1 预测的真实案例：成功案例中三者都能恢复分式与根式，差异主要在空格和外层定界符；共同失败案例中三者都受到下标范围与字母识别的影响；格式差异案例中 M2 仅因外层 \texttt{\$\$}、\texttt{\textbackslash to} 与无花括号下标被严格判错，而层 B 诊断下已与 gold 一致；微调后退化案例中 M2 正确而 M3 丢失指数中的负号。案例说明：严格指标下的错误既可能来自符号/结构判断，也可能来自格式写法；微调同时带来修复与新增错误。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_cases.png}
+  \caption{E1 冻结预测的四个典型识别案例。所有输出均为原始 \texttt{raw\_output}，未做人工修补；格式差异案例中 M2 的写法在层 B 诊断下与 gold 一致。}
+  \label{fig:cases}
+\end{figure}
+
+E2-B 的 \texttt{photo\_test\_210\_0112} 还发现了一条疑似照片—标签不一致样本（gold 为 \(\lim_{\gamma\to\infty}w=0\)，照片下标更像 \(r\)，三个模型均输出 \(r\)）。本文保留该样本、不修改标签，并在报告中记录；剔除后 M3 为 73.68\%，排序和结论不变。这说明真实照片评测需要将自动指标与人工图像—标签核对结合。
+
+\subsection{人工复核}
+
+为区分模型错误与数据/标注问题，本文从 E1/E2 的冻结预测中按固定 seed 抽取 104 条样本进行人工复核：E1 每个模型 10 条错误（30 条）、E2 每个模型 10 条错误（40 条，含 seed7）、E1 跨模型案例 20 条、E2 正确样本数据检查 14 条。70 条单模型错误样本的人工标签（多标签）见表~\ref{tab:manual_review}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{70 条单模型错误样本的人工复核标签（多标签）}
+  \label{tab:manual_review}
+  \small
+  \begin{tabular}{lccccccc}
+    \toprule
+    模型 & N & substitution & structure & extra & missing & invalid/truncated & other \\
+    \midrule
+    M1 BTTR & 20 & 17 & 14 & 11 & 10 & 4 & 0 \\
+    M2 零样本 & 20 & 13 & 4 & 5 & 8 & 0 & 1 \\
+    M3 LoRA & 20 & 18 & 4 & 3 & 3 & 0 & 0 \\
+    AUX seed7 & 10 & 10 & 8 & 8 & 1 & 6 & 0 \\
+    合计 & 70 & 58 & 30 & 27 & 22 & 10 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+自动标签与人工标签的完全集合一致率为 55/70（78.6\%）。人工标记的上下标附着为 27 个候选、2 个确认；分母/根式范围为 11 个候选、2 个确认；70 条错误样本中没有观察到“擅自化简/纠正”。5 条 M2 样本的备注认为只是漏写或多写花括号、属于格式差异而非数学错误，与层 B 诊断方向一致。对 E2 的 14 条正确样本与 40 条错误样本逐例检查图像、编号和 gold，54/54 未发现明显错拍或标签错配。该复核为单人、分层抽样，用于错误类型描述，不用于估计评审者间一致性。
+
+\section{E4：探索性可行性验证}
+
+在正式 E4 之前，本文只进行了一次小规模训练链路验证：从 25\% 训练子集中取 32 条样本，运行 10 个优化步，检查 LoRA 注入、前向/反向、adapter 保存与生成接口。验证结果为：可训练参数 33.03M、504 个 LoRA 张量、有效 batch 2、峰值 reserved 显存 11.9 GB、训练耗时 8.7 s，loss 有限；保存 adapter 后对一条训练样本生成 \((x^{3}-x^{2}-x)(2x-7)\)，与 gold 一致。
+
+该结果仅说明训练与推理管线可以正确启动，不构成数据效率结论。正式 25\% 数据效率实验需要与 M3 一致的训练池、验证集、配置和评测协议，并明确固定 Epoch 或固定优化 Step 的比较方式；截至本报告完成时，正式 25\% 训练尚未启动，25\% 与 100\% 数据的受控对比留作后续工作。
+
+\section{资源开销与综合比较}
+
+表~\ref{tab:resources} 汇总了已有真实数据中的参数量、训练成本、推理时延与显存。不同模型使用的硬件不同（M1 训练为 A100 80GB，M3 训练为 A10 24GB），训练精度与任务类型也不同；推理时延来自共享 GPU 环境下的统一 runner，且 E1 与 E2/E2-B 的图像预处理路径不同。因此这些数字用于描述实际运行成本与部署约束，不构成严格同硬件、同批次的效率排名。
+
+\begin{table}[htbp]
+  \centering
+  \caption{模型规模、训练成本与推理开销汇总}
+  \label{tab:resources}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+    \toprule
+    项目 & M1 BTTR & M2 零样本 & M3 LoRA \\
+    \midrule
+    参数量 & 6,375,425 & 基座约 4.44B & 基座 + 33,030,144 可训练 LoRA 参数（0.74\%） \\
+    训练数据/预算 & 7,951 条，30 epoch，7,830 步 & 无需训练 & 8,194 条，3 epoch，771 步 \\
+    训练硬件/时长 & A100 80GB，8,522 s（2 h 22 min） & — & A10 24GB，4,503 s（约 75 min） \\
+    训练峰值显存 & allocated 5,979 MiB / reserved 8,940 MiB & — & 同伴日志 bs16 前向+反向约 14.7 GiB；E4 smoke（bs2）reserved 11.9 GB \\
+    E1 推理 p50 / p95 & 212--308 / 418--612 ms & 525--678 / 1,566--2,023 ms & 883--1,184 / 2,334--3,091 ms \\
+    E2 / E2-B 推理 p50 & 2,134 / 2,627 ms & 839 / 982 ms & 1,216 / 1,351 ms \\
+    E1 每样本峰值 allocated / reserved & 80--120 / 214--494 MiB & 8,542--8,585 / 8,604--8,666 MiB & 8,686--8,705 / 8,794--8,806 MiB \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+从部署约束看，M1 的参数量与显存占用最低，适合资源受限场景，但精度和真实照片鲁棒性明显较低；M2/M3 需要约 8.5 GiB 以上的推理显存，且 M3 时延约为 M2 的 1.5 倍、M1 的 3--5 倍，换取了更高的精度与更稳定的输出格式。M3 的训练只需要 33.03M 可训练参数和约 75 分钟单卡 A10 时间，属于低成本领域适配；但推理侧仍需加载完整 4.44B 基座，因此“训练成本低”不等于“部署成本低”。
+
+\section{研究问题回答}
+
+结合上述结果，对第 1 章提出的研究问题回答如下：
+
+\begin{enumerate}
+  \item \textbf{RQ1：} 在固定协议下，M2/M3 在官方测试、真实照片和合成退化上的精度均高于 M1；M1 的优势是参数量小（6.38M）和显存低，E1 推理时延也更短，但在真实照片上预处理后时延升高且失败率约 15\%。三者比较属于技术路线系统级比较，训练数据量与预处理并不完全相同。
+  \item \textbf{RQ2：} 在同一基座、同一提示词、同一图像预算和 greedy 解码下，LoRA 微调将 E1 Norm-EM 从 52.31\% 提升到 62.15\%（+9.84\pp），SymLG ExpRate 从 60.52\% 提升到 63.79\%（+3.27\pp）；更严格的词法提升大于结构提升，说明格式规范化和词法写法收敛贡献显著，但 SymLG 上的净增与 374 条修正样本表明部分结构/符号正确性也得到了改善；同时有 206 条样本被微调破坏。
+  \item \textbf{RQ3：} E2 的 490 条实拍与训练公式高度重叠，M3 为 83.67\%；E2-B 的 210 条训练公式不相交实拍上 M3 为 73.33\%，下降 10.34\pp，但相对 M2 仍高 13.33\pp（95\% CI [10.00, 16.19]）。两集合的公式长度、结构标签分布和图像尺度也存在差异，因此该对比支持“E2 绝对值存在公式重叠的乐观偏差”，但不足以把全部下降唯一归因于公式熟悉度。
+  \item \textbf{RQ4：} M1 对重模糊和重光照最敏感（分别下降 22.00 和 19.00\pp，CI 不含 0），对旋转与轻退化基本稳定；M2 和 M3 在全部 6 种退化下相对 clean 的变化均不显著（CI 含 0），M3 在全部条件下保持最高绝对值。
+\end{enumerate}

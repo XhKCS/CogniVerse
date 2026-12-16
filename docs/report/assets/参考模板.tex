@@ -1,0 +1,132 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,12pt,a4paper,openany,fontset=fandol]{ctexrep}
+
+\usepackage[a4paper,left=3cm,right=2.6cm,top=2.8cm,bottom=2.6cm,headheight=16pt]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{microtype}
+
+\definecolor{mainblue}{HTML}{17416B}
+\definecolor{muted}{HTML}{707983}
+\hypersetup{colorlinks=true,linkcolor=mainblue,citecolor=mainblue,urlcolor=mainblue,pdftitle={2026人工智能前沿个人研究报告}}
+\setstretch{1.42}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setcounter{tocdepth}{1}
+\setlist{topsep=3pt,itemsep=2pt,leftmargin=2.4em}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\ctexset{
+  chapter={format=\centering\bfseries\color{mainblue}\zihao{3},beforeskip=10pt,afterskip=24pt},
+  section={format=\bfseries\color{mainblue}\zihao{4},beforeskip=15pt,afterskip=8pt},
+  subsection={format=\bfseries\zihao{-4},beforeskip=10pt,afterskip=5pt}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 2026年《人工智能前沿》课程个人研究报告}
+\fancyhead[R]{\small \nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ================== 需要填写的信息 ==================
+\newcommand{\ReportTitle}{扩散模型在图像生成中的关键技术与研究进展(题目自拟)}
+\newcommand{\GroupTopic}{填写所在小组的共同研究主题}
+\newcommand{\StudentName}{填写姓名}
+\newcommand{\StudentID}{填写学号}
+\newcommand{\SchoolName}{填写学院}
+
+% 用于标示待填写区域；提交前请用实际内容替换。
+\newcommand{\placeholder}{\par\noindent{\color{muted}（在此填写正文）}\par}
+
+\begin{document}
+% ================== 封面 ==================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{1.1cm}
+    \IfFileExists{buaa_logo.png}{\includegraphics[width=0.77\textwidth]{buaa_logo.png}}{\LARGE\bfseries 北京航空航天大学}
+    \vspace{2.45cm}
+
+    {\Large\bfseries 《人工智能前沿》课程个人报告\par}
+    \vspace{0.65cm}
+    {\color{mainblue}\rule{0.75\textwidth}{0.8pt}\par}
+    \vspace{1.4cm}
+    {\LARGE\bfseries \ReportTitle\par}
+    \vspace{0.45cm}
+    \vfill
+    \renewcommand{\arraystretch}{1.9}
+    \begin{tabularx}{0.88\textwidth}{>{\bfseries\raggedleft\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}
+      姓\hspace{2em}名： & \StudentName\\
+      学\hspace{2em}号： & \StudentID\\
+      培养院系： & \SchoolName\\
+      小组主题： & \GroupTopic\\
+    \end{tabularx}
+    \vfill
+  \end{center}
+\end{titlepage}
+
+% ================== 摘要、目录 ==================
+\pagenumbering{Roman}
+\setcounter{page}{1}
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+\placeholder
+\vspace{1.5em}
+\noindent\textbf{关键词：} 关键词一；关键词二；关键词三
+
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ================== 正文（章节可根据个人子主题调整） ==================
+\noindent{\small\color{muted}本模板仅供参考，章节设置、内容组织及行文逻辑可根据个人研究主题自行调整。}\par
+\vspace{1.2em}
+\begingroup
+\let\clearpage\relax
+\let\cleardoublepage\relax
+\chapter{绪论}
+\endgroup
+\section{研究背景与意义}
+\placeholder
+\section{研究问题与研究范围}
+\placeholder
+
+\chapter{相关理论与技术基础}
+\section{基本概念与问题定义}
+\placeholder
+\section{关键技术与基本原理}
+\placeholder
+
+\chapter{研究进展与代表性方法}
+\section{研究现状与技术路线}
+\placeholder
+\section{代表性方法分析}
+\placeholder
+\section{前沿研究成果}
+\placeholder
+
+\chapter{方法比较与讨论}
+\section{方法比较与优劣分析}
+\placeholder
+\section{现有挑战与发展趋势}
+\placeholder
+
+\chapter{总结与展望}
+\placeholder
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{参考文献}
+\end{thebibliography}
+
+\end{document}

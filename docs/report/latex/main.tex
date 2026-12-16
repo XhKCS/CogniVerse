@@ -1,0 +1,182 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,12pt,openany,fontset=fandol]{ctexrep}
+
+\usepackage[a4paper,left=3cm,right=2.6cm,top=2.8cm,bottom=2.6cm,headheight=16pt]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,tabularx,array,multirow,makecell,threeparttable,longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption,subcaption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{seqsplit}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.geometric,decorations.pathreplacing}
+\usepackage{gbt7714}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\definecolor{mainblue}{HTML}{17416B}
+\definecolor{lightblue}{HTML}{EAF1F8}
+\definecolor{muted}{HTML}{707983}
+\definecolor{accentgreen}{HTML}{2F6F5E}
+\definecolor{accentorange}{HTML}{A8562A}
+\definecolor{softgray}{HTML}{F4F6F8}
+\definecolor{rulegray}{HTML}{C7CED8}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=mainblue,
+  citecolor=mainblue,
+  urlcolor=mainblue,
+  pdftitle={CogniVerse：手写数学公式识别与 LaTeX 转写技术报告},
+  pdfauthor={第 2 组},
+  pdfsubject={深度学习基础课程大作业技术报告}
+}
+\urlstyle{same}
+\graphicspath{{figures/}{assets/}}
+
+\setstretch{1.34}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=2.2em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=2.2em}
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup[figure]{position=bottom}
+
+\ctexset{
+  chapter={
+    format=\centering\bfseries\color{mainblue}\zihao{3},
+    beforeskip=10pt,
+    afterskip=24pt
+  },
+  section={
+    format=\bfseries\color{mainblue}\zihao{4},
+    beforeskip=15pt,
+    afterskip=8pt
+  },
+  subsection={
+    format=\bfseries\zihao{-4},
+    beforeskip=10pt,
+    afterskip=5pt
+  },
+  subsubsection={
+    format=\bfseries\zihao{5},
+    beforeskip=8pt,
+    afterskip=4pt
+  }
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CogniVerse 技术报告}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\lstdefinestyle{reportcode}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{rulegray},
+  backgroundcolor=\color{softgray},
+  xleftmargin=0.6em,
+  xrightmargin=0.6em,
+  framexleftmargin=0.4em,
+  showstringspaces=false,
+  keepspaces=true,
+  postbreak=\mbox{\textcolor{muted}{$\hookrightarrow$}\space}
+}
+
+\newcommand{\method}[1]{\textbf{#1}}
+\newcommand{\pp}{\,pp}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{0.7cm}
+    \includegraphics[width=0.72\textwidth]{buaa_logo.png}\par
+    \vspace{1.8cm}
+
+    {\Large\bfseries 深度学习基础课程大作业\par}
+    \vspace{0.55cm}
+    {\color{mainblue}\rule{0.78\textwidth}{0.9pt}\par}
+    \vspace{1.25cm}
+
+    {\LARGE\bfseries CogniVerse：手写数学公式识别与 \LaTeX{} 转写\par}
+    \vspace{0.35cm}
+    {\LARGE\bfseries 技术报告\par}
+    \vspace{0.45cm}
+    {\large 基于 BTTR、Qwen3-VL 零样本与 LoRA 微调的\\ 统一评测与本地工作台\par}
+
+    \vfill
+    \renewcommand{\arraystretch}{1.75}
+    \begin{tabularx}{0.9\textwidth}{>{\bfseries\raggedleft\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}
+      课程名称： & 深度学习基础 \\
+      小\hspace{2em}组： & 第 2 组 \\
+      小组成员： & 曹晓晗、刘聪、吕东南、马云霄、\\ & 樊宇彤、谢秉书、黄子琰 \\
+      完成日期： & 2026 年 12 月 \\
+    \end{tabularx}
+    \vspace{1.2cm}
+  \end{center}
+\end{titlepage}
+
+% ==================== 摘要与目录 ====================
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+\markboth{摘要}{摘要}
+
+手写数学公式的照片转写既包含二维结构恢复，也包含真实拍摄域与规范化输出之间的差异。CogniVerse 面向本地公式录入与 Markdown 笔记整理场景，重新训练 BTTR 专用模型，并以同一个 Qwen3-VL-4B-Instruct 基座构建零样本识别与 LoRA 微调两条路线，在 CROHME 官方测试集、受控实拍集、训练公式不相交实拍集及合成退化集上进行统一评测，同时实现可运行的多模型 Web 工作台。在固定评测协议下，三种方法在官方测试集上的规范化精确匹配率分别为 28.57\%、52.31\% 和 62.15\%，排序在实拍与退化条件下保持一致。通用视觉语言模型结合 LoRA 的路线在词法精确匹配、官方 SymLG 结构匹配和实拍鲁棒性上均优于专用 BTTR；进一步分析表明，微调收益同时包含输出格式规范化、词法与结构匹配改善以及少量新增错误。真实照片实验还显示，训练公式重叠、公式长度分布与图像尺度差异会共同影响实拍指标，因此照片评测应同时报告公式来源与分布信息。项目形成了从数据构造、模型评测到交互应用的完整闭环，为本地公式整理和后续数据效率研究提供了可复现基线。
+
+\vspace{1.1em}
+\noindent\textbf{关键词：} 手写数学表达式识别；LaTeX 转写；BTTR；Qwen3-VL；LoRA；CROHME；真实照片评测；Web 应用
+
+\clearpage
+\begingroup\small\setstretch{1.12}\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methods}
+\input{sections/04_data_protocol}
+\input{sections/05_results}
+\input{sections/06_system}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{参考文献}
+\bibliographystyle{gbt7714-numerical}
+\bibliography{refs}
+
+\appendix
+\input{sections/09_appendix}
+
+\end{document}

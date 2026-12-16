@@ -1,0 +1,70 @@
+\chapter{相关工作与现有产品调研}
+
+\section{手写数学表达式识别的技术发展}
+
+\subsection{语法与结构分析阶段}
+
+早期 HMER 系统通常采用分阶段流程：先进行符号分割与符号识别，再通过预定义的随机上下文无关文法、关系文法或布局树恢复符号间的二维关系。这类方法能够显式表达分式、上下标和括号等语法约束，但符号分割与结构分析彼此耦合，手写风格变化、符号粘连和复杂嵌套容易造成误差累积；同时，语法规则依赖人工设计，难以充分利用数据规模增长带来的收益。CROHME 系列竞赛在这一阶段提供了统一的评测任务和结构标注，推动了不同系统之间的比较\cite{crohme2014,crohme2016,crohme2019}。
+
+\subsection{CNN、RNN 与注意力机制阶段}
+
+随着端到端序列学习的发展，研究者开始将公式识别视为图像到标记序列的转换问题。卷积神经网络负责提取视觉特征，循环神经网络或注意力解码器逐 token 生成 LaTeX，从而避免显式的符号分割。Zhang 等提出的 WAP 模型将编码器—解码器结构与注意力机制引入 HMER，成为这一范式的代表性工作\cite{zhang2017watch}。后续工作通过更换更强的卷积编码器（如 DenseNet）、引入树结构解码器或增加覆盖机制，持续改善长公式和嵌套结构的识别效果\cite{huang2017densely,zhao2021bttr}。
+
+这一阶段的共同特点是：模型规模相对较小、推理成本较低，且能够获得较快的收敛速度；但循环解码器难以建立长距离符号之间的直接依赖，符号范围与括号配对仍是主要瓶颈。
+
+\subsection{Transformer 专用模型阶段}
+
+Transformer 以自注意力机制建立任意两个位置之间的直接联系，为长序列建模提供了新的基础\cite{vaswani2017attention}。BTTR 将标准 Transformer 解码器引入 HMER，通过图像二维位置编码、词位置编码和交叉注意力提升图像区域覆盖；同时提出双向训练策略，使同一个解码器在从左到右和从右到左两个方向上建模，并在推理阶段用另一方向对候选假设进行交叉评分\cite{zhao2021bttr}。这一路线保持了专用模型参数量小、结构紧凑的特点，在 CROHME 上取得了当时领先的专用模型结果。
+
+\subsection{通用视觉语言模型与领域微调阶段}
+
+近期研究开始将通用 VLM 用于 HMER。与专用模型相比，通用 VLM 在大规模图文语料上预训练，具备更强的通用视觉与语言先验，能够在一定程度上处理跨域图像和未见公式；代价是模型规模通常较大、推理成本更高，且对 LaTeX 输出格式、符号数量和结构约束缺乏显式建模。Qwen3-VL 是这一方向的代表性基础模型之一，其视觉编码器、视觉—语言投影结构和多模态位置编码将在第 3 章说明\cite{qwen2025qwen3vl}。
+
+在领域微调方面，Uni-MuMER 在不对 VLM 结构做修改的前提下，通过树结构推理、易错符号学习和符号计数等多任务数据对模型进行微调，强调数学公式中的空间关系与近形符号混淆\cite{li2025unimumer}。参数高效微调方法 LoRA 通过低秩矩阵更新适配大模型，只训练少量新增参数，显著降低了领域适配的显存与存储成本\cite{hu2022lora}。本文的 M3 即采用这一参数高效路线，但 adapter 由组内另一位成员独立训练，本文重点在于接入、冻结评测与解释。
+
+\section{现有产品调研}
+
+为了明确 CogniVerse 的定位，本文调研了 Mathpix Snip\cite{mathpix_snip}、MyScript Notes\cite{myscript_notes}、Microsoft OneNote/Office Ink to Math\cite{onenote_ink} 以及课程材料中的 HTN 项目\cite{htn_project}。调研基于公开官方文档与项目说明，未对产品准确率或离线行为进行实测。表~\ref{tab:products} 汇总了输入方式、输出形式、运行形态、编辑能力与主要局限。
+
+\begin{table}[htbp]
+  \centering
+  \caption{现有公式识别与笔记产品的公开能力比较}
+  \label{tab:products}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.5cm}}
+    \toprule
+    产品 & 输入与输出 & 运行形态与编辑能力 & 局限 & 对本文的启示 \\
+    \midrule
+    Mathpix Snip & 拍照、截图或手写输入；输出 LaTeX 或可编辑文档 & Web、桌面与移动端，以云端识别为主；支持结果复制与文档编辑 & 公开资料未提供固定数据协议下的多模型并列评测 & 最接近“纸面公式转 LaTeX”的目标，强调识别结果的可复制与可导出 \\
+    MyScript Notes & 触控笔在笔记中书写，选中后转换为数学对象，可复制 LaTeX & iOS/Android 笔记应用，强调书写与继续编辑 & 官方流程以数字笔迹为主，纸面照片识别未核实 & 强调“识别结果回到笔记”的交互闭环 \\
+    OneNote/\allowbreak Ink to Math & 数字笔或触控手写转换为 Office 公式 & Windows/Office 工作流，输出为应用内公式 & 纸面照片上传与纯 LaTeX 导出不是其主要承诺 & 提供书写—转换—校对体验的参考 \\
+    HTN & 手写证明或笔记转换为整理后的 LaTeX 与讲义 & 上游开源项目，面向课堂与文档整理 & 项目定位更偏文档整理流程，缺少统一评测协议 & 提供教学场景与文档组织方式的参考 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+从产品形态看，现有工具普遍强调“识别—编辑—导出”的使用闭环，但公开资料较少提供固定数据集、固定提示词和固定评分器下的多模型对比。手写笔输入与相机照片输入也是两个不同问题：前者主要受笔迹和书写速度影响，后者还需要处理光照、透视、纸张纹理和拍摄质量。CogniVerse 因此将重点放在本地、无需账号、可查看原始输出和多模型对比的课程场景，并通过独立实验回答精度、鲁棒性与成本问题。
+
+\section{本文定位}
+
+与追求单一模型最优精度的研究不同，本文不提出新的网络结构，也不训练新的基础模型。本文的贡献在于：在统一数据与评分协议下比较专用模型、零样本 VLM 和 LoRA 微调三条实际路线；通过受控实拍与训练公式不相交实拍分析公式重叠的影响；补充词法、格式诊断与官方结构指标，避免将单一指标误读为“识别能力”；并交付可运行的本地工作台。表~\ref{tab:routes} 概括了三条路线在模型机制、训练方式与适用场景上的差异。
+
+\begin{table}[htbp]
+  \centering
+  \caption{三种技术路线的总体比较}
+  \label{tab:routes}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    维度 & M1 BTTR 专用模型 & M2 Qwen3-VL 零样本 / M3 LoRA \\
+    \midrule
+    模型机制 & DenseNet 编码器 + 3 层 Transformer 解码器，双向训练与交叉评分 & 视觉编码器 + 视觉—语言 Merger + Qwen3 语言模型自回归生成；M3 在语言侧注入 LoRA \\
+    训练方式 & 从随机初始化开始，在内部 train 上端到端训练 & M2 不训练；M3 使用组内成员训练的 adapter，仅更新低秩矩阵 \\
+    数据需求 & 需要带 LaTeX 标签的公式图像，词表固定 & 零样本无需任务标签；微调需要大量图文对 \\
+    优点 & 参数少、显存低、推理可控、结构紧凑 & 通用视觉先验强，输出格式稳定，对真实照片和退化更鲁棒 \\
+    局限 & 对词表外符号与实拍域敏感，长公式和真实照片容易结构崩溃 & 参数量大、推理时延与显存高，仍存在近形符号混淆；预训练语料缺乏完整公开记录 \\
+    适用场景 & 资源受限、输入分布接近训练数据的离线识别 & 真实照片、格式多样、需要较高精度的本地辅助录入 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

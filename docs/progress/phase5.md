@@ -628,6 +628,8 @@ gold-LaTeX SymLG 协议；test2016/test2019 各有 2 条 gold caption 无法转�
 
 E4 仍不是完成状态；smoke 只是训练链路验证，正式 25% 训练仍需用户再次确认。
 
+2026-12-16：为便于组内同伴独立完成 25% 正式训练，新增 [E4 25% 训练交付指导](../e4/E4_25_training_guide.md) 与冻结输入包 [E4_25_input_bundle.zip](../../reports/e4/E4_25_input_bundle.zip)（1,988 train25 + 884 val + canonical PNG + P6 prompt + 校验清单 + 选模辅助脚本）；尚未启动本机正式训练，等待同伴交付 adapter 后由本仓库统一评测。
+
 ## 18. 2026-12-14 E2-B：210 条 test-only 实拍导入
 
 用户将 7 个新增压缩包放入
