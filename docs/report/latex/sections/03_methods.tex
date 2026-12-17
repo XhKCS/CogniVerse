@@ -14,7 +14,17 @@ BTTR 的上游实现\cite{bttr_code}采用 DenseNet-B 编码器与 3 层 Transfo
 \begin{equation}
   x_l = H_l([x_0;x_1;\ldots;x_{l-1}]),
 \end{equation}
-其中 \(H_l\) 表示批归一化、ReLU 与卷积的组合。本文使用的配置为 growth rate \(k=24\)、3 个 dense block、每个 block 16 层 bottleneck、block 内 dropout 0.2；入口为 \(7\times7\) 卷积（步长 2）、批归一化、ReLU 和 \(2\times2\) 最大池化，过渡层采用 \(1\times1\) 卷积与 \(2\times2\) 平均池化将通道数减半。3 个 block 后输出通道数为 \(48+3\times16\times24=684\)，再经 \(1\times1\) 卷积投影到 256 维并做 LayerNorm，得到图像特征序列 \(F\in\mathbb{R}^{H_f\times W_f\times d_{\text{model}}}\)。编码器保留特征图 mask，并在卷积、池化与过渡层中同步下采样，保证注意力计算能屏蔽 padding 区域。
+其中 \(H_l\) 表示批归一化、ReLU 与卷积的组合。本文使用的配置为 growth rate \(k=24\)、3 个 dense block、每个 block 16 层 bottleneck（内部扩张通道 \(4k=96\)）、block 内 dropout 0.2；入口为 \(7\times7\) 卷积（步长 2，输出 48 通道）、批归一化、ReLU 和 \(2\times2\) 最大池化。每个 dense block 的 16 层各输出 24 个新通道并与输入拼接，因此通道数增加 \(16\times24=384\)；过渡层采用 \(1\times1\) 卷积、批归一化、ReLU 与 \(2\times2\) 平均池化，并将通道数按 \(\lfloor 0.5\,C\rfloor\) 压缩。按网络实际前向顺序，通道数变化为
+\[
+\begin{aligned}
+48 &\xrightarrow{\text{dense1}} 48+384=432
+\xrightarrow{\text{trans1}} 216
+\xrightarrow{\text{dense2}} 216+384=600\\
+&\xrightarrow{\text{trans2}} 300
+\xrightarrow{\text{dense3}} 300+384=684.
+\end{aligned}
+\]
+最后的 684 通道特征先经过 \(1\times1\) 卷积（含 ReLU）投影到 \(d_{\text{model}}=256\)，再对每个空间位置做 LayerNorm、加入二维图像位置编码并展平，得到图像特征序列 \(F\in\mathbb{R}^{H_f\times W_f\times 256}\)。编码器同步下采样特征图 mask，并在注意力中屏蔽 padding 区域。
 
 \begin{figure}[H]
   \centering
@@ -73,11 +83,16 @@ Transformer 本身不包含位置信息，因此 BTTR 同时使用词位置编�
   p^{\mathrm{W}}_{\mathrm{pos},d}[2i]=\sin\!\left(\frac{\mathrm{pos}}{10000^{2i/d}}\right),\qquad
   p^{\mathrm{W}}_{\mathrm{pos},d}[2i+1]=\cos\!\left(\frac{\mathrm{pos}}{10000^{2i/d}}\right).
 \end{equation}
-对于特征图上位置 \((x,y)\)，先按特征图高度 \(H\) 与宽度 \(W\) 归一化为 \(\bar{x}=x/H,\ \bar{y}=y/W\)，再分别计算 \(d/2\) 维正弦编码并拼接：
+图像位置编码由代码中的 \texttt{ImgPosEnc} 实现（\texttt{normalize=True}，缩放系数 \(2\pi\)）。设 \(\mathbf{1}\) 表示有效像素，沿高度与宽度对 \(\mathbf{1}\) 做累积和得到有效位置计数 \(N_y(h,w)\)、\(N_x(h,w)\)，并以有效区域末端计数（单幅矩形图像即 \(H\)、\(W\)）归一化：\(\tilde y=2\pi N_y/(H+10^{-6})\)，\(\tilde x=2\pi N_x/(W+10^{-6})\)。实现中单轴频率定义为
 \begin{equation}
-  p^{\mathrm{I}}_{x,y,d}=[\,p^{\mathrm{W}}_{\bar{x},d/2};\ p^{\mathrm{W}}_{\bar{y},d/2}\,].
+  \omega_j=10000^{-j/(d_{\text{model}}/2)},\qquad j=0,\ldots,d_{\text{model}}/2-1,
 \end{equation}
-图像位置编码直接加到展平后的特征上，使解码器在交叉注意力中能够区分不同空间位置。
+并对轴变量 \(a\in\{\tilde x,\tilde y\}\) 交替生成正弦与余弦分量：
+\begin{equation}
+  p^{\mathrm{I}}_{a}[2k]=\sin(a\,\omega_{2k}),\qquad
+  p^{\mathrm{I}}_{a}[2k+1]=\cos(a\,\omega_{2k+1}),\qquad k=0,\ldots,d_{\text{model}}/4-1.
+\end{equation}
+最终二维位置编码为 \(p^{\mathrm{I}}_{x,y}=[\,p^{\mathrm{I}}_{\tilde x};\,p^{\mathrm{I}}_{\tilde y}\,]\)，直接加到展平前的空间特征上。与标准词位置编码“同一频率的正弦、余弦成对”不同，该实现注释亦指出其奇偶通道使用相邻的两组频率；且位置计数从 1 开始，而不是 0。该编码用于帮助交叉注意力区分数值相近但空间位置不同的图像区域。
 
 解码器每层包含掩码多头自注意力、以图像特征为记忆的多头交叉注意力和位置前馈网络。缩放点积注意力定义为
 \begin{equation}
@@ -105,13 +120,15 @@ Transformer 本身不包含位置信息，因此 BTTR 同时使用词位置编�
   p(\overrightarrow{y_j}\mid\overrightarrow{y}_{<j},x,\theta)\quad\text{和}\quad
   p(\overleftarrow{y_j}\mid\overleftarrow{y}_{<j},x,\theta).
 \end{equation}
-对 batch 中第 \(z\) 个样本与序列位置 \(j\)，损失为
+记样本 \(z\) 的目标 token 长度为 \(T_z\)。构造训练样本时，L2R 方向以 SOS 为第一输入并预测 \((y_1,\ldots,y_{T_z},\mathrm{EOS})\)，R2L 方向以 EOS 为第一输入并预测翻转后的 \((y_{T_z},\ldots,y_1,\mathrm{SOS})\)；两条序列在 batch 维拼接为 \(2Z\) 条，较短序列用 PAD 补齐。实现调用 \texttt{F.cross\_entropy} 并设置 \texttt{ignore\_index=PAD}、默认 \texttt{reduction="mean"}，即对全部非 PAD 目标位置取平均。若 \(M=\sum_{z=1}^{Z}2(T_z+1)\) 为批内两条方向的非 PAD 目标位置总数，则
 \begin{equation}
-  \mathcal{L}(\theta)=\frac{1}{2ZL}\sum_{z=1}^{Z}\sum_{j=1}^{L}
-  \left[-\log p_\theta(\overrightarrow{y_j}\mid\overrightarrow{y}_{<j},x^{(z)})
-  -\log p_\theta(\overleftarrow{y_j}\mid\overleftarrow{y}_{<j},x^{(z)})\right],
+\begin{aligned}
+  \mathcal{L}(\theta)=-\frac{1}{M}\sum_{z=1}^{Z}\sum_{j=1}^{T_z+1}\Bigl(&
+  \mathbb{1}[\overrightarrow{y}_{z,j}\neq\mathrm{PAD}]\log p_\theta(\overrightarrow{y}_{z,j}\mid\overrightarrow{y}_{z,<j},x^{(z)})\\
+  &+\mathbb{1}[\overleftarrow{y}_{z,j}\neq\mathrm{PAD}]\log p_\theta(\overleftarrow{y}_{z,j}\mid\overleftarrow{y}_{z,<j},x^{(z)})\Bigr).
+\end{aligned}
 \end{equation}
-其中 PAD 位置不参与损失。该设计使一个样本同时提供两个方向的监督信号，编码器参数由两个方向共享；解码器通过双向序列的互补上下文学习括号配对和长距离符号关系。
+同一解码器中，PAD 还会通过 \texttt{tgt\_key\_padding\_mask} 屏蔽填充位置，图像 mask 通过 \texttt{memory\_key\_padding\_mask} 屏蔽无效像素；自回归解码使用上三角因果 mask。该设计使一个样本同时提供两个方向的监督信号，编码器参数由两个方向共享；双向监督提供互补上下文，但序列概率训练本身并不保证生成结果满足 LaTeX 语法。
 
 \subsection{双向 beam search 与交叉评分}
 
@@ -123,7 +140,7 @@ Transformer 本身不包含位置信息，因此 BTTR 同时使用词位置编�
 \begin{equation}
   \hat{y}=\arg\max_{h}\frac{s(h)}{\lvert h\rvert^{\alpha}},\qquad \alpha=1.0,\quad \text{最大长度 }200.
 \end{equation}
-这一交叉评分机制利用了双向解码器的互补性：在某一方向下生成概率高、但在另一方向下语言模型损失大的候选会受到惩罚，从而减少单向解码中的不对称括号和结构漂移。
+这一交叉评分机制利用了双向解码器的互补性：在某一方向下生成概率高、但在另一方向下语言模型损失大的候选会受到惩罚，倾向于降低单向解码中的不对称括号和结构漂移。它是软评分信号，而不是硬语法约束。
 
 \section{M2：Qwen3-VL 零样本模型}
 
@@ -191,11 +208,12 @@ Return only the LaTeX expression, without Markdown or explanations.
 
 \subsection{LoRA 的低秩更新}
 
-LoRA 假设大模型在领域适配时的权重更新可以用低秩矩阵近似\cite{hu2022lora}。对预训练权重 \(W_0\in\mathbb{R}^{d\times k}\)，LoRA 引入两个可训练矩阵 \(B\in\mathbb{R}^{d\times r}\) 与 \(A\in\mathbb{R}^{r\times k}\)，其中 \(r\ll\min(d,k)\)，并冻结 \(W_0\)。前向计算变为
+LoRA 假设大模型在领域适配时的权重更新可以用低秩矩阵近似\cite{hu2022lora}。对预训练权重 \(W_0\in\mathbb{R}^{d\times k}\)，LoRA 引入两个可训练矩阵 \(B\in\mathbb{R}^{d\times r}\) 与 \(A\in\mathbb{R}^{r\times k}\)，其中 \(r\ll\min(d,k)\)，并冻结 \(W_0\)。包含 dropout 的训练前向计算为
 \begin{equation}
-  h = W_0 x + \Delta W x = W_0 x + \frac{\alpha}{r} BA x.
+  h = W_0 x + \frac{\alpha}{r}B A\,\mathrm{Dropout}(x),
 \end{equation}
-初始化时 \(A\) 取高斯随机矩阵，\(B\) 取零矩阵，因此训练开始时 \(\Delta W=0\)，模型输出与基座一致。缩放系数 \(\alpha/r\) 用于调节低秩更新的幅度；dropout 作用于低秩分支，以降低小数据过拟合风险。
+推理阶段 dropout 为恒等映射，权重合并形式为 \(W=W_0+\frac{\alpha}{r}BA\)。缩放系数 \(\alpha/r\) 用于调节低秩更新的幅度；dropout 作用于低秩分支的输入，以降低小数据过拟合风险。
+关于初始化，原始 LoRA 论文\cite{hu2022lora}描述的是 \(A\) 取高斯随机初始化、\(B\) 取零初始化；而本文 adapter 的配置记录为 \texttt{init\_lora\_weights=true}（PEFT 0.21.0 产物），对应 PEFT 默认实现\cite{peft}：\(A\) 使用 Kaiming Uniform（\(a=\sqrt{5}\)）初始化，\(B\) 仍为零矩阵。因此本文实际采用的是 PEFT 默认初始化而非论文中的高斯初始化，但两种方式都保证训练开始时 \(\Delta W=0\)、模型输出与基座一致。
 
 在本文的配置中，\(r=16\)、\(\alpha=32\)、dropout 为 0.05，目标模块限定为语言模型的 q/k/v/o/gate/up/down 投影，视觉编码器与 Merger 全部冻结。对于 36 层、隐藏维度 2560、32 个查询头（head dimension 128）、8 个 KV 头与 FFN 中间维度 9728 的模型，每层 LoRA 参数量为
 \begin{equation}
@@ -206,17 +224,17 @@ LoRA 假设大模型在领域适配时的权重更新可以用低秩矩阵近似
 
 \subsection{训练样本构造与 SFT 损失}
 
-LoRA 微调使用 CROHME 官方训练集 8,835 条样本，按图像级随机划分（seed 42）得到 8,194 条训练、441 条验证与 200 条提示词开发样本。每条样本由公式图像、P6 提示词与目标 LaTeX 序列组成；目标序列使用 CROHME 的空格分隔 token 风格。由于视觉语言模型在输入中会插入图像占位 token 与提示词 token，本文采用只在 assistant 答案段计算损失的监督微调方式：将图像占位符、提示词与填充位置均置为 \(-100\)，仅对答案 token 计算交叉熵：
+LoRA 微调使用 CROHME 官方训练集 8,835 条样本，按图像级随机划分（seed 42）得到 8,194 条训练、441 条验证与 200 条提示词开发样本。每条样本由公式图像、P6 提示词与目标 LaTeX 序列组成；目标序列使用 CROHME 的空格分隔 token 风格。由于视觉语言模型在输入中会插入图像占位 token 与提示词 token，本文采用只在 assistant 答案段计算损失的监督微调方式：将图像占位符、提示词、系统模板与填充位置均置为 \(-100\)，仅对答案 token 计算交叉熵。记批内未被掩码的答案 label 总数为 \(N_{\mathrm{valid}}\)，标准因果语言模型损失对有效 label 取平均：
 \begin{equation}
   \mathcal{L}_{\mathrm{SFT}}(\theta)
-  =-\sum_{i=1}^{N}\sum_{t=1}^{T_i}\mathbb{1}\!\left[y_{i,t}\ne -100\right]
-  \log p_\theta\!\left(y_{i,t}\mid y_{i,<t},x_i,\text{prompt}_i\right).
+  =-\frac{1}{N_{\mathrm{valid}}}\sum_{i=1}^{N}\sum_{t=1}^{T_i}\mathbb{1}\!\left[y_{i,t}\ne -100\right]
+  \log p_\theta\!\left(y_{i,t}\mid y_{i,<t},x_i,\text{prompt}_i\right),
 \end{equation}
-训练使用自写的视觉 SFT collator，对图像—文本样本进行两次 processor 调用以对齐图像占位长度，避免提示词和图像前缀参与损失。
+其中 \(T_i\) 为样本 \(i\) 的序列长度，重复累积时由训练框架按有效 token 数归一化。训练使用自写的视觉 SFT collator：分别对完整对话与“仅用户提示”调用一次 processor，利用两条序列长度差定位答案段起点并将前缀与 padding 的 label 置为 \(-100\)，从而避免提示词和图像前缀参与损失。
 
 \subsection{训练设置与选模}
 
-微调采用 AdamW 优化器，学习率 \(1\times10^{-4}\)，余弦调度，warmup 比例 3\%，有效 batch 32（batch size 8、梯度累积 4），最大序列长度 512，BF16 精度、梯度检查点与 SDPA 注意力。训练共 3 个 epoch、771 个优化步，在单卡 A10 24GB 上运行，训练耗时 4,503 s（约 75 分钟；同伴报告含验证约 79 分钟）。表~\ref{tab:lora_select} 给出了同伴报告中按 epoch 汇总的验证结果。按预先确定的验证 ExpRate 主指标选择 epoch 3 的 adapter；epoch 2 的 eval loss 更低，但 ExpRate 略低，且 epoch 3 的 eval loss 有回升，提示存在轻微过拟合迹象。完整步级训练损失日志未随 adapter 归档，因此本文仅报告可核对的 epoch 级选模指标。
+微调由组内成员使用自写 TRL 脚本在独立环境（Python 3.11.16、PyTorch 2.9.1+cu128、Transformers 5.17.0、PEFT 0.21.0、TRL 1.14.0）中完成：AdamW 优化器，学习率 \(1\times10^{-4}\)，余弦调度，warmup 比例 3\%，有效 batch 32（batch size 8、梯度累积 4），最大序列长度 512，BF16 精度、梯度检查点与 SDPA 注意力；图像像素预算与推理一致（\(64\times32^2\) 至 \(256\times32^2\)，即 65,536--262,144 像素）。训练共 3 个 epoch、771 个优化步，在单卡 A10 24GB 上运行，训练耗时 4,503 s（约 75 分钟；含验证约 79 分钟）。表~\ref{tab:lora_select} 给出了按 epoch 汇总的验证结果。按预先确定的验证 ExpRate 主指标选择 epoch 3 的 adapter；epoch 2 的 eval loss 更低，但 ExpRate 略低，且 epoch 3 的 eval loss 有回升，提示存在轻微过拟合迹象。完整步级训练日志未随 adapter 归档，因此本文仅报告可核对的 epoch 级选模指标。M3 是组内成员独立训练并由项目组统一集成评测的 LoRA 模型，不是在本仓库内部重新训练得到的。
 
 \begin{table}[htbp]
   \centering
@@ -234,18 +252,16 @@ LoRA 微调使用 CROHME 官方训练集 8,835 条样本，按图像级随机划
   \end{tabular}
 \end{table}
 
-需要特别说明 M3 的训练划分与本仓库内部划分不同：同伴使用 8,194/441/200 的随机图像级划分，而本仓库按 writer/group 不相交原则划分 7,951/884。统计显示，本仓库 val884 中 827 条位于同伴训练池、39 条位于同伴验证集、18 条位于提示词开发集，全部 884 条均出现在同伴训练/验证/开发池中。因此本文不使用本仓库 val884 评价 M3，而使用官方 test、490 条实拍与 210 条训练公式不相交实拍。该差异不改变同一测试集上的比较，但影响对“本仓库训练模型”的表述：M3 是组内成员独立训练、由本仓库统一接入和评测的外部 adapter。
+需要特别说明 M3 的训练划分与本仓库内部划分不同：同伴使用 8,194/441/200 的随机图像级划分，而本仓库按 writer/group 不相交原则划分 7,951/884。统计显示，本仓库 val884 中 827 条位于同伴训练池、39 条位于同伴验证集、18 条位于提示词开发集，全部 884 条均出现在同伴训练/验证/开发池中。因此本文不使用本仓库 val884 评价 M3，而使用官方 test、490 条实拍与 210 条训练公式不相交实拍。该差异不改变同一测试集上的比较，但影响对“本仓库训练模型”的表述：M3 是组内成员独立训练并统一集成评测的 LoRA 模型（adapter 由成员交付），本仓库负责加载校验、统一评测与 Web 接入。
 
 \section{三种方法的综合比较与路线选择}
 
-表~\ref{tab:routes} 已从机制、训练方式、数据需求、优缺点与适用场景比较三条路线。将上述原理结合起来，可以看出三者的差异并非简单的“模型大小”差异：
+表~\ref{tab:routes} 已从机制、训练方式、数据需求、优缺点与适用场景比较三条路线。结合上述原理，三者的差异并不只是模型大小：
 
 \begin{itemize}
-  \item \textbf{归纳偏置不同。} BTTR 通过固定词表、双向语言建模和交叉评分显式约束 LaTeX 结构，适合输入分布接近训练数据、资源受限的离线场景；Qwen3-VL 依赖大规模多模态预训练获得通用视觉与语言先验，适合跨域图像和自然语言指令场景。
-  \item \textbf{训练成本不同。} M1 从随机初始化训练 30 epoch，约 2 小时 22 分钟；M3 只需在冻结基座上训练 33.03M 参数，约 75 分钟；M2 无需训练。三者的硬件不同（A100 与 A10），因此成本比较应结合硬件、精度与任务类型，不能只比较墙钟时间。
-  \item \textbf{输出行为不同。} BTTR 输出空格分隔的 token 序列，格式与 CROHME caption 接近；零样本 VLM 更倾向输出紧凑 LaTeX、外层 \texttt{\$...\$} 或 \texttt{\textbackslash left/\textbackslash right} 等格式；LoRA 微调使输出向训练数据的规范写法收敛。这一差异会在严格词法指标中形成明显分数差，因此需要同时报告格式诊断与结构指标。
+  \item \textbf{归纳偏置不同。} BTTR 通过固定词表限制输出符号空间，并使用双向训练与交叉评分提供互补评分；这些机制有利于小参数量和分布内识别，但固定词表不约束 token 组合的语法合法性，双向评分也不是显式语法约束，不能保证输出括号配对或结构合法。Qwen3-VL 依赖大规模多模态预训练获得通用视觉与语言先验，适合跨域图像和自然语言指令场景。
+  \item \textbf{训练成本不同。} M1 从随机初始化训练 30 epoch，约 2 小时 22 分钟；M3 只需在冻结基座上训练约 33.03M 可训练参数，约 75 分钟；M2 无需训练。三者的硬件不同（A100 与 A10），因此成本比较应结合硬件、精度与任务类型，不能只比较墙钟时间。
+  \item \textbf{输出行为不同。} BTTR 输出空格分隔的 token 序列，格式与 CROHME caption 接近；零样本 VLM 更倾向输出紧凑 LaTeX、外层 \texttt{\$...\$}、\texttt{\textbackslash left/\textbackslash right} 或省略分组花括号等写法；LoRA 微调使输出向训练数据的规范写法收敛。这些差异会影响严格词法指标，因此需要同时报告格式诊断与结构指标。
 \end{itemize}
 
-\section{关于未引入 Agent 路线}
-
-课程允许使用 VLM、LLM 或 Agent 方法。本文选择零样本 VLM 与 LoRA 微调两条路线，而没有引入多步 Agent。原因在于任务本身是单图、单公式、端到端转写：引入 OCR、检索或多步复核会新增误差源、调用成本与不可控因素。本文优先保证三条路线的真实可复现、统一评测和可解释比较；将公式检测、结构校验与多步复核作为后续扩展，更符合当前课程周期内的研究目标。
+课程允许使用 VLM、LLM 或 Agent 方法。本文没有引入多步 Agent：任务本身是单图、单公式的端到端转写，引入 OCR、检索或多步复核会增加误差源、调用成本与不可控因素。项目选择零样本 VLM 与 LoRA 微调两条路线，并将公式检测、结构校验与多步复核留作后续扩展，以便在课程周期内完成三条路线的真实复现与统一比较。

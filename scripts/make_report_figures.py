@@ -112,18 +112,13 @@ def make_main_results() -> None:
 
 def make_protocol_compare() -> None:
     boot = load_json("results/summary/bootstrap.json")["pooled"]
-    err = load_json("results/summary/error_analysis.json")["models"]
     sym = {r["model"]: r for r in load_json("results/summary/structural_exp_rate.json")["aggregate"]}
-    layer_b = {}
-    for model in MODEL_KEYS.values():
-        splits = err[model]["by_split"]
-        n = sum(v["n"] for v in splits.values())
-        layer_b[model] = sum(v["n"] * v["structural_norm_em"] for v in splits.values()) / n
-    metric_names = ["层A Norm-EM\n（严格词法）", "层B 诊断\n（格式放宽）", "SymLG ExpRate\n（官方结构）", "仅结构率\n（忽略符号类）"]
+    v2 = load_json("results/summary/report_v2_analysis.json")["protocols"]["e1"]["metrics"]
+    metric_names = ["层A Norm-EM\n（严格词法）", "层B 诊断\n（布局/间距放宽）", "SymLG ExpRate\n（官方结构）", "仅结构率\n（忽略符号类）"]
     series = {
-        "M1": [boot["bttr"]["norm_em"], layer_b["bttr"], sym["bttr"]["official_exp_rate"], sym["bttr"]["structure_rate"]],
-        "M2": [boot["qwen3vl_zero"]["norm_em"], layer_b["qwen3vl_zero"], sym["qwen3vl_zero"]["official_exp_rate"], sym["qwen3vl_zero"]["structure_rate"]],
-        "M3": [boot["qwen3vl_lora"]["norm_em"], layer_b["qwen3vl_lora"], sym["qwen3vl_lora"]["official_exp_rate"], sym["qwen3vl_lora"]["structure_rate"]],
+        "M1": [boot["bttr"]["norm_em"], v2["bttr"]["layer_b"], sym["bttr"]["official_exp_rate"], sym["bttr"]["structure_rate"]],
+        "M2": [boot["qwen3vl_zero"]["norm_em"], v2["qwen3vl_zero"]["layer_b"], sym["qwen3vl_zero"]["official_exp_rate"], sym["qwen3vl_zero"]["structure_rate"]],
+        "M3": [boot["qwen3vl_lora"]["norm_em"], v2["qwen3vl_lora"]["layer_b"], sym["qwen3vl_lora"]["official_exp_rate"], sym["qwen3vl_lora"]["structure_rate"]],
     }
     fig, ax = plt.subplots(figsize=(6.9, 3.1))
     x = list(range(len(metric_names)))
@@ -277,14 +272,17 @@ def make_lora_transition() -> None:
         for row in csv.DictReader(fh):
             if row["model"] == "qwen3vl_zero":
                 symlg[row["sample_id"]] = bool(int(row["official_correct"])) if row["evaluated"] == "1" else False
-
     aliases = {
         r"\to": r"\rightarrow", r"\le": r"\leq", r"\ge": r"\geq",
         r"\ne": r"\neq", r"\lt": "<", r"\gt": ">",
     }
+    drop = {
+        r"\left", r"\right", r"\limits", r"\,", r"\;", r"\!",
+        r"\quad", r"\qquad", r"\ ", r"\displaystyle",
+    }
 
     def layer_b_tokens(tokens):
-        result = [aliases.get(t, t) for t in tokens if t not in {r"\left", r"\right"}]
+        result = [aliases.get(t, t) for t in tokens if t not in drop]
         changed = True
         while changed:
             changed = False
@@ -320,7 +318,7 @@ def make_lora_transition() -> None:
             if layer_b_match(sid):
                 fixed_cats["format"] += 1
             elif symlg[sid]:
-                fixed_cats["lexical"] += 1
+                fixed_cats["notation"] += 1
             else:
                 p_tokens = analyze_latex(preds[("qwen3vl_zero", sid)]["latex_pred"]).tokens
                 g_tokens = analyze_latex(gold[sid]["latex_target"]).tokens
@@ -330,41 +328,54 @@ def make_lora_transition() -> None:
         else:
             transitions["both_wrong"] += 1
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw={"width_ratios": [1.15, 1.0]})
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.15), gridspec_kw={"width_ratios": [1.0, 1.3]})
     ax = axes[0]
-    names = ["M2 对 / M3 对", "M2 错 / M3 对", "M2 对 / M3 错", "M2 错 / M3 错"]
-    vals = [transitions["both"], transitions["fixed"], transitions["broken"], transitions["both_wrong"]]
-    colors = ["#0072B2", "#009E73", "#D55E00", "#9E9E9E"]
-    bars = ax.bar(range(4), vals, color=colors, edgecolor="white", linewidth=0.8, zorder=3)
-    for bar, value in zip(bars, vals):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 20,
-                str(value), ha="center", va="bottom", fontsize=7.8)
-    ax.set_xticks(range(4), names, rotation=18, ha="right")
-    ax.set_ylabel("样本数（n=3,332）")
-    ax.set_ylim(0, 1750)
-    ax.set_title("(a) M2 到 M3 的正确性转移", loc="left", fontsize=9)
-    style_axes(ax)
+    matrix = [[transitions["both"], transitions["broken"]],
+              [transitions["fixed"], transitions["both_wrong"]]]
+    shades = [["#D8E8F3", "#F3D9CB"], ["#D4EDE3", "#E6E6E6"]]
+    for i in range(2):
+        for j in range(2):
+            ax.add_patch(plt.Rectangle((j, 1 - i), 1, 1, facecolor=shades[i][j],
+                                       edgecolor="white", linewidth=2.0, zorder=2))
+            ax.text(j + 0.5, 1 - i + 0.56, f"{matrix[i][j]:,}", ha="center", va="center",
+                    fontsize=13, fontweight="bold", color="#1F2933", zorder=3)
+            ax.text(j + 0.5, 1 - i + 0.23, f"{100 * matrix[i][j] / len(gold):.1f}%", ha="center",
+                    va="center", fontsize=8.5, color="#3D4852", zorder=3)
+    ax.set_xlim(0, 2)
+    ax.set_ylim(0, 2)
+    ax.set_xticks([0.5, 1.5], ["M3 正确", "M3 错误"])
+    ax.set_yticks([1.5, 0.5], ["M2 正确", "M2 错误"])
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0, pad=5)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.set_xlabel("净增加：534 − 206 = 328 条（+9.84 pp）", labelpad=10, fontsize=8.5)
+    ax.set_title("(a) 层 A Norm-EM 的 2×2 正确性转移", loc="left", fontsize=9, pad=26)
 
     ax = axes[1]
-    parts = [("格式/词法等价差异", fixed_cats["format"] + fixed_cats["lexical"], "#6C8EBF"),
-             ("结构命令多重集不变", fixed_cats["same_struct"], "#82B366"),
-             ("结构命令多重集变化", fixed_cats["changed_struct"], "#D6B656")]
+    total_fixed = transitions["fixed"]
+    format_n = fixed_cats["format"] + fixed_cats["notation"]
+    parts = [
+        ("层 B / SymLG 下等价差异", format_n, "#6C8EBF"),
+        ("结构命令多重集不变", fixed_cats["same_struct"], "#82B366"),
+        ("结构命令多重集变化", fixed_cats["changed_struct"], "#D6B656"),
+    ]
     left = 0
     for label, value, color in parts:
-        ax.barh([0], [value], left=left, color=color, edgecolor="white", height=0.42, zorder=3)
-        if value > 40:
-            ax.text(left + value / 2, 0, f"{value}", ha="center", va="center", color="white", fontsize=8.5, fontweight="bold")
+        ax.barh([0], [value], left=left, color=color, edgecolor="white", height=0.46, zorder=3)
+        ax.text(left + value / 2, 0, f"{value}", ha="center", va="center", color="white",
+                fontsize=9.0, fontweight="bold")
         left += value
-    ax.set_xlim(0, 534)
-    ax.set_yticks([0], ["M3 修正的 534 条"])
+    ax.set_xlim(0, total_fixed)
+    ax.set_yticks([0], [f"M3 修正的 {total_fixed} 条"])
     ax.set_xlabel("样本数")
-    ax.set_title("(b) 修正样本的差异类型", loc="left", fontsize=9)
+    ax.set_title("(b) 修正样本的差异类型（描述性分类）", loc="left", fontsize=9)
     style_axes(ax, "x")
     legend_handles = [Patch(facecolor=c, label=f"{l} ({v})") for l, v, c in parts]
-    ax.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, -0.32), ncol=1, frameon=False)
+    ax.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.48, -0.30),
+              ncol=1, frameon=False, fontsize=7.4)
     fig.tight_layout()
     save(fig, "fig_lora_transition")
-
 
 def make_bttr_training() -> None:
     summary = load_json("checkpoints/bttr/phase2-main-seed42/summary.json")
@@ -437,56 +448,86 @@ def make_e5_examples() -> None:
 
 
 def make_cases() -> None:
+    # All records are frozen raw outputs: (title, note, sample_id, manifest,
+    # run_template, image_path).  The trivial E1 success case is omitted to keep
+    # the figure readable; delimiter/alias handling is noted in case 1.
     cases = [
-        ("成功案例", "crohme_test2014_18_9", "crohme_test2014_18_em_9"),
-        ("共同失败案例", "crohme_test2014_20_38", "crohme_test2014_20_em_38"),
-        ("格式差异案例", "crohme_test2014_RIT_200", "crohme_test2014_RIT_2014_200"),
-        ("微调后退化案例", "crohme_test2014_27_123", "crohme_test2014_27_em_123"),
+        ("E1 格式差异案例", "M2 仅因 y_n 与 y_{n} 分组差异失败；右箭头别名及外层 $ 已由规范化处理",
+         "crohme_test2014_RIT_2014_200", "data/manifests/test2014.jsonl",
+         "results/runs/phase5-e1-{model}-test2014",
+         "data/processed/images/test2014/crohme_test2014_RIT_2014_200.png"),
+        ("E1 微调后退化案例", "M2 正确；M3 将 α 写为 a，属于真实内容错误",
+         "crohme_test2019_UN19_1043_em_623", "data/manifests/test2019.jsonl",
+         "results/runs/phase5-e1-{model}-test2019",
+         "data/processed/images/test2019/crohme_test2019_UN19_1043_em_623.png"),
+        ("E1 BTTR 独有正确案例", "M1 正确；两个 VLM 均出现符号/结构错误",
+         "crohme_test2019_UN19_1036_em_520", "data/manifests/test2019.jsonl",
+         "results/runs/phase5-e1-{model}-test2019",
+         "data/processed/images/test2019/crohme_test2019_UN19_1036_em_520.png"),
+        ("E2 受控实拍案例", "M3 正确；M2 将 -f√M 误识别为含分式的表达式",
+         "photo_test_0065", "data/manifests/photo_test.jsonl",
+         "results/runs/phase5-e2-{model}-photo_test",
+         "data/processed/images/photo_test/photo_test_0065.png"),
+        ("E2-B 实拍案例", "BTTR 正确；M2 仅格式差异，M3 将 x 写为 X",
+         "photo_test_210_0081", "data/photo_test/testonly_210/data_root/manifests/photo_test.jsonl",
+         "results/runs/phase5-e2b-{model}-photo_test_210",
+         "data/photo_test/testonly_210/data_root/processed/images/photo_test/photo_test_210_0081.png"),
     ]
-    # Fix the first short key typo without weakening the check.
-    cases[0] = ("成功案例", "crohme_test2014_18_9", "crohme_test2014_18_em_9")
-    gold = {}
-    with (ROOT / "data" / "manifests" / "test2014.jsonl").open() as fh:
-        for line in fh:
-            row = json.loads(line)
-            gold[row["sample_id"]] = row
-    preds = {}
-    for model, key in MODEL_KEYS.items():
-        run = ROOT / "results" / "runs" / f"phase5-e1-{key}-test2014"
-        with (run / "predictions.jsonl").open() as fh:
-            for line in fh:
-                row = json.loads(line)
-                preds[(model, row["sample_id"])] = row["raw_output"]
     font_path = str(FONT_PATH) if FONT_PATH.is_file() else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     font_cn = ImageFont.truetype(font_path, 25)
+    font_note = ImageFont.truetype(font_path, 20)
     font_mono = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 22)
-    width, margin = 1600, 16
-    row_h = 166
+    width, margin, row_h = 1420, 14, 198
     height = margin * 2 + len(cases) * row_h
     sheet = Image.new("RGB", (width, height), "white")
     draw = ImageDraw.Draw(sheet)
     import textwrap
-    for idx, (title, short, sid) in enumerate(cases):
+    for idx, (title, note, sid, manifest_path, run_template, image_path) in enumerate(cases):
         y = margin + idx * row_h
         draw.rectangle([margin, y, width - margin, y + row_h - 8], outline="#D5DAE1", fill="#FCFCFD")
-        img_path = ROOT / "data" / "processed" / "images" / "test2014" / f"{sid}.png"
-        with Image.open(img_path) as opened:
+        gold_row = None
+        for line in (ROOT / manifest_path).read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            if row["sample_id"] == sid:
+                gold_row = row
+                break
+        if gold_row is None:
+            raise KeyError(sid)
+        preds = {}
+        for model, key in MODEL_KEYS.items():
+            run = ROOT / run_template.format(model=key)
+            for line in (run / "predictions.jsonl").read_text(encoding="utf-8").splitlines():
+                row = json.loads(line)
+                if row["sample_id"] == sid:
+                    preds[model] = row["raw_output"]
+                    break
+        with Image.open(ROOT / image_path) as opened:
             img = opened.convert("L")
-        img.thumbnail((236, 104), Image.Resampling.LANCZOS)
-        draw.rectangle([margin + 10, y + 12, margin + 260, y + 130], outline="#E1E5EA", fill="white")
-        sheet.paste(img.convert("RGB"), (margin + 10 + (250 - img.width) // 2, y + 12 + (118 - img.height) // 2))
-        x = margin + 280
+        box_w, box_h = 270, 120
+        scale = min((box_w - 16) / img.width, (box_h - 12) / img.height)
+        if scale > 1:
+            img = img.resize((max(1, int(img.width * scale)), max(1, int(img.height * scale))),
+                             Image.Resampling.LANCZOS)
+        else:
+            img.thumbnail((box_w - 16, box_h - 12), Image.Resampling.LANCZOS)
+        draw.rectangle([margin + 8, y + 16, margin + 8 + box_w, y + 16 + box_h],
+                       outline="#E1E5EA", fill="white")
+        sheet.paste(img.convert("RGB"),
+                    (margin + 8 + (box_w - img.width) // 2, y + 16 + (box_h - img.height) // 2))
+        x = margin + 8 + box_w + 18
         draw.text((x, y + 8), f"{idx + 1}. {title}  ({sid})", fill="#1F2933", font=font_cn)
-        lines = [("Gold", gold[sid]["latex_target"])]
+        draw.text((x, y + 40), note, fill="#606B78", font=font_note)
+        lines = [("Gold", gold_row["latex_target"])]
         for model in ("M1", "M2", "M3"):
-            lines.append((LABELS[model], preds[(model, sid)]))
-        yy = y + 44
+            lines.append((LABELS[model], preds[model]))
+        yy = y + 68
+        max_width_chars = 74
         for label, text in lines:
             draw.text((x, yy), f"{label}:", fill="#17416B", font=font_cn)
-            wrapped = textwrap.wrap(text, width=93) or [""]
+            wrapped = textwrap.wrap(text, width=max_width_chars) or [""]
             for j, part in enumerate(wrapped[:2]):
-                draw.text((x + 160, yy + j * 26), part, fill="#2F343B", font=font_mono)
-            yy += 27 if len(wrapped) > 1 else 25
+                draw.text((x + 155, yy + j * 23), part, fill="#2F343B", font=font_mono)
+            yy += 23 * min(2, max(1, len(wrapped))) + 1
     sheet.save(OUT / "fig_cases.png")
 
 def main() -> None:

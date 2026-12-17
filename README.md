@@ -89,7 +89,7 @@ scripts/stop_demo.sh
 
 E4 25% 外部训练指导：[E4_25_training_guide.md](docs/e4/E4_25_training_guide.md)；冻结输入包：[E4_25_input_bundle.zip](reports/e4/E4_25_input_bundle.zip)（含 1,988 条 train25、884 条 val、图片、P6 prompt 与校验清单）。
 
-完整技术报告：[Markdown](docs/report/report.md) · [PDF（LaTeX 排版，58 页）](docs/report/CogniVerse_技术报告.pdf) · [LaTeX 源码与编译说明](docs/report/latex/README.md)。报告已整合 E1/E2/E2-B/E3/E5、官方 SymLG、真实照片分布对比和 Web 工作台内容，不再依赖其他 Markdown 文档；Word 版暂时不生成。优化与核查记录见 [优化与核查记录](docs/report/优化与核查记录.md)。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：PPT、逐页讲稿、QA 和最终验收仍待制作；E2-B 210 条 test-only 照片已完成导入与三模型评测（M1 17.62%、M2 60.00%、M3 73.33%）。
+完整技术报告：[Markdown](docs/report/report.md) · [PDF（LaTeX 排版，66 页）](docs/report/CogniVerse_技术报告.pdf) · [LaTeX 源码与编译说明](docs/report/latex/README.md)。报告已整合 E1/E2/E2-B/E3/E5、官方 SymLG、层 A/层 B 诊断、真实照片分布对比和 Web 工作台内容，不再依赖其他 Markdown 文档；Word 版暂时不生成。优化与核查记录见 [V1 记录](docs/report/优化与核查记录.md) 与 [V2 记录](docs/report/技术报告V2优化与核查记录.md)。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：PPT、逐页讲稿、QA 和最终验收仍待制作；E2-B 210 条 test-only 照片已完成导入与三模型评测（M1 17.62%、M2 60.00%、M3 73.33%）。
 
 ## Phase 5 统一评测准备
 

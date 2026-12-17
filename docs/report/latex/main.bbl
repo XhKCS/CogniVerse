@@ -1,0 +1,152 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\else
+  \urlstyle{same}\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \DeclareUrlCommand\doi{\urlstyle{rm}}
+  \def\eprint#1#2{#2}
+\else
+  \def\doi#1{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+  \let\eprint\href
+\fi
+
+\bibitem[Mouch{\`e}re et~al.(2014)Mouch{\`e}re, Viard-Gaudin, Zanibbi, and
+  Garain]{crohme2014}
+MOUCH{\`E}RE H, VIARD-GAUDIN C, ZANIBBI R, et~al.
+\newblock {ICFHR 2014 Competition on Recognition of On-Line Handwritten
+  Mathematical Expressions (CROHME 2014)}\allowbreak[C/OL]//\allowbreak
+2014 14th International Conference on Frontiers in Handwriting Recognition.
+\newblock 2014: 791-796.
+\newblock DOI: \doi{10.1109/ICFHR.2014.138}.
+
+\bibitem[Mahdavi et~al.(2019)Mahdavi, Zanibbi, Mouch{\`e}re, Viard-Gaudin, and
+  Garain]{crohme2019}
+MAHDAVI M, ZANIBBI R, MOUCH{\`E}RE H, et~al.
+\newblock {ICDAR 2019 CROHME + TFD: Competition on Recognition of Handwritten
+  Mathematical Expressions and Typeset Formula
+  Detection}\allowbreak[C/OL]//\allowbreak
+2019 International Conference on Document Analysis and Recognition.
+\newblock 2019: 1533-1538.
+\newblock DOI: \doi{10.1109/ICDAR.2019.00247}.
+
+\bibitem[Zhao et~al.(2021)Zhao, Gao, Yan, Peng, Du, and Zhang]{zhao2021bttr}
+ZHAO W, GAO L, YAN Z, et~al.
+\newblock Handwritten mathematical expression recognition with bidirectionally
+  trained transformer\allowbreak[C/OL]//\allowbreak
+Lecture Notes in Computer Science: Document Analysis and Recognition -- ICDAR
+  2021.
+\newblock 2021: 570-584.
+\newblock DOI: \doi{10.1007/978-3-030-86331-9_37}.
+
+\bibitem[{Qwen Team}(2025)]{qwen2025qwen3vl}
+{Qwen Team}.
+\newblock {Qwen3-VL Technical Report}\allowbreak[A/OL].
+\newblock 2025.
+\newblock arXiv: \eprint{https://arxiv.org/abs/2511.21631}{2511.21631}.
+
+\bibitem[Mouch{\`e}re et~al.(2016)Mouch{\`e}re, Viard-Gaudin, Zanibbi, and
+  Garain]{crohme2016}
+MOUCH{\`E}RE H, VIARD-GAUDIN C, ZANIBBI R, et~al.
+\newblock {ICFHR} 2016 {CROHME}: Competition on recognition of online
+  handwritten mathematical expressions\allowbreak[C/OL]//\allowbreak
+2016 15th International Conference on Frontiers in Handwriting Recognition.
+\newblock 2016: 607-612.
+\newblock DOI: \doi{10.1109/ICFHR.2016.0116}.
+
+\bibitem[Zhang et~al.(2017)Zhang, Du, Zhang, Liu, Hu, Hu, Wei, and
+  Dai]{zhang2017watch}
+ZHANG J, DU J, ZHANG S, et~al.
+\newblock Watch, attend and parse: An end-to-end neural network based approach
+  to handwritten mathematical expression recognition\allowbreak[J/OL].
+\newblock Pattern Recognition, 2017, 71: 196-206.
+\newblock DOI: \doi{10.1016/j.patcog.2017.06.017}.
+
+\bibitem[Huang et~al.(2017)Huang, Liu, van~der Maaten, and
+  Weinberger]{huang2017densely}
+HUANG G, LIU Z, VAN~DER MAATEN L, et~al.
+\newblock Densely connected convolutional
+  networks\allowbreak[C/OL]//\allowbreak
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition.
+\newblock 2017: 2261-2269.
+\newblock DOI: \doi{10.1109/CVPR.2017.243}.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{vaswani2017attention}
+VASWANI A, SHAZEER N, PARMAR N, et~al.
+\newblock Attention is all you need\allowbreak[C]//\allowbreak
+Advances in Neural Information Processing Systems: volume~30.
+\newblock 2017: 5998-6008.
+
+\bibitem[Li et~al.(2025)Li, Jiang, Zhu, Peng, Wei, Zhou, and
+  Gao]{li2025unimumer}
+LI Y, JIANG J, ZHU J, et~al.
+\newblock {Uni-MuMER: Unified Multi-Task Fine-Tuning of Vision-Language Model
+  for Handwritten Mathematical Expression
+  Recognition}\allowbreak[C/OL]//\allowbreak
+Advances in Neural Information Processing Systems: volume~38.
+\newblock 2025: 143134-143168.
+\newblock DOI: \doi{10.52202/085713-4297}.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+HU E~J, SHEN Y, WALLIS P, et~al.
+\newblock {LoRA: Low-Rank Adaptation of Large Language
+  Models}\allowbreak[C]//\allowbreak
+International Conference on Learning Representations.
+\newblock 2022.
+
+\bibitem[{Mathpix}()]{mathpix_snip}
+{Mathpix}.
+\newblock {Mathpix Snip Documentation}\allowbreak[EB/OL].
+\newblock \url{https://website.mathpix.com/docs/snip/overview}.
+
+\bibitem[{MyScript}()]{myscript_notes}
+{MyScript}.
+\newblock {MyScript Notes: Create and Edit Mathematical
+  Content}\allowbreak[EB/OL].
+\newblock \url{https://help.myscript.com/notes/create-content/math/}.
+
+\bibitem[{Microsoft}()]{onenote_ink}
+{Microsoft}.
+\newblock {Convert Your Ink to Shapes and Math Equations in
+  OneNote}\allowbreak[EB/OL].
+\newblock
+  \url{https://support.microsoft.com/en-us/onenote/convert-your-ink-to-shapes-and-math-equations}.
+
+\bibitem[{Lawliet7129}()]{htn_project}
+{Lawliet7129}.
+\newblock {HTN: Handwritten Notes to LaTeX}\allowbreak[EB/OL].
+\newblock \url{https://github.com/Lawliet7129/HTN}.
+
+\bibitem[{Green-Wood}(2021)]{bttr_code}
+{Green-Wood}.
+\newblock {BTTR: Official Implementation of Handwritten Mathematical Expression
+  Recognition with Bidirectionally Trained Transformer}\allowbreak[EB/OL].
+\newblock 2021.
+\newblock \url{https://github.com/Green-Wood/BTTR}.
+
+\bibitem[{Qwen Team}(2025)]{qwen3vl4bcard}
+{Qwen Team}.
+\newblock {Qwen3-VL-4B-Instruct Model Card}\allowbreak[EB/OL].
+\newblock 2025.
+\newblock \url{https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct}.
+
+\bibitem[{LLaMA-Factory contributors}()]{llamafactory}
+{LLaMA-Factory contributors}.
+\newblock {LLaMA-Factory: A Unified Efficient Fine-Tuning
+  Framework}\allowbreak[EB/OL].
+\newblock \url{https://github.com/hiyouga/LlamaFactory}.
+
+\bibitem[{Hugging Face}(2025)]{peft}
+{Hugging Face}.
+\newblock {PEFT: Parameter-Efficient Fine-Tuning}\allowbreak[EB/OL].
+\newblock 2025.
+\newblock \url{https://github.com/huggingface/peft}.
+
+\bibitem[{KaTeX}()]{katex_docs}
+{KaTeX}.
+\newblock {KaTeX Documentation: Options and Security}\allowbreak[EB/OL].
+\newblock \url{https://katex.org/docs/options.html}.
+
+\end{thebibliography}

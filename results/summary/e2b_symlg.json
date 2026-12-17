@@ -1,0 +1,248 @@
+{
+  "generated_at": "2026-12-16T16:07:02.993648+00:00",
+  "purpose": "supplementary_e2b_symlg_structural_exp_rate",
+  "model_inference": "none; frozen E2-B predictions reused",
+  "protocol": {
+    "gold": "E2-B manifest latex_target, re-emitted one space between lexical tokens",
+    "prediction": "frozen E2-B raw_output where status == ok, re-emitted one space between lexical tokens; invalid outputs incorrect",
+    "same_toolchain_as_E1": true,
+    "failure_policy": "invalid status or conversion failure counts as incorrect; gold conversion failure excluded from denominator and reported",
+    "gold_source_caveat": "gold-LaTeX SymLG protocol; not InkML-derived graph and not used for tuning"
+  },
+  "gold_conversion": {
+    "expected": 210,
+    "converted": 210,
+    "missing": [],
+    "logs": [
+      "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e2b/conv/gold-e2b/worker-5.log",
+      "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e2b/conv/gold-e2b/worker-6.log",
+      "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e2b/conv/gold-e2b/worker-4.log",
+      "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e2b/conv/gold-e2b/worker-2.log",
+      "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e2b/conv/gold-e2b/worker-7.log",
+      "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e2b/conv/gold-e2b/worker-1.log",
+      "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e2b/conv/gold-e2b/worker-0.log",
+      "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e2b/conv/gold-e2b/worker-3.log"
+    ]
+  },
+  "results": [
+    {
+      "model": "bttr",
+      "model_label": "M1 BTTR",
+      "split": "photo_test_210",
+      "n_manifest": 210,
+      "n_gold_symlg": 210,
+      "n_valid_predictions": 179,
+      "n_invalid_predictions": 31,
+      "n_pred_symlg": 178,
+      "n_pred_conversion_failed": 1,
+      "official_exp_rate": 0.18095238095238095,
+      "official_correct": 38,
+      "official_total": 210,
+      "structure_rate": 0.3,
+      "structure_correct": 63,
+      "structure_total": 210,
+      "gold_coverage": 1.0,
+      "pred_symlg_coverage": 0.8476190476190476
+    },
+    {
+      "model": "qwen3vl_zero",
+      "model_label": "M2 Qwen3-VL zero-shot",
+      "split": "photo_test_210",
+      "n_manifest": 210,
+      "n_gold_symlg": 210,
+      "n_valid_predictions": 210,
+      "n_invalid_predictions": 0,
+      "n_pred_symlg": 210,
+      "n_pred_conversion_failed": 0,
+      "official_exp_rate": 0.7238095238095238,
+      "official_correct": 152,
+      "official_total": 210,
+      "structure_rate": 0.8428571428571429,
+      "structure_correct": 177,
+      "structure_total": 210,
+      "gold_coverage": 1.0,
+      "pred_symlg_coverage": 1.0
+    },
+    {
+      "model": "qwen3vl_lora",
+      "model_label": "M3 Qwen3-VL LoRA",
+      "split": "photo_test_210",
+      "n_manifest": 210,
+      "n_gold_symlg": 210,
+      "n_valid_predictions": 210,
+      "n_invalid_predictions": 0,
+      "n_pred_symlg": 210,
+      "n_pred_conversion_failed": 0,
+      "official_exp_rate": 0.7571428571428571,
+      "official_correct": 159,
+      "official_total": 210,
+      "structure_rate": 0.8761904761904762,
+      "structure_correct": 184,
+      "structure_total": 210,
+      "gold_coverage": 1.0,
+      "pred_symlg_coverage": 1.0
+    }
+  ],
+  "failures": [
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0055",
+      "reason": "tex2symlg_no_output"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0006",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0025",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0028",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0035",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0036",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0040",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0044",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0046",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0053",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0062",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0065",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0068",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0082",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0083",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0084",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0085",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0093",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0095",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0114",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0116",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0143",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0145",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0146",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0156",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0174",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0175",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0187",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0199",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0203",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0205",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "bttr",
+      "sample_id": "photo_test_210_0208",
+      "reason": "invalid_prediction_status"
+    }
+  ]
+}

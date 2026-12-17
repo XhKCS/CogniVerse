@@ -10,54 +10,54 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
 系统架构分为用户交互层、业务服务层、独立模型服务层和数据/证据层，如图~\ref{fig:system_arch} 所示。四层之间的边界对应真实代码职责：Web 应用数据库只保存用户笔记、任务、上传图片与标注状态；实验看板直接读取 \texttt{results/runs} 下的冻结预测与评分文件；模型 worker 各自运行在独立的环境和端口，不把 PyTorch 依赖引入 Web 后端。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \resizebox{0.82\linewidth}{!}{%
+  \resizebox{0.86\linewidth}{!}{%
   \begin{tikzpicture}[
-    font=\small,
-    layer/.style={draw=rulegray, rounded corners=4pt, fill=softgray, minimum width=148mm, inner sep=6pt},
-    svc/.style={draw=mainblue!60, fill=lightblue, rounded corners=3pt, align=center, minimum height=11mm, inner sep=4pt, text width=27mm},
-    worker/.style={draw=accentgreen!80, fill=green!7, rounded corners=3pt, align=center, minimum height=11mm, inner sep=4pt, text width=25mm},
-    data/.style={draw=accentorange!70, fill=orange!7, rounded corners=3pt, align=center, minimum height=11mm, inner sep=4pt, text width=29mm},
-    arr/.style={-{Latex[length=2.2mm]}, draw=muted, thick},
-    darr/.style={{Latex[length=2.2mm]}-{Latex[length=2.2mm]}, draw=muted, thick}
+    font=\scriptsize,
+    layer/.style={draw=rulegray, rounded corners=4pt, fill=softgray, minimum width=150mm, minimum height=20mm, inner sep=2pt},
+    svc/.style={draw=mainblue!60, fill=lightblue, rounded corners=3pt, align=center, minimum height=8.5mm, inner sep=2pt, text width=37mm},
+    worker/.style={draw=accentgreen!80, fill=green!7, rounded corners=3pt, align=center, minimum height=8.5mm, inner sep=2pt, text width=28mm},
+    data/.style={draw=accentorange!70, fill=orange!7, rounded corners=3pt, align=center, minimum height=9mm, inner sep=2pt, text width=31mm},
+    arr/.style={-{Latex[length=1.8mm]}, draw=muted, thick},
+    darr/.style={{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, draw=muted, thick},
+    rarr/.style={-{Latex[length=1.8mm]}, draw=accentorange!85, thick, dashed}
   ]
-    % Layer 1
-    \node[layer, minimum height=30mm] (ui) at (0,6.8) {};
-    \node[font=\small\bfseries, anchor=north] at ([yshift=-2mm]ui.north) {用户交互层 · React / TypeScript / Vite};
-    \node[svc, anchor=north] (ui1) at ([xshift=-48mm,yshift=-10mm]ui.north) {公式识别\\上传 / 裁剪 / 旋转};
-    \node[svc, anchor=north] (ui2) at ([xshift=0mm,yshift=-10mm]ui.north) {Markdown 笔记\\编辑 / 预览 / 导出};
-    \node[svc, anchor=north] (ui3) at ([xshift=48mm,yshift=-10mm]ui.north) {实验看板\\指标 / 逐例 / E3 复核};
+    \node[layer] (ui) at (0,6.1) {};
+    \node[font=\small\bfseries, anchor=north] at ([yshift=-1.2mm]ui.north) {用户交互层 · React / TypeScript / Vite};
+    \node[svc, anchor=north] (ui1) at ([xshift=-49mm,yshift=-6.3mm]ui.north) {笔记编辑与预览\\Markdown / KaTeX / 导出};
+    \node[svc, anchor=north] (ui2) at ([xshift=0mm,yshift=-6.3mm]ui.north) {公式识别\\上传 / 多区域裁剪 / 90° 旋转};
+    \node[svc, anchor=north] (ui3) at ([xshift=49mm,yshift=-6.3mm]ui.north) {实验看板与 E3 复核\\只读展示 / 人工复核};
 
-    % Layer 2
-    \node[layer, minimum height=29mm] (api) at (0,3.0) {};
-    \node[font=\small\bfseries, anchor=north] at ([yshift=-2mm]api.north) {业务服务层 · FastAPI（127.0.0.1:8110）};
-    \node[svc, anchor=north] (api1) at ([xshift=-48mm,yshift=-10mm]api.north) {API 路由与静态资源\\上传校验};
-    \node[svc, anchor=north] (api2) at ([xshift=0mm,yshift=-10mm]api.north) {有界串行任务队列\\单飞调度};
-    \node[svc, anchor=north] (api3) at ([xshift=48mm,yshift=-10mm]api.north) {笔记 / 图片持久化\\实验看板只读接口};
+    \node[layer] (api) at (0,3.55) {};
+    \node[font=\small\bfseries, anchor=north] at ([yshift=-1.2mm]api.north) {FastAPI 业务服务层（127.0.0.1:8110）· 应用状态与实验证据分离};
+    \node[svc, anchor=north] (api1) at ([xshift=-49mm,yshift=-6.3mm]api.north) {REST 路由\\上传校验 / 笔记 / 导出};
+    \node[svc, anchor=north] (api2) at ([xshift=0mm,yshift=-6.3mm]api.north) {JobManager\\有界串行队列};
+    \node[svc, anchor=north] (api3) at ([xshift=49mm,yshift=-6.3mm]api.north) {Repository 与实验索引\\SQLite 读写 / 冻结结果只读};
 
-    % Layer 3
-    \node[layer, minimum height=31mm, draw=accentgreen!70, fill=green!4] (workers) at (0,-0.5) {};
-    \node[font=\small\bfseries, draw=accentgreen!70, fill=white, rounded corners=1pt, inner sep=2pt, anchor=north] at ([yshift=-1.5mm]workers.north) {独立模型服务层 · 本地 worker（GPU 0）};
-    \node[worker, anchor=north] (w1) at ([xshift=-52mm,yshift=-10mm]workers.north) {BTTR\\127.0.0.1:8011};
-    \node[worker, anchor=north] (w2) at ([xshift=-17mm,yshift=-10mm]workers.north) {BTTR seed7\\127.0.0.1:8014};
-    \node[worker, anchor=north] (w3) at ([xshift=18mm,yshift=-10mm]workers.north) {Qwen 零样本\\127.0.0.1:8012};
-    \node[worker, anchor=north] (w4) at ([xshift=53mm,yshift=-10mm]workers.north) {Qwen LoRA\\127.0.0.1:8013};
+    \node[layer, draw=accentgreen!70, fill=green!4] (workers) at (0,1.0) {};
+    \node[font=\small\bfseries, draw=accentgreen!70, fill=white, rounded corners=1pt, inner sep=1.5pt, anchor=north] at ([yshift=-1.2mm]workers.north) {独立模型 worker 进程（GPU 0，各自带单请求锁）};
+    \node[worker, anchor=north] (w1) at ([xshift=-52.5mm,yshift=-6.3mm]workers.north) {BTTR\\127.0.0.1:8011};
+    \node[worker, anchor=north] (w2) at ([xshift=-17.5mm,yshift=-6.3mm]workers.north) {BTTR seed7\\127.0.0.1:8014};
+    \node[worker, anchor=north] (w3) at ([xshift=17.5mm,yshift=-6.3mm]workers.north) {Qwen 零样本\\127.0.0.1:8012};
+    \node[worker, anchor=north] (w4) at ([xshift=52.5mm,yshift=-6.3mm]workers.north) {Qwen LoRA\\127.0.0.1:8013};
 
-    % Layer 4
-    \node[layer, minimum height=30mm] (store) at (0,-4.45) {};
-    \node[font=\small\bfseries, anchor=north] at ([yshift=-2mm]store.north) {数据与证据层（应用状态与实验记录分离）};
-    \node[data, anchor=north] (d1) at ([xshift=-49mm,yshift=-10mm]store.north) {SQLite\\notes / jobs / samples};
-    \node[data, anchor=north] (d2) at ([xshift=-16mm,yshift=-10mm]store.north) {本地图片\\data/app/images};
-    \node[data, anchor=north] (d3) at ([xshift=17mm,yshift=-10mm]store.north) {冻结实验记录\\results/runs, reports};
-    \node[data, anchor=north] (d4) at ([xshift=50mm,yshift=-10mm]store.north) {模型权重与 adapter\\checkpoints, cache};
+    \node[layer, minimum height=21mm] (store) at (0,-1.55) {};
+    \node[font=\small\bfseries, anchor=north] at ([yshift=-1.2mm]store.north) {数据与证据层（应用数据库与冻结实验记录分离）};
+    \node[data, anchor=north, font=\tiny] (d1) at ([xshift=-52.5mm,yshift=-6.3mm]store.north) {SQLite\\images/jobs/predictions\\notes/photo/e3\_reviews};
+    \node[data, anchor=north] (d2) at ([xshift=-17.5mm,yshift=-6.3mm]store.north) {本地图片\\data/app/images};
+    \node[data, anchor=north] (d3) at ([xshift=17.5mm,yshift=-6.3mm]store.north) {冻结实验记录\\results/runs, reports\\（只读）};
+    \node[data, anchor=north] (d4) at ([xshift=52.5mm,yshift=-6.3mm]store.north) {模型权重与 adapter\\checkpoints, cache\\（worker 只读）};
 
-    % arrows
-    \draw[darr] (ui.south) -- (api.north);
-    \draw[darr] (api.south) -- (workers.north);
-    \draw[arr] (workers.south) -- (store.north);
+    \draw[darr] (0,5.1) -- node[right, font=\tiny]{HTTP / JSON} (0,4.55);
+    \draw[darr] (0,2.55) -- node[left, xshift=-1mm, align=right, font=\tiny]{WorkerClient\\HTTP 调用} (0,2.0);
+    \draw[darr] (api.west) -- (-8.2,3.55) -- (-8.2,-1.55) -- (store.west)
+      node[pos=0.5, left=1pt, align=right, font=\tiny]{应用状态\\读写};
+    \draw[rarr] (api.east) -- (8.2,3.55) -- (8.2,-1.55) -- (store.east)
+      node[pos=0.5, right=1pt, align=left, font=\tiny]{只读冻结\\记录};
+    \draw[rarr] (5.25,-0.1) -- (5.25,-0.45) node[midway, right=1pt, font=\tiny]{权重只读};
   \end{tikzpicture}}
-  \caption{CogniVerse 分层系统架构。应用数据库只保存用户与任务状态，实验看板读取冻结的 run 记录；每个模型 worker 独立运行，避免 Web 后端直接嵌入 PyTorch。}
+  \caption{CogniVerse 分层架构与实际调用关系。前端经 REST 访问 FastAPI；JobManager 在进程内有界队列中串行调度，并经 WorkerClient 通过 HTTP 依次调用各自带单请求锁的独立模型进程；应用状态（SQLite 与本地图片）由后端读写，实验看板只读冻结的 \texttt{results/runs} 与 \texttt{reports}，worker 只读加载模型权重；二者互不写入对方证据。}
   \label{fig:system_arch}
 \end{figure}
 
@@ -65,40 +65,41 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
 公式识别的核心业务流程如图~\ref{fig:workflow} 所示。用户在前端上传图片后，可以在浏览器端缩放、框选多个矩形区域，或点击“旋转 90°”多次顺时针旋转图像。旋转与框选均在浏览器本地完成：旋转使用 Canvas 重编码当前图片为 PNG，框选坐标按同一方向变换，旋转后清空旧识别结果；下一次识别使用旋转后的图像与区域。识别请求发送到后端后，后端把图像保存到本地并创建 job，通过有界串行队列依次调用模型 worker；每个 worker 在同一时间只处理一个请求，前端可以同时选择多个模型，单个模型失败不影响其他模型返回。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \resizebox{0.82\linewidth}{!}{%
+  \resizebox{0.92\linewidth}{!}{%
   \begin{tikzpicture}[
-    font=\small,
-    act/.style={draw=mainblue!70, fill=lightblue, rounded corners=3pt, align=center, minimum width=25mm, minimum height=10mm},
-    db/.style={draw=accentorange!70, fill=orange!7, rounded corners=1pt, align=center, minimum width=27mm, minimum height=10mm},
-    msg/.style={-{Latex[length=2mm]}, draw=muted, thick},
-    ret/.style={-{Latex[length=2mm]}, draw=accentgreen!80, thick, dashed},
-    node distance=0pt
+    font=\scriptsize,
+    head/.style={draw=mainblue!70, fill=lightblue, rounded corners=3pt, align=center, minimum width=2.45cm, minimum height=8mm, inner sep=2pt},
+    msg/.style={-{Latex[length=1.8mm]}, draw=muted, thick},
+    ret/.style={-{Latex[length=1.8mm]}, draw=accentgreen!80, thick, dashed}
   ]
-    \node[act] (browser) at (0,0) {浏览器\\React / TypeScript};
-    \node[act] (api) at (44mm,0) {FastAPI\\API/队列};
-    \node[db] (sql) at (88mm,0) {SQLite\\上传图片/任务};
-    \node[act] (worker) at (132mm,0) {模型 worker\\独立进程};
-    \foreach \n/\x in {browser/0,api/44,sql/88,worker/132}
-      \draw[dashed, color=rulegray] (\n.south) -- ++(0,-78mm);
-    \draw[msg] ([yshift=-9mm]browser.south) -- ([yshift=-9mm]api.south)
-      node[midway, below, font=\scriptsize, align=center] {上传图片/框选区域/旋转后 PNG};
-    \draw[msg] ([yshift=-17mm]api.south) -- ([yshift=-17mm]sql.south)
-      node[midway, below, font=\scriptsize] {保存图片与 job，入队};
-    \draw[msg] ([yshift=-26mm]api.south) -- ([yshift=-26mm]worker.south)
-      node[midway, below, font=\scriptsize] {单飞调用对应模型};
-    \draw[msg] ([yshift=-35mm]worker.south) -- ([yshift=-35mm]api.south)
-      node[midway, below, font=\scriptsize] {返回 LaTeX / 状态 / 时延};
-    \draw[msg] ([yshift=-44mm]api.south) -- ([yshift=-44mm]sql.south)
-      node[midway, below, font=\scriptsize] {写入 job 结果};
-    \draw[ret] ([yshift=-53mm]sql.south) -- ([yshift=-53mm]api.south);
-    \draw[ret] ([yshift=-62mm]api.south) -- ([yshift=-62mm]browser.south)
-      node[midway, below, font=\scriptsize] {返回各模型结果，前端渲染并插入笔记};
-    \draw[dashed, color=accentorange!70] ([xshift=-8mm,yshift=-70mm]browser.south) rectangle ([xshift=8mm,yshift=-75mm]browser.south);
-    \node[font=\scriptsize, anchor=north] at ([yshift=-75mm]browser.south) {本地旋转/裁剪};
+    \node[head] (b) at (0,0) {浏览器\\React / TypeScript};
+    \node[head] (api) at (3.45,0) {FastAPI\\REST 路由};
+    \node[head] (jm) at (6.9,0) {JobManager\\串行队列线程};
+    \node[head] (db) at (10.35,0) {SQLite / 图片\\应用存储};
+    \node[head] (w) at (13.8,0) {模型 worker\\独立进程};
+
+    \foreach \n/\x in {b/0,api/3.45,jm/6.9,db/10.35,w/13.8} {
+      \draw[dashed, color=rulegray] (\n.south) -- (\x,-7.45);
+    }
+    \draw[msg] (0,-0.88) -- node[above, font=\scriptsize]{POST /images（裁剪/旋转后 PNG）} (3.45,-0.88);
+    \draw[msg] (3.45,-1.36) -- node[above, font=\scriptsize]{保存图片记录与文件} (10.35,-1.36);
+    \draw[ret] (3.45,-1.84) -- node[above, font=\scriptsize]{201 image\_id} (0,-1.84);
+    \draw[msg] (0,-2.33) -- node[above, font=\scriptsize]{POST /recognitions(image\_id, models)} (3.45,-2.33);
+    \draw[msg] (3.45,-2.81) -- node[above, font=\scriptsize]{建 job/pending 并入队} (6.9,-2.81);
+    \draw[ret] (3.45,-3.29) -- node[above, font=\scriptsize]{202 job\_id} (0,-3.29);
+    \draw[msg] (6.9,-3.77) -- node[above, font=\scriptsize]{读图像/job，置 running} (10.35,-3.77);
+    \draw[msg] (6.9,-4.25) -- node[above, font=\scriptsize]{按模型串行 POST /v1/recognize（单飞等待）} (13.8,-4.25);
+    \draw[ret] (13.8,-4.73) -- node[above, font=\scriptsize]{raw\_output / status / latency} (6.9,-4.73);
+    \draw[msg] (6.9,-5.21) -- node[above, font=\scriptsize]{写 prediction 与 job 状态} (10.35,-5.21);
+    \draw[msg] (0,-5.70) -- node[above, font=\scriptsize]{GET /recognitions/job\_id（轮询）} (3.45,-5.70);
+    \draw[ret] (10.35,-6.18) -- node[above, font=\scriptsize]{查询 job 与预测} (3.45,-6.18);
+    \draw[ret] (3.45,-6.66) -- node[above, font=\scriptsize]{返回结果；前端渲染并插入笔记} (0,-6.66);
+    \node[draw=rulegray, fill=softgray, rounded corners=2pt, inner sep=2.5pt, anchor=north west, align=left, font=\tiny]
+      at (-1.35,-7.08) {本地处理：图片缩放、多区域框选与连续 90° 旋转均在浏览器 Canvas 中完成；旋转后清空旧识别结果。JSON 中的 job 状态最终为 completed / partial\_failed / failed。};
   \end{tikzpicture}}
-  \caption{公式识别核心业务流程。裁剪与 90° 旋转在浏览器端完成；后端通过有界串行队列把请求依次发送给独立模型 worker，并将结果写回 job 后返回前端。}
+  \caption{公式识别核心业务流程（对应前端 \texttt{recognizeRegions}、FastAPI 路由、内存队列与模型 worker 的实际交互）。旋转与裁剪在浏览器端完成并上传裁剪后的 PNG；后端保存图片、创建 job 与 pending 预测，由 JobManager 后台线程依次调用独立 worker 并将结果写回 SQLite，前端轮询获取结果后渲染并插入笔记。}
   \label{fig:workflow}
 \end{figure}
 
@@ -108,19 +109,19 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
 图~\ref{fig:web_workbench} 展示了工作台主界面：左侧为笔记列表，中间为 Markdown 编辑与预览，右侧为公式识别区域。上传图片后，用户可以在图片上拖动框选多个区域，每个区域独立裁剪、上传并识别；识别结果卡片显示模型名称、revision 短哈希、时延、渲染公式、可编辑 LaTeX 和折叠的原始输出。模型列表由后端配置动态返回，支持 BTTR 基线、BTTR seed7 辅助模型、Qwen 零样本与 Qwen LoRA 四种真实模型。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.80\linewidth]{web_workbench.png}
-  \caption{Web 工作台主界面：左侧笔记列表、中间 Markdown 编辑/预览、右侧公式识别与多模型结果。}
+  \includegraphics[width=0.72\linewidth]{web_workbench.png}
+  \caption{Web 工作台主界面（裁剪自真实截图）：中间 Markdown 编辑/预览与右侧公式识别/多模型结果，省略左侧重复的笔记列表与顶部导航。}
   \label{fig:web_workbench}
 \end{figure}
 
 图~\ref{fig:web_multicrop} 展示了三个区域的框选与批量识别。每个区域可以单独删除，识别完成后结果按区域分组展示；用户可以把任一结果复制或插入笔记当前光标位置。图片缩放范围为 50\%--400\%，缩放后拖动/框选的归一化误差小于 \(10^{-6}\)。图片旋转功能允许连续点击“旋转 90°”多次顺时针旋转，四角像素与框选矩形同步变换，4 次旋转恢复原方向；旋转会清空旧识别结果，避免过期预测被误插入。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.80\linewidth]{web_multicrop.png}
-  \caption{多区域裁剪与多模型对比：图中框选三个公式区域，分别由四个模型识别，结果按区域分组展示。}
+  \includegraphics[width=0.32\linewidth]{web_multicrop.png}
+  \caption{多区域裁剪与多模型选择（裁剪自右侧识别面板）：三个框选区域、四个候选模型与批量识别按钮；识别结果按区域分组展示。}
   \label{fig:web_multicrop}
 \end{figure}
 
@@ -128,10 +129,10 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
 笔记模块支持标题、列表、表格、引用、图片、行内公式、公式块和代码块，编辑、分栏与预览三种模式；预览使用 marked + DOMPurify 处理 Markdown，KaTeX \texttt{trust=false} 渲染公式，代码高亮使用 highlight.js，覆盖 Java、Python、C、C++、JavaScript、TypeScript、JSON、bash 等常用语言。“插入”菜单提供公式块、上传图片识别公式、图片、表格和代码块；识别结果按最后光标或选区插入。笔记支持自动保存、Ctrl+S、切换前保存，以及 Markdown/LaTeX 导出。图~\ref{fig:web_markdown} 展示了公式、表格、引用与代码块的预览效果。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.80\linewidth]{web_markdown.png}
-  \caption{Markdown 笔记编辑与预览：展示标题、列表、表格、引用、代码块与行内/块公式的渲染。}
+  \includegraphics[width=0.56\linewidth]{web_markdown.png}
+  \caption{Markdown 笔记编辑与预览（裁剪自编辑/预览两栏）：展示标题、列表、表格、引用、代码块与行内/块公式的渲染。}
   \label{fig:web_markdown}
 \end{figure}
 
@@ -139,19 +140,19 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
 实验看板读取 \texttt{results/runs} 下的冻结 run、实验计划、训练日志和 GPU 状态，显示已完成评测、当前活跃任务、计划状态、模型指标中文说明和逐例详情；实验记录与应用 SQLite 数据库分离，看板不会写入或修改离线结果。图~\ref{fig:web_dashboard} 为真实运行中的看板截图（截取看板内容区）。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.82\linewidth]{web_dashboard.png}
-  \caption{实验看板：展示实验计划状态、已完成评测、指标说明、计划卡片与实时监控。}
+  \includegraphics[width=0.88\linewidth]{web_dashboard.png}
+  \caption{实验看板（裁剪自内容区）：展示实验计划状态、已完成评测、指标说明、计划卡片与实时监控；数据来自只读冻结结果与训练日志。}
   \label{fig:web_dashboard}
 \end{figure}
 
 E3 复核页面展示 E1/E2 的结构、长度与错误类型图，并支持按子集、状态与搜索筛选 104 条样本；逐例显示原图、Gold 与 M1/M2/M3 的渲染及折叠 Raw，可勾选错误类型、特殊标记与 E2 数据问题并保存草稿/已复核状态，最后导出当前 reviewer 的 CSV。图~\ref{fig:web_e3} 展示了复核工作台。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.82\linewidth]{web_e3_review.png}
-  \caption{E3 复核工作台：顶部为分组统计图，下方为样本列表与逐例对比，支持错误类型勾选和复核状态保存。}
+  \includegraphics[width=0.92\linewidth]{web_e3_review.png}
+  \caption{E3 复核工作台（裁剪自筛选与逐例复核区）：左侧样本列表，右侧显示原图、Gold、M1/M2/M3 渲染与折叠 Raw，支持备注和复核状态保存。}
   \label{fig:web_e3}
 \end{figure}
 

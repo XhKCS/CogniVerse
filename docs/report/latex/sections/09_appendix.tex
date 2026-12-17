@@ -3,7 +3,9 @@
 
 \section{软件与硬件环境}
 
-实验使用三个独立 Python 环境与前端 Node 环境：\texttt{cv-bttr}（Python 3.12、PyTorch 2.8.0+cu128、torchvision 0.23.0、PyTorch Lightning 2.5.5）用于 BTTR 训练；\texttt{cv-vlm}（PyTorch 2.8.0+cu128、Transformers 4.57.6、PEFT 0.18.1、Accelerate 1.11.0、LLaMA-Factory 固定提交）用于 Qwen3-VL 推理与 LoRA 加载；\texttt{cv-web}（FastAPI、SQLite、uvicorn）与前端 React 19 + TypeScript + Vite + KaTeX 0.19.1 用于本地工作台。Node 版本为 v22.22.1。训练与统一评测使用 NVIDIA A100 80GB PCIe 的 GPU 0；LoRA 微调由组内成员在 NVIDIA A10 24GB 上完成。全部实验使用固定 seed 42，测试集与照片集在推理前冻结，不进行测试集调参。
+实验使用三个独立 Python 环境与前端 Node 环境：\texttt{cv-bttr}（Python 3.12、PyTorch 2.8.0+cu128、torchvision 0.23.0、PyTorch Lightning 2.5.5）用于 BTTR 训练与统一 runner；\texttt{cv-vlm}（Python 3.12、PyTorch 2.8.0+cu128、Transformers 4.57.6、PEFT 0.18.1、Accelerate 1.11.0、LLaMA-Factory 提交 \texttt{1dd33bae0f560f05549a9fd9a9492348ee2589a6}）用于 Qwen3-VL 推理、\texttt{qwen3\_vl} 图像 regularizer 与 LoRA 加载；\texttt{cv-web}（FastAPI、SQLite、uvicorn）与前端 React 19 + TypeScript + Vite + KaTeX 0.19.1 用于本地工作台，Node 版本为 v22.22.1。
+
+M3 的 LoRA 微调由组内成员在独立环境（Python 3.11.16、PyTorch 2.9.1+cu128、Transformers 5.17.0、PEFT 0.21.0、TRL 1.14.0、Datasets 5.0.1、Accelerate 1.15.0）中完成；训练使用自写 \texttt{train\_lora.py}（\texttt{Qwen3VLForConditionalGeneration} + \texttt{LoraConfig} + \texttt{SFTTrainer}），并非使用 LLaMA-Factory 训练，LLaMA-Factory 在本项目中用于推理侧 processor regularizer。adapter 配置记录为 \texttt{init\_lora\_weights=true}、\texttt{r=16}、\texttt{lora\_alpha=32}、\texttt{lora\_dropout=0.05}、目标模块正则 \texttt{.*language\_model.*.(q/k/v/o/gate/up/down)\_proj}；推理环境 PEFT 0.18.1 可正确加载并映射全部 504 个 LoRA 张量。训练与统一评测使用 NVIDIA A100 80GB PCIe 的 GPU 0；LoRA 微调使用 NVIDIA A10 24GB。BTTR、零样本、LoRA 与 E5 主实验使用 seed 42；配对 bootstrap 的额外随机种子见第 4.6 节。
 
 \section{主要训练与评测命令}
 
@@ -15,44 +17,87 @@ scripts/train_bttr.sh
 
 # E1 官方 test
 CONFIRM=E1 scripts/run_phase5_e1.sh
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/bootstrap_phase5.py
 
 # E2 490 条受控实拍
 CONFIRM=E2 GPU_ID=0 \
   MODELS="bttr qwen3vl_zero qwen3vl_lora bttr_seed7" \
   scripts/run_phase5_e2.sh
-PYTHONPATH=src envs/cv-eval/.venv/bin/python \
-  scripts/analyze_e2_photo_test.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e2_photo_test.py
 
 # E2-B 210 条训练公式不相交实拍
-PYTHONPATH=src envs/cv-eval/.venv/bin/python \
-  scripts/import_photo_test_210.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/import_photo_test_210.py
 CONFIRM=E2B GPU_ID=0 scripts/run_phase5_e2b.sh
-PYTHONPATH=src envs/cv-eval/.venv/bin/python \
-  scripts/analyze_e2b_photo_test.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e2b_photo_test.py
 
 # E5 合成退化（200 条 test2019 x 7 条件）
-PYTHONPATH=src envs/cv-eval/.venv/bin/python \
-  scripts/calibrate_e5_degradation.py
-PYTHONPATH=src envs/cv-eval/.venv/bin/python \
-  scripts/build_e5_degradation.py --n 200 --seed 42
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/calibrate_e5_degradation.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/build_e5_degradation.py --n 200 --seed 42
 CONFIRM=E5 scripts/run_phase5_e5.sh
-PYTHONPATH=src envs/cv-eval/.venv/bin/python \
-  scripts/analyze_e5_degradation.py
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e5_degradation.py
+
+# 官方 SymLG 结构评测（复用冻结预测，不重新推理）
+PYTHONPATH=src .cache/phase1/official/.venv/bin/python \
+  scripts/evaluate_structural_exp_rate.py --jobs 8
+PYTHONPATH=src .cache/phase1/official/.venv/bin/python \
+  scripts/evaluate_e2_symlg.py
+PYTHONPATH=src .cache/phase1/official/.venv/bin/python \
+  scripts/evaluate_e2b_symlg.py
+
+# 层 A/层 B、数据审计、E5 配对退化差值与 E2 长度后分层分析
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_report_v2.py
+
+# 正式 LoRA 训练配置（同伴工作区记录；完整路径按 cv_bundle 配置）
+python scripts/train_lora.py --prompt-file prompts/chosen_prompt.txt \
+  --bs 8 --accum 4 --max-len 512 --epochs 3 --lr 1e-4 --lora-r 16
 \end{lstlisting}
 
-\section{报告图表与 LaTeX 编译}
+\section{图表生成、编译与结果来源索引}
 
-报告图表由冻结结果重新绘制，不修改任何实验文件：
+报告图表由冻结结果重新绘制，不重新推理、不修改实验结果：
 
 \begin{lstlisting}[style=reportcode,language=bash]
 # 生成矢量图与 PNG（输出到 docs/report/latex/figures）
 MPLCONFIGDIR=.cache/matplotlib \
   envs/cv-eval/.venv/bin/python scripts/make_report_figures.py
-
+# 裁剪真实 Web 截图到关键界面区域
+envs/cv-eval/.venv/bin/python scripts/crop_report_web_figures.py
 # 编译 LaTeX 报告（XeLaTeX + latexmk）
 cd docs/report/latex
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 \end{lstlisting}
+
+表~\ref{tab:result_sources} 给出正文关键结果的来源索引，所有数值均可回溯到冻结预测、评分文件或报告内记录的测量日志。
+
+\begin{table}[htbp]
+  \centering
+  \caption{关键结果来源索引}
+  \label{tab:result_sources}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    结果 & 冻结来源 / 脚本 \\
+    \midrule
+    E1 主结果与 bootstrap CI & \texttt{results/runs/phase5-e1-*/scored/}；\texttt{results/summary/bootstrap.json}；\texttt{scripts/bootstrap\_phase5.py} \\
+    E1 SymLG / 仅结构率 & \texttt{results/summary/structural\_exp\_rate.json}、\texttt{structural\_exp\_rate\_samples.csv}；\texttt{scripts/evaluate\_structural\_exp\_rate.py} \\
+    E2 / E2-B 主表、分组与 CI & \texttt{results/summary/e2\_photo\_test\_results.json}、\texttt{e2b\_photo\_test\_210\_results.json}；对应 \texttt{scripts/analyze\_e2*\_photo\_test.py} \\
+    E2 / E2-B SymLG 补充评测 & \texttt{results/summary/e2\_symlg.json}、\texttt{e2b\_symlg.json} 与对应 samples CSV；\texttt{scripts/evaluate\_e2*\_symlg.py} \\
+    层 B 诊断、M3\(-\)M2 分区 CI、数据审计、E5 配对 \(\Delta\Delta\)、长度后分层 & \texttt{results/summary/report\_v2\_analysis.json}；\texttt{scripts/analyze\_report\_v2.py} \\
+    E5 条件结果与单模型退化 CI & \texttt{results/summary/e5\_degradation\_results.json}；\texttt{results/runs/phase5-e5-*} \\
+    BTTR 训练曲线与内部 val & \texttt{checkpoints/bttr/phase2-main-seed42/summary.json}；\texttt{results/runs/phase2-bttr-val-b10l200/} \\
+    E1/E2 结构、长度与错误分组 & \texttt{results/summary/error\_analysis.json}、\texttt{e3\_group\_metrics.json} \\
+    E3 人工复核 & \texttt{results/summary/e3\_review\_results.json}、\texttt{e3\_review\_summary.json}；\texttt{reports/phase5/e3\_manual\_review\_web.csv} \\
+    E4 链路 smoke & \texttt{reports/phase5/e4\_smoke.log}；\texttt{checkpoints/qwen3vl\_lora/e4-25-smoke/} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{数据、权重与公开资料获取}
+
+CROHME 原始数据与 BTTR 官方数据包来自 RIT 发布的 CROHME/TC11 资料及 BTTR 官方仓库\cite{bttr_code,crohme2014,crohme2016,crohme2019}；项目内部统一数据指纹为 \texttt{\seqsplit{d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae}}，本地冻结清单位于 \texttt{data/manifests/}。Qwen3-VL-4B-Instruct 基座从 Hugging Face 的 \texttt{Qwen/Qwen3-VL-4B-Instruct} 获取，锁定 revision 为 \texttt{\seqsplit{ebb281ec70b05090aa6165b016eac8ec08e71b17}}；M1 的 checkpoint 位于 \texttt{\seqsplit{checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt}}（SHA256 见附录 B）；M3 的 adapter 来自组内成员的 \texttt{cv\_bundle/model/}，本地副本位于 \texttt{checkpoints/qwen3vl\_lora/phase4-cv-bundle/}。原始数据、基座权重与 adapter 体积较大或不适合随课程报告再分发，按上述来源与 SHA256 校验信息获取和复核。
+
+公开仓库链接：当前工作区未配置可公开访问的 git remote，提交前需由项目组补充实际公开仓库地址；本文不编造 URL，具体待补信息列于附录~\ref{app:team}。
 
 \chapter{数据、模型与版本记录}
 \label{app:versions}
@@ -75,16 +120,19 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
     E5 源 manifest & \texttt{\seqsplit{dbfb5f1fcd6df6c8b7e2db03b73f71e953d320c9b6968cb5aa23600425a0bb35}} \\
     M1 checkpoint & \texttt{best-025-006786.ckpt}，6,375,425 参数 \\
     M2 base & Qwen3-VL-4B-Instruct，revision \texttt{ebb281ec...} \\
-    M3 adapter & 组内同伴 LoRA，\(r=16,\ \alpha=32\)，dropout 0.05，504 个张量，33,030,144 可训练参数 \\
-    M3 prompt & 与 zero-shot 相同的 P6 五行英文指令；adapter 训练 prompt SHA256 \texttt{458a172c...} \\
+    M3 adapter & 组内成员独立训练、统一集成评测的 LoRA；\(r=16,\ \alpha=32\)，dropout 0.05，504 个张量，33,030,144 可训练参数；PEFT 0.21.0 \\
+    M3 prompt & 与 zero-shot 相同的 P6 五行英文指令；adapter 训练 prompt SHA256 \texttt{458a172c...}（strip 后与推理一致） \\
+    LLaMA-Factory & commit \texttt{1dd33bae0f560f05549a9fd9a9492348ee2589a6}（推理侧 qwen3\_vl regularizer） \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-关键超参数汇总如下：BTTR 为 30 epoch、Adadelta lr=1.0、有效 batch 30.52、beam 10、max\_len=200、\(\alpha=1.0\)、FP32；Qwen 零样本为 greedy、max\_new\_tokens=256、BF16、SDPA、图像预算 65,536--262,144 像素；LoRA 为 \(r=16\)、\(\alpha=32\)、lr=\(1\times10^{-4}\)、cosine、warmup 3\%、3 epoch、有效 batch 32、BF16 + gradient checkpointing + SDPA；评分为层 A \texttt{latex-v2-strict}、KaTeX 0.19.1、失败样本保留在分母。E4 当前状态为探索性 smoke 完成、正式 25\% 训练未启动；未来正式实验需使用与 M3 一致的训练池、验证集、配置和评测协议。
+关键超参数汇总如下：BTTR 为 30 epoch、Adadelta lr=1.0、有效 batch 30.52、beam 10、max\_len=200、\(\alpha=1.0\)、FP32；Qwen 零样本为 greedy、max\_new\_tokens=256、BF16、SDPA、图像预算 65,536--262,144 像素；LoRA 为 \(r=16\)、\(\alpha=32\)、lr=\(1\times10^{-4}\)、cosine、warmup 3\%、3 epoch、有效 batch 32、BF16 + gradient checkpointing + SDPA、PEFT 默认 Kaiming Uniform/零初始化。评分为共享基础规范化 + 层 A \texttt{latex-v2-strict}、KaTeX 0.19.1、失败样本保留在分母；层 B 仅作诊断。E4 当前状态为探索性 smoke 完成、正式 25\% 训练未启动或交付；冻结输入包与训练协议已准备，等待合作训练完成后按同一协议评测。
 
 \chapter{完整分组结果}
 \label{app:groups}
+
+本附录汇总未放入正文的完整分组结果。组内成员另训练的 BTTR seed7 作为辅助对照，不进入 M1/M2/M3 主表：在 E1 官方 test 上使用离线 canonical 配置得到 test2014/2016/2019 的 Norm-EM 为 33.27\%/31.82\%/29.61\%，合并 31.45\%；在 E2 490 实拍上使用同伴预处理（边缘极性、单行高 100、全局 Otsu）得到 6.33\%，failure 33.06\%。该对照说明在真实照片场景中，预处理与尺度归一化与 checkpoint 同样重要；seed7 未进入 E2-B 主评测。
 
 \section{E1 官方测试集结构与长度分组}
 
@@ -114,7 +162,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 \section{E2 与 E2-B 的完整分组结果}
 
-以下四个表给出 E2（490 条）与 E2-B（210 条）按 writer、公式类别、结构标签和 token 长度的完整 Norm-EM。写入者编号为匿名 \texttt{member1}--\texttt{member7}；同一成员在不同集合中拿到不同公式，因此成员差异同时包含书写者与公式难度因素。
+以下三表给出 E2（490 条）与 E2-B（210 条）按 writer、公式类别、结构标签和 token 长度的完整层 A Norm-EM。书写者为匿名 \texttt{member1}--\texttt{member7}；同一成员在不同集合中拿到不同公式，因此成员差异同时包含书写者与公式难度因素。
 
 \begin{table}[htbp]
   \centering
@@ -145,7 +193,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
   \label{tab:app_category}
   \footnotesize
   \setlength{\tabcolsep}{3.2pt}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} ccc ccc}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} ccc ccc}
     \toprule
      & \multicolumn{3}{c}{E2} & \multicolumn{3}{c}{E2-B} \\
     \cmidrule(lr){2-4}\cmidrule(lr){5-7}
@@ -164,63 +212,36 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 \begin{table}[htbp]
   \centering
-  \caption{按结构标签分组的 Norm-EM（多标签，E2 / E2-B 括号内为 n）}
-  \label{tab:app_tags}
+  \caption{按结构标签与 token 长度分组的 Norm-EM（多标签；括号内为 E2/E2-B 样本数）}
+  \label{tab:app_tags_length}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
   \begin{tabular}{lcccccc}
     \toprule
      & \multicolumn{3}{c}{E2} & \multicolumn{3}{c}{E2-B} \\
     \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-    标签 & M1 & M2 & M3 & M1 & M2 & M3 \\
+    分组 & M1 & M2 & M3 & M1 & M2 & M3 \\
     \midrule
-    plain & 24.29\% & 84.29\% & 90.00\% & 26.67\% & 66.67\% & 66.67\% \\
-    \quad n & 70 & 70 & 70 & 30 & 30 & 30 \\
-    fraction & 15.91\% & 66.67\% & 84.85\% & 20.97\% & 59.68\% & 80.65\% \\
-    \quad n & 132 & 132 & 132 & 62 & 62 & 62 \\
-    root & 16.82\% & 59.81\% & 84.11\% & 15.56\% & 57.78\% & 62.22\% \\
-    \quad n & 107 & 107 & 107 & 45 & 45 & 45 \\
-    superscript & 11.85\% & 57.82\% & 79.15\% & 11.11\% & 62.50\% & 73.61\% \\
-    \quad n & 211 & 211 & 211 & 72 & 72 & 72 \\
-    subscript & 11.67\% & 48.33\% & 80.00\% & 15.58\% & 50.65\% & 67.53\% \\
-    \quad n & 180 & 180 & 180 & 77 & 77 & 77 \\
-    integral\_sum & 11.69\% & 42.86\% & 71.43\% & 9.38\% & 53.12\% & 78.12\% \\
-    \quad n & 77 & 77 & 77 & 32 & 32 & 32 \\
-    nested & 10.00\% & 64.29\% & 81.43\% & 13.33\% & 36.67\% & 60.00\% \\
-    \quad n & 70 & 70 & 70 & 30 & 30 & 30 \\
+    plain (70/30) & 24.29\% & 84.29\% & 90.00\% & 26.67\% & 66.67\% & 66.67\% \\
+    fraction (132/62) & 15.91\% & 66.67\% & 84.85\% & 20.97\% & 59.68\% & 80.65\% \\
+    root (107/45) & 16.82\% & 59.81\% & 84.11\% & 15.56\% & 57.78\% & 62.22\% \\
+    superscript (211/72) & 11.85\% & 57.82\% & 79.15\% & 11.11\% & 62.50\% & 73.61\% \\
+    subscript (180/77) & 11.67\% & 48.33\% & 80.00\% & 15.58\% & 50.65\% & 67.53\% \\
+    integral\_sum (77/32) & 11.69\% & 42.86\% & 71.43\% & 9.38\% & 53.12\% & 78.12\% \\
+    nested (70/30) & 10.00\% & 64.29\% & 81.43\% & 13.33\% & 36.67\% & 60.00\% \\
+    \midrule
+    \(<10\) tokens (109/48) & 21.10\% & 62.39\% & 83.49\% & 22.92\% & 58.33\% & 66.67\% \\
+    10--14 (126/45) & 19.05\% & 62.70\% & 83.33\% & 26.67\% & 55.56\% & 77.78\% \\
+    15--19 (96/33) & 19.79\% & 61.46\% & 86.46\% & 15.15\% & 69.70\% & 63.64\% \\
+    20--29 (118/66) & 11.86\% & 65.25\% & 80.51\% & 13.64\% & 65.15\% & 81.82\% \\
+    30+ (41/18) & 4.88\% & 56.10\% & 87.80\% & 0.00\% & 38.89\% & 66.67\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
-  \centering
-  \caption{按 token 长度分组的 Norm-EM（E2 / E2-B 括号内为 n）}
-  \label{tab:app_length}
-  \footnotesize
-  \setlength{\tabcolsep}{3.0pt}
-  \begin{tabular}{lcccccc}
-    \toprule
-     & \multicolumn{3}{c}{E2} & \multicolumn{3}{c}{E2-B} \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-    长度 & M1 & M2 & M3 & M1 & M2 & M3 \\
-    \midrule
-    <10 & 21.10\% & 62.39\% & 83.49\% & 22.92\% & 58.33\% & 66.67\% \\
-    \quad n & 109 & 109 & 109 & 48 & 48 & 48 \\
-    10--14 & 19.05\% & 62.70\% & 83.33\% & 26.67\% & 55.56\% & 77.78\% \\
-    \quad n & 126 & 126 & 126 & 45 & 45 & 45 \\
-    15--19 & 19.79\% & 61.46\% & 86.46\% & 15.15\% & 69.70\% & 63.64\% \\
-    \quad n & 96 & 96 & 96 & 33 & 33 & 33 \\
-    20--29 & 11.86\% & 65.25\% & 80.51\% & 13.64\% & 65.15\% & 81.82\% \\
-    \quad n & 118 & 118 & 118 & 66 & 66 & 66 \\
-    30+ & 4.88\% & 56.10\% & 87.80\% & 0.00\% & 38.89\% & 66.67\% \\
-    \quad n & 41 & 41 & 41 & 18 & 18 & 18 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+作为鲁棒性分析的补充，表~\ref{tab:app_e5_struct} 给出 E5 重退化条件下按主结构分组的绝对精度与平均变化。
 
-\section{E5 结构平均变化与辅助 BTTR seed7}
-
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{E5 重退化（blur-heavy 与 illumination-heavy 平均）按主结构分组的 Norm-EM 与平均变化（\pp）}
   \label{tab:app_e5_struct}
@@ -240,27 +261,34 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
   \end{tabular}
 \end{table}
 
-组内同伴另训练的 BTTR seed7 作为辅助对照，不进入 M1/M2/M3 主表：在 E1 官方 test 上使用离线 canonical 配置得到 test2014/2016/2019 的 Norm-EM 为 33.27\%/31.82\%/29.61\%，合并 31.45\%；在 E2 490 实拍上使用同伴预处理（边缘极性、单行高 100、全局 Otsu）得到 6.33\%，failure 33.06\%。该对照说明在真实照片场景中，预处理与尺度归一化与 checkpoint 同样重要；seed7 未进入 E2-B 主评测。
 
 \chapter{小组协作与数据采集分工}
 \label{app:team}
 
-本报告中的实际协作信息记录如下；由于真实照片集采用匿名 writer 编号，报告不将 \texttt{member1}--\texttt{member7} 与具体姓名一一对应，以保持数据采集标识的匿名性。
+本报告中的协作信息严格依据现有项目记录整理；由于真实照片集采用匿名 writer 编号，现有记录未保存匿名编号与具体姓名的映射，也未逐项记录每个工程任务的个人姓名，因此将已核实记录与待人工补充信息分开列出，不自行编造。
 
 \begin{table}[htbp]
   \centering
-  \caption{小组实际分工与协作记录}
+  \caption{现有记录可核实的分工与协作}
   \label{tab:team}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X}
     \toprule
-    环节 & 参与方式与说明 \\
+    环节 & 已核实参与方式与记录 \\
     \midrule
-    真实照片采集 & 全组 7 位成员共同参与：E2 每人 70 条（共 490 条），E2-B 每人 30 条（共 210 条），按匿名编号保存与导入 \\
-    LoRA adapter 训练与交付 & 组内一位成员独立完成 Qwen3-VL-4B LoRA 微调与 adapter 交付（\texttt{cv\_bundle}）；本仓库负责加载校验、统一评测与 Web 接入 \\
-    BTTR 复现与统一评测 & 项目组在现有工作区完成 BTTR 训练、E1/E2/E2-B/E5 评测、官方 SymLG 补充、E3 分析与报告撰写 \\
+    真实照片采集 & 全组 7 位成员共同参与：E2 每人 70 条（共 490 条），E2-B 每人 30 条（共 210 条），按匿名成员编号保存与导入；采集任务与编号范围记录于数据说明文档 \\
+    LoRA adapter 训练与交付 & 组内一位成员独立完成 Qwen3-VL-4B LoRA 微调与 adapter 交付（\texttt{cv\_bundle}）；项目组负责加载校验、统一评测与 Web 接入 \\
+    BTTR 复现与统一评测 & 项目组在现有工作区完成 BTTR 训练、E1/E2/E2-B/E5 评测、官方 SymLG 补充、E3 分析、层 B 诊断与报告撰写 \\
     E3 人工复核 & 由 reviewer1 按既定单人方案完成 104/104 条复核；单人分层抽样用于错误类型描述，第二评审与仲裁是可选扩展 \\
     Web 工作台 & 项目组在现有工作区实现前后端、四种真实模型接入、多区域裁剪、90° 旋转、实验看板与 E3 复核页 \\
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\noindent\textbf{需要人工补充的信息（现有记录缺失）：}
+\begin{enumerate}
+  \item 7 位组员姓名与匿名编号 \texttt{member1}--\texttt{member7} 的对应关系（封面名单为小组提交信息，现有数据记录未保存编号映射）。
+  \item 独立完成 LoRA adapter 训练与交付的成员姓名及具体工作范围。
+  \item BTTR 训练、统一评测、SymLG 补充、E3 复核、Web 开发与报告撰写各环节的具体个人分工；现有记录只保存任务与产物，未逐人记录。
+  \item 可公开访问的项目仓库链接；当前工作区未配置 git remote，需在提交前补充并核验。
+\end{enumerate}
