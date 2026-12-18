@@ -24,7 +24,7 @@
 | 参考文献 | PASS | report.md §参考文献 |
 | 复现附录 | PASS | report.md 附录 A/B（公开仓库与 README 复现索引）与附录 D（小组分工）；真实照片、M1/seed7 权重配置 Git LFS，M3/E4-25 adapter 不随仓库分发 |
 | LaTeX 源码 | PASS | [docs/report/latex/](../report/latex/)；main.tex、refs.bib、sections/、figures/、build.sh、README |
-| PDF 版 | PASS（LaTeX 排版；V3 终校） | [CogniVerse_技术报告.pdf](../report/CogniVerse_技术报告.pdf)；65 页 A4；XeLaTeX + latexmk + GB/T 7714；SHA256 `a28e2eab6eb5280f7b6263753cc61f3c88406576088eea9f34b8784a3aa5e257` |
+| PDF 版 | PASS（LaTeX 排版；V3 终校） | [CogniVerse_技术报告.pdf](../report/CogniVerse_技术报告.pdf)；64 页 A4；XeLaTeX + latexmk + GB/T 7714；SHA256 `42f9f195f4850e848367d47a2972e6018811a18777dc29159866b88a9c4f73f7` |
 | Word 版 | 暂不生成 | 旧版已归档至 `.cache/report_build/archive_v1/`，避免误交付 |
 | PPT（10 分钟） | NOT_RUN | 待制作 |
 | 逐页讲稿 | NOT_RUN | 待制作 |

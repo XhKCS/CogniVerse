@@ -6502,3 +6502,24 @@
 2026-12-18 15:14:26,620 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
 2026-12-18 15:14:32,012 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
 2026-12-18 15:14:36,617 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 22:23:38,903 INFO cogniverse.worker Worker qwen3vl_lora listening on 127.0.0.1:8013
+2026-12-18 22:26:15,095 INFO cogniverse.worker Worker qwen3vl_lora listening on 127.0.0.1:8013
+2026-12-18 22:35:59,826 INFO cogniverse.worker Worker qwen3vl_lora listening on 127.0.0.1:8013
+2026-12-18 22:49:35,980 INFO cogniverse.worker Worker qwen3vl_lora listening on 127.0.0.1:8013
+2026-12-18 22:50:42,282 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 22:52:40,094 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:01:16,786 INFO cogniverse.worker Worker qwen3vl_lora listening on 127.0.0.1:8013
+2026-12-18 23:01:20,672 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:02:24,296 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:02:30,686 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:02:33,361 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:03:01,270 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:03:11,770 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:03:21,188 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:03:28,760 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:03:33,965 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:03:35,066 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:03:49,278 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:06:58,154 INFO cogniverse.worker Worker qwen3vl_lora listening on 127.0.0.1:8013
+2026-12-18 23:07:22,325 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 23:08:07,667 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -

@@ -323,7 +323,7 @@ cd docs/report/latex
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-PDF 编译需要 TeX Live（含 XeLaTeX、ctex、booktabs、tabularx、tikz、gbt7714 等宏包）。
+PDF 编译需要 TeX Live（含 XeLaTeX、ctex、booktabs、tabularx、tikz、gbt7714 等宏包）。更完整的环境要求、手动编译步骤与排障说明见 [docs/report/latex/RUNBOOK.md](docs/report/latex/RUNBOOK.md)。
 
 ---
 

@@ -107,21 +107,21 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
 \subsection{多模型识别与多区域裁剪}
 
-图~\ref{fig:web_workbench} 展示了工作台主界面：左侧为笔记列表，中间为 Markdown 编辑与预览，右侧为公式识别区域。上传图片后，用户可以在图片上拖动框选多个区域，每个区域独立裁剪、上传并识别；识别结果卡片显示模型名称、revision 短标识、时延、渲染公式、可编辑 LaTeX 和折叠的原始输出。模型列表由后端配置动态返回，支持 BTTR 基线、BTTR seed7 辅助模型、Qwen 零样本与 Qwen LoRA 四种真实模型。
+图~\ref{fig:web_workbench} 展示了工作台笔记主界面：左侧为笔记列表、搜索与新建栏，中间为 Markdown 编辑与预览；右侧公式识别面板与多区域裁剪见图~\ref{fig:web_multicrop}。用户可以上传图片并在图片上拖动框选多个区域，每个区域独立裁剪、上传并识别；识别结果卡片显示模型名称、revision 短标识、时延、渲染公式、可编辑 LaTeX 和折叠的原始输出。模型列表由后端配置动态返回，支持 BTTR 基线、BTTR seed7 辅助模型、Qwen 零样本与 Qwen LoRA 四种真实模型。
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.72\linewidth]{web_workbench.png}
-  \caption{Web 工作台主界面（裁剪自真实截图）：中间 Markdown 编辑/预览与右侧公式识别/多模型结果，省略左侧重复的笔记列表与顶部导航。}
+  \includegraphics[width=0.78\linewidth]{web_workbench.png}
+  \caption{Web 工作台笔记主界面（真实截图）：左侧为笔记列表、搜索与新建栏，中间为 Markdown 编辑与预览；右侧公式识别面板见图~\ref{fig:web_multicrop}。}
   \label{fig:web_workbench}
 \end{figure}
 
-图~\ref{fig:web_multicrop} 展示了三个区域的框选与批量识别。每个区域可以单独删除，识别完成后结果按区域分组展示；用户可以把任一结果复制或插入笔记当前光标位置。图片缩放范围为 50\%--400\%，缩放后拖动/框选的归一化误差小于 \(10^{-6}\)。图片旋转功能允许连续点击“旋转 90°”多次顺时针旋转，四角像素与框选矩形同步变换，4 次旋转恢复原方向；旋转会清空旧识别结果，避免过期预测被误插入。
+图~\ref{fig:web_multicrop} 展示了右侧公式识别面板中三个区域的框选与批量识别。每个区域可以单独删除，识别完成后结果按区域分组展示；用户可以把任一结果复制或插入笔记当前光标位置。图片缩放范围为 50\%--400\%，缩放后拖动/框选的归一化误差小于 \(10^{-6}\)。图片旋转功能允许连续点击“旋转 90°”多次顺时针旋转，四角像素与框选矩形同步变换，4 次旋转恢复原方向；旋转会清空旧识别结果，避免过期预测被误插入。
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.32\linewidth]{web_multicrop.png}
-  \caption{多区域裁剪与多模型选择（裁剪自右侧识别面板）：三个框选区域、四个候选模型与批量识别按钮；识别结果按区域分组展示。}
+  \includegraphics[width=0.40\linewidth]{web_multicrop.png}
+  \caption{多区域裁剪与多模型选择（真实截图，截取右侧公式识别面板）：三个框选区域、四个候选模型与批量识别按钮；识别结果按区域分组展示。}
   \label{fig:web_multicrop}
 \end{figure}
 
@@ -131,8 +131,8 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.56\linewidth]{web_markdown.png}
-  \caption{Markdown 笔记编辑与预览（裁剪自编辑/预览两栏）：展示标题、列表、表格、引用、代码块与行内/块公式的渲染。}
+  \includegraphics[width=0.78\linewidth]{web_markdown.png}
+  \caption{Markdown 笔记编辑与预览（真实截图）：左侧笔记列表，中间编辑栏与右侧预览栏；展示标题、列表、表格、引用、代码块与行内/块公式的渲染。}
   \label{fig:web_markdown}
 \end{figure}
 
@@ -186,14 +186,14 @@ E3 复核页面展示 E1/E2 的结构、长度与错误类型图，并支持按�
     笔记与导出 & 创建、改名、搜索、编辑、删除、Markdown/LaTeX 导出均通过 \\
     Markdown 渲染 & 表格、代码、引用、图片、行内/块公式渲染正常；\texttt{<script>} 不执行 \\
     裁剪缩放 & 50\%--400\% 缩放；150\% 加拖动后归一化框选误差小于 \(10^{-6}\) \\
-    部分失败 & 停 VLM worker 后 BTTR 正常返回，Qwen 返回 \texttt{MODEL\_UNAVAILABLE}，job 状态为 \texttt{partial\_failed} \\
+    部分失败 & 停 VLM worker 后 BTTR 仍正常返回，仅 Qwen 返回 \texttt{MODEL\_UNAVAILABLE}，job 状态为 \texttt{partial\_failed} \\
     自动化测试 & Python 测试 64 passed / 2 skipped；Web API 13 passed；前端 3 passed；前端类型检查与构建通过 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-需要特别区分“接口返回成功”和“识别正确”。在多区域裁剪的真实联调中，中间区域的 gold 为 \(T\in E\)：BTTR 返回 \(T<E\)，Qwen 零样本与 LoRA 返回 \(T\in E\)，但四个模型的结果卡片状态都显示为“成功”；seed7 辅助模型在另外两块区域还返回了 \(y^{y}+y+1=0\) 与 \(\sqrt{q}\)，同样显示“成功”。因此“成功”只表示服务端完成推理并给出可渲染文本，并不等于与 gold 一致；识别正确性必须通过参考标签或人工复核判断。
+注意需要区分“接口返回成功”与“识别正确”。接口返回“成功”只表示服务端该模型完成推理并给出可渲染文本，并不等于与 gold 标签一致；识别正确性必须通过参考标签或人工复核判断。
 
 \section{应用限制}
 
-系统当前定位为单用户本地工作台，存在以下限制：服务无认证、不支持多用户并发和公网部署；运行中的 GPU 任务不可取消，后台任务超时后仍需等待模型锁；Markdown 预览不加载外部图片，\texttt{.tex} 导出是 Markdown 子集的尽力而为转换，中文需要 XeLaTeX/LuaLaTeX 与 CJK 字体支持；识别范围是单公式，不是整页自动 OCR，主流程不支持矩阵和多行公式；模型 worker 需要 GPU 常驻，在共享服务器上不终止其他用户进程。
+系统当前定位为单用户本地工作台，存在以下限制：服务无认证、暂不支持多用户并发和公网部署；运行中的 GPU 任务不可取消，后台任务超时后仍需等待模型锁；Markdown 预览不加载外部图片，\texttt{.tex} 导出是 Markdown 子集的尽力转换，中文需要 XeLaTeX/LuaLaTeX 与 CJK 字体支持；识别范围是单公式，不是整页自动 OCR，主流程不支持矩阵和多行公式；模型 worker 需要 GPU 常驻，但在共享服务器上不会终止其他用户进程。
