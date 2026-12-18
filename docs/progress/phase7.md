@@ -1,6 +1,6 @@
 # Phase 7｜技术报告、PPT/讲稿与最终验收
 
-日期 2026-12-12 至 2026-12-18。范围：按课程 PDF 三项交付、Phase 7 提示词、《技术报告V1优化指导提示词》与《技术报告V2优化指导提示词》完成技术报告两轮优化；PDF 由 LaTeX（XeLaTeX + latexmk）直接排版生成，Word 版暂时不生成；PPT、逐页讲稿、QA 和最终验收尚未生成。
+日期 2026-12-12 至 2026-12-18。范围：按课程 PDF 三项交付、Phase 7 提示词、《技术报告V1优化指导提示词》《技术报告V2优化指导提示词》与《技术报告V3优化指导提示词》完成技术报告多轮优化与交付前终校；PDF 由 LaTeX（XeLaTeX + latexmk）直接排版生成，Word 版暂时不生成；PPT、逐页讲稿、QA 和最终验收尚未生成。
 
 ## 状态总览
 
@@ -22,9 +22,9 @@
 | 应用架构/界面/功能 | PASS | report.md §6；TikZ 分层架构与业务流程图、真实 Web 截图（含实验看板）与联调 |
 | 局限与展望 | PASS | report.md §8 |
 | 参考文献 | PASS | report.md §参考文献 |
-| 复现附录 | PASS | report.md 附录 A |
+| 复现附录 | PASS | report.md 附录 A/B（公开仓库与 README 复现索引）与附录 D（小组分工）；真实照片、M1/seed7 权重配置 Git LFS，M3/E4-25 adapter 不随仓库分发 |
 | LaTeX 源码 | PASS | [docs/report/latex/](../report/latex/)；main.tex、refs.bib、sections/、figures/、build.sh、README |
-| PDF 版 | PASS（LaTeX 排版） | [CogniVerse_技术报告.pdf](../report/CogniVerse_技术报告.pdf)；70 页 A4；XeLaTeX + latexmk + GB/T 7714 |
+| PDF 版 | PASS（LaTeX 排版；V3 终校） | [CogniVerse_技术报告.pdf](../report/CogniVerse_技术报告.pdf)；65 页 A4；XeLaTeX + latexmk + GB/T 7714；SHA256 `a28e2eab6eb5280f7b6263753cc61f3c88406576088eea9f34b8784a3aa5e257` |
 | Word 版 | 暂不生成 | 旧版已归档至 `.cache/report_build/archive_v1/`，避免误交付 |
 | PPT（10 分钟） | NOT_RUN | 待制作 |
 | 逐页讲稿 | NOT_RUN | 待制作 |
@@ -38,20 +38,20 @@
 - E2 公式与 adapter train 重叠 459/490；E2 的数值反映训练分布内的受控照片识别。
 - E2-B 210 条 test-only 照片已于 2026-12-14 导入（独立 data root、审计 PASS）并完成三模型评测：M1 17.62%、M2 60.00%、M3 73.33%；M3 比 E2 490 低 10.34 pp，但仍比 M2 高 13.33 pp（writer-cluster CI [10.00,16.19]）。详见 `docs/report/e2b_photo_test_210_results.md`。
 - E1 官方 SymLG 结构 ExpRate 已完成（冻结预测、gold-LaTeX 口径）：M1/M2/M3 合并 29.09%/60.52%/63.79%，仅结构 46.97%/82.21%/83.83%；所有 Norm-EM 正确样本也都 SymLG 正确。详见 `docs/report/structural_exp_rate.md`；E2/E2-B 已补 SymLG（E4-25 选中 epoch3 补 SymLG），E5 仍只报告 Norm-EM；E5 已完成（200 条 test2019 × 7 条件）。
-- E4-25 交付与统一评测（2026-12-17 交付、2026-12-18 完成分析）：交付包 31 文件校验全部通过，4 个 adapter 均 504 张量/33,030,144 参数，selected=epoch3；统一 val884 三 epoch 为 73.19%/74.66%/75.11%（仍选 epoch3）；选中 epoch3 层 A 为 E1 60.08%、E2 78.37%、E2-B 71.43%（SymLG 61.66%/78.37%/73.33%），高于 M2、低于 M3 参考线，E2-B 与 M3 差异 CI 含 0；epoch1 在 E1/E2-B 更高但与预注册 val 选模不一致，仅作敏感性分析。详见 [E4 整合与评测记录](../e4/E4_25_integration_report.md)。
+- E4-25 交付与统一评测（2026-12-17 交付、2026-12-18 完成分析）：交付包 31 文件校验全部通过，4 个 adapter 均 504 张量/33,030,144 参数，selected=epoch3；统一 val884 三 epoch 为 73.19%/74.66%/75.11%（仍按预先冻结规则选 epoch3）；选中 epoch3 层 A 为 E1 60.08%、E2 78.37%、E2-B 71.43%（SymLG 61.66%/78.37%/73.33%），高于 M2、低于 M3 参考线，E2-B 与 M3 差异 CI 含 0 但不能视为等价；epoch1 在 E1/E2-B 更高，仅作敏感性分析，不改选主结果。详见 [E4 整合与评测记录](../e4/E4_25_integration_report.md)。
 - E5：M1 clean 25.5%，blur-heavy 3.5%、illumination-heavy 6.5%；M2 53.0–57.0%，M3 64.0–68.0%；M2/M3 所有条件 CI 含 0。
 - E3：E1 长公式（≥20）M1/M2/M3 9.12%/38.39%/52.21%；E2 M3 writer 75.7–95.7%；按既定单人方案完成 104/104 人工复核；自动/人工完全一致 55/70，5 条 M2 被判为仅花括号/布局差异。
-- M3 是组内成员独立训练并交付 adapter、由项目组统一集成评测的 LoRA 模型；val884 被纳入其训练/验证/开发池，不用于评价 M3。
+- M3 是小组一位成员独立训练并交付 adapter、由我们小组统一集成评测的 LoRA 模型；val884 被纳入其训练/验证/开发池，不用于评价 M3。
 - V2 数据审计：BTTR val 507/884（57.35%）标签已在 train 出现（官方 test 仅 50/3,332=1.50%）；E2 长度后分层 M3−M2 增益 +20.69 pp，仍高于 E2-B 的 +13.33 pp。
 
 ## 未完成/待办
 
 1. 10 分钟 PPT（约 12–14 页）、逐页讲稿（约 10 分钟）、至少 8 个 QA；
-2. 最终验收清单、演示备份、README/结果索引最后核对；
+2. 最终验收清单、演示备份、README/结果索引最后核对（README 重构与 LFS 配置已完成，待公开仓库提交与空环境走查）；
 3. E3 第二 reviewer/仲裁是可选扩展，不属于既定单人复核范围的交付阻塞项。
 
 ## 边界
 
 - 本阶段完成报告优化与 LaTeX PDF 生成，没有重新训练、没有在 photo_test 上调参；旧 HTML/Word 版归档于 `.cache/report_build/archive_v1/`；
-- 报告已整合 E1/E2/E2-B/E3/E4/E5、官方 SymLG、层 B 诊断、真实照片分布对比和 Web 内容，不再依赖其他 Markdown 文档；两轮修改与核查分别见 `docs/report/优化与核查记录.md` 与 `docs/report/技术报告V2优化与核查记录.md`；E4-25 交付整合与结果见 `docs/e4/E4_25_integration_report.md`；
+- 报告已整合 E1/E2/E2-B/E3/E4/E5、官方 SymLG、层 B 诊断、真实照片分布对比和 Web 内容，不再依赖其他 Markdown 文档；V1–V3 修改与核查分别见 `docs/report/优化与核查记录.md`、`docs/report/技术报告V2优化与核查记录.md` 与 `docs/report/技术报告V3优化与核查记录.md`；E4-25 交付整合与结果见 `docs/e4/E4_25_integration_report.md`；README 已重构为相对路径复现指南，真实照片与 M1/seed7 权重已配置 Git LFS，M3/E4-25 adapter 已取消追踪并加入 .gitignore（尚未完成推送）；
 - 报告中所有实际数字可追溯到 `results/runs`、`results/summary` 和 `reports/phase*`。

@@ -1,5 +1,6 @@
-# Phase 4 LoRA profile for the Qwen3-VL-4B-Instruct adapter produced by the
-# VLM slice (cv_bundle, epoch3). The adapter is not trained by this repository.
+# Profile for the published M3 Qwen3-VL-4B-Instruct LoRA adapter
+# (cv_bundle, epoch3). scripts/train_vlm_lora.py reproduces the training recipe
+# in this repository; this profile pins the published M3 weights.
 #
 # The adapter was trained with a five-line prompt: the original Phase 3
 # instruction plus a leading role sentence. Keep this prompt for inference so

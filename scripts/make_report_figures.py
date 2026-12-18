@@ -33,10 +33,16 @@ NEUTRAL = "#4D4D4D"
 GRID = "#D9DDE3"
 MODEL_KEYS = {"M1": "bttr", "M2": "qwen3vl_zero", "M3": "qwen3vl_lora"}
 
-FONT_PATH = Path("/home/cxh/.fonts/NotoSansSC-Regular.otf")
-if FONT_PATH.is_file():
+import os
+_FONT_CANDIDATES = [
+    Path(os.environ["REPORT_FONT"]) if os.environ.get("REPORT_FONT") else None,
+    Path.home() / ".fonts" / "NotoSansSC-Regular.otf",
+    Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+]
+FONT_PATH = next((path for path in _FONT_CANDIDATES if path and path.is_file()), None)
+if FONT_PATH is not None:
     fm.fontManager.addfont(str(FONT_PATH))
-    CN_FONT = "Noto Sans SC"
+    CN_FONT = fm.FontProperties(fname=str(FONT_PATH)).get_name()
 else:
     CN_FONT = "DejaVu Sans"
 
@@ -418,7 +424,7 @@ def make_e5_examples() -> None:
         ("crohme_test2019_ISICal19_1201_em_754", "嵌套根式公式"),
         ("crohme_test2019_ISICal19_1201_em_759", "积分/下标公式"),
     ]
-    font_path = str(FONT_PATH) if FONT_PATH.is_file() else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    font_path = str(FONT_PATH) if FONT_PATH is not None else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     font = ImageFont.truetype(font_path, 22)
     small = ImageFont.truetype(font_path, 17)
     cell_w, cell_h, gap, margin = 170, 92, 6, 10
@@ -473,7 +479,7 @@ def make_cases() -> None:
          "results/runs/phase5-e2b-{model}-photo_test_210",
          "data/photo_test/testonly_210/data_root/processed/images/photo_test/photo_test_210_0081.png"),
     ]
-    font_path = str(FONT_PATH) if FONT_PATH.is_file() else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    font_path = str(FONT_PATH) if FONT_PATH is not None else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     font_cn = ImageFont.truetype(font_path, 25)
     font_note = ImageFont.truetype(font_path, 20)
     font_mono = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 22)

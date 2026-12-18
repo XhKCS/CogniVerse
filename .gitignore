@@ -1,28 +1,50 @@
-app/**/node_modules/
-app/frontend/dist/
-app/**/package-lock.json
+# Python / Node / local caches
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
 .venv/
-.cache/
-# envs/
+app/**/node_modules/
+app/frontend/dist/
 .env
 .env.*
-/data/
-/checkpoints/
-/results/runs/
+.cache/
+*.docx
+**/prompts/
+
+# Public upstream checkouts (README clones pinned revisions)
 /third_party/BTTR/
 /third_party/LlamaFactory/
-*.safetensors
-*.ckpt
-*.pt
-*.docx
 
-# LLaMA-Factory prints a raw supervised example in its full local log.
+# Public / generated CROHME data; keep internal real-photo datasets published via Git LFS
+/data/*
+!/data/photo_test/
+!/data/manifests/
+/data/manifests/*
+!/data/manifests/photo_test.jsonl
+!/data/processed/
+/data/processed/*
+!/data/processed/images/
+/data/processed/images/*
+!/data/processed/images/photo_test/
+
+# Runtime run outputs
+/results/runs/
+/reports/**/*.log
+/reports/**/*.json
 /reports/phase0/qwen_lora.log
-# reports/**/*.png
-reports/**/*.log
-reports/**/*.json
-reports/e4/E4_25_input_bundle/processed/**
+/reports/e4/E4_25_input_bundle/processed/**
+
+# Checkpoints: publish only M1 and the auxiliary seed7 model via Git LFS;
+# M3/E4-25 LoRA adapters are kept local and ignored.
+/checkpoints/*
+!/checkpoints/bttr/
+/checkpoints/bttr/*
+!/checkpoints/bttr/phase2-main-seed42/
+/checkpoints/bttr/phase2-main-seed42/*
+!/checkpoints/bttr/phase2-main-seed42/checkpoints/
+/checkpoints/bttr/phase2-main-seed42/checkpoints/*
+!/checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt
+!/checkpoints/bttr/official-seed7/
+/checkpoints/bttr/official-seed7/*
+!/checkpoints/bttr/official-seed7/best.ckpt

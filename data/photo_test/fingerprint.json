@@ -1,0 +1,18 @@
+{
+  "contract": "photo-test-manifest-v1",
+  "count": 490,
+  "created_at": "2026-12-12T08:26:57.188208+00:00",
+  "manifest": "manifests/photo_test.jsonl",
+  "manifest_sha256": "84861f986a879c91dc6ada2b0960f948acdd852c4d1aa3f2deb89df816f5f1d8",
+  "schema": "cogniverse-photo-test-v1",
+  "sha256": "6c37405e2a270d6d2513c69c2eb0969242b09abac48382c5216c8c47d478c990",
+  "writers": {
+    "member1": 70,
+    "member2": 70,
+    "member3": 70,
+    "member4": 70,
+    "member5": 70,
+    "member6": 70,
+    "member7": 70
+  }
+}

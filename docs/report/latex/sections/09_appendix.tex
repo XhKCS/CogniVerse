@@ -1,152 +1,72 @@
-\chapter{复现环境与实验命令}
+\chapter{复现资源与代码获取}
 \label{app:repro}
 
-\section{软件与硬件环境}
+本项目全部源代码、配置、冻结评测结果与内部数据托管在公开仓库：
+\begin{center}
+\url{https://github.com/XhKCS/CogniVerse}
+\end{center}
 
-实验使用三个独立 Python 环境与前端 Node 环境：\texttt{cv-bttr}（Python 3.12、PyTorch 2.8.0+cu128、torchvision 0.23.0、PyTorch Lightning 2.5.5）用于 BTTR 训练与统一 runner；\texttt{cv-vlm}（Python 3.12、PyTorch 2.8.0+cu128、Transformers 4.57.6、PEFT 0.18.1、Accelerate 1.11.0、LLaMA-Factory 提交 \texttt{1dd33bae0f560f05549a9fd9a9492348ee2589a6}）用于 Qwen3-VL 推理、\texttt{qwen3\_vl} 图像 regularizer 与 LoRA 加载；\texttt{cv-web}（FastAPI、SQLite、uvicorn）与前端 React 19 + TypeScript + Vite + KaTeX 0.19.1 用于本地工作台，Node 版本为 v22.22.1。
+仓库通过 Git LFS 发布 700 张真实手写照片（E2 与 E2-B）、M1 与辅助 BTTR seed7 权重；M3 与 E4-25 LoRA adapter 不随仓库分发，以避免仓库体积过大。公开的 CROHME 数据与 Qwen3-VL-4B-Instruct 基座给出下载方式。完整的软件环境安装、公开数据与模型下载、Web 工作台启动、各阶段训练与评测以及 LoRA 训练与合并命令统一写在仓库根目录的 \texttt{README.md} 中，我们不再重复罗列。
 
-M3 的 LoRA 微调由组内成员在独立环境（Python 3.11.16、PyTorch 2.9.1+cu128、Transformers 5.17.0、PEFT 0.21.0、TRL 1.14.0、Datasets 5.0.1、Accelerate 1.15.0）中完成；训练使用自写 \texttt{train\_lora.py}（\texttt{Qwen3VLForConditionalGeneration} + \texttt{LoraConfig} + \texttt{SFTTrainer}），并非使用 LLaMA-Factory 训练，LLaMA-Factory 在本项目中用于推理侧 processor regularizer。E4-25 探索性单臂由组内成员在与 M3 相同的独立环境和 NVIDIA A10 24GB GPU 1 上完成 3 epoch 训练，训练协议为 train25 1,988 条、有效 batch 32、lr \(1\times10^{-4}\)、cosine、warmup 3\%、189 个优化步；项目组在 \texttt{cv-vlm} 环境完成统一评测，环境为 Python 3.12、PyTorch 2.8.0+cu128、Transformers 4.57.6、PEFT 0.18.1。adapter 配置记录为 \texttt{init\_lora\_weights=true}、\texttt{r=16}、\texttt{lora\_alpha=32}、\texttt{lora\_dropout=0.05}、目标模块正则 \texttt{.*language\_model.*.(q/k/v/o/gate/up/down)\_proj}；推理环境 PEFT 0.18.1 推理侧接口可正确加载并映射全部 504 个 LoRA 张量。主实验训练与统一评测使用 NVIDIA A100 80GB PCIe 的 GPU 0；LoRA 微调使用 NVIDIA A10 24GB。E4-25 统一评测当日 GPU 0 被其他用户任务占用，经用户 2026-12-17 明确授权临时使用共享 GPU 1 串行运行；未终止或修改其他用户进程，E4-25 时延不用于主表效率排名。BTTR、零样本、LoRA、E4-25 与 E5 主实验使用 seed 42；配对 bootstrap 的额外随机种子见第 4.6 节。
+表~\ref{tab:result_sources} 对正文关键结果的来源与复核方式逐项分类：公开汇总指仓库已包含冻结结果与汇总文件，可直接在 CPU 上运行分析脚本复核；可获取输入包指照片或权重随仓库提供，可在下载公开基座后直接重新推理；完整重跑指需要本地准备 CROHME 公开数据、基座模型或 adapter 后按 README 重新训练或评测。M3 与 E4-25 adapter 不随仓库分发，相关结果可通过仓库内冻结汇总复核，或按 README 训练同类 adapter 后重跑。
 
-\section{主要训练与评测命令}
-
-下列命令均相对于项目根目录执行；脚本会在启动前检查数据指纹、GPU 可用性与用户确认标志。
-
-\begin{lstlisting}[style=reportcode,language=bash]
-# BTTR 正式训练（30 epoch，内部 train/val）
-scripts/train_bttr.sh
-
-# E1 官方 test
-CONFIRM=E1 scripts/run_phase5_e1.sh
-PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/bootstrap_phase5.py
-
-# E2 490 条受控实拍
-CONFIRM=E2 GPU_ID=0 \
-  MODELS="bttr qwen3vl_zero qwen3vl_lora bttr_seed7" \
-  scripts/run_phase5_e2.sh
-PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e2_photo_test.py
-
-# E2-B 210 条训练公式不相交实拍
-PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/import_photo_test_210.py
-CONFIRM=E2B GPU_ID=0 scripts/run_phase5_e2b.sh
-PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e2b_photo_test.py
-
-# E5 合成退化（200 条 test2019 x 7 条件）
-PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/calibrate_e5_degradation.py
-PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/build_e5_degradation.py --n 200 --seed 42
-CONFIRM=E5 scripts/run_phase5_e5.sh
-PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e5_degradation.py
-
-# 官方 SymLG 结构评测（复用冻结预测，不重新推理）
-PYTHONPATH=src .cache/phase1/official/.venv/bin/python \
-  scripts/evaluate_structural_exp_rate.py --jobs 8
-PYTHONPATH=src .cache/phase1/official/.venv/bin/python \
-  scripts/evaluate_e2_symlg.py
-PYTHONPATH=src .cache/phase1/official/.venv/bin/python \
-  scripts/evaluate_e2b_symlg.py
-PYTHONPATH=src .cache/phase1/official/.venv/bin/python \
-  scripts/evaluate_e4_symlg.py --epoch 3
-
-# 层 A/层 B、数据审计、E5 配对退化差值与 E2 长度后分层分析
-PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_report_v2.py
-
-# E4-25 交付核查、统一评测与分析（默认 GPU 0；本次经授权共享 GPU 1）
-PYTHONPATH=src envs/cv-vlm/.venv/bin/python -I scripts/verify_e4_delivery.py
-CONFIRM=E4 GPU_ID=1 ALLOW_SHARED_GPU=1 \
-  EPOCHS="1 2 3" \
-  DATASETS="val test2014 test2016 test2019 photo_test photo_test_210" \
-  scripts/run_phase5_e4.sh
-PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e4_25.py --write-report
-
-# 正式 LoRA 训练配置（同伴工作区记录；完整路径按 cv_bundle 配置）
-python scripts/train_lora.py --prompt-file prompts/chosen_prompt.txt \
-  --bs 8 --accum 4 --max-len 512 --epochs 3 --lr 1e-4 --lora-r 16
-\end{lstlisting}
-
-\section{图表生成、编译与结果来源索引}
-
-报告图表由冻结结果重新绘制，不重新推理、不修改实验结果：
-
-\begin{lstlisting}[style=reportcode,language=bash]
-# 生成矢量图与 PNG（输出到 docs/report/latex/figures）
-MPLCONFIGDIR=.cache/matplotlib \
-  envs/cv-eval/.venv/bin/python scripts/make_report_figures.py
-# 裁剪真实 Web 截图到关键界面区域
-envs/cv-eval/.venv/bin/python scripts/crop_report_web_figures.py
-# 编译 LaTeX 报告（XeLaTeX + latexmk）
-cd docs/report/latex
-latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
-\end{lstlisting}
-
-表~\ref{tab:result_sources} 给出正文关键结果的来源索引，所有数值均可回溯到冻结预测、评分文件或报告内记录的测量日志。
-
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
-  \caption{关键结果来源索引}
+  \caption{关键结果来源与复核方式}
   \label{tab:result_sources}
   \footnotesize
   \setlength{\tabcolsep}{3pt}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X}
     \toprule
-    结果 & 冻结来源 / 脚本 \\
+    结果 & 类型 & 位置与复核说明 \\
     \midrule
-    E1 主结果与 bootstrap CI & \texttt{results/runs/phase5-e1-*/scored/}；\texttt{results/summary/bootstrap.json}；\texttt{scripts/bootstrap\_phase5.py} \\
-    E1 SymLG / 仅结构率 & \texttt{results/summary/structural\_exp\_rate.json}、\texttt{structural\_exp\_rate\_samples.csv}；\texttt{scripts/evaluate\_structural\_exp\_rate.py} \\
-    E2 / E2-B 主表、分组与 CI & \texttt{results/summary/e2\_photo\_test\_results.json}、\texttt{e2b\_photo\_test\_210\_results.json}；对应 \texttt{scripts/analyze\_e2*\_photo\_test.py} \\
-    E2 / E2-B SymLG 补充评测 & \texttt{results/summary/e2\_symlg.json}、\texttt{e2b\_symlg.json} 与对应 samples CSV；\texttt{scripts/evaluate\_e2*\_symlg.py} \\
-    层 B 诊断、M3\(-\)M2 分区 CI、数据审计、E5 配对 \(\Delta\Delta\)、长度后分层 & \texttt{results/summary/report\_v2\_analysis.json}；\texttt{scripts/analyze\_report\_v2.py} \\
-    E5 条件结果与单模型退化 CI & \texttt{results/summary/e5\_degradation\_results.json}；\texttt{results/runs/phase5-e5-*} \\
-    BTTR 训练曲线与内部 val & \texttt{checkpoints/bttr/phase2-main-seed42/summary.json}；\texttt{results/runs/phase2-bttr-val-b10l200/} \\
-    E1/E2 结构、长度与错误分组 & \texttt{results/summary/error\_analysis.json}、\texttt{e3\_group\_metrics.json} \\
-    E3 人工复核 & \texttt{results/summary/e3\_review\_results.json}、\texttt{e3\_review\_summary.json}；\texttt{reports/phase5/e3\_manual\_review\_web.csv} \\
-    E4-25 交付核查与链路 smoke & \texttt{reports/e4/E4\_25\_delivery/}（manifest、日志、val 预测与校验和）；\texttt{reports/e4/E4\_25\_delivery/integration\_checks.json}；\texttt{checkpoints/qwen3vl\_lora/e4-25/}；\texttt{scripts/verify\_e4\_delivery.py}；smoke 见 \texttt{reports/phase5/e4\_smoke.log} 与 \texttt{checkpoints/qwen3vl\_lora/e4-25-smoke/} \\
-    E4-25 统一结果与配对 CI & \texttt{results/runs/phase5-e4-25-*/scored/}；\texttt{results/summary/e4\_25\_results.json}、\texttt{e4\_25\_results.csv}；\texttt{scripts/analyze\_e4\_25.py} \\
-    E4-25 SymLG 补充评测 & \texttt{results/summary/e4\_25\_symlg.json}、\texttt{e4\_25\_symlg\_samples.csv}；\texttt{scripts/evaluate\_e4\_symlg.py} \\
+    E1 主结果与 bootstrap CI & 公开汇总；完整重跑需公开数据与模型 & \texttt{results/summary/main\_results.json}、\texttt{bootstrap.json}；完整重跑按 README 的 E1 命令（M3 需本地 adapter） \\
+    E1 SymLG 与仅结构率 & 公开汇总；完整重算需官方工具链 & \path{results/summary/structural_exp_rate.json} 及逐样本 CSV；官方转换器与 LgEval 配置见 README \\
+    E2 / E2-B 主表、分组与 CI & 可获取输入包（M1/seed7）；M3 需本地 adapter 或重训 & 实拍照片、清单与 M1/seed7 权重随仓库 LFS 提供；M3 adapter 不随仓库分发；Qwen 基座按 README 下载；结果在 \texttt{results/summary/e2*\_results.json} \\
+    E2 / E2-B / E4-25 SymLG & 公开汇总；完整重算需官方工具链 & \texttt{results/summary/e2\_symlg.json}、\texttt{e2b\_symlg.json}、\texttt{e4\_25\_symlg.json} 及对应逐样本 CSV \\
+    E4-25 验证与测试结果 & 公开汇总；完整重跑需本地 adapter 或重训 & train25/val 清单可由公开 CROHME 数据重建；E4-25 adapter 不随仓库分发；汇总见 \texttt{results/summary/e4\_25\_results.json}、\texttt{e4\_25\_symlg.json} \\
+    层 B 诊断、数据分布分析、E5 配对差值与长度后分层 & 公开汇总（CPU 复核） & \path{results/summary/report_v2_analysis.json}；\texttt{scripts/analyze\_report\_v2.py} \\
+    E5 条件结果与退化区间 & 公开汇总；完整重跑需 test2019 与模型 & \path{results/summary/e5_degradation_results.json}；M3 需本地 adapter \\
+    BTTR 训练曲线与内部验证 & 公开汇总；完整重训需重建 CROHME 数据 & \texttt{checkpoints/bttr/phase2-main-seed42/} 与 \texttt{results/runs/phase2-bttr-val-b10l200/} \\
+    E1/E2 结构、长度与错误分组 & 公开汇总（CPU 复核） & \texttt{results/summary/error\_analysis.json}、\texttt{e3\_group\_metrics.json} \\
+    E3 人工复核 & 公开汇总（CPU 复核） & \texttt{results/summary/e3\_review\_results.json}、\texttt{e3\_review\_summary.json} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\section{数据、权重与公开资料获取}
-
-CROHME 原始数据与 BTTR 官方数据包来自 RIT 发布的 CROHME/TC11 资料及 BTTR 官方仓库\cite{bttr_code,crohme2014,crohme2016,crohme2019}；项目内部统一数据指纹为 \texttt{\seqsplit{d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae}}，本地冻结清单位于 \texttt{data/manifests/}。Qwen3-VL-4B-Instruct 基座从 Hugging Face 的 \texttt{Qwen/Qwen3-VL-4B-Instruct} 获取，锁定 revision 为 \texttt{\seqsplit{ebb281ec70b05090aa6165b016eac8ec08e71b17}}；M1 的 checkpoint 位于 \texttt{\seqsplit{checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt}}（SHA256 见附录 B）；M3 的 adapter 来自组内成员的 \texttt{cv\_bundle/model/}，本地副本位于 \texttt{checkpoints/qwen3vl\_lora/phase4-cv-bundle/}；E4-25 的四个 adapter（epoch1/2/3 与 selected）由组内成员按冻结输入包训练并交付，本地副本位于 \texttt{\seqsplit{checkpoints/qwen3vl\_lora/e4-25/}}，原始交付记录与校验和位于 \texttt{\seqsplit{reports/e4/E4\_25\_delivery/}}（交付 zip SHA256 \texttt{\seqsplit{ebd7b15e20cac6fb0b043cf99e221fa02cea67e96c0963d771bd43fae167976d}}）。原始数据、基座权重与 adapter 体积较大或不适合随课程报告再分发，按上述来源与 SHA256 校验信息获取和复核。
-
-公开仓库链接：当前工作区未配置可公开访问的 git remote，提交前需由项目组补充实际公开仓库地址；本文不编造 URL，具体待补信息列于附录~\ref{app:team}。
-
-\chapter{数据、模型与版本记录}
+\chapter{数据与模型来源}
 \label{app:versions}
 
-表~\ref{tab:artifacts} 记录了关键数据指纹、模型 revision 与 adapter 校验信息。M1 的 checkpoint SHA256 为 \texttt{\seqsplit{ef8987deee0873e2e881325042bb5e3793becdb07c7ea81a23a04160f3b1f70d}}；M2/M3 共享的基座 revision 为 \texttt{\seqsplit{ebb281ec70b05090aa6165b016eac8ec08e71b17}}；M3 adapter 的 SHA256 为 \texttt{\seqsplit{cff9e863f8f386f540938781e06d60e0153db2b2a464eceae4d14ccfedf441e4}}。
+表~\ref{tab:artifacts} 汇总本项目使用的公开数据、基础模型、开源工具以及内部权重与 adapter 的来源。内部实拍照片、M1 与 seed7 权重已通过 Git LFS 随公开仓库发布；M3 与 E4-25 adapter 不随仓库分发，可按 README 使用公开数据训练同类 adapter；公开数据和基座模型按其原始来源下载。
 
 \begin{table}[htbp]
   \centering
-  \caption{关键数据与模型版本}
+  \caption{数据、模型与工具来源}
   \label{tab:artifacts}
-  \footnotesize
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.2cm}}
     \toprule
-    项目 & 版本 / 指纹 \\
+    资源 & 来源 / 获取方式 & 用途 \\
     \midrule
-    CROHME 统一数据指纹 & \texttt{\seqsplit{d0def5f1d2a0deb8fd87acc35fc94ab7076ac1d914cf49a33fae278b229e04ae}} \\
-    E2 490 实拍 manifest & \texttt{\seqsplit{84861f986a879c91dc6ada2b0960f948acdd852c4d1aa3f2deb89df816f5f1d8}} \\
-    E2-B 210 实拍 manifest & \texttt{\seqsplit{ea48768c0edd10e0294bd5f7c7e3f913e739b7ae098004fe8550506bcacd05c4}} \\
-    E5 源 manifest & \texttt{\seqsplit{dbfb5f1fcd6df6c8b7e2db03b73f71e953d320c9b6968cb5aa23600425a0bb35}} \\
-    M1 checkpoint & \texttt{best-025-006786.ckpt}，6,375,425 参数 \\
-    M2 base & Qwen3-VL-4B-Instruct，revision \texttt{ebb281ec...} \\
-    M3 adapter & 组内成员独立训练、统一集成评测的 LoRA；\(r=16,\ \alpha=32\)，dropout 0.05，504 个张量，33,030,144 可训练参数；PEFT 0.21.0 \\
-    M3 prompt & 与 zero-shot 相同的 P6 五行英文指令；adapter 训练 prompt SHA256 \texttt{458a172c...}（strip 后与推理一致） \\
-    E4-25 adapter & 外部独立训练的探索性单臂；train25 1,988 条，3 epoch / 189 步 / 1,207 s；epoch3 与 selected 的 \texttt{adapter\_model.safetensors} SHA256 \texttt{\seqsplit{a06c5c2bb1eca2ea8914af3cc14492faa971afb40b64edbe95f8c687f710d8d8}}；504 张量 / 33,030,144 参数 \\
-    E4-25 交付包 & zip SHA256 \texttt{\seqsplit{ebd7b15e20cac6fb0b043cf99e221fa02cea67e96c0963d771bd43fae167976d}}；输入 train25/val884/P6 哈希与交付 manifest 一致；正式训练显存峰值未记录 \\
-    LLaMA-Factory & commit \texttt{1dd33bae0f560f05549a9fd9a9492348ee2589a6}（推理侧 qwen3\_vl regularizer） \\
+    CROHME 数据与评测工具 & RIT 发布的 \href{https://www.cs.rit.edu/~dprl/software.html}{TC11/CROHME 资料}与 \href{https://tc11.cvc.uab.es/datasets/ICDAR2019-CROHME-TDF_1}{CROHME 2019 发布页}；含 TrainINKML、测试集与 convert2symLG & 训练、官方测试与 SymLG 评测 \\
+    BTTR 上游代码与数据包 & \href{https://github.com/Green-Wood/BTTR/tree/43cabd43a3447ed62900182826325bd8810b9238}{Green-Wood/BTTR}（commit \texttt{43cabd43}） & M1 模型结构、词表与 CROHME 数据包 \\
+    Qwen3-VL-4B-Instruct & \href{https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/tree/ebb281ec70b05090aa6165b016eac8ec08e71b17}{Hugging Face 模型卡}（revision \texttt{ebb281ec}） & M2 基座、M3 与 E4-25 LoRA 基座 \\
+    LLaMA-Factory & \href{https://github.com/hiyouga/LlamaFactory/tree/1dd33bae0f560f05549a9fd9a9492348ee2589a6}{LlamaFactory}（commit \texttt{1dd33bae}） & 推理侧 Qwen3-VL 图像 regularizer \\
+    PEFT、TRL 与 PyTorch Lightning & \href{https://github.com/huggingface/peft}{PEFT}、\href{https://github.com/huggingface/trl}{TRL}、\href{https://github.com/Lightning-AI/pytorch-lightning}{PyTorch Lightning} & LoRA 微调、SFT 与 BTTR 训练 \\
+    LgEval 与 SymLG 转换器 & \href{https://gitlab.com/dprl/lgeval}{LgEval}（commit \texttt{c94f6dd2}）及 RIT 发布的 convert2symLG & 官方 SymLG 结构评测 \\
+    M1 与 BTTR seed7 权重 & 本仓库 \texttt{checkpoints/bttr/phase2-main-seed42/} 与 \texttt{checkpoints/bttr/official-seed7/} & 主实验 M1 与辅助对照 \\
+    M3 与 E4-25 adapter & 不随仓库分发；M3 按 8,194/441/200 随机划分、E4-25 按 train25 训练，可按 README 重新训练 & M3 参考线与 E4-25 探索性实验 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-关键超参数汇总如下：BTTR 为 30 epoch、Adadelta lr=1.0、有效 batch 30.52、beam 10、max\_len=200、\(\alpha=1.0\)、FP32；Qwen 零样本为 greedy、max\_new\_tokens=256、BF16、SDPA、图像预算 65,536--262,144 像素；LoRA 为 \(r=16\)、\(\alpha=32\)、lr=\(1\times10^{-4}\)、cosine、warmup 3\%、3 epoch、有效 batch 32、BF16 + gradient checkpointing + SDPA、PEFT 默认 Kaiming Uniform/零初始化。评分为共享基础规范化 + 层 A \texttt{latex-v2-strict}、KaTeX 0.19.1、失败样本保留在分母；层 B 仅作诊断。E4-25 探索性单臂已完成（正式训练峰值显存未记录），交付包核验与统一评测均通过，结果见第 5.7 节；该实验不包含 100\% 嵌套对照臂。
+主要训练配置保持一致：BTTR 为 30 epoch、Adadelta（学习率 1.0）、有效 batch 约 30.5、beam 10、最大长度 200、FP32；Qwen 零样本为 greedy 解码、最大生成 256 token、BF16、SDPA、图像预算 65,536--262,144 像素；LoRA 为 \(r=16\)、\(\alpha=32\)、dropout 0.05、学习率 \(1\times10^{-4}\)、cosine、warmup 3\%、3 epoch、有效 batch 32、BF16、梯度检查点与 SDPA。主评分为共享基础规范化加层 A 严格别名后的 Norm-EM，使用 KaTeX 0.19.1 渲染，失败样本保留在分母；层 B 仅作诊断。E4-25 在 train25 上训练 3 epoch、189 步，详细设置与结果见第 5.7 节。
 
 \chapter{完整分组结果}
 \label{app:groups}
 
-本附录汇总未放入正文的完整分组结果。组内成员另训练的 BTTR seed7 作为辅助对照，不进入 M1/M2/M3 主表：在 E1 官方 test 上使用离线 canonical 配置得到 test2014/2016/2019 的 Norm-EM 为 33.27\%/31.82\%/29.61\%，合并 31.45\%；在 E2 490 实拍上使用同伴预处理（边缘极性、单行高 100、全局 Otsu）得到 6.33\%，failure 33.06\%。该对照说明在真实照片场景中，预处理与尺度归一化与 checkpoint 同样重要；seed7 未进入 E2-B 主评测。
+本附录汇总未放入正文的完整分组结果。我们小组另外训练的 BTTR seed7 作为辅助对照，不进入 M1/M2/M3 主表：在 E1 官方 test 上使用离线 canonical 配置得到 test2014/2016/2019 的 Norm-EM 为 33.27\%/31.82\%/29.61\%，合并 31.45\%；在 E2 490 实拍上使用 seed7 的预处理（边缘极性、单行高 100、全局 Otsu）得到 6.33\%，failure 33.06\%。该对照说明在真实照片场景中，预处理与尺度归一化与 checkpoint 同样重要；seed7 未进入 E2-B 主评测。
 
 \section{E1 官方测试集结构与长度分组}
 
@@ -275,34 +195,26 @@ CROHME 原始数据与 BTTR 官方数据包来自 RIT 发布的 CROHME/TC11 资�
   \end{tabular}
 \end{table}
 
-
-\chapter{小组协作与数据采集分工}
+\chapter{小组协作与分工}
 \label{app:team}
 
-本报告中的协作信息严格依据现有项目记录整理；由于真实照片集采用匿名 writer 编号，现有记录未保存匿名编号与具体姓名的映射，也未逐项记录每个工程任务的个人姓名，因此将已核实记录与待人工补充信息分开列出，不自行编造。
+本项目的协作分工如下。真实照片采集由全组 7 位成员共同参与，不记录匿名成员编号与真实姓名的对应关系；BTTR 复现与统一评测由组长曹晓晗带领全体组员共同完成；LoRA adapter 的训练与交付由组员刘聪完成；E3 人工复核由组长曹晓晗完成；Web 工作台及整个项目的整体代码框架由组长曹晓晗率先搭建，之后带领全体组员共同完成优化。
 
 \begin{table}[htbp]
   \centering
-  \caption{现有记录可核实的分工与协作}
+  \caption{小组成员分工}
   \label{tab:team}
   \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm} X}
     \toprule
-    环节 & 已核实参与方式与记录 \\
+    工作内容 & 负责成员 \\
     \midrule
-    真实照片采集 & 全组 7 位成员共同参与：E2 每人 70 条（共 490 条），E2-B 每人 30 条（共 210 条），按匿名成员编号保存与导入；采集任务与编号范围记录于数据说明文档 \\
-    LoRA adapter 训练与交付 & 组内一位成员独立完成 M3 的 Qwen3-VL-4B LoRA 微调与 adapter 交付（\texttt{cv\_bundle}）；另由组内成员依据冻结指导文档与输入包完成 E4-25 探索性单臂训练并交付 adapter；项目组负责加载校验、统一评测与 Web 接入 \\
-    BTTR 复现与统一评测 & 项目组在现有工作区完成 BTTR 训练、E1/E2/E2-B/E5 评测、E4-25 交付核查与统一评测、官方 SymLG 补充、E3 分析、层 B 诊断与报告撰写 \\
-    E3 人工复核 & 由 reviewer1 按既定单人方案完成 104/104 条复核；单人分层抽样用于错误类型描述，第二评审与仲裁是可选扩展 \\
-    Web 工作台 & 项目组在现有工作区实现前后端、四种真实模型接入、多区域裁剪、90° 旋转、实验看板与 E3 复核页 \\
+    真实照片采集 & 全组 7 位成员共同参与 \\
+    LoRA adapter 训练与交付 & 组员刘聪 \\
+    BTTR 复现与统一评测 & 组长曹晓晗带领全体组员共同完成 \\
+    E3 人工复核 & 组长曹晓晗 \\
+    Web 工作台与整体代码框架 & 组长曹晓晗率先搭建，之后带领全体组员共同完成优化 \\
     \bottomrule
   \end{tabularx}
 \end{table}
-
-\noindent\textbf{需要人工补充的信息（现有记录缺失）：}
-\begin{enumerate}
-  \item 7 位组员姓名与匿名编号 \texttt{member1}--\texttt{member7} 的对应关系（封面名单为小组提交信息，现有数据记录未保存编号映射）。
-  \item 独立完成 M3 与 E4-25 LoRA adapter 训练、交付的成员姓名及各自具体工作范围（交付记录使用匿名/工作区标识，现有报告未补写姓名映射）。
-  \item BTTR 训练、统一评测、SymLG 补充、E3 复核、Web 开发与报告撰写各环节的具体个人分工；现有记录只保存任务与产物，未逐人记录。
-  \item 可公开访问的项目仓库链接；当前工作区未配置 git remote，需在提交前补充并核验。
-\end{enumerate}

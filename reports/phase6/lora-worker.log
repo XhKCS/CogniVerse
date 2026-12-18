@@ -6489,3 +6489,16 @@
 2026-12-10 10:47:07,423 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
 2026-12-10 10:47:51,829 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
 2026-12-10 10:48:36,552 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 14:52:31,026 INFO cogniverse.worker Worker qwen3vl_lora listening on 127.0.0.1:8013
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.24s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.35s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.19s/it]
+/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-vlm/.venv/lib/python3.12/site-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config', 'lora_ga_config', 'monteclora_config', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+2026-12-18 14:53:43,021 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 14:53:44,466 INFO cogniverse.worker Loaded qwen3vl_lora revision=ebb281ec70b05090
+2026-12-18 14:53:45,053 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 14:53:46,522 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 15:14:16,626 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 15:14:21,625 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 15:14:26,620 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 15:14:32,012 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-18 15:14:36,617 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -

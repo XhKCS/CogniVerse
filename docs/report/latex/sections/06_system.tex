@@ -31,7 +31,7 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
     \node[layer] (api) at (0,3.55) {};
     \node[font=\small\bfseries, anchor=north] at ([yshift=-1.2mm]api.north) {FastAPI 业务服务层（127.0.0.1:8110）· 应用状态与实验证据分离};
-    \node[svc, anchor=north] (api1) at ([xshift=-49mm,yshift=-6.3mm]api.north) {REST 路由\\上传校验 / 笔记 / 导出};
+    \node[svc, anchor=north] (api1) at ([xshift=-49mm,yshift=-6.3mm]api.north) {REST 路由\\上传检查 / 笔记 / 导出};
     \node[svc, anchor=north] (api2) at ([xshift=0mm,yshift=-6.3mm]api.north) {JobManager\\有界串行队列};
     \node[svc, anchor=north] (api3) at ([xshift=49mm,yshift=-6.3mm]api.north) {Repository 与实验索引\\SQLite 读写 / 冻结结果只读};
 
@@ -107,7 +107,7 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
 \subsection{多模型识别与多区域裁剪}
 
-图~\ref{fig:web_workbench} 展示了工作台主界面：左侧为笔记列表，中间为 Markdown 编辑与预览，右侧为公式识别区域。上传图片后，用户可以在图片上拖动框选多个区域，每个区域独立裁剪、上传并识别；识别结果卡片显示模型名称、revision 短哈希、时延、渲染公式、可编辑 LaTeX 和折叠的原始输出。模型列表由后端配置动态返回，支持 BTTR 基线、BTTR seed7 辅助模型、Qwen 零样本与 Qwen LoRA 四种真实模型。
+图~\ref{fig:web_workbench} 展示了工作台主界面：左侧为笔记列表，中间为 Markdown 编辑与预览，右侧为公式识别区域。上传图片后，用户可以在图片上拖动框选多个区域，每个区域独立裁剪、上传并识别；识别结果卡片显示模型名称、revision 短标识、时延、渲染公式、可编辑 LaTeX 和折叠的原始输出。模型列表由后端配置动态返回，支持 BTTR 基线、BTTR seed7 辅助模型、Qwen 零样本与 Qwen LoRA 四种真实模型。
 
 \begin{figure}[H]
   \centering
@@ -191,6 +191,8 @@ E3 复核页面展示 E1/E2 的结构、长度与错误类型图，并支持按�
     \bottomrule
   \end{tabularx}
 \end{table}
+
+需要特别区分“接口返回成功”和“识别正确”。在多区域裁剪的真实联调中，中间区域的 gold 为 \(T\in E\)：BTTR 返回 \(T<E\)，Qwen 零样本与 LoRA 返回 \(T\in E\)，但四个模型的结果卡片状态都显示为“成功”；seed7 辅助模型在另外两块区域还返回了 \(y^{y}+y+1=0\) 与 \(\sqrt{q}\)，同样显示“成功”。因此“成功”只表示服务端完成推理并给出可渲染文本，并不等于与 gold 一致；识别正确性必须通过参考标签或人工复核判断。
 
 \section{应用限制}
 

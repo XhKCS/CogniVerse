@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """CPU-only E4-25 exploratory analysis on frozen unified-runner outputs.
 
-Reads the frozen E4-25 delivery manifest/checks and the repository's
-``results/runs/phase5-e4-25-*`` runs; compares with existing M2/M3 frozen runs.
-Produces ``results/summary/e4_25_results.json`` (and a markdown summary under
-``docs/e4/E4_25_integration_report.md`` if ``--write-report`` is given).
-No inference and no modification of predictions or delivery artifacts.
+Reads the repository's ``results/runs/phase5-e4-25-*`` runs and compares them
+with existing M2/M3 frozen runs. If the optional internal delivery records are
+present under ``reports/e4/E4_25_delivery/``, it also cross-checks the delivery
+manifest and integration checks. Produces ``results/summary/e4_25_results.json``
+and ``.csv`` (and a markdown summary under ``docs/e4/E4_25_integration_report.md``
+if ``--write-report`` is given). No inference and no modification of predictions.
 """
 
 from __future__ import annotations
@@ -311,10 +312,14 @@ def main() -> int:
     args = parser.parse_args()
 
     gold = load_gold_rows()
-    manifest = read_json(DELIVERY / "metadata/e4_run_manifest.json")
-    checks = read_json(DELIVERY / "integration_checks.json")
-    if checks.get("status") != "PASS":
-        raise SystemExit("E4 delivery integration checks are not PASS")
+    manifest_path = DELIVERY / "metadata/e4_run_manifest.json"
+    checks_path = DELIVERY / "integration_checks.json"
+    manifest = read_json(manifest_path) if manifest_path.is_file() else None
+    if checks_path.is_file():
+        checks = read_json(checks_path)
+        if checks.get("status") != "PASS":
+            raise SystemExit("E4 delivery integration checks are not PASS")
+    manifest_training = manifest.get("training", {}) if manifest else {}
 
     # ----- Val884 recheck (three epochs) -----
     val_gold_ids = [
@@ -338,16 +343,20 @@ def main() -> int:
             "official_failure_rate": data["metrics"]["failure_rate"],
             "official_p50_ms": data["metrics"]["p50_ms"],
             "official_peak_allocated_mib": data["metrics"].get("peak_allocated_mib"),
-            "delivery_helper_norm_em": read_json(
-                DELIVERY / f"logs/val_metrics_epoch{epoch}.json"
-            )["norm_em"],
-            "eval_loss": manifest["training"][f"eval_loss_epoch{epoch}"],
+            "delivery_helper_norm_em": (
+                read_json(DELIVERY / f"logs/val_metrics_epoch{epoch}.json")["norm_em"]
+                if (DELIVERY / f"logs/val_metrics_epoch{epoch}.json").is_file()
+                else None
+            ),
+            "eval_loss": manifest_training.get(f"eval_loss_epoch{epoch}"),
         }
     unified_ranking = sorted(
         E4_EPOCHS,
         key=lambda e: (
             -val_runs[f"epoch{e}"]["official_layer_a_norm_em"],
-            val_runs[f"epoch{e}"]["eval_loss"],
+            float("inf")
+            if val_runs[f"epoch{e}"]["eval_loss"] is None
+            else val_runs[f"epoch{e}"]["eval_loss"],
             -e,
         ),
     )
@@ -400,7 +409,9 @@ def main() -> int:
         epoch_results[f"epoch{epoch}"] = entry
 
     # ----- Selected epoch (delivered epoch3) full comparison -----
-    selected_epoch = manifest["validation"]["selected_epoch"]
+    selected_epoch = (
+        manifest["validation"]["selected_epoch"] if manifest else unified_selected
+    )
     data_by_kind: dict[str, dict[str, dict]] = {}
     ids_by_kind: dict[str, list[str]] = {}
     writers_by_kind: dict[str, dict[str, str] | None] = {}
@@ -575,30 +586,39 @@ def main() -> int:
         "schema": "cogniverse-e4-25-analysis-v1",
         "generated_at": datetime.now(UTC).isoformat(),
         "scope": "Exploratory E4-25 single-arm (1,988 frozen train25 rows, 3 epochs); M3 is a non-nested reference, not a strict 100% control.",
-        "delivery": {
-            "zip_sha256": "ebd7b15e20cac6fb0b043cf99e221fa02cea67e96c0963d771bd43fae167976d",
-            "manifest_run_id": manifest["run_id"],
-            "selected_epoch": selected_epoch,
-            "selected_adapter_sha256": manifest["artifacts"]["selected_adapter_sha256"],
-            "adapter_dir": str(CKPT.relative_to(ROOT)),
-            "training": {
-                "train_rows": manifest["data"]["train_rows"],
-                "val_rows": manifest["data"]["val_rows"],
-                "epochs": manifest["hyperparameters"]["epochs"],
-                "global_effective_batch": manifest["hyperparameters"]["global_effective_batch"],
-                "total_optimizer_steps": manifest["training"]["total_optimizer_steps"],
-                "train_runtime_s": manifest["training"]["train_runtime_s"],
-                "train_loss_first": manifest["training"]["train_loss_first"],
-                "train_loss_last": manifest["training"]["train_loss_last"],
-                "train_loss_mean": 0.09358,
-                "eval_loss_epoch1": manifest["training"]["eval_loss_epoch1"],
-                "eval_loss_epoch2": manifest["training"]["eval_loss_epoch2"],
-                "eval_loss_epoch3": manifest["training"]["eval_loss_epoch3"],
-                "peak_allocated_mib": manifest["training"]["peak_allocated_mib"],
-                "peak_reserved_mib": manifest["training"]["peak_reserved_mib"],
-                "peak_memory_note": "not logged by the external train_lora.py; not estimated",
-            },
-        },
+        "delivery": (
+            {
+                "zip_sha256": "ebd7b15e20cac6fb0b043cf99e221fa02cea67e96c0963d771bd43fae167976d",
+                "manifest_run_id": manifest["run_id"],
+                "selected_epoch": selected_epoch,
+                "selected_adapter_sha256": manifest["artifacts"]["selected_adapter_sha256"],
+                "adapter_dir": str(CKPT.relative_to(ROOT)),
+                "training": {
+                    "train_rows": manifest["data"]["train_rows"],
+                    "val_rows": manifest["data"]["val_rows"],
+                    "epochs": manifest["hyperparameters"]["epochs"],
+                    "global_effective_batch": manifest["hyperparameters"]["global_effective_batch"],
+                    "total_optimizer_steps": manifest["training"]["total_optimizer_steps"],
+                    "train_runtime_s": manifest["training"]["train_runtime_s"],
+                    "train_loss_first": manifest["training"]["train_loss_first"],
+                    "train_loss_last": manifest["training"]["train_loss_last"],
+                    "train_loss_mean": 0.09358,
+                    "eval_loss_epoch1": manifest["training"]["eval_loss_epoch1"],
+                    "eval_loss_epoch2": manifest["training"]["eval_loss_epoch2"],
+                    "eval_loss_epoch3": manifest["training"]["eval_loss_epoch3"],
+                    "peak_allocated_mib": manifest["training"]["peak_allocated_mib"],
+                    "peak_reserved_mib": manifest["training"]["peak_reserved_mib"],
+                    "peak_memory_note": "not logged by the external train_lora.py; not estimated",
+                },
+            }
+            if manifest
+            else {
+                "manifest_run_id": None,
+                "selected_epoch": selected_epoch,
+                "adapter_dir": str(CKPT.relative_to(ROOT)),
+                "training": None,
+            }
+        ),
         "label_overlap_audit": label_overlap_audit(),
         "val884_recheck": {
             "delivery_selected_epoch": selected_epoch,
@@ -647,7 +667,13 @@ def main() -> int:
                 )
 
     if args.write_report:
-        write_markdown(payload)
+        if manifest is None:
+            print(
+                "Delivery records are not present; skipped integration markdown report.",
+                file=sys.stderr,
+            )
+        else:
+            write_markdown(payload)
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0
 

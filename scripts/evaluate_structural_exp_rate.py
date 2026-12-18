@@ -154,32 +154,50 @@ def load_predictions(model: str, split: str) -> dict[str, dict]:
 
 
 def build_env(shim_dir: Path) -> dict[str, str]:
-    """Build the process-local environment used by the cached official tools."""
-    shim_dir.mkdir(parents=True, exist_ok=True)
-    shim = shim_dir / "pandoc"
-    shim.write_text(
-        "#!/bin/sh\n"
-        'exec "$PANDOC_REAL" --data-dir="$PANDOC_DATA_DIR" "$@"\n',
-        encoding="utf-8",
-    )
-    shim.chmod(0o755)
+    """Build the process-local environment used by the official tools.
 
+    The repository can use either the locally unpacked pandoc/Perl packages in
+    ``.cache/phase1/official/local-packages`` or system ``pandoc`` +
+    ``XML::LibXML`` installed by the user (see README).
+    """
+    if not CONVERTER.is_dir() or not (LGEVAL / "bin" / "evaluate").is_file():
+        raise FileNotFoundError(
+            "Official CROHME tools are missing. Run scripts/setup_symlg_tools.sh "
+            "or follow the SymLG section in README.md."
+        )
     env = os.environ.copy()
-    parts = [str(shim_dir), str(VENV_BIN), str(PANDOC_REAL.parent)]
+    parts: list[str] = []
+    if PANDOC_REAL.is_file():
+        shim_dir.mkdir(parents=True, exist_ok=True)
+        shim = shim_dir / "pandoc"
+        shim.write_text(
+            "#!/bin/sh\n"
+            'exec "$PANDOC_REAL" --data-dir="$PANDOC_DATA_DIR" "$@"\n',
+            encoding="utf-8",
+        )
+        shim.chmod(0o755)
+        parts.append(str(shim_dir))
+        env["PANDOC_REAL"] = str(PANDOC_REAL)
+        env["PANDOC_DATA_DIR"] = str(PANDOC_DATA)
+    if LOCAL_LIB.is_dir():
+        env["LD_LIBRARY_PATH"] = os.pathsep.join(
+            [str(LOCAL_LIB), env.get("LD_LIBRARY_PATH", "")]
+        ).rstrip(os.pathsep)
+    perl_paths = [p for p in (LOCAL_PERL5, LOCAL_PERL_ARCH) if p.is_dir()]
+    if perl_paths:
+        env["PERL5LIB"] = os.pathsep.join(
+            [*(str(p) for p in perl_paths), env.get("PERL5LIB", "")]
+        ).rstrip(os.pathsep)
+    if VENV_BIN.is_dir():
+        parts.append(str(VENV_BIN))
+    if PANDOC_REAL.parent.is_dir() and PANDOC_REAL.is_file():
+        parts.append(str(PANDOC_REAL.parent))
     env["PATH"] = os.pathsep.join(parts + [env.get("PATH", "")])
-    env["LD_LIBRARY_PATH"] = os.pathsep.join(
-        [str(LOCAL_LIB), env.get("LD_LIBRARY_PATH", "")]
-    ).rstrip(os.pathsep)
-    env["PERL5LIB"] = os.pathsep.join(
-        [str(LOCAL_PERL5), str(LOCAL_PERL_ARCH), env.get("PERL5LIB", "")]
-    ).rstrip(os.pathsep)
     env["PYTHONPATH"] = os.pathsep.join(
         [str(OFFICIAL), str(LGEVAL), env.get("PYTHONPATH", "")]
     ).rstrip(os.pathsep)
     env["LgEvalDir"] = str(LGEVAL)
     env["CROHMELibDir"] = str(OFFICIAL / "crohmelib")
-    env["PANDOC_REAL"] = str(PANDOC_REAL)
-    env["PANDOC_DATA_DIR"] = str(PANDOC_DATA)
     return env
 
 

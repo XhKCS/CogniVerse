@@ -48,14 +48,6 @@ if [ ! -s "$E2B_DATA_ROOT/manifests/photo_test.jsonl" ]; then
   exit 2
 fi
 
-verify_delivery() {
-  "$PY" -I scripts/verify_e4_delivery.py \
-    --output reports/e4/E4_25_delivery/integration_checks.json \
-    > reports/e4/E4_25_delivery/integration_checks.log 2>&1 || {
-      echo "E4 delivery verification failed; see reports/e4/E4_25_delivery/integration_checks.log" >&2
-      exit 1
-    }
-}
 
 require_gpu() {
   local free_mib util_pct
@@ -96,7 +88,6 @@ data_root_for() {
   esac
 }
 
-verify_delivery
 
 for epoch in $EPOCHS; do
   adapter="$ROOT/checkpoints/qwen3vl_lora/e4-25/epoch${epoch}"

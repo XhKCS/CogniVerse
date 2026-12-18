@@ -1,0 +1,6343 @@
+{
+  "schema": "cogniverse-photo-test-490-v1",
+  "created_at": "2026-12-08T03:28:12.823813+00:00",
+  "description": "490 条从 CROHME 官方训练集抽取的单行公式；按结构形状去重，7 名组员各 70 条。",
+  "source": {
+    "split": "crohme_officialtrain",
+    "selection": "unique latex_target, 6-40 tokens, BTTR vocabulary, one representative per alphanumeric-shape",
+    "official_test_used": false
+  },
+  "members": [
+    {
+      "member": 1,
+      "range": [
+        1,
+        70
+      ],
+      "count": 70
+    },
+    {
+      "member": 2,
+      "range": [
+        71,
+        140
+      ],
+      "count": 70
+    },
+    {
+      "member": 3,
+      "range": [
+        141,
+        210
+      ],
+      "count": 70
+    },
+    {
+      "member": 4,
+      "range": [
+        211,
+        280
+      ],
+      "count": 70
+    },
+    {
+      "member": 5,
+      "range": [
+        281,
+        350
+      ],
+      "count": 70
+    },
+    {
+      "member": 6,
+      "range": [
+        351,
+        420
+      ],
+      "count": 70
+    },
+    {
+      "member": 7,
+      "range": [
+        421,
+        490
+      ],
+      "count": 70
+    }
+  ],
+  "categories": {
+    "A": "分式与分式运算",
+    "B": "根式与幂",
+    "C": "上下标与求和/积分",
+    "D": "上标与指数",
+    "E": "下标与基础方程",
+    "F": "复杂嵌套",
+    "G": "基础表达式与不等式"
+  },
+  "quality_blocklist": [
+    {
+      "latex": "\\gamma^{5}=\\gamma^{0}\\gamma^{1}\\gamma^{2}\\gamma^{3}",
+      "reason": "gamma5 normally needs an i factor; misleading without context",
+      "source_sample_id": "crohme_officialtrain_formulaire031-equation043"
+    },
+    {
+      "latex": "\\frac{\\sqrt{1+\\cos^{2}(\\theta)}}{2}=\\cos(2\\theta)",
+      "reason": "not a general identity",
+      "source_sample_id": "crohme_officialtrain_2009213-137-66"
+    },
+    {
+      "latex": "\\cos(\\theta)=\\frac{1-2}{1+2}=-\\frac{1}{3}",
+      "reason": "right-hand side is constant; misleading as a stand-alone formula",
+      "source_sample_id": "crohme_officialtrain_formulaire029-equation053"
+    },
+    {
+      "latex": "\\sum_{i=0}^{n}ni=2^{n}",
+      "reason": "false for general n",
+      "source_sample_id": "crohme_officialtrain_MfrDB3057"
+    },
+    {
+      "latex": "(1+x)^{n}=\\sum_{k=0}^{\\infty}nkx^{k}",
+      "reason": "false binomial-series identity",
+      "source_sample_id": "crohme_officialtrain_MfrDB3378"
+    }
+  ],
+  "formulas": [
+    {
+      "number": 1,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "uv=-\\frac{5}{9}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "1.png",
+      "source_sample_id": "crohme_officialtrain_formulaire038-equation049",
+      "shape": "# # = - \\frac { # } { # }"
+    },
+    {
+      "number": 2,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "-a-b\\sqrt{2}",
+      "tags": [
+        "root"
+      ],
+      "filename": "2.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation061",
+      "shape": "- # - # \\sqrt { # }"
+    },
+    {
+      "number": 3,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "S_{n}=\\sum_{k=1}^{n}a_{k}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "3.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1463",
+      "shape": "# _ { # } = \\sum _ { # = # } ^ { # } # _ { # }"
+    },
+    {
+      "number": 4,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "(-a)^{n}=a^{n}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "4.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation041",
+      "shape": "( - # ) ^ { # } = # ^ { # }"
+    },
+    {
+      "number": 5,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "f(k_{1})(h_{2})=h_{2}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "5.png",
+      "source_sample_id": "crohme_officialtrain_formulaire026-equation017",
+      "shape": "# ( # _ { # } ) ( # _ { # } ) = # _ { # }"
+    },
+    {
+      "number": 6,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "f(z)=(z-z_{j})^{n_{j}}g(z)",
+      "tags": [
+        "subscript",
+        "superscript",
+        "nested"
+      ],
+      "filename": "6.png",
+      "source_sample_id": "crohme_officialtrain_formulaire010-equation012",
+      "shape": "# ( # ) = ( # - # _ { # } ) ^ { # _ { # } } # ( # )"
+    },
+    {
+      "number": 7,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "f(x)\\leq g(x)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "7.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation043",
+      "shape": "# ( # ) \\leq # ( # )"
+    },
+    {
+      "number": 8,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "y=f(a)+\\frac{f(c)-f(a)}{c-a}(x-a)",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "8.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0059",
+      "shape": "# = # ( # ) + \\frac { # ( # ) - # ( # ) } { # - # } ( # - # )"
+    },
+    {
+      "number": 9,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "(2\\sqrt{21}-9)x^{2}+x+8-2\\sqrt{21}=0",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "9.png",
+      "source_sample_id": "crohme_officialtrain_formulaire021-equation038",
+      "shape": "( # \\sqrt { # # } - # ) # ^ { # } + # + # - # \\sqrt { # # } = #"
+    },
+    {
+      "number": 10,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "\\int_{0}^{+\\infty}\\frac{\\sin(x)}{x}dx=\\frac{\\pi}{2}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "10.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation032",
+      "shape": "\\int _ { # } ^ { + \\infty } \\frac { \\sin ( # ) } { # } # # = \\frac { \\pi } { # }"
+    },
+    {
+      "number": 11,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "p^{2}+6p+5=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "11.png",
+      "source_sample_id": "crohme_officialtrain_formulaire026-equation004",
+      "shape": "# ^ { # } + # # + # = #"
+    },
+    {
+      "number": 12,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "(1-j)l_{1}=c-jb",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "12.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation039",
+      "shape": "( # - # ) # _ { # } = # - # #"
+    },
+    {
+      "number": 13,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "y=\\frac{ax^{3}+bx^{2}+cx+d}{x}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "13.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation041",
+      "shape": "# = \\frac { # # ^ { # } + # # ^ { # } + # # + # } { # }"
+    },
+    {
+      "number": 14,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "X=x+iy",
+      "tags": [
+        "plain"
+      ],
+      "filename": "14.png",
+      "source_sample_id": "crohme_officialtrain_formulaire039-equation031",
+      "shape": "# = # + # #"
+    },
+    {
+      "number": 15,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "r=\\frac{p}{2\\pi}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "15.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation029",
+      "shape": "# = \\frac { # } { # \\pi }"
+    },
+    {
+      "number": 16,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "\\sqrt{1+x}",
+      "tags": [
+        "root"
+      ],
+      "filename": "16.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation058",
+      "shape": "\\sqrt { # + # }"
+    },
+    {
+      "number": 17,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "\\int^{H}_{\\sigma-n}4dg_{j}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "17.png",
+      "source_sample_id": "crohme_officialtrain_200922-947-83",
+      "shape": "\\int ^ { # } _ { \\sigma - # } # # # _ { # }"
+    },
+    {
+      "number": 18,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "X^{3}+b=aX",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "18.png",
+      "source_sample_id": "crohme_officialtrain_formulaire039-equation003",
+      "shape": "# ^ { # } + # = # #"
+    },
+    {
+      "number": 19,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "y(0)=\\alpha_{1}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "19.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation071",
+      "shape": "# ( # ) = \\alpha _ { # }"
+    },
+    {
+      "number": 20,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "\\sqrt{a}=2^{-n}\\sqrt{4^{n}a}",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "20.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1327",
+      "shape": "\\sqrt { # } = # ^ { - # } \\sqrt { # ^ { # } # }"
+    },
+    {
+      "number": 21,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "a(b+c)=ab+ac",
+      "tags": [
+        "plain"
+      ],
+      "filename": "21.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0073",
+      "shape": "# ( # + # ) = # # + # #"
+    },
+    {
+      "number": 22,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "\\sin(\\frac{\\pi}{3})=\\frac{1}{2}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "22.png",
+      "source_sample_id": "crohme_officialtrain_2009210-947-48",
+      "shape": "\\sin ( \\frac { \\pi } { # } ) = \\frac { # } { # }"
+    },
+    {
+      "number": 23,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "\\sqrt{C-\\lambda}",
+      "tags": [
+        "root"
+      ],
+      "filename": "23.png",
+      "source_sample_id": "crohme_officialtrain_200923-1253-143",
+      "shape": "\\sqrt { # - \\lambda }"
+    },
+    {
+      "number": 24,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "\\int\\limits_{0}^{+\\infty}x^{n}e^{-x}dx=n!",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "24.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1271",
+      "shape": "\\int \\limits _ { # } ^ { + \\infty } # ^ { # } # ^ { - # } # # = # !"
+    },
+    {
+      "number": 25,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "2^{x}=50x",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "25.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0375",
+      "shape": "# ^ { # } = # # #"
+    },
+    {
+      "number": 26,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "u_{n+1}=(n+1)u_{n}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "26.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation049",
+      "shape": "# _ { # + # } = ( # + # ) # _ { # }"
+    },
+    {
+      "number": 27,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "\\sqrt{3}=\\frac{11\\alpha-\\alpha^{3}}{2}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "27.png",
+      "source_sample_id": "crohme_officialtrain_formulaire005-equation051",
+      "shape": "\\sqrt { # } = \\frac { # # \\alpha - \\alpha ^ { # } } { # }"
+    },
+    {
+      "number": 28,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "6a+2b=2x+y",
+      "tags": [
+        "plain"
+      ],
+      "filename": "28.png",
+      "source_sample_id": "crohme_officialtrain_formulaire038-equation006",
+      "shape": "# # + # # = # # + #"
+    },
+    {
+      "number": 29,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "G-M\\leq\\frac{I}{\\pi}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "29.png",
+      "source_sample_id": "crohme_officialtrain_200923-1253-194",
+      "shape": "# - # \\leq \\frac { # } { \\pi }"
+    },
+    {
+      "number": 30,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "\\sqrt{3}^{H}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "30.png",
+      "source_sample_id": "crohme_officialtrain_200925-1126-189",
+      "shape": "\\sqrt { # } ^ { # }"
+    },
+    {
+      "number": 31,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "\\int(2^{x}-3e^{x})dx",
+      "tags": [
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "31.png",
+      "source_sample_id": "crohme_officialtrain_TrainData2_0_sub_61",
+      "shape": "\\int ( # ^ { # } - # # ^ { # } ) # #"
+    },
+    {
+      "number": 32,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "(x+1)(8x^{3}-4x^{2}-4x+1)=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "32.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation026",
+      "shape": "( # + # ) ( # # ^ { # } - # # ^ { # } - # # + # ) = #"
+    },
+    {
+      "number": 33,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "h=c_{0}+mf",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "33.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation032",
+      "shape": "# = # _ { # } + # #"
+    },
+    {
+      "number": 34,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "t=k\\sqrt{\\frac{m}{q}}",
+      "tags": [
+        "fraction",
+        "root",
+        "nested"
+      ],
+      "filename": "34.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation059",
+      "shape": "# = # \\sqrt { \\frac { # } { # } }"
+    },
+    {
+      "number": 35,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "B(p)<q+G",
+      "tags": [
+        "plain"
+      ],
+      "filename": "35.png",
+      "source_sample_id": "crohme_officialtrain_200923-1254-88",
+      "shape": "# ( # ) < # + #"
+    },
+    {
+      "number": 36,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "z=x-\\frac{b}{3a}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "36.png",
+      "source_sample_id": "crohme_officialtrain_formulaire020-equation013",
+      "shape": "# = # - \\frac { # } { # # }"
+    },
+    {
+      "number": 37,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "-u-\\sqrt{e}",
+      "tags": [
+        "root"
+      ],
+      "filename": "37.png",
+      "source_sample_id": "crohme_officialtrain_200923-1251-248",
+      "shape": "- # - \\sqrt { # }"
+    },
+    {
+      "number": 38,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "g_{0}=\\sum_{n=0}^{p-1}(\\frac{n}{p})",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "38.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0110",
+      "shape": "# _ { # } = \\sum _ { # = # } ^ { # - # } ( \\frac { # } { # } )"
+    },
+    {
+      "number": 39,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "f(xhx^{-1})=f(x)f(x^{-1})",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "39.png",
+      "source_sample_id": "crohme_officialtrain_formulaire010-equation047",
+      "shape": "# ( # # # ^ { - # } ) = # ( # ) # ( # ^ { - # } )"
+    },
+    {
+      "number": 40,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "f(x_{0})=Y",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "40.png",
+      "source_sample_id": "crohme_officialtrain_formulaire017-equation068",
+      "shape": "# ( # _ { # } ) = #"
+    },
+    {
+      "number": 41,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "\\frac{3^{2}}{x}=\\sqrt{16}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "41.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0870",
+      "shape": "\\frac { # ^ { # } } { # } = \\sqrt { # # }"
+    },
+    {
+      "number": 42,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "f(xy)=f(x)+f(y)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "42.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0040",
+      "shape": "# ( # # ) = # ( # ) + # ( # )"
+    },
+    {
+      "number": 43,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "\\frac{19x}{4}=\\frac{3}{4}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "43.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation033",
+      "shape": "\\frac { # # # } { # } = \\frac { # } { # }"
+    },
+    {
+      "number": 44,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "\\sqrt{(x)}",
+      "tags": [
+        "root"
+      ],
+      "filename": "44.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation058",
+      "shape": "\\sqrt { ( # ) }"
+    },
+    {
+      "number": 45,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "\\int_{a}^{b}f(x)dx\\leq\\int_{a}^{b}g(x)dx",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "45.png",
+      "source_sample_id": "crohme_officialtrain_formulaire029-equation011",
+      "shape": "\\int _ { # } ^ { # } # ( # ) # # \\leq \\int _ { # } ^ { # } # ( # ) # #"
+    },
+    {
+      "number": 46,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "kw^{k-1}=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "46.png",
+      "source_sample_id": "crohme_officialtrain_formulaire022-equation007",
+      "shape": "# # ^ { # - # } = #"
+    },
+    {
+      "number": 47,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "a_{n}s_{2}+a_{n-1}s_{1}+2a_{n-2}=0",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "47.png",
+      "source_sample_id": "crohme_officialtrain_formulaire004-equation041",
+      "shape": "# _ { # } # _ { # } + # _ { # - # } # _ { # } + # # _ { # - # } = #"
+    },
+    {
+      "number": 48,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "\\frac{1-q}{(u+q)^{2}}+u=0",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "48.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation014",
+      "shape": "\\frac { # - # } { ( # + # ) ^ { # } } + # = #"
+    },
+    {
+      "number": 49,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "a+b=b+a",
+      "tags": [
+        "plain"
+      ],
+      "filename": "49.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0072",
+      "shape": "# + # = # + #"
+    },
+    {
+      "number": 50,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "\\tan z=\\frac{\\sin z}{\\cos z}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "50.png",
+      "source_sample_id": "crohme_officialtrain_TrainData1_0_sub_7",
+      "shape": "\\tan # = \\frac { \\sin # } { \\cos # }"
+    },
+    {
+      "number": 51,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "\\sqrt{H}+g+c",
+      "tags": [
+        "root"
+      ],
+      "filename": "51.png",
+      "source_sample_id": "crohme_officialtrain_200926-131-165",
+      "shape": "\\sqrt { # } + # + #"
+    },
+    {
+      "number": 52,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "\\int\\frac{1}{h(y)}dy=\\int g(x)dx",
+      "tags": [
+        "fraction",
+        "integral_sum"
+      ],
+      "filename": "52.png",
+      "source_sample_id": "crohme_officialtrain_formulaire020-equation074",
+      "shape": "\\int \\frac { # } { # ( # ) } # # = \\int # ( # ) # #"
+    },
+    {
+      "number": 53,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "a_{n}=n^{-\\beta}",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "53.png",
+      "source_sample_id": "crohme_officialtrain_formulaire004-equation068",
+      "shape": "# _ { # } = # ^ { - \\beta }"
+    },
+    {
+      "number": 54,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "d_{fr}=d_{tc}+h_{fr}-t_{br}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "54.png",
+      "source_sample_id": "crohme_officialtrain_formulaire021-equation019",
+      "shape": "# _ { # # } = # _ { # # } + # _ { # # } - # _ { # # }"
+    },
+    {
+      "number": 55,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "v_{2}=j^{2}e^{\\frac{-2i\\pi}{9}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "nested"
+      ],
+      "filename": "55.png",
+      "source_sample_id": "crohme_officialtrain_formulaire009-equation017",
+      "shape": "# _ { # } = # ^ { # } # ^ { \\frac { - # # \\pi } { # } }"
+    },
+    {
+      "number": 56,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "o+\\theta\\leq(o)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "56.png",
+      "source_sample_id": "crohme_officialtrain_200923-1254-99",
+      "shape": "# + \\theta \\leq ( # )"
+    },
+    {
+      "number": 57,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "x<\\frac{c-b}{a}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "57.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1320",
+      "shape": "# < \\frac { # - # } { # }"
+    },
+    {
+      "number": 58,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "x^{4}-4x^{3}\\sqrt{2}+2x^{2}+4x\\sqrt{2}+1",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "58.png",
+      "source_sample_id": "crohme_officialtrain_formulaire005-equation068",
+      "shape": "# ^ { # } - # # ^ { # } \\sqrt { # } + # # ^ { # } + # # \\sqrt { # } + #"
+    },
+    {
+      "number": 59,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "h(r)=\\int_{-\\infty}^{\\infty}g(u)e^{iru}du",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "59.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation032",
+      "shape": "# ( # ) = \\int _ { - \\infty } ^ { \\infty } # ( # ) # ^ { # # # } # #"
+    },
+    {
+      "number": 60,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "e^{i\\theta}=\\cos(\\theta)+i\\sin(\\theta)",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "60.png",
+      "source_sample_id": "crohme_officialtrain_formulaire039-equation041",
+      "shape": "# ^ { # \\theta } = \\cos ( \\theta ) + # \\sin ( \\theta )"
+    },
+    {
+      "number": 61,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "g=g_{x}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "61.png",
+      "source_sample_id": "crohme_officialtrain_formulaire024-equation023",
+      "shape": "# = # _ { # }"
+    },
+    {
+      "number": 62,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "2=\\frac{p^{2}}{q^{2}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "62.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation042",
+      "shape": "# = \\frac { # ^ { # } } { # ^ { # } }"
+    },
+    {
+      "number": 63,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "50!\\cdot n=48!",
+      "tags": [
+        "plain"
+      ],
+      "filename": "63.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1244",
+      "shape": "# # ! \\cdot # = # # !"
+    },
+    {
+      "number": 64,
+      "member": 1,
+      "category": "分式与分式运算",
+      "latex": "X_{2}=\\frac{-2-2i}{2}=-1-i",
+      "tags": [
+        "fraction",
+        "subscript"
+      ],
+      "filename": "64.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation031",
+      "shape": "# _ { # } = \\frac { - # - # # } { # } = - # - #"
+    },
+    {
+      "number": 65,
+      "member": 1,
+      "category": "根式与幂",
+      "latex": "-f\\sqrt{M}",
+      "tags": [
+        "root"
+      ],
+      "filename": "65.png",
+      "source_sample_id": "crohme_officialtrain_200924-1312-124",
+      "shape": "- # \\sqrt { # }"
+    },
+    {
+      "number": 66,
+      "member": 1,
+      "category": "上下标与求和/积分",
+      "latex": "f(z)=\\sum_{n=-\\infty}^{+\\infty}a_{n}(z-a)^{n}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "66.png",
+      "source_sample_id": "crohme_officialtrain_formulaire021-equation059",
+      "shape": "# ( # ) = \\sum _ { # = - \\infty } ^ { + \\infty } # _ { # } ( # - # ) ^ { # }"
+    },
+    {
+      "number": 67,
+      "member": 1,
+      "category": "上标与指数",
+      "latex": "u_{2}=a^{2}u_{0}+ab+b",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "67.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation014",
+      "shape": "# _ { # } = # ^ { # } # _ { # } + # # + #"
+    },
+    {
+      "number": 68,
+      "member": 1,
+      "category": "下标与基础方程",
+      "latex": "\\beta_{n+1}=\\beta_{n}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "68.png",
+      "source_sample_id": "crohme_officialtrain_formulaire014-equation026",
+      "shape": "\\beta _ { # + # } = \\beta _ { # }"
+    },
+    {
+      "number": 69,
+      "member": 1,
+      "category": "复杂嵌套",
+      "latex": "\\frac{a}{b}+\\frac{-a}{b}=\\frac{0}{b^{2}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "69.png",
+      "source_sample_id": "crohme_officialtrain_formulaire017-equation041",
+      "shape": "\\frac { # } { # } + \\frac { - # } { # } = \\frac { # } { # ^ { # } }"
+    },
+    {
+      "number": 70,
+      "member": 1,
+      "category": "基础表达式与不等式",
+      "latex": "\\sin(a+b)=\\sin a\\cos b+\\cos a\\sin b",
+      "tags": [
+        "plain"
+      ],
+      "filename": "70.png",
+      "source_sample_id": "crohme_officialtrain_formulaire033-equation001",
+      "shape": "\\sin ( # + # ) = \\sin # \\cos # + \\cos # \\sin #"
+    },
+    {
+      "number": 71,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "5x-\\frac{1}{4}x+\\frac{1}{4}=1",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "71.png",
+      "source_sample_id": "crohme_officialtrain_formulaire031-equation018",
+      "shape": "# # - \\frac { # } { # } # + \\frac { # } { # } = #"
+    },
+    {
+      "number": 72,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "C>\\sqrt{q}",
+      "tags": [
+        "root"
+      ],
+      "filename": "72.png",
+      "source_sample_id": "crohme_officialtrain_200923-1253-253",
+      "shape": "# > \\sqrt { # }"
+    },
+    {
+      "number": 73,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "r<\\int\\gamma dB",
+      "tags": [
+        "integral_sum"
+      ],
+      "filename": "73.png",
+      "source_sample_id": "crohme_officialtrain_200923-1254-357",
+      "shape": "# < \\int \\gamma # #"
+    },
+    {
+      "number": 74,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "8y^{3}-4py^{2}-8ry+4rp-q^{2}=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "74.png",
+      "source_sample_id": "crohme_officialtrain_formulaire029-equation042",
+      "shape": "# # ^ { # } - # # # ^ { # } - # # # + # # # - # ^ { # } = #"
+    },
+    {
+      "number": 75,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "y=zy_{1}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "75.png",
+      "source_sample_id": "crohme_officialtrain_formulaire029-equation046",
+      "shape": "# = # # _ { # }"
+    },
+    {
+      "number": 76,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "c_{i}=y^{2}z^{m_{i}}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "nested"
+      ],
+      "filename": "76.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation057",
+      "shape": "# _ { # } = # ^ { # } # ^ { # _ { # } }"
+    },
+    {
+      "number": 77,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "(y-3)(y+3)+y(y+3)=0",
+      "tags": [
+        "plain"
+      ],
+      "filename": "77.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1247",
+      "shape": "( # - # ) ( # + # ) + # ( # + # ) = #"
+    },
+    {
+      "number": 78,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "\\frac{dy}{dt}=y(a-by)",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "78.png",
+      "source_sample_id": "crohme_officialtrain_formulaire018-equation027",
+      "shape": "\\frac { # # } { # # } = # ( # - # # )"
+    },
+    {
+      "number": 79,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "u^{3}=2+\\sqrt{-121}=2+11\\sqrt{-1}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "79.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation054",
+      "shape": "# ^ { # } = # + \\sqrt { - # # # } = # + # # \\sqrt { - # }"
+    },
+    {
+      "number": 80,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "\\int\\limits_{a}^{b}f(x)dx=F(b)-F(a)",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "80.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1269",
+      "shape": "\\int \\limits _ { # } ^ { # } # ( # ) # # = # ( # ) - # ( # )"
+    },
+    {
+      "number": 81,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "r^{2}=x^{2}+y^{2}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "81.png",
+      "source_sample_id": "crohme_officialtrain_formulaire033-equation033",
+      "shape": "# ^ { # } = # ^ { # } + # ^ { # }"
+    },
+    {
+      "number": 82,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "j=a_{1}a_{2}a_{3}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "82.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation042",
+      "shape": "# = # _ { # } # _ { # } # _ { # }"
+    },
+    {
+      "number": 83,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "\\sin(\\frac{\\pi}{4})=\\frac{1}{\\sqrt{2}}",
+      "tags": [
+        "fraction",
+        "root",
+        "nested"
+      ],
+      "filename": "83.png",
+      "source_sample_id": "crohme_officialtrain_2009210-947-44",
+      "shape": "\\sin ( \\frac { \\pi } { # } ) = \\frac { # } { \\sqrt { # } }"
+    },
+    {
+      "number": 84,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "f(x)+g(x)=0",
+      "tags": [
+        "plain"
+      ],
+      "filename": "84.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0081",
+      "shape": "# ( # ) + # ( # ) = #"
+    },
+    {
+      "number": 85,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "\\pi=\\frac{2\\pi}{2}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "85.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation023",
+      "shape": "\\pi = \\frac { # \\pi } { # }"
+    },
+    {
+      "number": 86,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "\\sqrt{-P+y}",
+      "tags": [
+        "root"
+      ],
+      "filename": "86.png",
+      "source_sample_id": "crohme_officialtrain_200923-1556-245",
+      "shape": "\\sqrt { - # + # }"
+    },
+    {
+      "number": 87,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{i=1}^{5}d_{i}^{2}=24",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "87.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation048",
+      "shape": "\\sum _ { # = # } ^ { # } # _ { # } ^ { # } = # #"
+    },
+    {
+      "number": 88,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "\\cos(2x)=\\cos^{2}(x)-\\sin^{2}(x)",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "88.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation036",
+      "shape": "\\cos ( # # ) = \\cos ^ { # } ( # ) - \\sin ^ { # } ( # )"
+    },
+    {
+      "number": 89,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "a_{1}a_{2}=a_{3}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "89.png",
+      "source_sample_id": "crohme_officialtrain_formulaire039-equation019",
+      "shape": "# _ { # } # _ { # } = # _ { # }"
+    },
+    {
+      "number": 90,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "k=\\sin\\frac{\\theta_{0}}{2}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "nested"
+      ],
+      "filename": "90.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation048",
+      "shape": "# = \\sin \\frac { \\theta _ { # } } { # }"
+    },
+    {
+      "number": 91,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "|a-b|\\leq|a-c|+|c+b|",
+      "tags": [
+        "plain"
+      ],
+      "filename": "91.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB2002",
+      "shape": "| # - # | \\leq | # - # | + | # + # |"
+    },
+    {
+      "number": 92,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "\\theta=\\frac{\\alpha}{180}\\pi",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "92.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation052",
+      "shape": "\\theta = \\frac { \\alpha } { # # # } \\pi"
+    },
+    {
+      "number": 93,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "\\sqrt{x}^{k\\Delta}(i_{L})",
+      "tags": [
+        "subscript",
+        "superscript",
+        "root"
+      ],
+      "filename": "93.png",
+      "source_sample_id": "crohme_officialtrain_200923-131-300",
+      "shape": "\\sqrt { # } ^ { # \\Delta } ( # _ { # } )"
+    },
+    {
+      "number": 94,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "\\int2xdx=x^{2}+C",
+      "tags": [
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "94.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1621",
+      "shape": "\\int # # # # = # ^ { # } + #"
+    },
+    {
+      "number": 95,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "q(x)=a_{11}x_{1}^{2}",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "95.png",
+      "source_sample_id": "crohme_officialtrain_formulaire039-equation074",
+      "shape": "# ( # ) = # _ { # # } # _ { # } ^ { # }"
+    },
+    {
+      "number": 96,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "t_{2}=r_{2}-t_{1}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "96.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation007",
+      "shape": "# _ { # } = # _ { # } - # _ { # }"
+    },
+    {
+      "number": 97,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "1+z=\\frac{a_{0}}{a(t)}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "nested"
+      ],
+      "filename": "97.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation032",
+      "shape": "# + # = \\frac { # _ { # } } { # ( # ) }"
+    },
+    {
+      "number": 98,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "\\cos(a+b)=\\cos(a)\\cos(b)-\\sin(a)\\sin(b)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "98.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation003",
+      "shape": "\\cos ( # + # ) = \\cos ( # ) \\cos ( # ) - \\sin ( # ) \\sin ( # )"
+    },
+    {
+      "number": 99,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "\\frac{dcn(u)}{du}=-sn(u)dn(u)",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "99.png",
+      "source_sample_id": "crohme_officialtrain_formulaire020-equation047",
+      "shape": "\\frac { # # # ( # ) } { # # } = - # # ( # ) # # ( # )"
+    },
+    {
+      "number": 100,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "x^{4}-x^{3}\\sqrt{2}-3x^{2}+3x\\sqrt{2}-1",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "100.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation028",
+      "shape": "# ^ { # } - # ^ { # } \\sqrt { # } - # # ^ { # } + # # \\sqrt { # } - #"
+    },
+    {
+      "number": 101,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "f(z)=\\sum_{n=-\\infty}^{\\infty}a_{n}(f)z^{n}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "101.png",
+      "source_sample_id": "crohme_officialtrain_formulaire012-equation032",
+      "shape": "# ( # ) = \\sum _ { # = - \\infty } ^ { \\infty } # _ { # } ( # ) # ^ { # }"
+    },
+    {
+      "number": 102,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "a_{1}^{q}=(x_{1}n+b_{1})^{q}",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "102.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation054",
+      "shape": "# _ { # } ^ { # } = ( # _ { # } # + # _ { # } ) ^ { # }"
+    },
+    {
+      "number": 103,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "z_{0}=\\theta",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "103.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation043",
+      "shape": "# _ { # } = \\theta"
+    },
+    {
+      "number": 104,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "\\int\\limits_{0}^{\\infty}\\frac{\\sin^{2}x}{x^{2}}=\\frac{\\pi}{2}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum",
+        "nested"
+      ],
+      "filename": "104.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1574",
+      "shape": "\\int \\limits _ { # } ^ { \\infty } \\frac { \\sin ^ { # } # } { # ^ { # } } = \\frac { \\pi } { # }"
+    },
+    {
+      "number": 105,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "\\phi(n)=(p-1)(q-1)=n+1-s",
+      "tags": [
+        "plain"
+      ],
+      "filename": "105.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation002",
+      "shape": "\\phi ( # ) = ( # - # ) ( # - # ) = # + # - #"
+    },
+    {
+      "number": 106,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "f(\\alpha)=\\frac{1}{2\\pi}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "106.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation051",
+      "shape": "# ( \\alpha ) = \\frac { # } { # \\pi }"
+    },
+    {
+      "number": 107,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "\\sqrt{\\phi+c}",
+      "tags": [
+        "root"
+      ],
+      "filename": "107.png",
+      "source_sample_id": "crohme_officialtrain_200923-1254-301",
+      "shape": "\\sqrt { \\phi + # }"
+    },
+    {
+      "number": 108,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum p_{i}=1",
+      "tags": [
+        "subscript",
+        "integral_sum"
+      ],
+      "filename": "108.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation004",
+      "shape": "\\sum # _ { # } = #"
+    },
+    {
+      "number": 109,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "x^{2}-x-6<0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "109.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1321",
+      "shape": "# ^ { # } - # - # < #"
+    },
+    {
+      "number": 110,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "n_{1}=-n_{2}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "110.png",
+      "source_sample_id": "crohme_officialtrain_formulaire026-equation011",
+      "shape": "# _ { # } = - # _ { # }"
+    },
+    {
+      "number": 111,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "y_{1}+y_{3}=\\sqrt{z_{2}}",
+      "tags": [
+        "subscript",
+        "root",
+        "nested"
+      ],
+      "filename": "111.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation048",
+      "shape": "# _ { # } + # _ { # } = \\sqrt { # _ { # } }"
+    },
+    {
+      "number": 112,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "x+(-x)=0",
+      "tags": [
+        "plain"
+      ],
+      "filename": "112.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation028",
+      "shape": "# + ( - # ) = #"
+    },
+    {
+      "number": 113,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "f(x)=\\frac{1}{1+x}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "113.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation018",
+      "shape": "# ( # ) = \\frac { # } { # + # }"
+    },
+    {
+      "number": 114,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "\\sqrt{V}^{\\beta}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "114.png",
+      "source_sample_id": "crohme_officialtrain_200926-1617-27",
+      "shape": "\\sqrt { # } ^ { \\beta }"
+    },
+    {
+      "number": 115,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "x=\\sum a+\\sum b",
+      "tags": [
+        "integral_sum"
+      ],
+      "filename": "115.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0666",
+      "shape": "# = \\sum # + \\sum #"
+    },
+    {
+      "number": 116,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "\\sin^{2}(x)=1-\\cos^{2}(x)",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "116.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation013",
+      "shape": "\\sin ^ { # } ( # ) = # - \\cos ^ { # } ( # )"
+    },
+    {
+      "number": 117,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "t_{0}\\leq t\\leq t_{1}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "117.png",
+      "source_sample_id": "crohme_officialtrain_formulaire010-equation002",
+      "shape": "# _ { # } \\leq # \\leq # _ { # }"
+    },
+    {
+      "number": 118,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "1+\\frac{h^{2}}{r^{2}}=\\frac{1}{\\sin^{2}\\alpha}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "118.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation004",
+      "shape": "# + \\frac { # ^ { # } } { # ^ { # } } = \\frac { # } { \\sin ^ { # } \\alpha }"
+    },
+    {
+      "number": 119,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "f(x)\\leq0",
+      "tags": [
+        "plain"
+      ],
+      "filename": "119.png",
+      "source_sample_id": "crohme_officialtrain_formulaire026-equation003",
+      "shape": "# ( # ) \\leq #"
+    },
+    {
+      "number": 120,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "h=\\frac{1}{2}gt^{2}",
+      "tags": [
+        "fraction",
+        "superscript"
+      ],
+      "filename": "120.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1132",
+      "shape": "# = \\frac { # } { # } # # ^ { # }"
+    },
+    {
+      "number": 121,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "\\sqrt{-t-o+h}",
+      "tags": [
+        "root"
+      ],
+      "filename": "121.png",
+      "source_sample_id": "crohme_officialtrain_200923-1254-173",
+      "shape": "\\sqrt { - # - # + # }"
+    },
+    {
+      "number": 122,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "\\int x^{p}(1-x)^{q}dx",
+      "tags": [
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "122.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation037",
+      "shape": "\\int # ^ { # } ( # - # ) ^ { # } # #"
+    },
+    {
+      "number": 123,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "w^{5}=1-w",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "123.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation052",
+      "shape": "# ^ { # } = # - #"
+    },
+    {
+      "number": 124,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "f_{n}=nf_{0}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "124.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation038",
+      "shape": "# _ { # } = # # _ { # }"
+    },
+    {
+      "number": 125,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "b=a\\sqrt{1-e^{2}}",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "125.png",
+      "source_sample_id": "crohme_officialtrain_formulaire035-equation011",
+      "shape": "# = # \\sqrt { # - # ^ { # } }"
+    },
+    {
+      "number": 126,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "a=b\\cos C+c\\cos B",
+      "tags": [
+        "plain"
+      ],
+      "filename": "126.png",
+      "source_sample_id": "crohme_officialtrain_76_Fabricio",
+      "shape": "# = # \\cos # + # \\cos #"
+    },
+    {
+      "number": 127,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "X=\\frac{x}{27}+\\frac{y}{13}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "127.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation011",
+      "shape": "# = \\frac { # } { # # } + \\frac { # } { # # }"
+    },
+    {
+      "number": 128,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "\\sigma(\\sqrt{\\beta})",
+      "tags": [
+        "root"
+      ],
+      "filename": "128.png",
+      "source_sample_id": "crohme_officialtrain_200926-131-133",
+      "shape": "\\sigma ( \\sqrt { \\beta } )"
+    },
+    {
+      "number": 129,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum q_{i}c_{i}^{0}=0",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "129.png",
+      "source_sample_id": "crohme_officialtrain_formulaire035-equation009",
+      "shape": "\\sum # _ { # } # _ { # } ^ { # } = #"
+    },
+    {
+      "number": 130,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "6x^{3}-6x^{2}+12x+7=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "130.png",
+      "source_sample_id": "crohme_officialtrain_formulaire022-equation066",
+      "shape": "# # ^ { # } - # # ^ { # } + # # # + # = #"
+    },
+    {
+      "number": 131,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "akb=-b(y-y_{0})",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "131.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation036",
+      "shape": "# # # = - # ( # - # _ { # } )"
+    },
+    {
+      "number": 132,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "A=\\sqrt{a+\\frac{1}{\\sqrt{a+\\frac{1}{\\sqrt{a}}}}}+\\sqrt{b}",
+      "tags": [
+        "fraction",
+        "root",
+        "nested"
+      ],
+      "filename": "132.png",
+      "source_sample_id": "crohme_officialtrain_KME1G3_0_sub_21",
+      "shape": "# = \\sqrt { # + \\frac { # } { \\sqrt { # + \\frac { # } { \\sqrt { # } } } } } + \\sqrt { # }"
+    },
+    {
+      "number": 133,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "p=2r+1",
+      "tags": [
+        "plain"
+      ],
+      "filename": "133.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation024",
+      "shape": "# = # # + #"
+    },
+    {
+      "number": 134,
+      "member": 2,
+      "category": "分式与分式运算",
+      "latex": "X^{2}-2\\times\\frac{5}{4}X+1=0",
+      "tags": [
+        "fraction",
+        "superscript"
+      ],
+      "filename": "134.png",
+      "source_sample_id": "crohme_officialtrain_formulaire022-equation058",
+      "shape": "# ^ { # } - # \\times \\frac { # } { # } # + # = #"
+    },
+    {
+      "number": 135,
+      "member": 2,
+      "category": "根式与幂",
+      "latex": "\\sqrt{a}\\sqrt{b}=\\sqrt{ab}",
+      "tags": [
+        "root"
+      ],
+      "filename": "135.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation061",
+      "shape": "\\sqrt { # } \\sqrt { # } = \\sqrt { # # }"
+    },
+    {
+      "number": 136,
+      "member": 2,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{n=0}^{\\infty}\\frac{1}{n!}=e",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "136.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0004",
+      "shape": "\\sum _ { # = # } ^ { \\infty } \\frac { # } { # ! } = #"
+    },
+    {
+      "number": 137,
+      "member": 2,
+      "category": "上标与指数",
+      "latex": "f(x)=x^{2}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "137.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0729",
+      "shape": "# ( # ) = # ^ { # }"
+    },
+    {
+      "number": 138,
+      "member": 2,
+      "category": "下标与基础方程",
+      "latex": "x(t)=v_{0}\\cos\\alpha t",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "138.png",
+      "source_sample_id": "crohme_officialtrain_formulaire005-equation067",
+      "shape": "# ( # ) = # _ { # } \\cos \\alpha #"
+    },
+    {
+      "number": 139,
+      "member": 2,
+      "category": "复杂嵌套",
+      "latex": "x=\\sqrt{r^{2}+a^{2}}\\sin\\theta\\cos\\phi",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "139.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation018",
+      "shape": "# = \\sqrt { # ^ { # } + # ^ { # } } \\sin \\theta \\cos \\phi"
+    },
+    {
+      "number": 140,
+      "member": 2,
+      "category": "基础表达式与不等式",
+      "latex": "\\log5+\\log4x=2",
+      "tags": [
+        "plain"
+      ],
+      "filename": "140.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1250",
+      "shape": "\\log # + \\log # # = #"
+    },
+    {
+      "number": 141,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "\\cos x\\leq\\frac{\\sin x}{x}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "141.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0089",
+      "shape": "\\cos # \\leq \\frac { \\sin # } { # }"
+    },
+    {
+      "number": 142,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "\\sqrt{Y-pa}",
+      "tags": [
+        "root"
+      ],
+      "filename": "142.png",
+      "source_sample_id": "crohme_officialtrain_200923-1553-276",
+      "shape": "\\sqrt { # - # # }"
+    },
+    {
+      "number": 143,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "\\mu+\\sum A\\leq\\sum j",
+      "tags": [
+        "integral_sum"
+      ],
+      "filename": "143.png",
+      "source_sample_id": "crohme_officialtrain_200922-1017-15",
+      "shape": "\\mu + \\sum # \\leq \\sum #"
+    },
+    {
+      "number": 144,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "f^{-1}(x)=\\log_{a}(x)",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "144.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation051",
+      "shape": "# ^ { - # } ( # ) = \\log _ { # } ( # )"
+    },
+    {
+      "number": 145,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "f(a_{1})\\leq f(a_{2})",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "145.png",
+      "source_sample_id": "crohme_officialtrain_formulaire020-equation028",
+      "shape": "# ( # _ { # } ) \\leq # ( # _ { # } )"
+    },
+    {
+      "number": 146,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "\\sum x-\\frac{\\beta}{k}\\neq\\frac{T-o}{y^{e}(\\phi)}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "integral_sum",
+        "nested"
+      ],
+      "filename": "146.png",
+      "source_sample_id": "crohme_officialtrain_2009212-952-16",
+      "shape": "\\sum # - \\frac { \\beta } { # } \\neq \\frac { # - # } { # ^ { # } ( \\phi ) }"
+    },
+    {
+      "number": 147,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "2\\pi xy=t",
+      "tags": [
+        "plain"
+      ],
+      "filename": "147.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation057",
+      "shape": "# \\pi # # = #"
+    },
+    {
+      "number": 148,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "\\tan(\\frac{\\pi}{2})=\\infty",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "148.png",
+      "source_sample_id": "crohme_officialtrain_2009212-952-68",
+      "shape": "\\tan ( \\frac { \\pi } { # } ) = \\infty"
+    },
+    {
+      "number": 149,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "-v-\\sqrt{zB}^{t}i_{nqk}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "root"
+      ],
+      "filename": "149.png",
+      "source_sample_id": "crohme_officialtrain_200923-1556-204",
+      "shape": "- # - \\sqrt { # # } ^ { # } # _ { # # # }"
+    },
+    {
+      "number": 150,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "\\int_{0}^{\\infty}dxx^{n}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "150.png",
+      "source_sample_id": "crohme_officialtrain_formulaire018-equation044",
+      "shape": "\\int _ { # } ^ { \\infty } # # # ^ { # }"
+    },
+    {
+      "number": 151,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "(x+1)^{n+1}=(x+1)(x+1)^{n}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "151.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB2919",
+      "shape": "( # + # ) ^ { # + # } = ( # + # ) ( # + # ) ^ { # }"
+    },
+    {
+      "number": 152,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "a_{2}=-1",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "152.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation028",
+      "shape": "# _ { # } = - #"
+    },
+    {
+      "number": 153,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "\\cos x=1-\\frac{x^{2}}{2}+o(x^{3})",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "153.png",
+      "source_sample_id": "crohme_officialtrain_formulaire022-equation029",
+      "shape": "\\cos # = # - \\frac { # ^ { # } } { # } + # ( # ^ { # } )"
+    },
+    {
+      "number": 154,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "q=1+\\alpha(1-\\cos\\theta)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "154.png",
+      "source_sample_id": "crohme_officialtrain_formulaire022-equation052",
+      "shape": "# = # + \\alpha ( # - \\cos \\theta )"
+    },
+    {
+      "number": 155,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "\\frac{p}{1-e}=a+c",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "155.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation022",
+      "shape": "\\frac { # } { # - # } = # + #"
+    },
+    {
+      "number": 156,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "\\sqrt{13h}",
+      "tags": [
+        "root"
+      ],
+      "filename": "156.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation024",
+      "shape": "\\sqrt { # # # }"
+    },
+    {
+      "number": 157,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{i=1}^{36}i=666",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "157.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation038",
+      "shape": "\\sum _ { # = # } ^ { # # } # = # # #"
+    },
+    {
+      "number": 158,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "e^{(t+u)a}=e^{ta}\\times e^{ua}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "158.png",
+      "source_sample_id": "crohme_officialtrain_formulaire001-equation039",
+      "shape": "# ^ { ( # + # ) # } = # ^ { # # } \\times # ^ { # # }"
+    },
+    {
+      "number": 159,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "r_{4}=-r_{0}-r_{1}-r_{2}-r_{3}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "159.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation006",
+      "shape": "# _ { # } = - # _ { # } - # _ { # } - # _ { # } - # _ { # }"
+    },
+    {
+      "number": 160,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "f(s)=\\sum_{n=1}^{\\infty}\\frac{a_{n}}{n^{s}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum",
+        "nested"
+      ],
+      "filename": "160.png",
+      "source_sample_id": "crohme_officialtrain_formulaire017-equation004",
+      "shape": "# ( # ) = \\sum _ { # = # } ^ { \\infty } \\frac { # _ { # } } { # ^ { # } }"
+    },
+    {
+      "number": 161,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "2+3xy>10",
+      "tags": [
+        "plain"
+      ],
+      "filename": "161.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB2808",
+      "shape": "# + # # # > # #"
+    },
+    {
+      "number": 162,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "\\gamma=1+\\frac{1}{n}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "162.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation001",
+      "shape": "\\gamma = # + \\frac { # } { # }"
+    },
+    {
+      "number": 163,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "\\sqrt{V+q}^{N}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "163.png",
+      "source_sample_id": "crohme_officialtrain_200923-131-169",
+      "shape": "\\sqrt { # + # } ^ { # }"
+    },
+    {
+      "number": 164,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "\\beta^{E+e}+0<\\int\\beta dk",
+      "tags": [
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "164.png",
+      "source_sample_id": "crohme_officialtrain_200922-947-167",
+      "shape": "\\beta ^ { # + # } + # < \\int \\beta # #"
+    },
+    {
+      "number": 165,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "x^{\\prime}=x\\cos\\theta+y\\sin\\theta",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "165.png",
+      "source_sample_id": "crohme_officialtrain_89_Fabricio",
+      "shape": "# ^ { \\prime } = # \\cos \\theta + # \\sin \\theta"
+    },
+    {
+      "number": 166,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "10a_{5}a_{2}-2a_{4}a_{3}=0",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "166.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation018",
+      "shape": "# # # _ { # } # _ { # } - # # _ { # } # _ { # } = #"
+    },
+    {
+      "number": 167,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "p=\\frac{r^{n+1}}{b^{n}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "167.png",
+      "source_sample_id": "crohme_officialtrain_formulaire017-equation019",
+      "shape": "# = \\frac { # ^ { # + # } } { # ^ { # } }"
+    },
+    {
+      "number": 168,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "\\sin x=\\sin(x+2\\pi k)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "168.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1299",
+      "shape": "\\sin # = \\sin ( # + # \\pi # )"
+    },
+    {
+      "number": 169,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "|x-\\frac{a}{b}|\\leq\\frac{1}{b(n+1)}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "169.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0095",
+      "shape": "| # - \\frac { # } { # } | \\leq \\frac { # } { # ( # + # ) }"
+    },
+    {
+      "number": 170,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "\\sqrt{A+\\infty}",
+      "tags": [
+        "root"
+      ],
+      "filename": "170.png",
+      "source_sample_id": "crohme_officialtrain_200922-949-178",
+      "shape": "\\sqrt { # + \\infty }"
+    },
+    {
+      "number": 171,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "X(t)=X(0)+\\int_{0}^{t}X(s)ds",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "171.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation057",
+      "shape": "# ( # ) = # ( # ) + \\int _ { # } ^ { # } # ( # ) # #"
+    },
+    {
+      "number": 172,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "y(x)=x^{2}-n",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "172.png",
+      "source_sample_id": "crohme_officialtrain_formulaire039-equation066",
+      "shape": "# ( # ) = # ^ { # } - #"
+    },
+    {
+      "number": 173,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "k_{1}=k_{2}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "173.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation033",
+      "shape": "# _ { # } = # _ { # }"
+    },
+    {
+      "number": 174,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "u_{1}=e^{\\frac{2i\\pi}{9}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "nested"
+      ],
+      "filename": "174.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation017",
+      "shape": "# _ { # } = # ^ { \\frac { # # \\pi } { # } }"
+    },
+    {
+      "number": 175,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "\\sin(-x)=-\\sin(x)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "175.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation061",
+      "shape": "\\sin ( - # ) = - \\sin ( # )"
+    },
+    {
+      "number": 176,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "\\frac{f(x)}{x}=\\sin\\frac{1}{x}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "176.png",
+      "source_sample_id": "crohme_officialtrain_formulaire020-equation071",
+      "shape": "\\frac { # ( # ) } { # } = \\sin \\frac { # } { # }"
+    },
+    {
+      "number": 177,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "x^{2}+2x\\sqrt{2}+1",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "177.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation068",
+      "shape": "# ^ { # } + # # \\sqrt { # } + #"
+    },
+    {
+      "number": 178,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{i=1}^{n}a_{ii}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "178.png",
+      "source_sample_id": "crohme_officialtrain_formulaire015-equation038",
+      "shape": "\\sum _ { # = # } ^ { # } # _ { # # }"
+    },
+    {
+      "number": 179,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "g_{ij}=-a^{2}(t)\\gamma_{ij}",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "179.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation019",
+      "shape": "# _ { # # } = - # ^ { # } ( # ) \\gamma _ { # # }"
+    },
+    {
+      "number": 180,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "a_{p}=p-n_{p}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "180.png",
+      "source_sample_id": "crohme_officialtrain_formulaire038-equation012",
+      "shape": "# _ { # } = # - # _ { # }"
+    },
+    {
+      "number": 181,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "\\int x^{2}dx=\\frac{x^{n+1}}{n+1}+C",
+      "tags": [
+        "fraction",
+        "superscript",
+        "integral_sum",
+        "nested"
+      ],
+      "filename": "181.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB2124",
+      "shape": "\\int # ^ { # } # # = \\frac { # ^ { # + # } } { # + # } + #"
+    },
+    {
+      "number": 182,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "x=\\sin(y)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "182.png",
+      "source_sample_id": "crohme_officialtrain_formulaire014-equation021",
+      "shape": "# = \\sin ( # )"
+    },
+    {
+      "number": 183,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "s=s_{0}t+\\frac{1}{2}at^{2}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript"
+      ],
+      "filename": "183.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1280",
+      "shape": "# = # _ { # } # + \\frac { # } { # } # # ^ { # }"
+    },
+    {
+      "number": 184,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "e-\\sqrt{E}^{\\mu}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "184.png",
+      "source_sample_id": "crohme_officialtrain_200926-1617-217",
+      "shape": "# - \\sqrt { # } ^ { \\mu }"
+    },
+    {
+      "number": 185,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "f-R=\\sum z",
+      "tags": [
+        "integral_sum"
+      ],
+      "filename": "185.png",
+      "source_sample_id": "crohme_officialtrain_200923-1251-57",
+      "shape": "# - # = \\sum #"
+    },
+    {
+      "number": 186,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "p^{2}\\neq0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "186.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation042",
+      "shape": "# ^ { # } \\neq #"
+    },
+    {
+      "number": 187,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "x_{i}\\neq0",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "187.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation013",
+      "shape": "# _ { # } \\neq #"
+    },
+    {
+      "number": 188,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "a=\\sqrt{b^{2}-c^{2}\\sin^{2}\\beta}+c\\cos\\beta",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "188.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation033",
+      "shape": "# = \\sqrt { # ^ { # } - # ^ { # } \\sin ^ { # } \\beta } + # \\cos \\beta"
+    },
+    {
+      "number": 189,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "f(x)=f(y)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "189.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation061",
+      "shape": "# ( # ) = # ( # )"
+    },
+    {
+      "number": 190,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "\\sin x+\\sin y=2\\sin(\\frac{x+y}{2})\\cos(\\frac{x-y}{2})",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "190.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1304",
+      "shape": "\\sin # + \\sin # = # \\sin ( \\frac { # + # } { # } ) \\cos ( \\frac { # - # } { # } )"
+    },
+    {
+      "number": 191,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "\\sqrt{m-h+I}",
+      "tags": [
+        "root"
+      ],
+      "filename": "191.png",
+      "source_sample_id": "crohme_officialtrain_2009213-137-136",
+      "shape": "\\sqrt { # - # + # }"
+    },
+    {
+      "number": 192,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "f(z)=\\sum_{n=0}^{\\infty}a_{n}(z-a)^{n}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "192.png",
+      "source_sample_id": "crohme_officialtrain_formulaire001-equation069",
+      "shape": "# ( # ) = \\sum _ { # = # } ^ { \\infty } # _ { # } ( # - # ) ^ { # }"
+    },
+    {
+      "number": 193,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "e^{ix}=\\cos x+i\\sin x",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "193.png",
+      "source_sample_id": "crohme_officialtrain_formulaire018-equation033",
+      "shape": "# ^ { # # } = \\cos # + # \\sin #"
+    },
+    {
+      "number": 194,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "a_{n-1}a_{n}=a_{1}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "194.png",
+      "source_sample_id": "crohme_officialtrain_formulaire015-equation042",
+      "shape": "# _ { # - # } # _ { # } = # _ { # }"
+    },
+    {
+      "number": 195,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "b=\\frac{4}{3}\\pi\\frac{(2r_{0})^{3}}{2}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "nested"
+      ],
+      "filename": "195.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation046",
+      "shape": "# = \\frac { # } { # } \\pi \\frac { ( # # _ { # } ) ^ { # } } { # }"
+    },
+    {
+      "number": 196,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "\\cos(\\beta)=\\sin(\\alpha)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "196.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation052",
+      "shape": "\\cos ( \\beta ) = \\sin ( \\alpha )"
+    },
+    {
+      "number": 197,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "\\frac{h}{k}=-\\frac{3}{2}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "197.png",
+      "source_sample_id": "crohme_officialtrain_formulaire021-equation074",
+      "shape": "\\frac { # } { # } = - \\frac { # } { # }"
+    },
+    {
+      "number": 198,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "f=d^{3}a_{2}+3bd^{2}a_{3}=27i\\sqrt{3}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "root"
+      ],
+      "filename": "198.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation063",
+      "shape": "# = # ^ { # } # _ { # } + # # # ^ { # } # _ { # } = # # # \\sqrt { # }"
+    },
+    {
+      "number": 199,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{i=2n+3m}^{10}ix",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "199.png",
+      "source_sample_id": "crohme_officialtrain_KME2G3_0_sub_30",
+      "shape": "\\sum _ { # = # # + # # } ^ { # # } # #"
+    },
+    {
+      "number": 200,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "f(x)=(x+1)(x^{2}+1)",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "200.png",
+      "source_sample_id": "crohme_officialtrain_formulaire035-equation041",
+      "shape": "# ( # ) = ( # + # ) ( # ^ { # } + # )"
+    },
+    {
+      "number": 201,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "\\gamma=\\gamma_{0}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "201.png",
+      "source_sample_id": "crohme_officialtrain_formulaire033-equation073",
+      "shape": "\\gamma = \\gamma _ { # }"
+    },
+    {
+      "number": 202,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "202.png",
+      "source_sample_id": "crohme_officialtrain_116_Fabricio",
+      "shape": "# = \\frac { - # \\pm \\sqrt { # ^ { # } - # # # } } { # # }"
+    },
+    {
+      "number": 203,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "ax+b<c",
+      "tags": [
+        "plain"
+      ],
+      "filename": "203.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1319",
+      "shape": "# # + # < #"
+    },
+    {
+      "number": 204,
+      "member": 3,
+      "category": "分式与分式运算",
+      "latex": "f(0)=-\\frac{1}{2}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "204.png",
+      "source_sample_id": "crohme_officialtrain_formulaire014-equation053",
+      "shape": "# ( # ) = - \\frac { # } { # }"
+    },
+    {
+      "number": 205,
+      "member": 3,
+      "category": "根式与幂",
+      "latex": "-H\\sqrt{g-(g)}^{P}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "205.png",
+      "source_sample_id": "crohme_officialtrain_2009210-947-197",
+      "shape": "- # \\sqrt { # - ( # ) } ^ { # }"
+    },
+    {
+      "number": 206,
+      "member": 3,
+      "category": "上下标与求和/积分",
+      "latex": "n=\\sum_{i=1}^{h}d_{i}^{2}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "206.png",
+      "source_sample_id": "crohme_officialtrain_formulaire022-equation017",
+      "shape": "# = \\sum _ { # = # } ^ { # } # _ { # } ^ { # }"
+    },
+    {
+      "number": 207,
+      "member": 3,
+      "category": "上标与指数",
+      "latex": "(y-1)(4y^{2}+2y-1)^{2}=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "207.png",
+      "source_sample_id": "crohme_officialtrain_formulaire026-equation056",
+      "shape": "( # - # ) ( # # ^ { # } + # # - # ) ^ { # } = #"
+    },
+    {
+      "number": 208,
+      "member": 3,
+      "category": "下标与基础方程",
+      "latex": "s_{k}=x_{k+1}-x_{k}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "208.png",
+      "source_sample_id": "crohme_officialtrain_formulaire033-equation051",
+      "shape": "# _ { # } = # _ { # + # } - # _ { # }"
+    },
+    {
+      "number": 209,
+      "member": 3,
+      "category": "复杂嵌套",
+      "latex": "a=\\frac{f(x_{1})-f(x_{2})}{x_{1}-x_{2}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "nested"
+      ],
+      "filename": "209.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation068",
+      "shape": "# = \\frac { # ( # _ { # } ) - # ( # _ { # } ) } { # _ { # } - # _ { # } }"
+    },
+    {
+      "number": 210,
+      "member": 3,
+      "category": "基础表达式与不等式",
+      "latex": "f(g(x))=x",
+      "tags": [
+        "plain"
+      ],
+      "filename": "210.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0093",
+      "shape": "# ( # ( # ) ) = #"
+    },
+    {
+      "number": 211,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "x^{-1}=\\frac{1}{x}",
+      "tags": [
+        "fraction",
+        "superscript"
+      ],
+      "filename": "211.png",
+      "source_sample_id": "crohme_officialtrain_formulaire035-equation066",
+      "shape": "# ^ { - # } = \\frac { # } { # }"
+    },
+    {
+      "number": 212,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "f(x)=\\sqrt{x}",
+      "tags": [
+        "root"
+      ],
+      "filename": "212.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation071",
+      "shape": "# ( # ) = \\sqrt { # }"
+    },
+    {
+      "number": 213,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "\\int\\frac{1}{y}+\\frac{1}{1-y}dy=\\int dx",
+      "tags": [
+        "fraction",
+        "integral_sum"
+      ],
+      "filename": "213.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation058",
+      "shape": "\\int \\frac { # } { # } + \\frac { # } { # - # } # # = \\int # #"
+    },
+    {
+      "number": 214,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "(a-b)^{2}=a^{2}-2ab+b^{2}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "214.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0015",
+      "shape": "( # - # ) ^ { # } = # ^ { # } - # # # + # ^ { # }"
+    },
+    {
+      "number": 215,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "X_{1}=5",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "215.png",
+      "source_sample_id": "crohme_officialtrain_formulaire010-equation048",
+      "shape": "# _ { # } = #"
+    },
+    {
+      "number": 216,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "x_{1}=\\frac{(1-\\frac{2}{\\sqrt{N-1}})N}{L}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "root",
+        "nested"
+      ],
+      "filename": "216.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB2901",
+      "shape": "# _ { # } = \\frac { ( # - \\frac { # } { \\sqrt { # - # } } ) # } { # }"
+    },
+    {
+      "number": 217,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "y=v\\sin(u)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "217.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation067",
+      "shape": "# = # \\sin ( # )"
+    },
+    {
+      "number": 218,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "f_{1}(z)=\\frac{(1+i)z}{2}",
+      "tags": [
+        "fraction",
+        "subscript"
+      ],
+      "filename": "218.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation023",
+      "shape": "# _ { # } ( # ) = \\frac { ( # + # ) # } { # }"
+    },
+    {
+      "number": 219,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "p+1+2\\sqrt{p}",
+      "tags": [
+        "root"
+      ],
+      "filename": "219.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation064",
+      "shape": "# + # + # \\sqrt { # }"
+    },
+    {
+      "number": 220,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "x=\\sum_{i=0}^{n-1}x_{i}e^{i}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "220.png",
+      "source_sample_id": "crohme_officialtrain_formulaire014-equation001",
+      "shape": "# = \\sum _ { # = # } ^ { # - # } # _ { # } # ^ { # }"
+    },
+    {
+      "number": 221,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "x^{2}-dy^{2}=\\pm1",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "221.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation006",
+      "shape": "# ^ { # } - # # ^ { # } = \\pm #"
+    },
+    {
+      "number": 222,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "u_{n+2}=2u_{n+1}+u_{n}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "222.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation009",
+      "shape": "# _ { # + # } = # # _ { # + # } + # _ { # }"
+    },
+    {
+      "number": 223,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "\\frac{x^{2}-1}{x+1}=x-1",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "223.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0013",
+      "shape": "\\frac { # ^ { # } - # } { # + # } = # - #"
+    },
+    {
+      "number": 224,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "v(1)=v(-1)=0",
+      "tags": [
+        "plain"
+      ],
+      "filename": "224.png",
+      "source_sample_id": "crohme_officialtrain_formulaire031-equation074",
+      "shape": "# ( # ) = # ( - # ) = #"
+    },
+    {
+      "number": 225,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "\\frac{6}{5}X=21",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "225.png",
+      "source_sample_id": "crohme_officialtrain_formulaire021-equation033",
+      "shape": "\\frac { # } { # } # = # #"
+    },
+    {
+      "number": 226,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "\\sqrt{V}^{m-P}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "226.png",
+      "source_sample_id": "crohme_officialtrain_200926-1617-164",
+      "shape": "\\sqrt { # } ^ { # - # }"
+    },
+    {
+      "number": 227,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "\\lim_{n}\\sum_{k=1}^{n}b_{k}=b",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "227.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation072",
+      "shape": "\\lim _ { # } \\sum _ { # = # } ^ { # } # _ { # } = #"
+    },
+    {
+      "number": 228,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "\\cos x+i\\sin x=e^{ix}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "228.png",
+      "source_sample_id": "crohme_officialtrain_formulaire001-equation036",
+      "shape": "\\cos # + # \\sin # = # ^ { # # }"
+    },
+    {
+      "number": 229,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "z_{2}=-(y_{1}+y_{3})(y_{2}+y_{4})",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "229.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation036",
+      "shape": "# _ { # } = - ( # _ { # } + # _ { # } ) ( # _ { # } + # _ { # } )"
+    },
+    {
+      "number": 230,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "\\sqrt[x]{\\frac{a}{b}}=\\frac{\\sqrt[x]{a}}{\\sqrt[x]{b}}",
+      "tags": [
+        "fraction",
+        "root",
+        "nested"
+      ],
+      "filename": "230.png",
+      "source_sample_id": "crohme_officialtrain_109_Fabricio",
+      "shape": "\\sqrt [ # ] { \\frac { # } { # } } = \\frac { \\sqrt [ # ] { # } } { \\sqrt [ # ] { # } }"
+    },
+    {
+      "number": 231,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "k-a=h-f",
+      "tags": [
+        "plain"
+      ],
+      "filename": "231.png",
+      "source_sample_id": "crohme_officialtrain_2009213-139-101",
+      "shape": "# - # = # - #"
+    },
+    {
+      "number": 232,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "ev(p)=10\\log(\\frac{p}{1-p})",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "232.png",
+      "source_sample_id": "crohme_officialtrain_formulaire018-equation062",
+      "shape": "# # ( # ) = # # \\log ( \\frac { # } { # - # } )"
+    },
+    {
+      "number": 233,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "X^{3}-\\sqrt{7}X^{2}-7X-\\sqrt{7}=0",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "233.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation003",
+      "shape": "# ^ { # } - \\sqrt { # } # ^ { # } - # # - \\sqrt { # } = #"
+    },
+    {
+      "number": 234,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "m(b-a)\\leq\\int\\limits_{a}^{b}f(x)dx\\leq M(b-a)",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "234.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB2944",
+      "shape": "# ( # - # ) \\leq \\int \\limits _ { # } ^ { # } # ( # ) # # \\leq # ( # - # )"
+    },
+    {
+      "number": 235,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "nY_{1}^{(n)}=k",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "235.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation017",
+      "shape": "# # _ { # } ^ { ( # ) } = #"
+    },
+    {
+      "number": 236,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "x_{i}=x_{0}+ih",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "236.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation037",
+      "shape": "# _ { # } = # _ { # } + # #"
+    },
+    {
+      "number": 237,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "\\frac{p}{q}=\\frac{p_{0}}{q_{0}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "nested"
+      ],
+      "filename": "237.png",
+      "source_sample_id": "crohme_officialtrain_formulaire035-equation037",
+      "shape": "\\frac { # } { # } = \\frac { # _ { # } } { # _ { # } }"
+    },
+    {
+      "number": 238,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "q=a1+bi+cj+dk",
+      "tags": [
+        "plain"
+      ],
+      "filename": "238.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation039",
+      "shape": "# = # # + # # + # # + # #"
+    },
+    {
+      "number": 239,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "x=\\sin(\\frac{\\alpha}{2})",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "239.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1127",
+      "shape": "# = \\sin ( \\frac { \\alpha } { # } )"
+    },
+    {
+      "number": 240,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "2z^{2}-3z-3-\\sqrt{2}=0",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "240.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation006",
+      "shape": "# # ^ { # } - # # - # - \\sqrt { # } = #"
+    },
+    {
+      "number": 241,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{i=1}^{n}k_{i}=\\sum_{j=1}^{m}q_{j}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "241.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation037",
+      "shape": "\\sum _ { # = # } ^ { # } # _ { # } = \\sum _ { # = # } ^ { # } # _ { # }"
+    },
+    {
+      "number": 242,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "f(x)=2x^{2}+4x-5",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "242.png",
+      "source_sample_id": "crohme_officialtrain_formulaire029-equation008",
+      "shape": "# ( # ) = # # ^ { # } + # # - #"
+    },
+    {
+      "number": 243,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "f(e_{i})=y_{i}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "243.png",
+      "source_sample_id": "crohme_officialtrain_formulaire033-equation011",
+      "shape": "# ( # _ { # } ) = # _ { # }"
+    },
+    {
+      "number": 244,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "Y=\\frac{1}{1+e^{-X}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "244.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation073",
+      "shape": "# = \\frac { # } { # + # ^ { - # } }"
+    },
+    {
+      "number": 245,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "z=r(\\cos\\theta+i\\sin\\theta)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "245.png",
+      "source_sample_id": "crohme_officialtrain_formulaire035-equation008",
+      "shape": "# = # ( \\cos \\theta + # \\sin \\theta )"
+    },
+    {
+      "number": 246,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "\\cos^{3}y=\\frac{1}{4}(\\cos3y+3\\cos y)",
+      "tags": [
+        "fraction",
+        "superscript"
+      ],
+      "filename": "246.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1306",
+      "shape": "\\cos ^ { # } # = \\frac { # } { # } ( \\cos # # + # \\cos # )"
+    },
+    {
+      "number": 247,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "z_{1}=1+\\sqrt{2}",
+      "tags": [
+        "subscript",
+        "root"
+      ],
+      "filename": "247.png",
+      "source_sample_id": "crohme_officialtrain_formulaire024-equation061",
+      "shape": "# _ { # } = # + \\sqrt { # }"
+    },
+    {
+      "number": 248,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "u=\\sum_{i=1}^{k}u_{i}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "248.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation042",
+      "shape": "# = \\sum _ { # = # } ^ { # } # _ { # }"
+    },
+    {
+      "number": 249,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "n\\leq T^{B+p}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "249.png",
+      "source_sample_id": "crohme_officialtrain_200926-1617-110",
+      "shape": "# \\leq # ^ { # + # }"
+    },
+    {
+      "number": 250,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "u_{n}=-3n+1",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "250.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation064",
+      "shape": "# _ { # } = - # # + #"
+    },
+    {
+      "number": 251,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "\\frac{1}{n^{2}}\\leq\\frac{1}{n-1}-\\frac{1}{n}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "251.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB2922",
+      "shape": "\\frac { # } { # ^ { # } } \\leq \\frac { # } { # - # } - \\frac { # } { # }"
+    },
+    {
+      "number": 252,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "P-m\\geq(3)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "252.png",
+      "source_sample_id": "crohme_officialtrain_200923-1254-27",
+      "shape": "# - # \\geq ( # )"
+    },
+    {
+      "number": 253,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "\\frac{du}{ds}=0",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "253.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation014",
+      "shape": "\\frac { # # } { # # } = #"
+    },
+    {
+      "number": 254,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "L+C=\\sqrt{\\sigma}",
+      "tags": [
+        "root"
+      ],
+      "filename": "254.png",
+      "source_sample_id": "crohme_officialtrain_200923-1251-272",
+      "shape": "# + # = \\sqrt { \\sigma }"
+    },
+    {
+      "number": 255,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "6\\sum_{V>E}m-\\frac{R}{H}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "integral_sum"
+      ],
+      "filename": "255.png",
+      "source_sample_id": "crohme_officialtrain_200924-1331-135",
+      "shape": "# \\sum _ { # > # } # - \\frac { # } { # }"
+    },
+    {
+      "number": 256,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "w^{2}=-1+w",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "256.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation024",
+      "shape": "# ^ { # } = - # + #"
+    },
+    {
+      "number": 257,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "y(t)=tx_{d}(t)",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "257.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation047",
+      "shape": "# ( # ) = # # _ { # } ( # )"
+    },
+    {
+      "number": 258,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "\\cos\\alpha=\\frac{a}{\\sqrt{a^{2}+b^{2}+c^{2}}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "258.png",
+      "source_sample_id": "crohme_officialtrain_98_Fabricio",
+      "shape": "\\cos \\alpha = \\frac { # } { \\sqrt { # ^ { # } + # ^ { # } + # ^ { # } } }"
+    },
+    {
+      "number": 259,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "F(x)=\\log|x|+2",
+      "tags": [
+        "plain"
+      ],
+      "filename": "259.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0077",
+      "shape": "# ( # ) = \\log | # | + #"
+    },
+    {
+      "number": 260,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "V=\\frac{E}{T}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "260.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1021",
+      "shape": "# = \\frac { # } { # }"
+    },
+    {
+      "number": 261,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "\\sqrt{\\phi(w)}^{s+B}q_{u}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "root"
+      ],
+      "filename": "261.png",
+      "source_sample_id": "crohme_officialtrain_200924-1331-73",
+      "shape": "\\sqrt { \\phi ( # ) } ^ { # + # } # _ { # }"
+    },
+    {
+      "number": 262,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "\\int\\limits_{0}^{\\infty}\\sqrt{x}e^{-x}dx=\\frac{\\pi}{2}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "root",
+        "integral_sum"
+      ],
+      "filename": "262.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB2112",
+      "shape": "\\int \\limits _ { # } ^ { \\infty } \\sqrt { # } # ^ { - # } # # = \\frac { \\pi } { # }"
+    },
+    {
+      "number": 263,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "2\\log(n)=\\log(n)^{2}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "263.png",
+      "source_sample_id": "crohme_officialtrain_formulaire031-equation007",
+      "shape": "# \\log ( # ) = \\log ( # ) ^ { # }"
+    },
+    {
+      "number": 264,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "\\gamma_{y}(0)=y_{1}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "264.png",
+      "source_sample_id": "crohme_officialtrain_formulaire021-equation053",
+      "shape": "\\gamma _ { # } ( # ) = # _ { # }"
+    },
+    {
+      "number": 265,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "\\sin\\theta_{max}=\\sqrt{n_{c}^{2}-n_{g}^{2}}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "265.png",
+      "source_sample_id": "crohme_officialtrain_formulaire014-equation042",
+      "shape": "\\sin \\theta _ { # # # } = \\sqrt { # _ { # } ^ { # } - # _ { # } ^ { # } }"
+    },
+    {
+      "number": 266,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "f(n)=2+0=2",
+      "tags": [
+        "plain"
+      ],
+      "filename": "266.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation038",
+      "shape": "# ( # ) = # + # = #"
+    },
+    {
+      "number": 267,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "X=\\frac{ad(c-b)-cb(a-d)}{dc-ab}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "267.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation023",
+      "shape": "# = \\frac { # # ( # - # ) - # # ( # - # ) } { # # - # # }"
+    },
+    {
+      "number": 268,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "G+\\sqrt{k}",
+      "tags": [
+        "root"
+      ],
+      "filename": "268.png",
+      "source_sample_id": "crohme_officialtrain_200922-947-225",
+      "shape": "# + \\sqrt { # }"
+    },
+    {
+      "number": 269,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{n=0}^{\\infty}f_{n}(x)",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "269.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB2914",
+      "shape": "\\sum _ { # = # } ^ { \\infty } # _ { # } ( # )"
+    },
+    {
+      "number": 270,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "y^{2}=ax^{3}+bx^{2}+cx+d",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "270.png",
+      "source_sample_id": "crohme_officialtrain_formulaire024-equation006",
+      "shape": "# ^ { # } = # # ^ { # } + # # ^ { # } + # # + #"
+    },
+    {
+      "number": 271,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "u_{1}=au_{0}+b",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "271.png",
+      "source_sample_id": "crohme_officialtrain_formulaire005-equation009",
+      "shape": "# _ { # } = # # _ { # } + #"
+    },
+    {
+      "number": 272,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "m_{i}=\\frac{x_{i}+x_{i+1}}{2}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "nested"
+      ],
+      "filename": "272.png",
+      "source_sample_id": "crohme_officialtrain_formulaire014-equation057",
+      "shape": "# _ { # } = \\frac { # _ { # } + # _ { # + # } } { # }"
+    },
+    {
+      "number": 273,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "ad-bc\\neq0",
+      "tags": [
+        "plain"
+      ],
+      "filename": "273.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation008",
+      "shape": "# # - # # \\neq #"
+    },
+    {
+      "number": 274,
+      "member": 4,
+      "category": "分式与分式运算",
+      "latex": "n_{1}=n_{2}=\\frac{1}{2}n_{e}",
+      "tags": [
+        "fraction",
+        "subscript"
+      ],
+      "filename": "274.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation053",
+      "shape": "# _ { # } = # _ { # } = \\frac { # } { # } # _ { # }"
+    },
+    {
+      "number": 275,
+      "member": 4,
+      "category": "根式与幂",
+      "latex": "x^{3}+3x^{2}\\sqrt{3}-3x-\\sqrt{3}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "275.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation006",
+      "shape": "# ^ { # } + # # ^ { # } \\sqrt { # } - # # - \\sqrt { # }"
+    },
+    {
+      "number": 276,
+      "member": 4,
+      "category": "上下标与求和/积分",
+      "latex": "S=(\\sum_{i=1}^{n}\\theta_{i}-(n-2)\\pi)r^{2}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "276.png",
+      "source_sample_id": "crohme_officialtrain_101_Fabricio",
+      "shape": "# = ( \\sum _ { # = # } ^ { # } \\theta _ { # } - ( # - # ) \\pi ) # ^ { # }"
+    },
+    {
+      "number": 277,
+      "member": 4,
+      "category": "上标与指数",
+      "latex": "y(x+kp)=(x+kp)^{2}-n",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "277.png",
+      "source_sample_id": "crohme_officialtrain_formulaire024-equation059",
+      "shape": "# ( # + # # ) = ( # + # # ) ^ { # } - #"
+    },
+    {
+      "number": 278,
+      "member": 4,
+      "category": "下标与基础方程",
+      "latex": "n_{1}\\sin i_{1}=n_{2}\\sin i_{2}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "278.png",
+      "source_sample_id": "crohme_officialtrain_formulaire022-equation018",
+      "shape": "# _ { # } \\sin # _ { # } = # _ { # } \\sin # _ { # }"
+    },
+    {
+      "number": 279,
+      "member": 4,
+      "category": "复杂嵌套",
+      "latex": "c=\\sqrt{a^{2}+b^{2}-2ab\\cos\\gamma}",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "279.png",
+      "source_sample_id": "crohme_officialtrain_formulaire005-equation071",
+      "shape": "# = \\sqrt { # ^ { # } + # ^ { # } - # # # \\cos \\gamma }"
+    },
+    {
+      "number": 280,
+      "member": 4,
+      "category": "基础表达式与不等式",
+      "latex": "x(t)=x(t-1)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "280.png",
+      "source_sample_id": "crohme_officialtrain_formulaire021-equation054",
+      "shape": "# ( # ) = # ( # - # )"
+    },
+    {
+      "number": 281,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "\\alpha_{n+1}-3\\beta=\\frac{2}{3}\\alpha_{n}+\\beta-3\\beta",
+      "tags": [
+        "fraction",
+        "subscript"
+      ],
+      "filename": "281.png",
+      "source_sample_id": "crohme_officialtrain_TrainData2_0_sub_73",
+      "shape": "\\alpha _ { # + # } - # \\beta = \\frac { # } { # } \\alpha _ { # } + \\beta - # \\beta"
+    },
+    {
+      "number": 282,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "X=\\sqrt{x}",
+      "tags": [
+        "root"
+      ],
+      "filename": "282.png",
+      "source_sample_id": "crohme_officialtrain_formulaire033-equation038",
+      "shape": "# = \\sqrt { # }"
+    },
+    {
+      "number": 283,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "z^{3}(X)=\\sum_{i=1}^{n}x_{i}p_{i}^{3}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "283.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation002",
+      "shape": "# ^ { # } ( # ) = \\sum _ { # = # } ^ { # } # _ { # } # _ { # } ^ { # }"
+    },
+    {
+      "number": 284,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "\\cos^{2}\\phi+\\sin^{2}\\phi=1",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "284.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation013",
+      "shape": "\\cos ^ { # } \\phi + \\sin ^ { # } \\phi = #"
+    },
+    {
+      "number": 285,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "a_{tan}=r\\alpha",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "285.png",
+      "source_sample_id": "crohme_officialtrain_formulaire012-equation049",
+      "shape": "# _ { # # # } = # \\alpha"
+    },
+    {
+      "number": 286,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "\\sqrt{x^{2}}=|x|",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "286.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1323",
+      "shape": "\\sqrt { # ^ { # } } = | # |"
+    },
+    {
+      "number": 287,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "2x+1=5",
+      "tags": [
+        "plain"
+      ],
+      "filename": "287.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0166",
+      "shape": "# # + # = #"
+    },
+    {
+      "number": 288,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "\\beta_{n}=\\beta_{0}+\\frac{2n\\pi}{d}",
+      "tags": [
+        "fraction",
+        "subscript"
+      ],
+      "filename": "288.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation016",
+      "shape": "\\beta _ { # } = \\beta _ { # } + \\frac { # # \\pi } { # }"
+    },
+    {
+      "number": 289,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "\\sqrt[n]{1}=\\cos\\frac{2k\\pi}{n}+i\\sin\\frac{2k\\pi}{n}",
+      "tags": [
+        "fraction",
+        "root"
+      ],
+      "filename": "289.png",
+      "source_sample_id": "crohme_officialtrain_111_Fabricio",
+      "shape": "\\sqrt [ # ] { # } = \\cos \\frac { # # \\pi } { # } + # \\sin \\frac { # # \\pi } { # }"
+    },
+    {
+      "number": 290,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "\\int^{S}_{d-h}\\sqrt{g}dE",
+      "tags": [
+        "subscript",
+        "superscript",
+        "root",
+        "integral_sum"
+      ],
+      "filename": "290.png",
+      "source_sample_id": "crohme_officialtrain_200926-1617-180",
+      "shape": "\\int ^ { # } _ { # - # } \\sqrt { # } # #"
+    },
+    {
+      "number": 291,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "a(v^{2})=a((-v)^{2})",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "291.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation042",
+      "shape": "# ( # ^ { # } ) = # ( ( - # ) ^ { # } )"
+    },
+    {
+      "number": 292,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "n_{1}\\sin(\\theta_{1})=n_{2}\\sin(\\theta_{2})",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "292.png",
+      "source_sample_id": "crohme_officialtrain_formulaire024-equation021",
+      "shape": "# _ { # } \\sin ( \\theta _ { # } ) = # _ { # } \\sin ( \\theta _ { # } )"
+    },
+    {
+      "number": 293,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "y_{2}+y_{4}=-\\sqrt{z_{2}}",
+      "tags": [
+        "subscript",
+        "root",
+        "nested"
+      ],
+      "filename": "293.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation006",
+      "shape": "# _ { # } + # _ { # } = - \\sqrt { # _ { # } }"
+    },
+    {
+      "number": 294,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "f(x)\\cdot h(x)=(x+1)(2x-3)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "294.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1315",
+      "shape": "# ( # ) \\cdot # ( # ) = ( # + # ) ( # # - # )"
+    },
+    {
+      "number": 295,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "u_{n}=\\frac{1}{n}",
+      "tags": [
+        "fraction",
+        "subscript"
+      ],
+      "filename": "295.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation012",
+      "shape": "# _ { # } = \\frac { # } { # }"
+    },
+    {
+      "number": 296,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "r=\\sqrt{\\theta}",
+      "tags": [
+        "root"
+      ],
+      "filename": "296.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation016",
+      "shape": "# = \\sqrt { \\theta }"
+    },
+    {
+      "number": 297,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "2\\sum Y\\leq g+L-\\theta",
+      "tags": [
+        "integral_sum"
+      ],
+      "filename": "297.png",
+      "source_sample_id": "crohme_officialtrain_200923-1553-300",
+      "shape": "# \\sum # \\leq # + # - \\theta"
+    },
+    {
+      "number": 298,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "x^{5}-10q^{2}x=p",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "298.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation059",
+      "shape": "# ^ { # } - # # # ^ { # } # = #"
+    },
+    {
+      "number": 299,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "\\theta(p_{c})=0",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "299.png",
+      "source_sample_id": "crohme_officialtrain_formulaire033-equation014",
+      "shape": "\\theta ( # _ { # } ) = #"
+    },
+    {
+      "number": 300,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "\\sqrt{\\frac{x-3}{2}}+21^{x}=g(x)",
+      "tags": [
+        "fraction",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "300.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0018",
+      "shape": "\\sqrt { \\frac { # - # } { # } } + # # ^ { # } = # ( # )"
+    },
+    {
+      "number": 301,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "n=1500",
+      "tags": [
+        "plain"
+      ],
+      "filename": "301.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation021",
+      "shape": "# = # # # #"
+    },
+    {
+      "number": 302,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "\\frac{1}{g(y)}\\frac{dy}{dx}=f(x)",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "302.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation063",
+      "shape": "\\frac { # } { # ( # ) } \\frac { # # } { # # } = # ( # )"
+    },
+    {
+      "number": 303,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "x^{4}+6x^{3}\\sqrt{3}+8x^{2}-2x\\sqrt{3}-1",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "303.png",
+      "source_sample_id": "crohme_officialtrain_formulaire010-equation008",
+      "shape": "# ^ { # } + # # ^ { # } \\sqrt { # } + # # ^ { # } - # # \\sqrt { # } - #"
+    },
+    {
+      "number": 304,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "y=\\sum_{e\\geq R}e",
+      "tags": [
+        "subscript",
+        "integral_sum"
+      ],
+      "filename": "304.png",
+      "source_sample_id": "crohme_officialtrain_200923-131-273",
+      "shape": "# = \\sum _ { # \\geq # } #"
+    },
+    {
+      "number": 305,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "f=d^{5}a_{4}+5bd^{4}a_{5}=-32",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "305.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation073",
+      "shape": "# = # ^ { # } # _ { # } + # # # ^ { # } # _ { # } = - # #"
+    },
+    {
+      "number": 306,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "dt=dt_{0}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "306.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation047",
+      "shape": "# # = # # _ { # }"
+    },
+    {
+      "number": 307,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "f(x)=\\sum_{n=-\\infty}^{\\infty}a_{n}=x^{\\alpha_{n}}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum",
+        "nested"
+      ],
+      "filename": "307.png",
+      "source_sample_id": "crohme_officialtrain_formulaire004-equation047",
+      "shape": "# ( # ) = \\sum _ { # = - \\infty } ^ { \\infty } # _ { # } = # ^ { \\alpha _ { # } }"
+    },
+    {
+      "number": 308,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "j<\\lambda(n)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "308.png",
+      "source_sample_id": "crohme_officialtrain_2009210-947-133",
+      "shape": "# < \\lambda ( # )"
+    },
+    {
+      "number": 309,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "\\frac{\\sin(x)}{\\cos(x)}=\\tan(x)",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "309.png",
+      "source_sample_id": "crohme_officialtrain_2009213-137-20",
+      "shape": "\\frac { \\sin ( # ) } { \\cos ( # ) } = \\tan ( # )"
+    },
+    {
+      "number": 310,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "\\sqrt{x}=10^{(\\log x)/2}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "310.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1326",
+      "shape": "\\sqrt { # } = # # ^ { ( \\log # ) / # }"
+    },
+    {
+      "number": 311,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{i=1}^{n}\\alpha_{i}^{2}=1",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "311.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation066",
+      "shape": "\\sum _ { # = # } ^ { # } \\alpha _ { # } ^ { # } = #"
+    },
+    {
+      "number": 312,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "2^{x+1}-2^{x}=16",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "312.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1253",
+      "shape": "# ^ { # + # } - # ^ { # } = # #"
+    },
+    {
+      "number": 313,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "q_{n-1}=a_{n}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "313.png",
+      "source_sample_id": "crohme_officialtrain_formulaire009-equation054",
+      "shape": "# _ { # - # } = # _ { # }"
+    },
+    {
+      "number": 314,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "a=b^{\\frac{q^{d}-1}{2}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "314.png",
+      "source_sample_id": "crohme_officialtrain_formulaire004-equation074",
+      "shape": "# = # ^ { \\frac { # ^ { # } - # } { # } }"
+    },
+    {
+      "number": 315,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "y=a\\cdot\\sin(2\\pi ft)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "315.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0009",
+      "shape": "# = # \\cdot \\sin ( # \\pi # # )"
+    },
+    {
+      "number": 316,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "\\frac{1}{g(y)}dy=f(x)dx",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "316.png",
+      "source_sample_id": "crohme_officialtrain_formulaire033-equation003",
+      "shape": "\\frac { # } { # ( # ) } # # = # ( # ) # #"
+    },
+    {
+      "number": 317,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "(x_{1}+y_{1}\\sqrt{n})^{k}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "root"
+      ],
+      "filename": "317.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation068",
+      "shape": "( # _ { # } + # _ { # } \\sqrt { # } ) ^ { # }"
+    },
+    {
+      "number": 318,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{i=1}^{n}i=\\frac{1}{2}n(n+1)",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "318.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1263",
+      "shape": "\\sum _ { # = # } ^ { # } # = \\frac { # } { # } # ( # + # )"
+    },
+    {
+      "number": 319,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "-I-S^{s}\\geq-E",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "319.png",
+      "source_sample_id": "crohme_officialtrain_2009213-139-251",
+      "shape": "- # - # ^ { # } \\geq - #"
+    },
+    {
+      "number": 320,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "ap_{0}+bq_{0}=1",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "320.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation062",
+      "shape": "# # _ { # } + # # _ { # } = #"
+    },
+    {
+      "number": 321,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "r=|y_{0}-b|\\sqrt{1+y_{0}^{2}}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "321.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0078",
+      "shape": "# = | # _ { # } - # | \\sqrt { # + # _ { # } ^ { # } }"
+    },
+    {
+      "number": 322,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "h(\\theta)=0",
+      "tags": [
+        "plain"
+      ],
+      "filename": "322.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation044",
+      "shape": "# ( \\theta ) = #"
+    },
+    {
+      "number": 323,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "\\theta=\\frac{2k\\pi}{q}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "323.png",
+      "source_sample_id": "crohme_officialtrain_formulaire038-equation019",
+      "shape": "\\theta = \\frac { # # \\pi } { # }"
+    },
+    {
+      "number": 324,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "2\\alpha+3\\sqrt{\\beta}",
+      "tags": [
+        "root"
+      ],
+      "filename": "324.png",
+      "source_sample_id": "crohme_officialtrain_2009210-947-56",
+      "shape": "# \\alpha + # \\sqrt { \\beta }"
+    },
+    {
+      "number": 325,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{j=1}^{i}x_{j}^{p}\\leq9^{p}i",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "325.png",
+      "source_sample_id": "crohme_officialtrain_formulaire029-equation022",
+      "shape": "\\sum _ { # = # } ^ { # } # _ { # } ^ { # } \\leq # ^ { # } #"
+    },
+    {
+      "number": 326,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "e^{i(n-k)x}e^{-ikx}=e^{i(n-2k)x}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "326.png",
+      "source_sample_id": "crohme_officialtrain_formulaire018-equation056",
+      "shape": "# ^ { # ( # - # ) # } # ^ { - # # # } = # ^ { # ( # - # # ) # }"
+    },
+    {
+      "number": 327,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "a_{n}=o(b_{n})",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "327.png",
+      "source_sample_id": "crohme_officialtrain_formulaire001-equation072",
+      "shape": "# _ { # } = # ( # _ { # } )"
+    },
+    {
+      "number": 328,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "t=\\frac{t_{0}}{\\sqrt{1-\\frac{v^{2}}{c^{2}}}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "328.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1279",
+      "shape": "# = \\frac { # _ { # } } { \\sqrt { # - \\frac { # ^ { # } } { # ^ { # } } } }"
+    },
+    {
+      "number": 329,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "x=61-5=56",
+      "tags": [
+        "plain"
+      ],
+      "filename": "329.png",
+      "source_sample_id": "crohme_officialtrain_formulaire038-equation011",
+      "shape": "# = # # - # = # #"
+    },
+    {
+      "number": 330,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "\\frac{5}{n}=\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "330.png",
+      "source_sample_id": "crohme_officialtrain_formulaire024-equation053",
+      "shape": "\\frac { # } { # } = \\frac { # } { # } + \\frac { # } { # } + \\frac { # } { # }"
+    },
+    {
+      "number": 331,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "\\sqrt{X-j-a}",
+      "tags": [
+        "root"
+      ],
+      "filename": "331.png",
+      "source_sample_id": "crohme_officialtrain_200923-1254-77",
+      "shape": "\\sqrt { # - # - # }"
+    },
+    {
+      "number": 332,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{k=1}^{4}k^{2}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "332.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation001",
+      "shape": "\\sum _ { # = # } ^ { # } # ^ { # }"
+    },
+    {
+      "number": 333,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "u_{n}=u_{p}q^{n-p}",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "333.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation067",
+      "shape": "# _ { # } = # _ { # } # ^ { # - # }"
+    },
+    {
+      "number": 334,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "f_{p}(x)=4px(1-x)",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "334.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation057",
+      "shape": "# _ { # } ( # ) = # # # ( # - # )"
+    },
+    {
+      "number": 335,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "x_{2}=\\frac{-1+i\\sqrt{7}}{2}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "root",
+        "nested"
+      ],
+      "filename": "335.png",
+      "source_sample_id": "crohme_officialtrain_formulaire004-equation033",
+      "shape": "# _ { # } = \\frac { - # + # \\sqrt { # } } { # }"
+    },
+    {
+      "number": 336,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "x+10=20",
+      "tags": [
+        "plain"
+      ],
+      "filename": "336.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1665",
+      "shape": "# + # # = # #"
+    },
+    {
+      "number": 337,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "\\frac{\\sin x}{x}=\\frac{\\sin x-\\sin0}{x-0}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "337.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation046",
+      "shape": "\\frac { \\sin # } { # } = \\frac { \\sin # - \\sin # } { # - # }"
+    },
+    {
+      "number": 338,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "\\sqrt{x\\times y}=\\sqrt{x}\\times\\sqrt{y}",
+      "tags": [
+        "root"
+      ],
+      "filename": "338.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation063",
+      "shape": "\\sqrt { # \\times # } = \\sqrt { # } \\times \\sqrt { # }"
+    },
+    {
+      "number": 339,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "\\int_{-\\infty}^{+\\infty}p_{X}(x)dx=1",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "339.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation032",
+      "shape": "\\int _ { - \\infty } ^ { + \\infty } # _ { # } ( # ) # # = #"
+    },
+    {
+      "number": 340,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "100-X^{2}=96",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "340.png",
+      "source_sample_id": "crohme_officialtrain_formulaire031-equation066",
+      "shape": "# # # - # ^ { # } = # #"
+    },
+    {
+      "number": 341,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "p_{n}-p_{1}=s(k)",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "341.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation002",
+      "shape": "# _ { # } - # _ { # } = # ( # )"
+    },
+    {
+      "number": 342,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "y_{1}=\\frac{1}{\\sqrt{2}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "root",
+        "nested"
+      ],
+      "filename": "342.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation028",
+      "shape": "# _ { # } = \\frac { # } { \\sqrt { # } }"
+    },
+    {
+      "number": 343,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "b=c\\sin B=c\\cos A",
+      "tags": [
+        "plain"
+      ],
+      "filename": "343.png",
+      "source_sample_id": "crohme_officialtrain_95_Fabricio",
+      "shape": "# = # \\sin # = # \\cos #"
+    },
+    {
+      "number": 344,
+      "member": 5,
+      "category": "分式与分式运算",
+      "latex": "u=-1-\\frac{5}{12}q+w",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "344.png",
+      "source_sample_id": "crohme_officialtrain_formulaire010-equation039",
+      "shape": "# = - # - \\frac { # } { # # } # + #"
+    },
+    {
+      "number": 345,
+      "member": 5,
+      "category": "根式与幂",
+      "latex": "-j+\\sqrt{z}",
+      "tags": [
+        "root"
+      ],
+      "filename": "345.png",
+      "source_sample_id": "crohme_officialtrain_200926-1617-237",
+      "shape": "- # + \\sqrt { # }"
+    },
+    {
+      "number": 346,
+      "member": 5,
+      "category": "上下标与求和/积分",
+      "latex": "\\int\\cos tdt=\\sin t",
+      "tags": [
+        "integral_sum"
+      ],
+      "filename": "346.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1272",
+      "shape": "\\int \\cos # # # = \\sin #"
+    },
+    {
+      "number": 347,
+      "member": 5,
+      "category": "上标与指数",
+      "latex": "dx^{3}+(4e-c^{2})x^{2}-2cdx-d^{2}=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "347.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation033",
+      "shape": "# # ^ { # } + ( # # - # ^ { # } ) # ^ { # } - # # # # - # ^ { # } = #"
+    },
+    {
+      "number": 348,
+      "member": 5,
+      "category": "下标与基础方程",
+      "latex": "y_{k}=f(x_{k+1})-f(x_{k})",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "348.png",
+      "source_sample_id": "crohme_officialtrain_formulaire018-equation001",
+      "shape": "# _ { # } = # ( # _ { # + # } ) - # ( # _ { # } )"
+    },
+    {
+      "number": 349,
+      "member": 5,
+      "category": "复杂嵌套",
+      "latex": "a=\\frac{\\pm1}{\\sqrt{1-\\beta^{2}}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "349.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation071",
+      "shape": "# = \\frac { \\pm # } { \\sqrt { # - \\beta ^ { # } } }"
+    },
+    {
+      "number": 350,
+      "member": 5,
+      "category": "基础表达式与不等式",
+      "latex": "x(t)=a+r\\cdot\\cos(vt)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "350.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0082",
+      "shape": "# ( # ) = # + # \\cdot \\cos ( # # )"
+    },
+    {
+      "number": 351,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "\\frac{5x-7}{3}\\leq2x+5",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "351.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1248",
+      "shape": "\\frac { # # - # } { # } \\leq # # + #"
+    },
+    {
+      "number": 352,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "c\\cdot(\\sqrt[3]{2})^{2}+b\\cdot(\\sqrt[3]{2})+a=0",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "352.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0104",
+      "shape": "# \\cdot ( \\sqrt [ # ] { # } ) ^ { # } + # \\cdot ( \\sqrt [ # ] { # } ) + # = #"
+    },
+    {
+      "number": 353,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "q=\\sum_{i=1}^{r}c_{i}l_{i}^{2}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "353.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation007",
+      "shape": "# = \\sum _ { # = # } ^ { # } # _ { # } # _ { # } ^ { # }"
+    },
+    {
+      "number": 354,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "f(x)=X^{2}-4X-5",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "354.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation033",
+      "shape": "# ( # ) = # ^ { # } - # # - #"
+    },
+    {
+      "number": 355,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "\\lim(u_{n})=-\\infty",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "355.png",
+      "source_sample_id": "crohme_officialtrain_formulaire029-equation029",
+      "shape": "\\lim ( # _ { # } ) = - \\infty"
+    },
+    {
+      "number": 356,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "1=\\frac{pe^{\\frac{p}{q}}}{q}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "356.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation072",
+      "shape": "# = \\frac { # # ^ { \\frac { # } { # } } } { # }"
+    },
+    {
+      "number": 357,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "\\pi(x)=m",
+      "tags": [
+        "plain"
+      ],
+      "filename": "357.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation029",
+      "shape": "\\pi ( # ) = #"
+    },
+    {
+      "number": 358,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "\\cos(x)+\\cos(x+\\frac{2}{3}\\pi)+\\cos(x+\\frac{4}{3}\\pi)=0",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "358.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation016",
+      "shape": "\\cos ( # ) + \\cos ( # + \\frac { # } { # } \\pi ) + \\cos ( # + \\frac { # } { # } \\pi ) = #"
+    },
+    {
+      "number": 359,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "x=-\\sqrt{y-3}",
+      "tags": [
+        "root"
+      ],
+      "filename": "359.png",
+      "source_sample_id": "crohme_officialtrain_formulaire015-equation053",
+      "shape": "# = - \\sqrt { # - # }"
+    },
+    {
+      "number": 360,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "g\\geq\\frac{b}{\\sum p}",
+      "tags": [
+        "fraction",
+        "integral_sum"
+      ],
+      "filename": "360.png",
+      "source_sample_id": "crohme_officialtrain_2009213-137-77",
+      "shape": "# \\geq \\frac { # } { \\sum # }"
+    },
+    {
+      "number": 361,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "o(x^{2n+1})=o(x^{2n+2})",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "361.png",
+      "source_sample_id": "crohme_officialtrain_formulaire031-equation014",
+      "shape": "# ( # ^ { # # + # } ) = # ( # ^ { # # + # } )"
+    },
+    {
+      "number": 362,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "k_{1}=k_{t}=k",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "362.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation014",
+      "shape": "# _ { # } = # _ { # } = #"
+    },
+    {
+      "number": 363,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "u_{n}=aq^{n-n_{0}}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "nested"
+      ],
+      "filename": "363.png",
+      "source_sample_id": "crohme_officialtrain_formulaire001-equation009",
+      "shape": "# _ { # } = # # ^ { # - # _ { # } }"
+    },
+    {
+      "number": 364,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "x(\\theta)=a\\sin(\\theta)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "364.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation063",
+      "shape": "# ( \\theta ) = # \\sin ( \\theta )"
+    },
+    {
+      "number": 365,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "365.png",
+      "source_sample_id": "crohme_officialtrain_94_Fabricio",
+      "shape": "\\frac { # } { \\sin # } = \\frac { # } { \\sin # } = \\frac { # } { \\sin # }"
+    },
+    {
+      "number": 366,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "\\sqrt{\\lambda-h}",
+      "tags": [
+        "root"
+      ],
+      "filename": "366.png",
+      "source_sample_id": "crohme_officialtrain_200926-131-217",
+      "shape": "\\sqrt { \\lambda - # }"
+    },
+    {
+      "number": 367,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "P(x)=\\sum_{i=0}^{n}a_{j}x^{j}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "367.png",
+      "source_sample_id": "crohme_officialtrain_118_Fabricio",
+      "shape": "# ( # ) = \\sum _ { # = # } ^ { # } # _ { # } # ^ { # }"
+    },
+    {
+      "number": 368,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "3x^{2}+5x+3=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "368.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1170",
+      "shape": "# # ^ { # } + # # + # = #"
+    },
+    {
+      "number": 369,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "f(x_{p})=f(x_{q})=0",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "369.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation022",
+      "shape": "# ( # _ { # } ) = # ( # _ { # } ) = #"
+    },
+    {
+      "number": 370,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "x_{0}=\\sqrt{2-\\sqrt{2+\\sqrt{2+\\sqrt{2+\\sqrt{3}}}}}",
+      "tags": [
+        "subscript",
+        "root",
+        "nested"
+      ],
+      "filename": "370.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation043",
+      "shape": "# _ { # } = \\sqrt { # - \\sqrt { # + \\sqrt { # + \\sqrt { # + \\sqrt { # } } } } }"
+    },
+    {
+      "number": 371,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "-y<s(A)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "371.png",
+      "source_sample_id": "crohme_officialtrain_200923-1251-166",
+      "shape": "- # < # ( # )"
+    },
+    {
+      "number": 372,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "y=\\frac{x\\prime\\sin\\theta+y\\prime\\sin(w\\prime+\\theta)}{\\sin w}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "372.png",
+      "source_sample_id": "crohme_officialtrain_92_Frank",
+      "shape": "# = \\frac { # \\prime \\sin \\theta + # \\prime \\sin ( # \\prime + \\theta ) } { \\sin # }"
+    },
+    {
+      "number": 373,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "f(x)=a\\sqrt{x}",
+      "tags": [
+        "root"
+      ],
+      "filename": "373.png",
+      "source_sample_id": "crohme_officialtrain_formulaire029-equation033",
+      "shape": "# ( # ) = # \\sqrt { # }"
+    },
+    {
+      "number": 374,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "\\int\\limits_{0}^{\\infty}\\sqrt{x}e^{-x}dx=\\frac{1}{2}\\sqrt{\\pi}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "root",
+        "integral_sum"
+      ],
+      "filename": "374.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1265",
+      "shape": "\\int \\limits _ { # } ^ { \\infty } \\sqrt { # } # ^ { - # } # # = \\frac { # } { # } \\sqrt { \\pi }"
+    },
+    {
+      "number": 375,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "ds^{2}=dx^{2}+dy^{2}+dz^{2}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "375.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation053",
+      "shape": "# # ^ { # } = # # ^ { # } + # # ^ { # } + # # ^ { # }"
+    },
+    {
+      "number": 376,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "a_{n}=a_{1}+(n-1)d",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "376.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1254",
+      "shape": "# _ { # } = # _ { # } + ( # - # ) #"
+    },
+    {
+      "number": 377,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "w_{n+1}=xe^{-w_{n}}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "nested"
+      ],
+      "filename": "377.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation032",
+      "shape": "# _ { # + # } = # # ^ { - # _ { # } }"
+    },
+    {
+      "number": 378,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "(1-j)m=c-ja",
+      "tags": [
+        "plain"
+      ],
+      "filename": "378.png",
+      "source_sample_id": "crohme_officialtrain_formulaire026-equation044",
+      "shape": "( # - # ) # = # - # #"
+    },
+    {
+      "number": 379,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "\\frac{p}{q}\\leq a",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "379.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation017",
+      "shape": "\\frac { # } { # } \\leq #"
+    },
+    {
+      "number": 380,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "\\sqrt{\\beta+\\theta}^{o}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "380.png",
+      "source_sample_id": "crohme_officialtrain_200923-131-230",
+      "shape": "\\sqrt { \\beta + \\theta } ^ { # }"
+    },
+    {
+      "number": 381,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "\\int^{V}_{A(X)}\\sum cdy",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "381.png",
+      "source_sample_id": "crohme_officialtrain_200923-1553-252",
+      "shape": "\\int ^ { # } _ { # ( # ) } \\sum # # #"
+    },
+    {
+      "number": 382,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "a=e^{4}a_{3}+4ce^{3}a_{4}",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "382.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation071",
+      "shape": "# = # ^ { # } # _ { # } + # # # ^ { # } # _ { # }"
+    },
+    {
+      "number": 383,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "p=m_{2}(q)",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "383.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation054",
+      "shape": "# = # _ { # } ( # )"
+    },
+    {
+      "number": 384,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "c=\\sqrt{a^{2}-b^{2}}",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "384.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation043",
+      "shape": "# = \\sqrt { # ^ { # } - # ^ { # } }"
+    },
+    {
+      "number": 385,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "r=\\alpha(\\theta)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "385.png",
+      "source_sample_id": "crohme_officialtrain_formulaire018-equation006",
+      "shape": "# = \\alpha ( \\theta )"
+    },
+    {
+      "number": 386,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "t=\\frac{\\pi}{2}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "386.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation017",
+      "shape": "# = \\frac { \\pi } { # }"
+    },
+    {
+      "number": 387,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "\\alpha=\\sqrt{2}",
+      "tags": [
+        "root"
+      ],
+      "filename": "387.png",
+      "source_sample_id": "crohme_officialtrain_formulaire031-equation073",
+      "shape": "\\alpha = \\sqrt { # }"
+    },
+    {
+      "number": 388,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "u(c)=\\frac{1}{b-a}\\int_{a}^{b}u(t)dt",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "388.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation004",
+      "shape": "# ( # ) = \\frac { # } { # - # } \\int _ { # } ^ { # } # ( # ) # #"
+    },
+    {
+      "number": 389,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "g(x)=e^{\\sin(x)}(x+\\cos(x)\\sin(x))",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "389.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation013",
+      "shape": "# ( # ) = # ^ { \\sin ( # ) } ( # + \\cos ( # ) \\sin ( # ) )"
+    },
+    {
+      "number": 390,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "p_{1}+p_{2}=p_{3}+p_{4}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "390.png",
+      "source_sample_id": "crohme_officialtrain_formulaire015-equation049",
+      "shape": "# _ { # } + # _ { # } = # _ { # } + # _ { # }"
+    },
+    {
+      "number": 391,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "f(x)=\\frac{\\sqrt{x}-2}{x-4}=\\frac{u-2}{u^{2}-4}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "391.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation044",
+      "shape": "# ( # ) = \\frac { \\sqrt { # } - # } { # - # } = \\frac { # - # } { # ^ { # } - # }"
+    },
+    {
+      "number": 392,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "f+H\\neq o-t",
+      "tags": [
+        "plain"
+      ],
+      "filename": "392.png",
+      "source_sample_id": "crohme_officialtrain_200923-131-179",
+      "shape": "# + # \\neq # - #"
+    },
+    {
+      "number": 393,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "Y=g(X)=\\frac{1}{X}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "393.png",
+      "source_sample_id": "crohme_officialtrain_formulaire001-equation068",
+      "shape": "# = # ( # ) = \\frac { # } { # }"
+    },
+    {
+      "number": 394,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "(\\sqrt{i})^{-M}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "394.png",
+      "source_sample_id": "crohme_officialtrain_200923-1556-244",
+      "shape": "( \\sqrt { # } ) ^ { - # }"
+    },
+    {
+      "number": 395,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{k=1}^{n}k=\\frac{n(n+1)}{2}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "395.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation008",
+      "shape": "\\sum _ { # = # } ^ { # } # = \\frac { # ( # + # ) } { # }"
+    },
+    {
+      "number": 396,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "bc=h^{2}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "396.png",
+      "source_sample_id": "crohme_officialtrain_formulaire013-equation072",
+      "shape": "# # = # ^ { # }"
+    },
+    {
+      "number": 397,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "0\\leq q_{2}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "397.png",
+      "source_sample_id": "crohme_officialtrain_formulaire018-equation072",
+      "shape": "# \\leq # _ { # }"
+    },
+    {
+      "number": 398,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "c=\\sqrt{a^{2}+b^{2}}=\\sqrt{2}",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "398.png",
+      "source_sample_id": "crohme_officialtrain_formulaire004-equation021",
+      "shape": "# = \\sqrt { # ^ { # } + # ^ { # } } = \\sqrt { # }"
+    },
+    {
+      "number": 399,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "B+z=2z",
+      "tags": [
+        "plain"
+      ],
+      "filename": "399.png",
+      "source_sample_id": "crohme_officialtrain_200922-947-159",
+      "shape": "# + # = # #"
+    },
+    {
+      "number": 400,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "a=\\frac{c\\sin\\alpha}{\\sin(\\alpha+\\beta)}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "400.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation066",
+      "shape": "# = \\frac { # \\sin \\alpha } { \\sin ( \\alpha + \\beta ) }"
+    },
+    {
+      "number": 401,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "\\sqrt{o}^{-s}(Y)",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "401.png",
+      "source_sample_id": "crohme_officialtrain_200923-1251-217",
+      "shape": "\\sqrt { # } ^ { - # } ( # )"
+    },
+    {
+      "number": 402,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "2\\geq\\int wdV",
+      "tags": [
+        "integral_sum"
+      ],
+      "filename": "402.png",
+      "source_sample_id": "crohme_officialtrain_200923-1556-208",
+      "shape": "# \\geq \\int # # #"
+    },
+    {
+      "number": 403,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "X^{3}-X^{2}-2X+1=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "403.png",
+      "source_sample_id": "crohme_officialtrain_formulaire015-equation028",
+      "shape": "# ^ { # } - # ^ { # } - # # + # = #"
+    },
+    {
+      "number": 404,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "t_{2n}=t_{n}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "404.png",
+      "source_sample_id": "crohme_officialtrain_formulaire015-equation037",
+      "shape": "# _ { # # } = # _ { # }"
+    },
+    {
+      "number": 405,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "h_{2}=\\frac{f_{2}}{f}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "nested"
+      ],
+      "filename": "405.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation017",
+      "shape": "# _ { # } = \\frac { # _ { # } } { # }"
+    },
+    {
+      "number": 406,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "x=2\\times70+3\\times21+2\\times15=233",
+      "tags": [
+        "plain"
+      ],
+      "filename": "406.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation031",
+      "shape": "# = # \\times # # + # \\times # # + # \\times # # = # # #"
+    },
+    {
+      "number": 407,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "k=\\frac{n\\pi}{L}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "407.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0117",
+      "shape": "# = \\frac { # \\pi } { # }"
+    },
+    {
+      "number": 408,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "k^{2}\\geq\\sqrt{p+3}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "408.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1632",
+      "shape": "# ^ { # } \\geq \\sqrt { # + # }"
+    },
+    {
+      "number": 409,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{i=1}^{n}p_{i}=1",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "409.png",
+      "source_sample_id": "crohme_officialtrain_formulaire020-equation037",
+      "shape": "\\sum _ { # = # } ^ { # } # _ { # } = #"
+    },
+    {
+      "number": 410,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "c^{2}=(a-b)^{2}+2ab",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "410.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation026",
+      "shape": "# ^ { # } = ( # - # ) ^ { # } + # # #"
+    },
+    {
+      "number": 411,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "u=(u_{n})",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "411.png",
+      "source_sample_id": "crohme_officialtrain_formulaire001-equation012",
+      "shape": "# = ( # _ { # } )"
+    },
+    {
+      "number": 412,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "\\beta=\\frac{\\beta_{1}-\\beta_{2}}{\\sqrt{3}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "root",
+        "nested"
+      ],
+      "filename": "412.png",
+      "source_sample_id": "crohme_officialtrain_formulaire035-equation054",
+      "shape": "\\beta = \\frac { \\beta _ { # } - \\beta _ { # } } { \\sqrt { # } }"
+    },
+    {
+      "number": 413,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "x(6-x)\\leq2x-5",
+      "tags": [
+        "plain"
+      ],
+      "filename": "413.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation033",
+      "shape": "# ( # - # ) \\leq # # - #"
+    },
+    {
+      "number": 414,
+      "member": 6,
+      "category": "分式与分式运算",
+      "latex": "n_{s}=\\frac{60f}{p}",
+      "tags": [
+        "fraction",
+        "subscript"
+      ],
+      "filename": "414.png",
+      "source_sample_id": "crohme_officialtrain_formulaire034-equation034",
+      "shape": "# _ { # } = \\frac { # # # } { # }"
+    },
+    {
+      "number": 415,
+      "member": 6,
+      "category": "根式与幂",
+      "latex": "\\pi(\\sqrt{n})",
+      "tags": [
+        "root"
+      ],
+      "filename": "415.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation058",
+      "shape": "\\pi ( \\sqrt { # } )"
+    },
+    {
+      "number": 416,
+      "member": 6,
+      "category": "上下标与求和/积分",
+      "latex": "n<\\int\\sqrt{z}dd",
+      "tags": [
+        "root",
+        "integral_sum"
+      ],
+      "filename": "416.png",
+      "source_sample_id": "crohme_officialtrain_200922-949-183",
+      "shape": "# < \\int \\sqrt { # } # #"
+    },
+    {
+      "number": 417,
+      "member": 6,
+      "category": "上标与指数",
+      "latex": "j^{2}=-1",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "417.png",
+      "source_sample_id": "crohme_officialtrain_formulaire029-equation069",
+      "shape": "# ^ { # } = - #"
+    },
+    {
+      "number": 418,
+      "member": 6,
+      "category": "下标与基础方程",
+      "latex": "\\theta_{0}=\\pi",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "418.png",
+      "source_sample_id": "crohme_officialtrain_formulaire015-equation046",
+      "shape": "\\theta _ { # } = \\pi"
+    },
+    {
+      "number": 419,
+      "member": 6,
+      "category": "复杂嵌套",
+      "latex": "f(x)=a^{b^{x}}",
+      "tags": [
+        "superscript",
+        "nested"
+      ],
+      "filename": "419.png",
+      "source_sample_id": "crohme_officialtrain_formulaire028-equation021",
+      "shape": "# ( # ) = # ^ { # ^ { # } }"
+    },
+    {
+      "number": 420,
+      "member": 6,
+      "category": "基础表达式与不等式",
+      "latex": "|a+b|\\leq|a|+|b|",
+      "tags": [
+        "plain"
+      ],
+      "filename": "420.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0068",
+      "shape": "| # + # | \\leq | # | + | # |"
+    },
+    {
+      "number": 421,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "\\frac{(x+3)(x-5)}{3(x-1)}>0",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "421.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1322",
+      "shape": "\\frac { ( # + # ) ( # - # ) } { # ( # - # ) } > #"
+    },
+    {
+      "number": 422,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "\\sqrt{t}^{\\pi b-B}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "422.png",
+      "source_sample_id": "crohme_officialtrain_200923-131-17",
+      "shape": "\\sqrt { # } ^ { \\pi # - # }"
+    },
+    {
+      "number": 423,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "\\int\\limits_{a}^{a}f(x)dx=0",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "423.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1275",
+      "shape": "\\int \\limits _ { # } ^ { # } # ( # ) # # = #"
+    },
+    {
+      "number": 424,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "4=X^{2}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "424.png",
+      "source_sample_id": "crohme_officialtrain_formulaire002-equation048",
+      "shape": "# = # ^ { # }"
+    },
+    {
+      "number": 425,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "m_{n}(g_{\\alpha})=m_{n}(f)",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "425.png",
+      "source_sample_id": "crohme_officialtrain_formulaire012-equation029",
+      "shape": "# _ { # } ( # _ { \\alpha } ) = # _ { # } ( # )"
+    },
+    {
+      "number": 426,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "u_{n}=u_{n_{0}}",
+      "tags": [
+        "subscript",
+        "nested"
+      ],
+      "filename": "426.png",
+      "source_sample_id": "crohme_officialtrain_formulaire025-equation059",
+      "shape": "# _ { # } = # _ { # _ { # } }"
+    },
+    {
+      "number": 427,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "\\sin(2x)=2\\cdot\\sin x\\cdot\\cos x",
+      "tags": [
+        "plain"
+      ],
+      "filename": "427.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0042",
+      "shape": "\\sin ( # # ) = # \\cdot \\sin # \\cdot \\cos #"
+    },
+    {
+      "number": 428,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "r_{k}=t_{k}+\\frac{q}{2}",
+      "tags": [
+        "fraction",
+        "subscript"
+      ],
+      "filename": "428.png",
+      "source_sample_id": "crohme_officialtrain_formulaire039-equation037",
+      "shape": "# _ { # } = # _ { # } + \\frac { # } { # }"
+    },
+    {
+      "number": 429,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "\\theta<\\sqrt{z}",
+      "tags": [
+        "root"
+      ],
+      "filename": "429.png",
+      "source_sample_id": "crohme_officialtrain_200923-1553-74",
+      "shape": "\\theta < \\sqrt { # }"
+    },
+    {
+      "number": 430,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum_{4=N}^{[R]}a+w",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "430.png",
+      "source_sample_id": "crohme_officialtrain_200924-1312-303",
+      "shape": "\\sum _ { # = # } ^ { [ # ] } # + #"
+    },
+    {
+      "number": 431,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "c_{1}=g^{k}",
+      "tags": [
+        "subscript",
+        "superscript"
+      ],
+      "filename": "431.png",
+      "source_sample_id": "crohme_officialtrain_formulaire008-equation066",
+      "shape": "# _ { # } = # ^ { # }"
+    },
+    {
+      "number": 432,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "v=v_{i}e_{i}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "432.png",
+      "source_sample_id": "crohme_officialtrain_formulaire022-equation054",
+      "shape": "# = # _ { # } # _ { # }"
+    },
+    {
+      "number": 433,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "p=\\sqrt{a^{2}+b^{2}-2ab\\cos A}",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "433.png",
+      "source_sample_id": "crohme_officialtrain_79_Fabricio",
+      "shape": "# = \\sqrt { # ^ { # } + # ^ { # } - # # # \\cos # }"
+    },
+    {
+      "number": 434,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "h=l+m+n",
+      "tags": [
+        "plain"
+      ],
+      "filename": "434.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation044",
+      "shape": "# = # + # + #"
+    },
+    {
+      "number": 435,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "g(z)=\\frac{az+b}{cz+d}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "435.png",
+      "source_sample_id": "crohme_officialtrain_formulaire007-equation066",
+      "shape": "# ( # ) = \\frac { # # + # } { # # + # }"
+    },
+    {
+      "number": 436,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "\\sqrt{\\sin\\mu+o}",
+      "tags": [
+        "root"
+      ],
+      "filename": "436.png",
+      "source_sample_id": "crohme_officialtrain_2009210-947-169",
+      "shape": "\\sqrt { \\sin \\mu + # }"
+    },
+    {
+      "number": 437,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum d(s)=2a",
+      "tags": [
+        "integral_sum"
+      ],
+      "filename": "437.png",
+      "source_sample_id": "crohme_officialtrain_formulaire038-equation016",
+      "shape": "\\sum # ( # ) = # #"
+    },
+    {
+      "number": 438,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "(a-b-c)^{4}\\geq ab-4a",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "438.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1625",
+      "shape": "( # - # - # ) ^ { # } \\geq # # - # #"
+    },
+    {
+      "number": 439,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "F_{n}=F_{n-1}+F_{n-2}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "439.png",
+      "source_sample_id": "crohme_officialtrain_TrainData1_0_sub_15",
+      "shape": "# _ { # } = # _ { # - # } + # _ { # - # }"
+    },
+    {
+      "number": 440,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "m\\frac{d^{2}x}{dt^{2}}=f(x)",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "440.png",
+      "source_sample_id": "crohme_officialtrain_formulaire020-equation032",
+      "shape": "# \\frac { # ^ { # } # } { # # ^ { # } } = # ( # )"
+    },
+    {
+      "number": 441,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "x(x(xx))=(x(xx))x=(xx)(xx)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "441.png",
+      "source_sample_id": "crohme_officialtrain_formulaire023-equation006",
+      "shape": "# ( # ( # # ) ) = ( # ( # # ) ) # = ( # # ) ( # # )"
+    },
+    {
+      "number": 442,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "\\theta\\leq f+\\frac{\\beta}{7}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "442.png",
+      "source_sample_id": "crohme_officialtrain_2009213-139-109",
+      "shape": "\\theta \\leq # + \\frac { \\beta } { # }"
+    },
+    {
+      "number": 443,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "\\sqrt{n}^{k+r}(N)",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "443.png",
+      "source_sample_id": "crohme_officialtrain_200924-1312-219",
+      "shape": "\\sqrt { # } ^ { # + # } ( # )"
+    },
+    {
+      "number": 444,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "r=\\sum_{i=k}^{\\infty}a_{i}p^{i}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "444.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation049",
+      "shape": "# = \\sum _ { # = # } ^ { \\infty } # _ { # } # ^ { # }"
+    },
+    {
+      "number": 445,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "(X^{3}-1)^{2}=2",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "445.png",
+      "source_sample_id": "crohme_officialtrain_formulaire010-equation063",
+      "shape": "( # ^ { # } - # ) ^ { # } = #"
+    },
+    {
+      "number": 446,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "a_{i}=a_{i+n}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "446.png",
+      "source_sample_id": "crohme_officialtrain_formulaire035-equation061",
+      "shape": "# _ { # } = # _ { # + # }"
+    },
+    {
+      "number": 447,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "\\sum_{n}x^{2}(t)=\\frac{\\sum_{n}|X(f)|^{2}}{n}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum",
+        "nested"
+      ],
+      "filename": "447.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0006",
+      "shape": "\\sum _ { # } # ^ { # } ( # ) = \\frac { \\sum _ { # } | # ( # ) | ^ { # } } { # }"
+    },
+    {
+      "number": 448,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "\\beta=\\cos(\\theta)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "448.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation023",
+      "shape": "\\beta = \\cos ( \\theta )"
+    },
+    {
+      "number": 449,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "z=x+\\frac{1}{x}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "449.png",
+      "source_sample_id": "crohme_officialtrain_formulaire024-equation038",
+      "shape": "# = # + \\frac { # } { # }"
+    },
+    {
+      "number": 450,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "\\sqrt{-g}=t",
+      "tags": [
+        "root"
+      ],
+      "filename": "450.png",
+      "source_sample_id": "crohme_officialtrain_formulaire038-equation022",
+      "shape": "\\sqrt { - # } = #"
+    },
+    {
+      "number": 451,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "\\int(2^{x}-3e^{x})d_{x}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "451.png",
+      "source_sample_id": "crohme_officialtrain_TrainData2_2_sub_61",
+      "shape": "\\int ( # ^ { # } - # # ^ { # } ) # _ { # }"
+    },
+    {
+      "number": 452,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "E=MC^{2}",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "452.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1642",
+      "shape": "# = # # ^ { # }"
+    },
+    {
+      "number": 453,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "x_{k+1}=x_{k}+\\alpha_{k}p_{k}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "453.png",
+      "source_sample_id": "crohme_officialtrain_formulaire036-equation052",
+      "shape": "# _ { # + # } = # _ { # } + \\alpha _ { # } # _ { # }"
+    },
+    {
+      "number": 454,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "a=\\sqrt{2}^{\\sqrt{2}}",
+      "tags": [
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "454.png",
+      "source_sample_id": "crohme_officialtrain_formulaire019-equation041",
+      "shape": "# = \\sqrt { # } ^ { \\sqrt { # } }"
+    },
+    {
+      "number": 455,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "3x-5<-2",
+      "tags": [
+        "plain"
+      ],
+      "filename": "455.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1249",
+      "shape": "# # - # < - #"
+    },
+    {
+      "number": 456,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "\\frac{dx}{dt}=f(x)",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "456.png",
+      "source_sample_id": "crohme_officialtrain_formulaire010-equation044",
+      "shape": "\\frac { # # } { # # } = # ( # )"
+    },
+    {
+      "number": 457,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "\\sqrt{F}^{[k]}(\\lambda)",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "457.png",
+      "source_sample_id": "crohme_officialtrain_200923-1251-116",
+      "shape": "\\sqrt { # } ^ { [ # ] } ( \\lambda )"
+    },
+    {
+      "number": 458,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "\\sum a_{k}\\theta_{k}=0",
+      "tags": [
+        "subscript",
+        "integral_sum"
+      ],
+      "filename": "458.png",
+      "source_sample_id": "crohme_officialtrain_formulaire014-equation061",
+      "shape": "\\sum # _ { # } \\theta _ { # } = #"
+    },
+    {
+      "number": 459,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "\\cos^{2}(x)=1-\\sin^{2}(x)",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "459.png",
+      "source_sample_id": "crohme_officialtrain_formulaire033-equation018",
+      "shape": "\\cos ^ { # } ( # ) = # - \\sin ^ { # } ( # )"
+    },
+    {
+      "number": 460,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "u_{p}+u_{n-p}=u_{0}+u_{n}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "460.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation052",
+      "shape": "# _ { # } + # _ { # - # } = # _ { # } + # _ { # }"
+    },
+    {
+      "number": 461,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "k_{1}=\\sqrt{\\frac{2}{3}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "root",
+        "nested"
+      ],
+      "filename": "461.png",
+      "source_sample_id": "crohme_officialtrain_formulaire014-equation043",
+      "shape": "# _ { # } = \\sqrt { \\frac { # } { # } }"
+    },
+    {
+      "number": 462,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "f(x)=4x(1-x)",
+      "tags": [
+        "plain"
+      ],
+      "filename": "462.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation013",
+      "shape": "# ( # ) = # # ( # - # )"
+    },
+    {
+      "number": 463,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "1-e^{2}=\\frac{p}{a}",
+      "tags": [
+        "fraction",
+        "superscript"
+      ],
+      "filename": "463.png",
+      "source_sample_id": "crohme_officialtrain_formulaire001-equation027",
+      "shape": "# - # ^ { # } = \\frac { # } { # }"
+    },
+    {
+      "number": 464,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "\\sqrt{xyz}=\\sqrt{x}\\sqrt{y}\\sqrt{z}",
+      "tags": [
+        "root"
+      ],
+      "filename": "464.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1324",
+      "shape": "\\sqrt { # # # } = \\sqrt { # } \\sqrt { # } \\sqrt { # }"
+    },
+    {
+      "number": 465,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "X>\\int3dS",
+      "tags": [
+        "integral_sum"
+      ],
+      "filename": "465.png",
+      "source_sample_id": "crohme_officialtrain_200926-1550-127",
+      "shape": "# > \\int # # #"
+    },
+    {
+      "number": 466,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "x^{5}=x+1",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "466.png",
+      "source_sample_id": "crohme_officialtrain_formulaire010-equation016",
+      "shape": "# ^ { # } = # + #"
+    },
+    {
+      "number": 467,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "d_{tc}=d_{a}+t_{br}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "467.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation027",
+      "shape": "# _ { # # } = # _ { # } + # _ { # # }"
+    },
+    {
+      "number": 468,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "E=\\frac{n^{2}h^{2}}{8mL^{2}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "468.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0118",
+      "shape": "# = \\frac { # ^ { # } # ^ { # } } { # # # ^ { # } }"
+    },
+    {
+      "number": 469,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "V=a\\cdot b\\cdot c",
+      "tags": [
+        "plain"
+      ],
+      "filename": "469.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB1233",
+      "shape": "# = # \\cdot # \\cdot #"
+    },
+    {
+      "number": 470,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "y=y_{1}+\\frac{1}{z}",
+      "tags": [
+        "fraction",
+        "subscript"
+      ],
+      "filename": "470.png",
+      "source_sample_id": "crohme_officialtrain_formulaire017-equation028",
+      "shape": "# = # _ { # } + \\frac { # } { # }"
+    },
+    {
+      "number": 471,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "\\sqrt{9}^{B+P}",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "471.png",
+      "source_sample_id": "crohme_officialtrain_200923-1254-126",
+      "shape": "\\sqrt { # } ^ { # + # }"
+    },
+    {
+      "number": 472,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "\\int_{\\sum5}^{2-S}qdz_{n}",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "472.png",
+      "source_sample_id": "crohme_officialtrain_200923-131-171",
+      "shape": "\\int _ { \\sum # } ^ { # - # } # # # _ { # }"
+    },
+    {
+      "number": 473,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "x^{3}-18x-35=0",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "473.png",
+      "source_sample_id": "crohme_officialtrain_formulaire024-equation051",
+      "shape": "# ^ { # } - # # # - # # = #"
+    },
+    {
+      "number": 474,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "\\theta_{2}=-\\theta_{1}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "474.png",
+      "source_sample_id": "crohme_officialtrain_formulaire012-equation018",
+      "shape": "\\theta _ { # } = - \\theta _ { # }"
+    },
+    {
+      "number": 475,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "f(s)=\\sum_{n=0}^{\\infty}\\frac{a(n)}{n^{s}}",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum",
+        "nested"
+      ],
+      "filename": "475.png",
+      "source_sample_id": "crohme_officialtrain_formulaire011-equation072",
+      "shape": "# ( # ) = \\sum _ { # = # } ^ { \\infty } \\frac { # ( # ) } { # ^ { # } }"
+    },
+    {
+      "number": 476,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "f(0)=f(1)=x",
+      "tags": [
+        "plain"
+      ],
+      "filename": "476.png",
+      "source_sample_id": "crohme_officialtrain_formulaire021-equation058",
+      "shape": "# ( # ) = # ( # ) = #"
+    },
+    {
+      "number": 477,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "X=-\\frac{p}{e}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "477.png",
+      "source_sample_id": "crohme_officialtrain_formulaire016-equation062",
+      "shape": "# = - \\frac { # } { # }"
+    },
+    {
+      "number": 478,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "x^{2}-x\\sqrt{5}+1",
+      "tags": [
+        "superscript",
+        "root"
+      ],
+      "filename": "478.png",
+      "source_sample_id": "crohme_officialtrain_formulaire038-equation041",
+      "shape": "# ^ { # } - # \\sqrt { # } + #"
+    },
+    {
+      "number": 479,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "f(x)=\\sum_{k=1}^{+\\infty}\\frac{1}{k}\\sin(k^{2}x)",
+      "tags": [
+        "fraction",
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "479.png",
+      "source_sample_id": "crohme_officialtrain_formulaire004-equation062",
+      "shape": "# ( # ) = \\sum _ { # = # } ^ { + \\infty } \\frac { # } { # } \\sin ( # ^ { # } # )"
+    },
+    {
+      "number": 480,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "\\sin^{2}x+\\cos^{2}x=1",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "480.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0041",
+      "shape": "\\sin ^ { # } # + \\cos ^ { # } # = #"
+    },
+    {
+      "number": 481,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "q=k_{i}-k_{d}",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "481.png",
+      "source_sample_id": "crohme_officialtrain_formulaire026-equation037",
+      "shape": "# = # _ { # } - # _ { # }"
+    },
+    {
+      "number": 482,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "\\sin\\theta=\\frac{y}{\\sqrt{x^{2}+y^{2}}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "root",
+        "nested"
+      ],
+      "filename": "482.png",
+      "source_sample_id": "crohme_officialtrain_91_Fabricio",
+      "shape": "\\sin \\theta = \\frac { # } { \\sqrt { # ^ { # } + # ^ { # } } }"
+    },
+    {
+      "number": 483,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "Y-y\\leq-P",
+      "tags": [
+        "plain"
+      ],
+      "filename": "483.png",
+      "source_sample_id": "crohme_officialtrain_200924-1331-39",
+      "shape": "# - # \\leq - #"
+    },
+    {
+      "number": 484,
+      "member": 7,
+      "category": "分式与分式运算",
+      "latex": "p=\\frac{1}{\\theta+1}",
+      "tags": [
+        "fraction"
+      ],
+      "filename": "484.png",
+      "source_sample_id": "crohme_officialtrain_formulaire001-equation052",
+      "shape": "# = \\frac { # } { \\theta + # }"
+    },
+    {
+      "number": 485,
+      "member": 7,
+      "category": "根式与幂",
+      "latex": "\\sqrt{n-\\gamma}",
+      "tags": [
+        "root"
+      ],
+      "filename": "485.png",
+      "source_sample_id": "crohme_officialtrain_200922-949-72",
+      "shape": "\\sqrt { # - \\gamma }"
+    },
+    {
+      "number": 486,
+      "member": 7,
+      "category": "上下标与求和/积分",
+      "latex": "f(x)=\\sum_{n=0}^{\\infty}w^{n}s(2^{n}x)",
+      "tags": [
+        "subscript",
+        "superscript",
+        "integral_sum"
+      ],
+      "filename": "486.png",
+      "source_sample_id": "crohme_officialtrain_formulaire003-equation017",
+      "shape": "# ( # ) = \\sum _ { # = # } ^ { \\infty } # ^ { # } # ( # ^ { # } # )"
+    },
+    {
+      "number": 487,
+      "member": 7,
+      "category": "上标与指数",
+      "latex": "x^{2}+3m=3i",
+      "tags": [
+        "superscript"
+      ],
+      "filename": "487.png",
+      "source_sample_id": "crohme_officialtrain_MfrDB0639",
+      "shape": "# ^ { # } + # # = # #"
+    },
+    {
+      "number": 488,
+      "member": 7,
+      "category": "下标与基础方程",
+      "latex": "\\log_{b}(b)=1",
+      "tags": [
+        "subscript"
+      ],
+      "filename": "488.png",
+      "source_sample_id": "crohme_officialtrain_formulaire017-equation051",
+      "shape": "\\log _ { # } ( # ) = #"
+    },
+    {
+      "number": 489,
+      "member": 7,
+      "category": "复杂嵌套",
+      "latex": "0=\\frac{d^{2}y}{dx^{2}}",
+      "tags": [
+        "fraction",
+        "superscript",
+        "nested"
+      ],
+      "filename": "489.png",
+      "source_sample_id": "crohme_officialtrain_formulaire006-equation056",
+      "shape": "# = \\frac { # ^ { # } # } { # # ^ { # } }"
+    },
+    {
+      "number": 490,
+      "member": 7,
+      "category": "基础表达式与不等式",
+      "latex": "\\sin(nx)=0",
+      "tags": [
+        "plain"
+      ],
+      "filename": "490.png",
+      "source_sample_id": "crohme_officialtrain_formulaire032-equation046",
+      "shape": "\\sin ( # # ) = #"
+    }
+  ]
+}

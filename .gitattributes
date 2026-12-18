@@ -1,0 +1,6 @@
+# Published internal artifacts (Git LFS)
+checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt filter=lfs diff=lfs merge=lfs -text
+checkpoints/bttr/official-seed7/best.ckpt filter=lfs diff=lfs merge=lfs -text
+data/photo_test/**/*.zip filter=lfs diff=lfs merge=lfs -text
+data/photo_test/**/*.png filter=lfs diff=lfs merge=lfs -text
+data/processed/images/photo_test/**/*.png filter=lfs diff=lfs merge=lfs -text

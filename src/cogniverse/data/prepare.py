@@ -5,6 +5,7 @@ import fcntl
 import io
 import json
 import re
+import shutil
 import xml.etree.ElementTree as ET
 from collections import Counter
 from dataclasses import asdict, replace
@@ -355,7 +356,17 @@ def build(args: argparse.Namespace, staging: Path) -> dict:
     return summary
 
 
-def same_output(left: Path, right: Path) -> bool:
+def _is_photo_test_extra(name: str, relative: Path) -> bool:
+    """Internal real-photo artifacts coexist with generated CROHME outputs."""
+    return (
+        name == "processed"
+        and len(relative.parts) >= 2
+        and relative.parts[0] == "images"
+        and relative.parts[1] == "photo_test"
+    ) or (name == "manifests" and relative == Path("photo_test.jsonl"))
+
+
+def same_output(left: Path, right: Path, name: str | None = None) -> bool:
     if left.is_symlink() or right.is_symlink():
         return False
     if left.is_file() and right.is_file():
@@ -364,16 +375,61 @@ def same_output(left: Path, right: Path) -> bool:
         return False
     left_paths = {item.relative_to(left) for item in left.rglob("*")}
     right_paths = {item.relative_to(right) for item in right.rglob("*")}
+    if name is not None:
+        left_paths = {
+            path for path in left_paths if not _is_photo_test_extra(name, path)
+        }
+        right_paths = {
+            path for path in right_paths if not _is_photo_test_extra(name, path)
+        }
     return left_paths == right_paths and all(
-        not (left / name).is_symlink()
+        not (left / relative).is_symlink()
         and (
-            (left / name).is_dir()
-            if (right / name).is_dir()
-            else (left / name).is_file()
-            and sha256_file(left / name) == sha256_file(right / name)
+            (left / relative).is_dir()
+            if (right / relative).is_dir()
+            else (left / relative).is_file()
+            and sha256_file(left / relative) == sha256_file(right / relative)
         )
-        for name in right_paths
+        for relative in right_paths
     )
+
+
+def _conflicting_existing(target: Path, generated: Path, name: str) -> bool:
+    """Return True when target contains generated files other than photo_test extras."""
+    if not target.exists():
+        return False
+    if target.is_symlink() or not target.is_dir() or not generated.is_dir():
+        return True
+    return any(
+        not _is_photo_test_extra(name, item.relative_to(target))
+        for item in target.rglob("*")
+        if item.is_file()
+    )
+
+
+def _merge_move(source: Path, target: Path, name: str, prefix: Path = Path()) -> None:
+    for child in source.iterdir():
+        relative = prefix / child.name
+        if _is_photo_test_extra(name, relative):
+            continue
+        destination = target / child.name
+        if child.is_dir():
+            if destination.exists() and (destination.is_symlink() or not destination.is_dir()):
+                raise ValueError(f"Unexpected existing output: {destination}")
+            destination.mkdir(parents=True, exist_ok=True)
+            _merge_move(child, destination, name, relative)
+        else:
+            if destination.exists():
+                if (
+                    destination.is_file()
+                    and not destination.is_symlink()
+                    and sha256_file(destination) == sha256_file(child)
+                ):
+                    child.unlink()
+                    continue
+                raise ValueError(f"Unexpected existing output: {destination}")
+            child.rename(destination)
+    shutil.rmtree(source)
 
 
 def publish_dataset(root: Path, staging: Path) -> None:
@@ -381,12 +437,12 @@ def publish_dataset(root: Path, staging: Path) -> None:
     pending = []
     for name in OUTPUTS:
         target, generated = root / name, staging / name
-        if same_output(target, generated):
+        if same_output(target, generated, name):
             continue
         if (
             frozen
             or target.is_symlink()
-            or (target.exists() and (not target.is_dir() or any(target.iterdir())))
+            or _conflicting_existing(target, generated, name)
         ):
             raise ValueError(
                 f"Dataset output differs from generated freeze: {target}. Choose a new --data-root."
@@ -395,9 +451,14 @@ def publish_dataset(root: Path, staging: Path) -> None:
     # Publish the fingerprint last, so a retry can reuse identical parts of an interrupted publish.
     for name in pending:
         target = root / name
-        if target.is_dir():
-            target.rmdir()
-        (staging / name).rename(target)
+        generated = staging / name
+        if generated.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+            _merge_move(generated, target, name)
+        else:
+            if target.is_dir():
+                target.rmdir()
+            generated.rename(target)
 
 
 def main() -> None:

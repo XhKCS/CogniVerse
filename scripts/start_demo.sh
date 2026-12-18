@@ -20,6 +20,7 @@ BTTR_CONFIG="${BTTR_CONFIG:-$ROOT/configs/bttr_web.yaml}"
 BTTR_SEED7_CKPT="${BTTR_SEED7_CKPT:-$ROOT/checkpoints/bttr/official-seed7/best.ckpt}"
 QWEN_SNAPSHOT="${QWEN_SNAPSHOT:-$ROOT/.cache/models/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17}"
 LORA_ADAPTER="${LORA_ADAPTER:-$ROOT/checkpoints/qwen3vl_lora/phase4-cv-bundle}"
+LORA_CONFIG="${LORA_CONFIG:-$ROOT/configs/vlm_lora.yaml}"
 CV_NODE="${CV_NODE:-$ROOT/.cache/nvm/versions/node/v22.22.1/bin/node}"
 
 mkdir -p "$LOG_DIR" "$PID_DIR"
@@ -112,7 +113,7 @@ if [ "$ENABLE_LORA" = "1" ]; then
   echo "starting Qwen3-VL LoRA worker on 127.0.0.1:$LORA_WORKER_PORT (base + adapter, ~8.6 GiB)"
   nohup env CUDA_VISIBLE_DEVICES="$GPU_ID" PYTHONPATH="$ROOT/src" \
     "$ROOT/envs/cv-vlm/.venv/bin/python" -m cogniverse.workers.model_worker \
-    --model qwen3vl_lora --config "$ROOT/configs/vlm_lora.yaml" --artifact "$QWEN_SNAPSHOT" \
+    --model qwen3vl_lora --config "$LORA_CONFIG" --artifact "$QWEN_SNAPSHOT" \
     --adapter "$LORA_ADAPTER" \
     --device cuda:0 --host 127.0.0.1 --port "$LORA_WORKER_PORT" \
     >>"$LOG_DIR/lora-worker.log" 2>&1 &
