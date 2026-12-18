@@ -87,9 +87,9 @@ scripts/stop_demo.sh
 
 ## Phase 7 技术报告
 
-E4 25% 外部训练指导：[E4_25_training_guide.md](docs/e4/E4_25_training_guide.md)；冻结输入包：[E4_25_input_bundle.zip](reports/e4/E4_25_input_bundle.zip)（含 1,988 条 train25、884 条 val、图片、P6 prompt 与校验清单）。
+E4 25% 外部训练指导：[E4_25_training_guide.md](docs/e4/E4_25_training_guide.md)；冻结输入包：[E4_25_input_bundle.zip](reports/e4/E4_25_input_bundle.zip)（含 1,988 条 train25、884 条 val、图片、P6 prompt 与校验清单）；E4-25 交付归档与统一评测记录：[E4_25_integration_report.md](docs/e4/E4_25_integration_report.md)（原始交付件在 `reports/e4/E4_25_delivery/`，adapter 在 `checkpoints/qwen3vl_lora/e4-25/`）。
 
-完整技术报告：[Markdown](docs/report/report.md) · [PDF（LaTeX 排版，66 页）](docs/report/CogniVerse_技术报告.pdf) · [LaTeX 源码与编译说明](docs/report/latex/README.md)。报告已整合 E1/E2/E2-B/E3/E5、官方 SymLG、层 A/层 B 诊断、真实照片分布对比和 Web 工作台内容，不再依赖其他 Markdown 文档；Word 版暂时不生成。优化与核查记录见 [V1 记录](docs/report/优化与核查记录.md) 与 [V2 记录](docs/report/技术报告V2优化与核查记录.md)。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：PPT、逐页讲稿、QA 和最终验收仍待制作；E2-B 210 条 test-only 照片已完成导入与三模型评测（M1 17.62%、M2 60.00%、M3 73.33%）。
+完整技术报告：[Markdown](docs/report/report.md) · [PDF（LaTeX 排版，70 页）](docs/report/CogniVerse_技术报告.pdf) · [LaTeX 源码与编译说明](docs/report/latex/README.md)。报告已整合 E1/E2/E2-B/E3/E4/E5、官方 SymLG、层 A/层 B 诊断、真实照片分布对比和 Web 工作台内容，不再依赖其他 Markdown 文档；Word 版暂时不生成。优化与核查记录见 [V1 记录](docs/report/优化与核查记录.md) 与 [V2 记录](docs/report/技术报告V2优化与核查记录.md)。Phase 7 状态与未完成项见 [docs/progress/phase7.md](docs/progress/phase7.md)：PPT、逐页讲稿、QA 和最终验收仍待制作；E2-B 210 条 test-only 照片已完成导入与三模型评测（M1 17.62%、M2 60.00%、M3 73.33%）；E4-25 探索性单臂已完成统一评测（选中 epoch3：E1 60.08%、E2 78.37%、E2-B 71.43%，M2 为 52.31%/62.45%/60.00%，M3 参考为 62.15%/83.67%/73.33%）。
 
 ## Phase 5 统一评测准备
 
@@ -101,7 +101,7 @@ E4 25% 外部训练指导：[E4_25_training_guide.md](docs/e4/E4_25_training_gui
   PYTHONPATH=src .cache/phase1/official/.venv/bin/python scripts/summarize_phase5.py
   ```
 - P6 零样本已重跑 `results/runs/phase5-vlm-zero-p6-val884/`；`image_min_pixels=65536` 与 LoRA adapter 对齐。
-- M3 直接使用同伴 LoRA adapter，不再自己训练；E4 采用探索性单臂（新训 25% + M3 参考），25% P6 smoke 已通过，正式 25% 训练尚未启动（见 [Phase 5 §17](docs/progress/phase5.md)）。
+- M3 直接使用同伴 LoRA adapter，不再自己训练；E4-25 探索性单臂由组内成员外部训练并交付（train25 1,988 条、3 epoch / 189 步 / 1,207 s），项目组已完成 SHA/参数核验与统一评测：选中 epoch3 层 A 为 E1 60.08%、E2 78.37%、E2-B 71.43%，详见 [E4 整合与评测记录](docs/e4/E4_25_integration_report.md) 与报告 §5.7（见 [Phase 5 §19](docs/progress/phase5.md)）。
 - **490 条主公式清单** [docs/photo_test_490.md](docs/photo_test_490.md) / [PDF](docs/photo_test_490.pdf)（7 名组员各 70 条，编号 1–490，每条用 `$$...$$` 渲染）；照片按编号命名后由 [import_photo_test_490.py](scripts/import_photo_test_490.py) 批量导入。Web “实拍标注”保留为 120 条单条修补工具；操作见 [photo_test 标注说明](docs/photo_test_annotation.md)。2026-12-12 已导入 490 张照片并完成 E2 实拍评测；结果见 [E2 结果分析](docs/report/e2_photo_test_results.md)。
 - **E2 photo_test 实拍主实验已完成**：490 条、7 人 ×70；M1 BTTR 16.73%、M2 零样本 62.45%、M3 LoRA 83.67%（`latex-v2-strict` Norm-EM）。M1 使用 `configs/bttr_photo.yaml`（`binarize: always`），VLM 保持 RGB、不二值化；seed7 为 E2-AUX 附录（6.33%，同伴预处理对大图未缩放，33.06% failure，不进入主表）。报告：[E2 结果分析](docs/report/e2_photo_test_results.md)。
 - 指标中文定义见 [metrics.md](docs/report/metrics.md)：Norm-EM 为主，Raw EM 看格式，SER/NED 看部分正确，Render/Failure 看合法性，p50/p95 看成本。

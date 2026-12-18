@@ -530,6 +530,68 @@ def make_cases() -> None:
             yy += 23 * min(2, max(1, len(wrapped))) + 1
     sheet.save(OUT / "fig_cases.png")
 
+
+def make_e4_results() -> None:
+    path = ROOT / "results/summary/e4_25_results.json"
+    if not path.is_file():
+        print("skip fig_e4_results: results/summary/e4_25_results.json missing")
+        return
+    d = load_json("results/summary/e4_25_results.json")
+    datasets = [
+        ("e1", "E1 官方测试\n(n=3,332)"),
+        ("e2", "E2 受控实拍\n(n=490)"),
+        ("e2b", "E2-B 不相交实拍\n(n=210)"),
+    ]
+    colors = {"M2": COLORS["M2"], "M3": COLORS["M3"], "E4-25": "#CC79A7"}
+    labels = {"M2": "M2 零样本", "M3": "M3 LoRA", "E4-25": "E4-25（25% 数据）"}
+    keys = {"M2": "qwen3vl_zero", "M3": "qwen3vl_lora", "E4-25": "e4"}
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.15),
+                             gridspec_kw={"width_ratios": [1.3, 1.0]})
+    ax = axes[0]
+    x = list(range(len(datasets)))
+    width = 0.25
+    for idx, model in enumerate(("M2", "M3", "E4-25")):
+        vals = [100 * d["comparisons_selected"][kind]["metrics"][keys[model]]["layer_a"]
+                for kind, _ in datasets]
+        xs = [i + (idx - 1) * width for i in x]
+        bars = ax.bar(xs, vals, width, color=colors[model], edgecolor="white",
+                      linewidth=0.8, label=labels[model], zorder=3)
+        for bar, value in zip(bars, vals):
+            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.8,
+                    f"{value:.2f}", ha="center", va="bottom", fontsize=6.8)
+    ax.set_xticks(x, [label for _, label in datasets])
+    ax.set_ylabel("层 A Norm-EM（%）")
+    ax.set_ylim(0, 115)
+    style_axes(ax)
+    ax.set_title("(a) E4-25 与参考模型（选中 epoch3）", loc="left", fontsize=8.8)
+    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 0.99),
+              frameon=False, fontsize=6.4, handlelength=1.1, columnspacing=0.9)
+
+    ax = axes[1]
+    epochs = [1, 2, 3]
+    series = [
+        ("val884", [100 * d["val884_recheck"]["epochs"][f"epoch{e}"]["official_layer_a_norm_em"]
+                    for e in epochs], NEUTRAL, "o", "--"),
+        ("E1", [100 * d["epoch_progression"][f"epoch{e}"]["e1"]["layer_a"]
+                for e in epochs], "#0072B2", "s", "-"),
+        ("E2 490", [100 * d["epoch_progression"][f"epoch{e}"]["e2"]["layer_a"]
+                    for e in epochs], "#D55E00", "^", "-"),
+        ("E2-B 210", [100 * d["epoch_progression"][f"epoch{e}"]["e2b"]["layer_a"]
+                      for e in epochs], "#009E73", "D", "-"),
+    ]
+    for name, vals, color, marker, linestyle in series:
+        ax.plot(epochs, vals, color=color, marker=marker, markersize=4.0,
+                linewidth=1.5, linestyle=linestyle, label=name, zorder=3)
+    ax.set_xticks(epochs, [str(e) for e in epochs])
+    ax.set_xlabel("epoch")
+    ax.set_ylabel("层 A Norm-EM（%）")
+    ax.set_ylim(0, 100)
+    style_axes(ax)
+    ax.set_title("(b) E4-25 三个 epoch 的精度变化", loc="left", fontsize=8.8)
+    ax.legend(ncol=2, loc="lower right", frameon=False, fontsize=6.8)
+    fig.tight_layout(w_pad=1.6)
+    save(fig, "fig_e4_results")
+
 def main() -> None:
     make_main_results()
     make_protocol_compare()
@@ -539,6 +601,7 @@ def main() -> None:
     make_bttr_training()
     make_e5_examples()
     make_cases()
+    make_e4_results()
     print(f"wrote report figures to {OUT}")
 
 

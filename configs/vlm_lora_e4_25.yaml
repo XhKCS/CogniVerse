@@ -1,0 +1,42 @@
+# E4-25 exploratory LoRA profile: Qwen3-VL-4B-Instruct with the teammate-
+# delivered E4 25%-train adapter (trained on frozen data/manifests/train25.jsonl
+# with the same P6 prompt and image budget as M3).
+#
+# The three epoch adapters share this profile; each run's run_meta.json records
+# the exact adapter path and adapter_sha256, and PROVENANCE.md under
+# checkpoints/qwen3vl_lora/e4-25/ records all four hashes.  No fixed
+# adapter_sha256 is pinned here because epoch1/epoch2/epoch3 differ.
+schema: vlm-lora-e4-25-v1
+prompt_version: phase4-p6-role-v1
+
+model_id: Qwen/Qwen3-VL-4B-Instruct
+model_revision: ebb281ec70b05090aa6165b016eac8ec08e71b17
+dtype: bfloat16
+attention: sdpa
+
+prompt: |-
+  You are an expert in handwritten mathematical formula recognition, outputting only standard LaTeX.
+  Transcribe the handwritten mathematical expression in the image into LaTeX.
+  Preserve all symbols and mathematical structures exactly as written.
+  Do not solve, simplify, correct, or add content.
+  Return only the LaTeX expression, without Markdown or explanations.
+
+# Adapter training/inference used processor min_pixels=64*32*32,
+# max_pixels=256*32*32, matching M3 and the frozen E4 input bundle.
+processor_chat_template: processor_default
+image_regularizer: llamafactory.qwen3_vl
+image_min_pixels: 65536
+image_max_pixels: 262144
+
+do_sample: false
+use_model_defaults: false
+max_new_tokens: 256
+seed: 42
+timeout_s: 180
+
+# Provenance of the E4-25 delivery (external training by a teammate).
+adapter_source: reports/e4/E4_25_delivery
+adapter_training_prompt_sha256: 458a172c966d763f0a73dc763e05789d85374788b22a283b49f91fe6c31d5754
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05

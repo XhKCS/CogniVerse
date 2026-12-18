@@ -1,0 +1,256 @@
+{
+  "generated_at": "2026-12-17T14:57:16.746730+00:00",
+  "purpose": "supplementary_e4_25_symlg_structural_exp_rate",
+  "model_inference": "none; frozen E4 unified-runner predictions reused",
+  "epoch": 3,
+  "protocol": {
+    "gold": "frozen manifest latex_raw/latex_target, re-emitted one space between lexical tokens",
+    "prediction": "frozen raw_output where status == ok, re-emitted one space between lexical tokens; invalid outputs incorrect",
+    "same_toolchain_as_E1": true,
+    "failure_policy": "invalid status or conversion failure counts as incorrect; gold conversion failure excluded from denominator and reported",
+    "gold_source_caveat": "gold-LaTeX SymLG protocol; not InkML-derived graph and not used for tuning"
+  },
+  "gold_conversion": {
+    "e1-test2014": {
+      "expected": 986,
+      "converted": 986,
+      "missing": [],
+      "logs": [
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2014/worker-4.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2014/worker-7.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2014/worker-2.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2014/worker-3.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2014/worker-5.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2014/worker-0.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2014/worker-1.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2014/worker-6.log"
+      ]
+    },
+    "e1-test2016": {
+      "expected": 1147,
+      "converted": 1145,
+      "missing": [
+        "crohme_test2016_UN_133_em_1136",
+        "crohme_test2016_UN_453_em_671"
+      ],
+      "logs": [
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2016/worker-7.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2016/worker-4.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2016/worker-1.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2016/worker-3.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2016/worker-6.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2016/worker-5.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2016/worker-0.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2016/worker-2.log"
+      ]
+    },
+    "e1-test2019": {
+      "expected": 1199,
+      "converted": 1197,
+      "missing": [
+        "crohme_test2019_UN19_1019_em_262",
+        "crohme_test2019_UN19_1045_em_651"
+      ],
+      "logs": [
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2019/worker-2.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2019/worker-3.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2019/worker-4.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2019/worker-7.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2019/worker-6.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2019/worker-1.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2019/worker-5.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e1-e4-test2019/worker-0.log"
+      ]
+    },
+    "e2": {
+      "expected": 490,
+      "converted": 490,
+      "missing": [],
+      "logs": [
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2/worker-7.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2/worker-2.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2/worker-0.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2/worker-1.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2/worker-5.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2/worker-4.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2/worker-6.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2/worker-3.log"
+      ]
+    },
+    "e2b": {
+      "expected": 210,
+      "converted": 210,
+      "missing": [],
+      "logs": [
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2b/worker-2.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2b/worker-6.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2b/worker-5.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2b/worker-3.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2b/worker-7.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2b/worker-4.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2b/worker-1.log",
+        "/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/.cache/phase5/structural-exp-e4-25/conv/gold-e2b/worker-0.log"
+      ]
+    }
+  },
+  "results": [
+    {
+      "model": "e4_25_epoch3",
+      "model_label": "E4-25 epoch3（test2014）",
+      "dataset": "e1-test2014",
+      "split": "test2014",
+      "n_manifest": 986,
+      "n_gold_symlg": 986,
+      "n_valid_predictions": 984,
+      "n_invalid_predictions": 2,
+      "n_pred_symlg": 983,
+      "n_pred_conversion_failed": 1,
+      "official_exp_rate": 0.6440162271805274,
+      "official_correct": 635,
+      "official_total": 986,
+      "structure_rate": 0.8235294117647058,
+      "structure_correct": 812,
+      "structure_total": 986,
+      "gold_coverage": 1.0,
+      "pred_symlg_coverage": 0.9969574036511156
+    },
+    {
+      "model": "e4_25_epoch3",
+      "model_label": "E4-25 epoch3（test2016）",
+      "dataset": "e1-test2016",
+      "split": "test2016",
+      "n_manifest": 1147,
+      "n_gold_symlg": 1145,
+      "n_valid_predictions": 1146,
+      "n_invalid_predictions": 1,
+      "n_pred_symlg": 1145,
+      "n_pred_conversion_failed": 1,
+      "official_exp_rate": 0.6017467248908297,
+      "official_correct": 689,
+      "official_total": 1145,
+      "structure_rate": 0.8279475982532751,
+      "structure_correct": 948,
+      "structure_total": 1145,
+      "gold_coverage": 0.998256320836966,
+      "pred_symlg_coverage": 0.998256320836966
+    },
+    {
+      "model": "e4_25_epoch3",
+      "model_label": "E4-25 epoch3（test2019）",
+      "dataset": "e1-test2019",
+      "split": "test2019",
+      "n_manifest": 1199,
+      "n_gold_symlg": 1197,
+      "n_valid_predictions": 1198,
+      "n_invalid_predictions": 1,
+      "n_pred_symlg": 1198,
+      "n_pred_conversion_failed": 0,
+      "official_exp_rate": 0.6081871345029239,
+      "official_correct": 728,
+      "official_total": 1197,
+      "structure_rate": 0.8304093567251462,
+      "structure_correct": 994,
+      "structure_total": 1197,
+      "gold_coverage": 0.9983319432860718,
+      "pred_symlg_coverage": 0.9991659716430359
+    },
+    {
+      "model": "e4_25_epoch3",
+      "model_label": "E4-25 epoch3（E1 三测试集合并）",
+      "dataset": "e1",
+      "split": "test2014+2016+2019",
+      "n_manifest": 3332,
+      "n_gold_symlg": 3328,
+      "n_valid_predictions": 3328,
+      "n_invalid_predictions": 4,
+      "n_pred_symlg": 3326,
+      "n_pred_conversion_failed": 2,
+      "official_exp_rate": 0.6165865384615384,
+      "official_correct": 2052,
+      "official_total": 3328,
+      "structure_rate": 0.8275240384615384,
+      "structure_correct": 2754,
+      "structure_total": 3328,
+      "gold_coverage": 0.9987995198079231,
+      "pred_symlg_coverage": 0.9981992797118847
+    },
+    {
+      "model": "e4_25_epoch3",
+      "model_label": "E4-25 epoch3（E2 490）",
+      "dataset": "e2",
+      "split": "E2 490",
+      "n_manifest": 490,
+      "n_gold_symlg": 490,
+      "n_valid_predictions": 490,
+      "n_invalid_predictions": 0,
+      "n_pred_symlg": 490,
+      "n_pred_conversion_failed": 0,
+      "official_exp_rate": 0.7836734693877551,
+      "official_correct": 384,
+      "official_total": 490,
+      "structure_rate": 0.9224489795918367,
+      "structure_correct": 452,
+      "structure_total": 490,
+      "gold_coverage": 1.0,
+      "pred_symlg_coverage": 1.0
+    },
+    {
+      "model": "e4_25_epoch3",
+      "model_label": "E4-25 epoch3（E2-B 210）",
+      "dataset": "e2b",
+      "split": "E2-B 210",
+      "n_manifest": 210,
+      "n_gold_symlg": 210,
+      "n_valid_predictions": 210,
+      "n_invalid_predictions": 0,
+      "n_pred_symlg": 210,
+      "n_pred_conversion_failed": 0,
+      "official_exp_rate": 0.7333333333333333,
+      "official_correct": 154,
+      "official_total": 210,
+      "structure_rate": 0.8809523809523809,
+      "structure_correct": 185,
+      "structure_total": 210,
+      "gold_coverage": 1.0,
+      "pred_symlg_coverage": 1.0
+    }
+  ],
+  "failures": [
+    {
+      "model": "e4_25_epoch3",
+      "dataset": "e1-test2014",
+      "sample_id": "crohme_test2014_RIT_2014_209",
+      "reason": "tex2symlg_no_output"
+    },
+    {
+      "model": "e4_25_epoch3",
+      "dataset": "e1-test2014",
+      "sample_id": "crohme_test2014_34_em_244",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "e4_25_epoch3",
+      "dataset": "e1-test2014",
+      "sample_id": "crohme_test2014_RIT_2014_19",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "e4_25_epoch3",
+      "dataset": "e1-test2016",
+      "sample_id": "crohme_test2016_UN_454_em_681",
+      "reason": "tex2symlg_no_output"
+    },
+    {
+      "model": "e4_25_epoch3",
+      "dataset": "e1-test2016",
+      "sample_id": "crohme_test2016_UN_462_em_881",
+      "reason": "invalid_prediction_status"
+    },
+    {
+      "model": "e4_25_epoch3",
+      "dataset": "e1-test2019",
+      "sample_id": "crohme_test2019_UN19_1015_em_200",
+      "reason": "invalid_prediction_status"
+    }
+  ]
+}

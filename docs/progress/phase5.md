@@ -23,7 +23,7 @@ M3 的公平性边界不变：adapter 训练用 8,194/441 随机划分，本仓�
 - `requires_user_confirmation`: `true`
 - M1/M2/M3 的 checkpoint/config/SHA、数据 fingerprint、prompt、decode、指标版本；
 - E1–E7 的 P0/P1/P2 与状态；
-- E4 初始 `BLOCKED`：没有本仓库 25% LoRA adapter；§17 已更新为探索性 25% smoke 通过、正式未跑；
+- E4 初始 `BLOCKED`：没有本仓库 25% LoRA adapter；§17 已更新为探索性 25% smoke 通过、正式未跑；2026-12-17 同伴交付 E4-25 adapter，2026-12-17/18 已完成核查与统一评测（见 §19）；
 - E2 已完成：490 张照片，M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%；
 - 预检 run：`phase5-vlm-zero-p6-val884`。
 
@@ -277,8 +277,8 @@ E1 完成后计划状态更新为 `E1_COMPLETE`，`official_test_started=true`�
 - **E1-AUX 已完成**：seed7 合并 31.45%，只进附录，不替换 M1。
 - **E2 已完成**：490 张照片（7 位成员各 70）；主表 M1 16.73%、M2 62.45%、M3 83.67%；seed7 附录 6.33%，详见 [E2 报告](../report/e2_photo_test_results.md)。
 - **E3 自动分组+reviewer1 单人复核完成、E5 已完成**：E3 第二 reviewer/双人仲裁待补；E5 200×7 已完成并写入报告。
-- **E4 探索性 smoke 通过、正式未跑**：25% adapter smoke 已通过（§17）；没有 100% 受控臂，正式 25% 训练仍需确认。
-- **结构 ExpRate**：E1 已补官方 SymLG 全量评测（冻结预测；gold-LaTeX 口径，见 §16）；E2/E5 仍只报告 Norm-EM，不能把 E1 的 SymLG 结果外推到它们。
+- **E4-25 探索性单臂已完成**：外部同伴按冻结输入包完成 3 epoch 训练并交付（§19）；无 100% 受控臂，结果仅作探索性固定预算比较。
+- **结构 ExpRate**：E1 已补官方 SymLG 全量评测（冻结预测；gold-LaTeX 口径，见 §16）；E2/E2-B 与 E4-25 选中 epoch3 已补 SymLG；E5 仍只报告 Norm-EM，不能把其他实验的 SymLG 结果外推到 E5。
 - **M3 provenance**：同伴 adapter、训练划分不同；报告必须披露。
 - **单 seed**：主表不夸大统计显著性；bootstrap 只覆盖样本抽样。
 - **看板**：文件轮询 3 s；E5 的 21 个 run 已可查看条件图；E3 reviewer1 已单人复核 104/104，双人复核待补。
@@ -597,7 +597,7 @@ gold-LaTeX SymLG 协议；test2016/test2019 各有 2 条 gold caption 无法转�
 ## 17. 2026-12-13 E4-0 准备（探索：新训 25% + M3 参考）
 
 用户确认 E4 先做**探索性单臂**：只新训 25% adapter，现有外部 M3 作为参考线；
-不训练 100% 臂，不把 M3 当作受控 100% 对照。E4 正式结论仍需标注“探索性”。
+不训练 100% 臂，不把 M3 当作受控 100% 对照。E4 结论仍需标注“探索性”。
 
 已完成 E4-0 与 GPU smoke：
 
@@ -730,3 +730,35 @@ docs/report/e2b_photo_test_210_results.md
 
 `check_e2b_photo_test.py` PASS：3 个 run ×210 条预测/样本指标，data_root 和
 manifest SHA 与冻结输入一致；E2-B 未用于训练、选模或调参。
+
+
+## 19. 2026-12-17/18 E4-25 交付核查、统一评测与分析
+
+2026-12-17 同伴交付 `E4_25_delivery.zip`（zip SHA256 `ebd7b15e20cac6fb0b043cf99e221fa02cea67e96c0963d771bd43fae167976d`；交付包共 31 文件，checksums 清单 30 项校验全部通过；输入 train25/val884/P6 与交付 manifest SHA 一致；4 个 adapter 均 504 张量/33,030,144 参数，selected 与 epoch3 字节一致；训练 3 epoch/189 步/1,207 s，loss 有限无中断；正式训练峰值显存未记录）。
+
+整合位置：
+
+- `checkpoints/qwen3vl_lora/e4-25/{epoch1,epoch2,epoch3,selected}/`，provenance 同目录 `PROVENANCE.md`
+- `reports/e4/E4_25_delivery/`（README、metadata、logs、val_predictions、参考脚本；`integration_checks.json` 由 `scripts/verify_e4_delivery.py` 生成）
+- `configs/vlm_lora_e4_25.yaml`、`scripts/run_phase5_e4.sh`、`scripts/evaluate_e4_symlg.py`、`scripts/analyze_e4_25.py`
+
+实际运行（当日 GPU 0 被其他用户任务占用；用户明确授权临时共享 GPU 1 串行执行，未终止/修改他人进程）：
+
+```bash
+PYTHONPATH=src envs/cv-vlm/.venv/bin/python -I scripts/verify_e4_delivery.py
+CONFIRM=E4 GPU_ID=1 ALLOW_SHARED_GPU=1 EPOCHS="1 2 3" \
+  DATASETS="val test2014 test2016 test2019 photo_test photo_test_210" \
+  scripts/run_phase5_e4.sh
+PYTHONPATH=src .cache/phase1/official/.venv/bin/python scripts/evaluate_e4_symlg.py --epoch 3
+PYTHONPATH=src envs/cv-eval/.venv/bin/python scripts/analyze_e4_25.py --write-report
+```
+
+结果摘要（层 A `latex-v2-strict`，统一 runner/scorer）：
+
+- val884 三 epoch 统一复核：73.19%/74.66%/75.11%（仍按固定规则选中 epoch3）；交付 helper（batch8）为 73.87%/74.43%/75.79%，差异来自 batch1/batch8 少量生成差异。
+- 选中 epoch3：E1 60.08%（test2014/2016/2019=64.30%/58.06%/58.55%）、E2 78.37%、E2-B 71.43%；层 B 61.28%/78.98%/73.33%；SymLG 61.66%/78.37%/73.33%。
+- 相对 M2：层 A +7.77/+15.92/+11.43 pp；相对 M3 参考线：−2.07/−5.31/−1.90 pp（E2-B CI 含 0）。
+- epoch 敏感性：E1 为 61.82%/60.86%/60.08%，E2 为 78.37%/78.16%/78.37%，E2-B 为 75.24%/73.33%/71.43%（epoch1 在 E1/E2-B 更高；不得按测试集改选 checkpoint，报告保留 epoch3 并讨论选模偏差）。
+- 训练标签重叠：val884 425/884（48.08%）标签在 train25；E1 15/3,332（0.45%）；E2 173/490（35.31%）；E2-B 0/210。
+- 统一评测推理峰值：allocated 8.48–8.51 GiB / reserved 8.59–8.61 GiB；E1 p50 1.14–1.20 s、E2/E2-B 1.22/1.37 s（共享 GPU 1，仅作记录，不用于主表效率排名）。
+- 报告、`docs/e4/E4_25_integration_report.md` 与 `results/summary/e4_25_results.json`、`e4_25_symlg.json` 已同步；未启动新训练、未修改 M3/主实验协议/Web、未提交或推送。

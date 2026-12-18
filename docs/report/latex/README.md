@@ -48,4 +48,4 @@ MPLCONFIGDIR=.cache/matplotlib \
   envs/cv-eval/.venv/bin/python scripts/make_report_figures.py
 ```
 
-脚本读取 `results/summary/`（含 V2 分析 `report_v2_analysis.json`）、`results/runs/`、`checkpoints/` 与 `data/manifests/`，输出 PDF/PNG 到 `figures/`。Web 截图来自本地运行的真实工作台，并由 `scripts/crop_report_web_figures.py` 裁剪到关键区域；`fig_e5_examples.png` 中的图像来自 `data/e5/` 的冻结退化图像。
+脚本读取 `results/summary/`（含 V2 分析 `report_v2_analysis.json` 与 E4 分析 `e4_25_results.json`）、`results/runs/`、`checkpoints/` 与 `data/manifests/`，输出 PDF/PNG 到 `figures/`。Web 截图来自本地运行的真实工作台，并由 `scripts/crop_report_web_figures.py` 裁剪到关键区域；`fig_e5_examples.png` 中的图像来自 `data/e5/` 的冻结退化图像。

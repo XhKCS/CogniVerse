@@ -1,6 +1,6 @@
 \chapter{数据集、预处理与实验设计}
 
-本章统一说明数据来源、预处理、评价指标与统计方法，并在表~\ref{tab:exp_overview} 给出全部实验的目的、规模、对应研究问题与完成状态。E1、E2、E2-B 与 E5 使用冻结预测或固定脚本，未在官方测试集或真实照片集上调节 prompt、阈值、预处理或 checkpoint。
+本章统一说明数据来源、预处理、评价指标与统计方法，并在表~\ref{tab:exp_overview} 给出全部实验的目的、规模、对应研究问题与完成状态。E1、E2、E2-B、E4 与 E5 使用冻结预测或固定脚本，未在官方测试集或真实照片集上调节 prompt、阈值、预处理或 checkpoint。
 
 \begin{table}[htbp]
   \centering
@@ -16,7 +16,7 @@
     E2 & 训练分布内公式的受控真实照片评测 & 490 张照片，7 位成员各 70 张 & RQ1、RQ2、RQ3 & 完成 \\
     E2-B & 训练公式标签不相交的真实照片评测 & 210 张照片，7 位成员各 30 张 & RQ3 & 完成 \\
     E3 & 错误类型分组、案例分析及人工复核 & 104 条分层抽样（含跨模型与正确样本检查） & RQ1、RQ2（错误分析） & 自动分析完成；单人复核 104/104 \\
-    E4 & 25\% 训练子集的数据效率探索 & 冻结 train25 1,988 条；链路 smoke 32 条/10 步 & RQ2 扩展（探索性） & smoke 完成；正式 25\% 训练未启动 \\
+    E4 & 25\% 训练子集的数据效率探索 & 冻结 train25 1,988 条；固定 3 epoch；smoke 32 条/10 步 & RQ2 扩展（探索性） & 完成（3 epoch 单臂） \\
     E5 & 合成退化条件下的鲁棒性比较 & test2019 分层 200 条 \(\times\) 7 个条件 & RQ4 & 完成（21 个冻结 run） \\
     \bottomrule
   \end{tabularx}
@@ -40,7 +40,7 @@
     test2014 & 986 & 官方评测 & 不参与训练与选模 \\
     test2016 & 1,147 & 官方评测 & 不参与训练与选模 \\
     test2019 & 1,199 & 官方评测、E5 源数据 & 不参与训练与选模 \\
-    train25 & 1,988 & E4 探索性验证与后续数据效率实验 & 不参与主实验 \\
+    train25 & 1,988 & E4 探索性单臂训练集 & 不参与主实验 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -179,4 +179,4 @@ Norm-EM 衡量词法匹配，与 CROHME 官方的结构评价并不等同。为�
 
 主比较使用相同 \texttt{sample\_id} 的配对非参数百分位 bootstrap，报告 2.5\% 与 97.5\% 分位构成的 95\% 区间：E1 按样本重采样 2,000 次（seed 42）；E2 按 writer 聚类重采样 2,000 次（seed 20261212）；E2-B 按 writer 聚类重采样 4,000 次（seed 20261212）；E5 按 200 条源公式重采样 5,000 次（seed 20261212），而不是将 1,400 条重复测量当作独立样本。E2/E2-B 的配对比较在同一重采样中同时抽取两个模型对应样本。由于 E2/E2-B 只有 7 位书写者，writer-cluster 自助的抽样单位只有 7 个，分布较离散；它比样本级 bootstrap 更能反映书写者间差异，但仍只是对这 7 位书写者的条件近似，不能可靠外推至更大书写者总体。置信区间只反映样本或 writer 抽样不确定性，不覆盖训练随机性；单 seed 结果、CI 包含 0 与“性能等价”不是同一概念，且未对多个实验/条件作多重比较校正，相关区间应作为描述性不确定性而非确认性检验。
 
-实验使用三个独立环境和 NVIDIA A100 80GB GPU 0：\texttt{cv-bttr}（Python 3.12、PyTorch 2.8.0+cu128、torchvision 0.23.0、PyTorch Lightning 2.5.5）用于 BTTR 训练；\texttt{cv-vlm}（PyTorch 2.8.0+cu128、Transformers 4.57.6、PEFT 0.18.1、Accelerate 1.11.0、LLaMA-Factory 提交 \texttt{1dd33bae}）用于 Qwen3-VL 推理、图像 regularizer 与 LoRA 加载；\texttt{cv-web} 与前端 React 19 + TypeScript + Vite + KaTeX 0.19.1 用于本地工作台，Node 版本为 v22.22.1。LoRA 微调由组内成员在 NVIDIA A10 24GB 上完成。详细版本与配置见附录~\ref{app:repro} 和附录~\ref{app:versions}。所有 GPU 任务仅使用服务器指定的 GPU 0，不终止或修改其他用户进程；共享 GPU 上的时延测量可能受并发任务影响。M3 是组内成员独立训练并交付 adapter、由项目组统一集成评测的 LoRA 模型；其训练环境与推理环境版本不同，但 PEFT 0.18.1 能正确加载并映射全部 504 个 LoRA 张量。
+实验使用三个独立环境和 NVIDIA A100 80GB GPU 0：\texttt{cv-bttr}（Python 3.12、PyTorch 2.8.0+cu128、torchvision 0.23.0、PyTorch Lightning 2.5.5）用于 BTTR 训练；\texttt{cv-vlm}（PyTorch 2.8.0+cu128、Transformers 4.57.6、PEFT 0.18.1、Accelerate 1.11.0、LLaMA-Factory 提交 \texttt{1dd33bae}）用于 Qwen3-VL 推理、图像 regularizer 与 LoRA 加载；\texttt{cv-web} 与前端 React 19 + TypeScript + Vite + KaTeX 0.19.1 用于本地工作台，Node 版本为 v22.22.1。M3 与 E4-25 的 LoRA 微调均由组内成员在 NVIDIA A10 24GB 上独立完成，其中 E4-25 训练环境为 Python 3.11.16、PyTorch 2.9.1+cu128、Transformers 5.17.0、PEFT 0.21.0、TRL 1.14.0。详细版本与配置见附录~\ref{app:repro} 和附录~\ref{app:versions}。除 E4-25 统一评测经用户当日明确授权临时使用共享 GPU 1 串行运行外，主实验的 GPU 任务仅使用服务器指定的 GPU 0，不终止或修改其他用户进程；共享 GPU 上的时延测量可能受并发任务影响。M3 与 E4-25 均为组内成员独立训练并交付 adapter、由项目组统一集成评测的 LoRA 模型；M3 的推理环境 PEFT 0.18.1 能正确加载并映射全部 504 个 LoRA 张量。
