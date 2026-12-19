@@ -26,15 +26,14 @@ FastAPI (cv-web, 127.0.0.1:8110)
   ├─ images data/app/images/<uuid>.png
   ├─ bounded serial job queue
   │    ├─ HTTP → BTTR worker (cv-bttr, 127.0.0.1:8011, GPU 0; photo binarization)
-  │    ├─ HTTP → BTTR seed7 worker (cv-bttr, 127.0.0.1:8014, GPU 0; partner preprocessing)
   │    ├─ HTTP → Qwen zero worker (cv-vlm, 127.0.0.1:8012, GPU 0)
   │    └─ HTTP → Qwen LoRA worker (cv-vlm, 127.0.0.1:8013, GPU 0)
   └─ static React build app/frontend/dist
 ```
 
 - 模型 worker 各自使用模型环境，Web 环境不安装 PyTorch。
-- 四个 worker 常驻 GPU 0；同一 worker 单飞，API 串行调度。
-- 注册 `bttr`、`bttr_seed7`、`qwen3vl_zero` 与 `qwen3vl_lora`；`bttr_seed7` 是同伴独立重训的 BTTR，`qwen3vl_lora` 使用同伴 Phase 4 adapter（`checkpoints/qwen3vl_lora/phase4-cv-bundle/`）。前端按 `/models` 自动渲染。
+- 三个主模型 worker（M1/M2/M3）常驻 GPU 0；同一 worker 单飞，API 串行调度。
+- 注册 `bttr`、`qwen3vl_zero` 与 `qwen3vl_lora` 三个主实验模型；`qwen3vl_lora` 使用主表 M3 adapter（`checkpoints/qwen3vl_lora/phase4-cv-bundle/`）。BTTR seed7 仅用于离线附录对照，不注册到 Web 主界面；前端按 `/models` 自动渲染。
 - 顶部三个视图：笔记工作台、实验看板、实拍标注。实验看板只读 `results/runs`、`results/experiment_plan.json`、`checkpoints/bttr` 和 `nvidia-smi`；标注数据存 app DB，只有导出后才冻结成 `photo_test`。
 - 零样本与 LoRA 现在都使用 P6 prompt（`chosen_prompt.txt`）和 `image_min_pixels=65536`；
   P6 zero-shot 的 val884 在 v2 层 A 下为 Norm-EM 54.52%，Phase 3 的 P4+1024
@@ -167,7 +166,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | BTTR 时延 | median 367.2 ms，max 393.9 ms |
 | Qwen 零样本时延 | median 1,509.2 ms，max 1,556.6 ms |
 | job 墙钟 median | 3,900.4 ms |
-| 多区域裁剪 | 3/3 区域完成；我方 BTTR、同伴 seed7、Qwen 零样本、Qwen LoRA 均返回 |
+| 多区域裁剪 | 3/3 区域完成；M1 BTTR、M2 Qwen 零样本、M3 Qwen LoRA 均返回 |
 | BTTR 照片二值化 | 16 张干净 val：原逻辑 9/16，二值化 9/16；照片模拟：0/16 → 9/16；真实照片二值化+宽度上限后更像公式但仍不正确，同图 Qwen 可正确识别 |
 | 同伴 BTTR seed7 | Web 只勾选 seed7 上传 `001.jpg`，输出 `k_{0}1+k_{1}(x-1)+k_{1}(x-1)^{3}=0`，与同伴包内结果一致；截图 `reports/phase4/web-seed7-001.png` |
 | 裁剪缩放/拖动 | 100%→150% 图片宽 398→597 px；拖动 scrollLeft 100→199；50% 时 199 px；框选仍正常；console 0 |
@@ -185,7 +184,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | LoRA 注册/权重校验 | base revision `ebb281ec…`；adapter SHA `cff9e863…41e4`；revision 带 `+cff9e863…` |
 | LoRA CPU 加载 | 504 个 LoRA 张量、33.030M 参数；PEFT 0.18.1 可加载 0.21.0 adapter（仅未知字段 warning） |
 | LoRA CPU 单图生成 | 样本 `MfrDB1141`，10.47 s（CPU），输出 `2x+1=3`，GT 一致；仅作链路验证，不是 benchmark |
-| 四模型 UI 列表 | 8110 实时 API + 浏览器：四个模型标签均出现；四 worker 就绪后均为 `ready`，console errors 0 |
+| 三模型 UI 列表 | 8110 实时 API + 浏览器：三个主模型标签均出现；三 worker 就绪后均为 `ready`，console errors 0 |
 | Web 四模型真实联调 | 1/1 `completed`；BTTR 368.8 ms、BTTR seed7 408.2 ms、Qwen 零样本 1641.8 ms、Qwen LoRA 1774.0 ms；笔记写入 4 条公式 |
 | LoRA 输出示例 | `S=(\sum_{i=1}^{n}\theta_{i}-(n-2)\pi)r^{2}`；该样本零样本原始输出仍带 `$$` 包裹，规范化后相同 |
 | 笔记 CRUD/导出 | 创建/改名/搜索/编辑/删除/md/tex 全部成功 |
@@ -196,7 +195,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 | photo_test 标注 | 120 条公式 seed；真实上传/通过/删除 smoke 通过；导出生成独立 manifest/fingerprint 由测试验证 |
 | 部分失败 | 停 VLM worker：bttr ok，qwen `MODEL_UNAVAILABLE`，job `partial_failed` |
 
-截图补充：[E3 复核](../../reports/phase6/e3-review-top.png)、[四模型列表](../../reports/phase4/web-four-models.png)、[表格弹框](../../reports/phase6/web-table-modal.png)、[上传中占位](../../reports/phase6/web-uploading.png)、[三模型列表](../../reports/phase4/web-three-models-ready.png)、[裁剪缩放/拖动](../../reports/phase4/web-crop-zoom.png)、[缩放后框选](../../reports/phase4/web-crop-zoom-select.png)。
+截图补充：[E3 复核](../../reports/phase6/e3-review-top.png)、[表格弹框](../../reports/phase6/web-table-modal.png)、[上传中占位](../../reports/phase6/web-uploading.png)、[裁剪缩放/拖动](../../reports/phase4/web-crop-zoom.png)、[缩放后框选](../../reports/phase4/web-crop-zoom-select.png)。当前 Web 模型列表截图为 M1/M2/M3 三模型。
 
 细节与文件路径见 [Phase 6 进度](../progress/phase6.md)。
 
@@ -210,7 +209,7 @@ FastAPI (cv-web, 127.0.0.1:8110)
 - `.tex` 是 Markdown 子集 best-effort；中文需要 XeLaTeX/LuaLaTeX 与 CJK 宏包（如 ctex），`.md` 才是完整正文。
 - 实验看板是文件轮询（3 s），不是进程事件流；训练/评测进程需通过真实 runner 写文件才可见。
 - photo_test 已导入 490 张实拍照片并冻结（7 位成员各 70，2026-12-12）；E2 已完成：M1 16.73%、M2 62.45%、M3 83.67%，seed7 附录 6.33%。
-- 已注册四个模型；`bttr_seed7` 和 LoRA 都是同伴外部产物，不能把它们的报告数字当作
+- 已注册三个主模型；`qwen3vl_lora` 使用同伴训练的外部 adapter，不能把其报告数字当作
   本仓库受控结果。公平结论需按 Phase 1 划分重训或按冻结协议重跑官方
   test。零样本与 LoRA 的 prompt 现已统一为 P6，但零样本 Phase 3 指标仍是 P4 历史值。
 - BTTR 的 Web 二值化是预处理改进，不是通用照片 OCR：干净 CROHME 路径保持不变，

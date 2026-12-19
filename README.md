@@ -18,11 +18,11 @@ E4-25 探索性实验（从 7,951 条训练样本中取 1,988 条，训练 3 epo
 
 ## 1. 快速开始：从空环境运行 Web 应用
 
-以下命令均在仓库根目录执行。推荐环境：Linux x86_64、NVIDIA GPU（不启用 LoRA 时启动三个模型即可，显存压力更小；同时驻留四个模型约需 20 GiB，建议至少 24 GiB）、Python 3.12、Node.js 22.22.1、`git-lfs`、`uv` 和约 30 GB 可用磁盘。
+以下命令均在仓库根目录执行。推荐环境：Linux x86_64、NVIDIA GPU（不启用 LoRA 时启动 M1 与零样本两个模型即可，显存压力更小；启用 LoRA 后三个主模型同时驻留约需 18–21 GiB，建议至少 24 GiB）、Python 3.12、Node.js 22.22.1、`git-lfs`、`uv` 和约 30 GB 可用磁盘。
 
 ### 1.1 克隆仓库（含 Git LFS 内部数据与权重）
 
-仓库使用 Git LFS 发布 700 张真实手写照片、M1 与辅助 seed7 权重；M3 与 E4-25 LoRA adapter 不随仓库分发，相关目录已列入 `.gitignore`：
+仓库使用 Git LFS 发布 700 张真实手写照片、M1 与辅助 seed7 权重（seed7 仅用于离线附录对照，不进入 Web 主界面）；M3 与 E4-25 LoRA adapter 不随仓库分发，相关目录已列入 `.gitignore`：
 
 ```bash
 git lfs install
@@ -76,7 +76,7 @@ scripts/build_web.sh
 ENABLE_LORA=0 scripts/start_demo.sh
 ```
 
-启动脚本会检查仓库内 M1、seed7 与 Qwen 基座，随后在 `127.0.0.1:8110` 启动前端/API，并在本机端口启动 M1、seed7 与 Qwen 零样本三个模型 worker；由于 M3 adapter 不随仓库分发，按 `ENABLE_LORA=0` 启动时 LoRA 位在界面中显示为 unavailable。若已按 §3.3 训练得到 adapter，可指定 `LORA_ADAPTER` 与 `LORA_CONFIG` 并启用 LoRA（四个模型同时驻留约需 20 GiB 显存）：
+启动脚本会检查仓库内 M1 与 Qwen 基座，随后在 `127.0.0.1:8110` 启动前端/API，并在本机端口启动 M1 与 Qwen 零样本两个模型 worker；若已准备 LoRA adapter 并启用 LoRA，则额外启动 M3，共三个主模型 worker。由于 M3 adapter 不随仓库分发，按 `ENABLE_LORA=0` 启动时 LoRA 位在界面中显示为 unavailable。若已按 §3.3 训练得到 adapter，可指定 `LORA_ADAPTER` 与 `LORA_CONFIG` 并启用 LoRA（三个模型同时驻留约需 18–21 GiB 显存）：
 
 ```bash
 ENABLE_LORA=1 \
@@ -113,7 +113,7 @@ PYTHONPATH=src envs/cv-eval/.venv/bin/python -m pytest -q
 
 ## 2. 准备公开数据与上游代码
 
-仓库已包含内部实拍数据与 M1/seed7 训练权重；M3 与 E4-25 adapter 不随仓库分发，可按 §3.3 训练同类 adapter。公开的 CROHME 数据、BTTR 上游代码和官方 SymLG 工具需按下述步骤获取，脚本会自动完成数据构建。
+仓库已包含内部实拍数据与 M1/seed7 训练权重（seed7 仅用于离线附录对照）；M3 与 E4-25 adapter 不随仓库分发，可按 §3.3 训练同类 adapter。公开的 CROHME 数据、BTTR 上游代码和官方 SymLG 工具需按下述步骤获取，脚本会自动完成数据构建。
 
 ### 2.1 BTTR 上游代码
 
@@ -332,7 +332,7 @@ PDF 编译需要 TeX Live（含 XeLaTeX、ctex、booktabs、tabularx、tikz、gb
 - **随仓库 Git LFS 发布**：
   - `data/photo_test/`、`data/processed/images/photo_test/`、`data/manifests/photo_test.jsonl`：E2 的 490 张与 E2-B 的 210 张真实手写照片及清单；
   - `checkpoints/bttr/phase2-main-seed42/checkpoints/best-025-006786.ckpt`：M1 BTTR 权重；
-  - `checkpoints/bttr/official-seed7/best.ckpt`：辅助 seed7 权重。
+  - `checkpoints/bttr/official-seed7/best.ckpt`：辅助 seed7 权重（仅用于离线附录对照，不进入 Web 主界面）。
 - **不随仓库分发**：M3 adapter 目录 `checkpoints/qwen3vl_lora/phase4-cv-bundle/` 与 E4-25 adapter 目录 `checkpoints/qwen3vl_lora/e4-25/` 已加入 `.gitignore`；克隆者可按 §3.3 使用公开数据训练新的 LoRA adapter 并通过 `configs/vlm_lora_repro.yaml` 评测或在 Web 中加载。冻结的实验汇总仍在 `results/summary/` 与 `docs/report/` 中提供。
 - **从公开来源获取**：CROHME/BTTR 数据（RIT/TC11 与 Green-Wood/BTTR）、Qwen3-VL-4B-Instruct（Hugging Face）。
 - **运行产物**：`data/app/`（Web 数据库与上传图片）、`.cache/`（模型、工具链与缓存）、`results/runs/`（新生成的预测与评分）不进入版本库。
@@ -349,6 +349,7 @@ PDF 编译需要 TeX Live（含 XeLaTeX、ctex、booktabs、tabularx、tikz、gb
 ## 6. 文档索引
 
 - 技术报告：[PDF](docs/report/CogniVerse_技术报告.pdf) · [Markdown](docs/report/report.md) · [LaTeX](docs/report/latex/README.md)
+- 小组汇报：[PPT](docs/report/CogniVerse_小组汇报.pptx) · [逐页讲稿](docs/report/CogniVerse_小组汇报_讲稿.md)
 - E4-25 整合与评测：[docs/e4/E4_25_integration_report.md](docs/e4/E4_25_integration_report.md)
 - Web 部署与排障：[docs/runbook.md](docs/runbook.md)
 - 指标定义：[docs/report/metrics.md](docs/report/metrics.md)

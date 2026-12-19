@@ -6523,3 +6523,42 @@
 2026-12-18 23:06:58,154 INFO cogniverse.worker Worker qwen3vl_lora listening on 127.0.0.1:8013
 2026-12-18 23:07:22,325 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
 2026-12-18 23:08:07,667 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:00:27,218 INFO cogniverse.worker Worker qwen3vl_lora listening on 127.0.0.1:8013
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.80s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.24s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.17s/it]
+/data/cxh/other_projects/course_projects/DL-Major-Project/CogniVerse/envs/cv-vlm/.venv/lib/python3.12/site-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config', 'lora_ga_config', 'monteclora_config', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+2026-12-19 11:01:38,429 INFO cogniverse.worker Loaded qwen3vl_lora revision=ebb281ec70b05090
+2026-12-19 11:01:38,471 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:39,760 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:08:46,925 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:08:46,967 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:09:48,464 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:09:50,483 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:13,416 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:13,433 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:23,811 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:25,052 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:28,800 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:34,066 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:38,800 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:40,828 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:43,801 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:44,420 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:11:03,494 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:03,991 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:07,549 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:08,495 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:09,446 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:11:32,447 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:35,089 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:37,282 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:37,445 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:38,075 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:11:39,016 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:40,795 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:41,172 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:11:42,070 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:42,488 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:43,974 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:44,421 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:14:34,885 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -

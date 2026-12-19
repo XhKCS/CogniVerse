@@ -8320,3 +8320,64 @@
 Loading checkpoint shards: 100%|██████████| 2/2 [07:40<00:00, 220.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [07:40<00:00, 230.10s/it]
 2026-12-18 23:05:24,627 INFO cogniverse.worker Loaded qwen3vl_zero revision=ebb281ec70b05090
 2026-12-18 23:06:49,457 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:00:27,222 INFO cogniverse.worker Worker qwen3vl_zero listening on 127.0.0.1:8012
+2026-12-19 11:00:49,131 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:00:51,160 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:00:53,196 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:00:55,222 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:00:57,398 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:00:59,429 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:01,454 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:03,479 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:05,507 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:07,532 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:09,561 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:11,586 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:13,614 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:15,900 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:17,932 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:19,958 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:21,985 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:24,079 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:26,120 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:28,165 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:30,195 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:32,219 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.71s/it]2026-12-19 11:01:34,262 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:36,298 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.24s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.16s/it]
+2026-12-19 11:01:36,799 INFO cogniverse.worker Loaded qwen3vl_zero revision=ebb281ec70b05090
+2026-12-19 11:01:38,446 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:01:39,759 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:08:46,922 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:08:46,965 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:09:48,463 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:09:50,481 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:13,414 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:13,431 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:23,810 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:25,051 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:28,799 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:31,510 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:34,063 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:38,799 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:10:40,316 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:10:43,799 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:03,492 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:03,989 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:05,356 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:07,106 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:11:08,493 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:32,445 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:35,088 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:36,399 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:36,823 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:11:37,443 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:39,015 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:40,173 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:40,387 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:11:42,069 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:42,487 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:43,248 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-19 11:11:43,550 INFO cogniverse.worker 127.0.0.1 - "POST /v1/recognize HTTP/1.1" 200 -
+2026-12-19 11:14:34,883 INFO cogniverse.worker 127.0.0.1 - "GET /health HTTP/1.1" 200 -

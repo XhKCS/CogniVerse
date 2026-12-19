@@ -37,10 +37,9 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
     \node[layer, draw=accentgreen!70, fill=green!4] (workers) at (0,1.0) {};
     \node[font=\small\bfseries, draw=accentgreen!70, fill=white, rounded corners=1pt, inner sep=1.5pt, anchor=north] at ([yshift=-1.2mm]workers.north) {独立模型 worker 进程（GPU 0，各自带单请求锁）};
-    \node[worker, anchor=north] (w1) at ([xshift=-52.5mm,yshift=-6.3mm]workers.north) {BTTR\\127.0.0.1:8011};
-    \node[worker, anchor=north] (w2) at ([xshift=-17.5mm,yshift=-6.3mm]workers.north) {BTTR seed7\\127.0.0.1:8014};
-    \node[worker, anchor=north] (w3) at ([xshift=17.5mm,yshift=-6.3mm]workers.north) {Qwen 零样本\\127.0.0.1:8012};
-    \node[worker, anchor=north] (w4) at ([xshift=52.5mm,yshift=-6.3mm]workers.north) {Qwen LoRA\\127.0.0.1:8013};
+    \node[worker, anchor=north] (w1) at ([xshift=-42mm,yshift=-6.3mm]workers.north) {BTTR（M1）\\127.0.0.1:8011};
+    \node[worker, anchor=north] (w2) at ([xshift=0mm,yshift=-6.3mm]workers.north) {Qwen 零样本（M2）\\127.0.0.1:8012};
+    \node[worker, anchor=north] (w3) at ([xshift=42mm,yshift=-6.3mm]workers.north) {Qwen LoRA（M3）\\127.0.0.1:8013};
 
     \node[layer, minimum height=21mm] (store) at (0,-1.55) {};
     \node[font=\small\bfseries, anchor=north] at ([yshift=-1.2mm]store.north) {数据与证据层（应用数据库与冻结实验记录分离）};
@@ -107,21 +106,21 @@ CogniVerse 的目标不是构建一个只供离线评测的脚本集合，而是
 
 \subsection{多模型识别与多区域裁剪}
 
-图~\ref{fig:web_workbench} 展示了工作台笔记主界面：左侧为笔记列表、搜索与新建栏，中间为 Markdown 编辑与预览；右侧公式识别面板与多区域裁剪见图~\ref{fig:web_multicrop}。用户可以上传图片并在图片上拖动框选多个区域，每个区域独立裁剪、上传并识别；识别结果卡片显示模型名称、revision 短标识、时延、渲染公式、可编辑 LaTeX 和折叠的原始输出。模型列表由后端配置动态返回，支持 BTTR 基线、BTTR seed7 辅助模型、Qwen 零样本与 Qwen LoRA 四种真实模型。
+图~\ref{fig:web_workbench} 展示了工作台主界面：左侧为笔记列表、搜索与新建栏，中间为 Markdown 编辑与预览，右侧为公式识别区域。用户可以上传图片并在图片上拖动框选多个区域，每个区域独立裁剪、上传并识别；识别结果卡片显示模型名称、revision 短标识、时延、渲染公式、可编辑 LaTeX 和折叠的原始输出。模型列表由后端配置动态返回，支持主实验的 M1 BTTR、M2 Qwen 零样本与 M3 Qwen LoRA 三种真实模型；辅助对比模型 BTTR seed7 仅用于离线附录对照，不在 Web 主界面中展示，避免与主实验三条路线混淆。
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.78\linewidth]{web_workbench.png}
-  \caption{Web 工作台笔记主界面（真实截图）：左侧为笔记列表、搜索与新建栏，中间为 Markdown 编辑与预览；右侧公式识别面板见图~\ref{fig:web_multicrop}。}
+  \includegraphics[width=0.80\linewidth]{web_workbench.png}
+  \caption{Web 工作台主界面（真实截图）：左侧为笔记列表、搜索与新建栏，中间为 Markdown 编辑与预览，右侧为公式识别与 M1/M2/M3 三模型结果。}
   \label{fig:web_workbench}
 \end{figure}
 
-图~\ref{fig:web_multicrop} 展示了右侧公式识别面板中三个区域的框选与批量识别。每个区域可以单独删除，识别完成后结果按区域分组展示；用户可以把任一结果复制或插入笔记当前光标位置。图片缩放范围为 50\%--400\%，缩放后拖动/框选的归一化误差小于 \(10^{-6}\)。图片旋转功能允许连续点击“旋转 90°”多次顺时针旋转，四角像素与框选矩形同步变换，4 次旋转恢复原方向；旋转会清空旧识别结果，避免过期预测被误插入。
+图~\ref{fig:web_multicrop} 展示了右侧公式识别面板中三个区域的框选与批量识别，候选模型为 M1、M2、M3。每个区域可以单独删除，识别完成后结果按区域分组展示；用户可以把任一结果复制或插入笔记当前光标位置。图片缩放范围为 50\%--400\%，缩放后拖动/框选的归一化误差小于 \(10^{-6}\)。图片旋转功能允许连续点击“旋转 90°”多次顺时针旋转，四角像素与框选矩形同步变换，4 次旋转恢复原方向；旋转会清空旧识别结果，避免过期预测被误插入。
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.40\linewidth]{web_multicrop.png}
-  \caption{多区域裁剪与多模型选择（真实截图，截取右侧公式识别面板）：三个框选区域、四个候选模型与批量识别按钮；识别结果按区域分组展示。}
+  \includegraphics[width=0.38\linewidth]{web_multicrop.png}
+  \caption{多区域裁剪与多模型选择（真实截图，截取右侧公式识别面板）：三个框选区域、三个候选模型与批量识别按钮；识别结果按区域分组展示。}
   \label{fig:web_multicrop}
 \end{figure}
 
@@ -161,7 +160,7 @@ E3 复核页面展示 E1/E2 的结构、长度与错误类型图，并支持按�
 系统在工程上采用以下约束：
 
 \begin{itemize}
-  \item \textbf{本地运行。} 服务只绑定 \texttt{127.0.0.1:8110}，用户通过 SSH 端口转发访问；默认无认证、单用户，不暴露公网。四个模型 worker 分别监听本机端口，由启动脚本管理，Web 后端不安装 PyTorch。
+  \item \textbf{本地运行。} 服务只绑定 \texttt{127.0.0.1:8110}，用户通过 SSH 端口转发访问；默认无认证、单用户，不暴露公网。三个主模型 worker（M1/M2/M3）分别监听本机端口，由启动脚本管理，Web 后端不安装 PyTorch。
   \item \textbf{输入与文件安全。} 上传文件限制大小与像素数，图片解码后重新编码为 PNG 并使用随机 UUID 文件名；路径由数据库 storage key 决定，不使用用户输入直接拼接路径；SQL 使用参数化查询、外键和 WAL。
   \item \textbf{前端安全。} Markdown 经 marked + DOMPurify 处理；KaTeX 使用 \texttt{trust=false} 拒绝不安全宏；外部图片标签被移除，避免第三方请求；错误响应不返回内部路径或 traceback。
   \item \textbf{数据隔离。} 用户编辑与模型预测分离，实验预测独立写入 JSONL；看板只读实验目录；不把应用数据库作为主实验来源。
@@ -180,8 +179,8 @@ E3 复核页面展示 E1/E2 的结构、长度与错误类型图，并支持按�
     \toprule
     测试项 & 结果 \\
     \midrule
-    四模型 UI/真实推理 & 四个模型标签均出现，worker ready；单次请求全部返回 \\
-    多区域裁剪 & 3/3 区域完成，四种模型均返回；结果按区域分组并可插入笔记 \\
+    三模型 UI/真实推理 & 三个模型标签均出现，worker ready；单次请求全部返回 \\
+    多区域裁剪 & 3/3 区域完成，三种模型均返回；结果按区域分组并可插入笔记 \\
     图片旋转 & 160\(\times\)100 测试图连续 5 次 90° 旋转：尺寸 160\(\times\)100 \(\leftrightarrow\) 100\(\times\)160，四角像素与框选坐标同步变换；第 5 次旋转后的整图上传尺寸为 100\(\times\)160，console 错误 0 \\
     笔记与导出 & 创建、改名、搜索、编辑、删除、Markdown/LaTeX 导出均通过 \\
     Markdown 渲染 & 表格、代码、引用、图片、行内/块公式渲染正常；\texttt{<script>} 不执行 \\
